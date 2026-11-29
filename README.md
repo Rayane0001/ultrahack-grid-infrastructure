@@ -7,7 +7,7 @@
 - **Track locked**: **Challenge 1 — Market Intelligence**
 - **Submission deadline**: **2026-11-29 at 22:59 CET (21:59 UTC)** — 15–20 teams selected across 3 tracks based on idea detail (*"Be as detailed as possible!"*) and team profiles.
 - **Timeline**: `Nov 29` submission → `Dec 1` selection → `Dec 3` onboarding + mentor feedback (**building before the hackathon is explicitly allowed**) → `Dec 9–11` onsite at **BeCentral, Brussels**.
-- **Team**: max 5 members (register individually on Ultrahack; one member submits team + project).
+- **Team**: 2 developers (Rayane & Mirac), both equipped with **strong tooling** (very high shipping velocity; technical complexity is not a bottleneck; max 5 allowed if needed). Register individually on Ultrahack; one member submits team + project.
 - **Prizes**: **€5,000** for Challenge 1 + eligibility for Elia Group's **AI Incubator** (+ up to €500 travel grant if outside Belgium).
 - **Contacts**: `madde.kivikangas@ultrahack.org` · `jana.haggard@ultrahack.org`
 

@@ -7,6 +7,10 @@
 > **CONFIDENTIALITÉ — REPO PRIVÉ UNIQUEMENT**  
 > Les documents officiels d'Elia Group dans `materials/` (PDFs challenges, slides & chat webinaire) sont soumis à une clause *Restricted Distribution* (réservés aux participants inscrits). **Ne jamais passer ce repo en public** ni redistribuer `materials/` hors de l'équipe.
 
+> [!TIP]
+> **TRACK RETENU : CHALLENGE 1 — MARKET INTELLIGENCE**  
+> Après analyse des 33 soumissions ([`brainstorm/competitive-analysis.md`](brainstorm/competitive-analysis.md)), **C1 offre le meilleur EV** : 6/12 soumissions sont hors-sujet (piège procurement câbles) et seuls 3–4 concurrents sont réellement solides. **On focus 100% du brainstorm et de la candidature sur C1 !**
+
 > [!IMPORTANT]
 > **DEADLINE INSCRIPTION & SOUMISSION D'IDÉE : CE SOIR — 29 novembre 2026 à 22h59 CET (21:59 UTC)**  
 > Elia Group sélectionne **15 à 20 équipes** sur la qualité de l'idée soumise (*« Be as detailed as possible! »*) et des profils d'équipe.  
@@ -42,6 +46,7 @@
 │   ├── elia-group-dossier.md              # Dossier complet Elia Group (filiales, projets, culture IA)
 │   └── open-data-sources.md               # Catalogue d'APIs vérifiées live (Elia Open Data, Polizei Berlin, OSM, FIRMS...)
 ├── brainstorm/
+│   ├── competitive-analysis.md            # Analyse des 33 soumissions & pourquoi on lock Challenge 1
 │   ├── session-playbook.md                # Guide de session brainstorm en 45 min + crash-test jury + prompt IA
 │   ├── decision-matrix.md                 # Grille de vote pondérée pour trancher C1 / C2 / C3
 │   ├── ideas.md                           # 6 concepts concrets calibrés sur les métriques Elia + espace libre

@@ -10,7 +10,7 @@
 ## 1. Team Info
 
 - **Team Name** : *(catchy, clean, professional)*
-- **Challenge Track** : `[ ] C1: Market Intelligence` / `[ ] C2: Security Risk Intelligence` / `[ ] C3: Crisis Response Intelligence`
+- **Challenge Track** : `[x] C1: Market Intelligence` *(locked in!)* / `[ ] C2: Security Risk Intelligence` / `[ ] C3: Crisis Response Intelligence`
 - **Team Members** *(max 5 — everyone must also register individually on ultrahack.org)* :
   1. **Rayane Rousseau** — *(role, core AI/dev skills, GitHub/LinkedIn)*
   2. **Mirac Demirci** — *(role, core AI/dev skills, GitHub/LinkedIn)*

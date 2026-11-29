@@ -1,64 +1,85 @@
 # Brouillon de candidature — Ultrahack
 
-> **Deadline : 29 novembre 2026 à 22h59 CET (21:59 UTC)**  
-> Elia Group sélectionne **15 à 20 équipes** sur la qualité de **l'idée soumise** et des **profils de l'équipe**.  
-> Rédiger en **anglais** (langue de l'événement et du jury Elia Group).
+> **Deadline : CE SOIR — 29 novembre 2026 à 22h59 CET (21:59 UTC)**  
+> **Consigne officielle du webinaire** : *« One team member can register the whole team and the project submission. **Be as detailed as possible!** »*  
+> Elia Group sélectionne **15 à 20 équipes** (annonce le **1er déc.**, onboarding mentors le **3 déc.**).  
+> **Rédiger en anglais.**
 
 ---
 
 ## 1. Team Info
 
-- **Team Name** : *(à choisir)*
+- **Team Name** : *(catchy, clean, professional)*
 - **Challenge Track** : `[ ] C1: Market Intelligence` / `[ ] C2: Security Risk Intelligence` / `[ ] C3: Crisis Response Intelligence`
-- **Members (3–5 recommended)** :
-  1. **Rayane Rousseau** — *(role, skills, LinkedIn/GitHub)*
-  2. **Mirac Demirci** — *(role, skills, LinkedIn/GitHub)*
-  3. *(Optional 3rd/4th member)*
+- **Team Members** *(max 5 — everyone must also register individually on ultrahack.org)* :
+  1. **Rayane Rousseau** — *(role, core AI/dev skills, GitHub/LinkedIn)*
+  2. **Mirac Demirci** — *(role, core AI/dev skills, GitHub/LinkedIn)*
+  3. *(Optional member 3)*
 
 ---
 
-## 2. Project Pitch (One-liner)
+## 2. Project Title & One-Liner
 
-> *(1 sentence: What it is + Who it helps at Elia Group + Key differentiator)*  
-> Example: *"An event-sourced AI Common Operational Picture that turns fragmented multilingual crisis feeds into a single verified grid view, catching contradictions and outdated team assumptions before they propagate."*
-
----
-
-## 3. Problem & Why It Matters for Elia Group
-
-- *(2–3 concise sentences showing we actually read the official Elia PDF brief and understand Elia's real operations — Belgium + 50Hertz/Germany, multilingual FR/NL/EN/DE, human-in-the-loop, traceability, zero noise.)*
+- **Project Name** : *(e.g. GridCOP / GridSentinel / Elia Market Pulse)*
+- **Tagline (1 sentence)** :  
+  > *(What it is + Who at Elia Group uses it + Core differentiator)*
 
 ---
 
-## 4. Proposed Solution & Key Features
+## 3. Problem Understanding (Show We Know Elia Group!)
 
-- **Core Architecture** : *(how data is ingested, structured, verified, deduplicated, and surfaced)*
-- **Use Cases Covered** :
-  1. *(Use case 1 from the official PDF)*
-  2. *(Use case 2 from the official PDF)*
-  3. *(Use case 3 / differentiator)*
-- **What Makes It Innovative** : *(e.g. claim-graph conflict detection & team staleness tracking for C3; OSINT + open physical sensor cross-verification NASA FIRMS/GPSJAM/OSM for C2; live Elia Open Data anomaly-to-news correlation + BSP stance prediction for C1)*
+*(3–4 sentences demonstrating deep understanding of the official Elia PDF brief + Nov 17 webinar insights — avoid generic buzzwords.)*
 
----
-
-## 5. Reliability, Security & Evaluation Plan
-
-- **Traceability & Verification** : Every statement/fact linked to exact source, timestamp, and credibility/coherence score; explicit *"unknown / not found"* handling; human-in-the-loop before any outgoing action.
-- **Privacy & Compliance** : Public/synthetic data only (no logins/paywalls, no personal data or individual profiling). *(For C3: clear on-premise deployment path with local open-weight models.)*
-- **Measurable Demo Metrics** : *(list 3–4 exact targets from the official Elia PDF, e.g., Traceability ~100%, Conflict detection recall ~100%, False alarms ~0, Novelty control ~0).*
+- Key pain points we address:
+  - *(e.g. for C3: "Chinese whispers" across Ops/Infra/Comms rooms & regional centres, human fatigue keeping central boards updated or reading them, stale assumptions propagating to field teams or draft press releases.)*
+  - *(e.g. for C2: Multilingual NL/FR/DE/EN threat noise across 3 threat lanes for Elia Belgium + 50Hertz Germany, analysts spending hours verifying claims and figuring out "what it means for Elia Group".)*
+  - *(e.g. for C1: Faster EU market coupling, BESS/small assets, extreme imbalance price events, and time-consuming prep before BSP/partner meetings across EN/NL/FR/DE public sources.)*
 
 ---
 
-## 6. Why Our Team Will Deliver a Working Prototype in 48h
+## 4. Proposed Solution & User Experience
 
-- *(Short bullet list of concrete strengths: AI/LLM engineering, full-stack/geospatial UI, data pipelines, hackathon track record, readiness to demo live on Dec 11.)*
+- **How it works end-to-end (Architecture)**:
+  1. **Ingestion**: *(exact public APIs or synthetic multi-channel formats — no login/paywall scraping)*
+  2. **AI Processing / Reasoning**: *(structured fact/claim extraction, semantic deduplication "20 articles = 1 claim", cross-verification, conflict/staleness detection, impact mapping to Elia assets/projects/roles)*
+  3. **User Interface & Delivery**: *(half-a-glance COP + unified grid map / silent alert bot + 7-day protest radar / conversational market copilot + live Elia Open Data charts — desktop & mobile-friendly)*
+  4. **Human-in-the-Loop**: *(all decisions, outgoing alerts/messages, and conflict resolutions remain explicitly human-approved)*
+
+- **Core Use Cases Delivered (MVP)**:
+  1. *(Use case 1 directly mapped to the official PDF)*
+  2. *(Use case 2 directly mapped to the official PDF)*
+  3. *(Use case 3 / standout differentiator)*
+
+- **What Makes Our Approach Innovative**:
+  - *(Concrete technical differentiator, not "we use LLMs": e.g., event-sourced claim graph with per-team knowledge state & planted-conflict benchmark for C3; OSINT cross-verified against physical open sensors NASA FIRMS/GPSJAM/IODA + OSM assets + live Polizei Berlin JSON for C2; live Elia Open Data anomaly-to-news correlation + evidence-backed BSP stance prediction for C1.)*
 
 ---
 
-## Checklist avant soumission (ce soir avant 22h59 CET)
+## 5. Reliability, Evaluation Metrics & Production Path
 
-- [ ] Tous les membres sont inscrits sur Ultrahack et rattachés à la même équipe
-- [ ] Challenge track sélectionné correctement
-- [ ] Idée soumise en anglais, alignée sur le **PDF officiel** du challenge
-- [ ] Profils d'équipe complétés (skills, expériences, GitHub/LinkedIn)
-- [ ] Contraintes alimentaires (`diet`) renseignées sur le formulaire Ultrahack
+- **Traceability & Anti-Hallucination**: Every claim carries exact source link/message ID, timestamp, and credibility/coherence score; explicit *"not found / unconfirmed"* states; separation of facts vs. interpretation/predictions.
+- **Measurable Testing Plan** *(aligned directly with Elia's PDF measures)*:
+  - Metric 1: *(e.g. Traceability → 100%)*
+  - Metric 2: *(e.g. Conflict detection recall → 100% / False alarms → 0 on planted answer key — or Actionability → 100% / Novelty control → 0)*
+  - Metric 3: *(e.g. Map coherence → 0 duplicate pins / Review effort → < 3 min/day)*
+- **Privacy, Security & Daily Operations**:
+  - Strictly public or synthetic data only; zero personal data or individual profiling; ToS-compliant.
+  - Clear view on daily hosting/cost/maintainability *(for C3: modular on-premise deployment path using open-weight local models e.g. Qwen/Mistral via vLLM inside Elia's controlled environment)*.
+
+---
+
+## 6. Execution Plan (Dec 3 Onboarding → Dec 11 Pitch)
+
+- **Dec 3 (Onboarding Call)**: Validate scope & edge cases with Elia mentors.
+- **Dec 4–8 (Pre-Hackathon Prep)**: Lock data connectors / realistic synthetic Belgian grid dataset + answer key, base ingestion pipeline, UI skeleton.
+- **Dec 9–11 (On-site BeCentral Brussels)**: Refine AI extraction & verification with Elia business experts (30 min/day), polish live demo / replay & metrics dashboard, pitch on Dec 11.
+
+---
+
+## Checklist finale avant soumission (ce soir < 22h59 CET)
+
+- [ ] Chaque membre est inscrit individuellement sur `ultrahack.org` (avec `diet` renseigné)
+- [ ] L'équipe est créée et tous les membres y sont rattachés
+- [ ] Le bon challenge track est sélectionné
+- [ ] Soumission rédigée en anglais, détaillée et alignée sur le **PDF officiel** + **webinaire**
+- [ ] Profils d'équipe remplis (skills, expériences, GitHub/LinkedIn)

@@ -1,15 +1,16 @@
 # ⚡ Grid Infrastructure Hackathon — Elia Group × Ultrahack
 
-> **Workspace de brainstorm, préparation de candidature et prototypage**  
+> **Workspace complet de contexte, brainstorm, candidature et prototypage**  
 > Event : [Grid Infrastructure Hackathon (Ultrahack)](https://ultrahack.org/hackathons/grid-infrastructure-hackathon/)
 
 > [!CAUTION]
 > **CONFIDENTIALITÉ — REPO PRIVÉ UNIQUEMENT**  
-> Les documents officiels d'Elia Group dans `materials/` (PDFs, webinar, slides) sont soumis à une clause *Restricted Distribution* (réservés aux participants inscrits). **Ne jamais passer ce repo en public** ni redistribuer le dossier `materials/` en dehors de l'équipe.
+> Les documents officiels d'Elia Group dans `materials/` (PDFs challenges, slides & chat webinaire) sont soumis à une clause *Restricted Distribution* (réservés aux participants inscrits). **Ne jamais passer ce repo en public** ni redistribuer `materials/` hors de l'équipe.
 
 > [!IMPORTANT]
 > **DEADLINE INSCRIPTION & SOUMISSION D'IDÉE : CE SOIR — 29 novembre 2026 à 22h59 CET (21:59 UTC)**  
-> Elia Group sélectionne **15 à 20 équipes** sur la qualité de l'idée soumise et des profils d'équipe.
+> Elia Group sélectionne **15 à 20 équipes** sur la qualité de l'idée soumise (*« Be as detailed as possible! »*) et des profils d'équipe.  
+> **Bonus confirmé en webinaire** : dès l'onboarding du **3 décembre**, les équipes sélectionnées peuvent commencer à développer leur solution avant l'événement !
 
 ---
 
@@ -20,12 +21,12 @@
 | **Partenaire** | **Elia Group** (Elia Belgique + 50Hertz Allemagne) |
 | **Dates** | **9 → 11 décembre 2026** (mercredi 15h → vendredi 15h) |
 | **Lieu** | **BeCentral**, Cantersteen 12, 1000 Bruxelles (au-dessus de Bruxelles-Central) |
-| **Format** | Présentiel, équipes conseillées de 3 à 5 personnes |
-| **Prix** | **5 000 € par challenge** (× 3 challenges) + accès potentiel à l'**AI Incubator** d'Elia Group |
+| **Format** | Présentiel • **Max 5 membres / équipe** (3–5 conseillé) |
+| **Prix** | **5 000 € par challenge** (× 3) + éligibilité à l'**AI Incubator** d'Elia Group |
 | **Travel Grant** | Jusqu'à **500 € / équipe** si basée hors Belgique (remboursé après le pitch final) |
-| **Sélection** | 1er décembre (annonce) • 3 décembre (onboarding) |
-| **Webinaire (replay)** | [YouTube (17 nov.)](https://www.youtube.com/watch?v=zQPqaRC-F4w) • [Slides Google Drive](https://drive.google.com/drive/folders/1Vx7ELMQv4ZDQQA2_jEFC9lzz9vqNfIAq?usp=sharing) |
-| **Contact Ultrahack** | `jana.haggard@ultrahack.org` |
+| **Jalons clés** | **29 nov. 22h59 CET** (soumission) • **1er déc.** (sélection) • **3 déc.** (onboarding + mentors) • **9–11 déc.** (hackathon) |
+| **Webinaire (17 nov.)** | [Replay YouTube](https://www.youtube.com/watch?v=zQPqaRC-F4w) • Slides & Q&A déjà archivés dans `materials/webinar/` |
+| **Contacts Ultrahack** | `madde.kivikangas@ultrahack.org` • `jana.haggard@ultrahack.org` |
 
 ---
 
@@ -33,28 +34,37 @@
 
 ```text
 .
-├── README.md                          # Ce fichier (vue d'ensemble & workflow)
+├── README.md                              # Vue d'ensemble & démarrage rapide
 ├── docs/
-│   ├── hackathon.md                   # Texte officiel complet de la page Ultrahack (schedule, critères, FAQ)
-│   ├── elia-group-dossier.md          # Recherche complète sur Elia Group (filiales, projets, IA, open data)
-│   └── challenges-comparison.md       # Comparatif stratégique des 3 challenges (+ pièges à éviter)
+│   ├── hackathon.md                       # Texte officiel complet Ultrahack (schedule, critères, FAQ)
+│   ├── webinar-insights.md                # Synthèse & citations clés du webinaire + Q&A (an Elia speaker, an Elia speaker)
+│   ├── challenges-comparison.md           # Comparatif stratégique C1/C2/C3 (+ piège C1 & Jury Red Flags)
+│   ├── elia-group-dossier.md              # Dossier complet Elia Group (filiales, projets, culture IA)
+│   └── open-data-sources.md               # Catalogue d'APIs vérifiées live (Elia Open Data, Polizei Berlin, OSM, FIRMS...)
 ├── brainstorm/
-│   ├── decision-matrix.md             # Grille de notation & vote pour choisir le challenge en équipe
-│   ├── ideas.md                       # Pistes d'idées concrètes par challenge + template pour les vôtres
-│   └── submission-draft.md            # Brouillon prêt à remplir pour la candidature Ultrahack
-└── materials/                         # Sources officielles brutes (PDFs Elia + extractions .txt + event.json)
+│   ├── session-playbook.md                # Guide de session brainstorm en 45 min + crash-test jury + prompt IA
+│   ├── decision-matrix.md                 # Grille de vote pondérée pour trancher C1 / C2 / C3
+│   ├── ideas.md                           # 6 concepts concrets calibrés sur les métriques Elia + espace libre
+│   └── submission-draft.md                # Modèle détaillé en anglais prêt à soumettre sur Ultrahack
+└── materials/                             # Sources officielles brutes (CONFIDENTIEL)
     ├── c1-market-intelligence.{pdf,txt}
     ├── c2-security-risk-intelligence.{pdf,txt}
     ├── c3-crisis-response-intelligence.{pdf,txt}
-    └── event.json
+    ├── event.json
+    └── webinar/                           # Les 5 PDFs officiels du webinaire + extractions .txt
+        ├── webinar-overview.{pdf,txt}
+        ├── webinar-chat.{pdf,txt}         # Q&A live complet avec Elia Group !
+        ├── webinar-c1-market-intelligence.{pdf,txt}
+        ├── webinar-c2-security-risk.{pdf,txt}
+        └── webinar-c3-crisis-response.{pdf,txt}
 ```
 
 ---
 
-## Workflow recommandé (mode express pour ce soir)
+## Démarrer le brainstorm maintenant (45 min)
 
-1. **Lire le comparatif** → [`docs/challenges-comparison.md`](docs/challenges-comparison.md) (10 min) — *attention au piège sur le Challenge 1 !*
-2. **Parcourir le contexte Elia** → [`docs/elia-group-dossier.md`](docs/elia-group-dossier.md) (5 min)
-3. **Voter sur le challenge** → [`brainstorm/decision-matrix.md`](brainstorm/decision-matrix.md) + explorer [`brainstorm/ideas.md`](brainstorm/ideas.md) (20 min)
-4. **Rédiger & soumettre la candidature** → [`brainstorm/submission-draft.md`](brainstorm/submission-draft.md) avant **22h59 CET** !
-5. *(Si temps disponible)* Regarder les passages clés du webinaire du 17 nov pour le challenge choisi.
+Suivre [`brainstorm/session-playbook.md`](brainstorm/session-playbook.md) :
+1. **Lire l'essentiel** (10 min) : [`docs/challenges-comparison.md`](docs/challenges-comparison.md) + [`docs/webinar-insights.md`](docs/webinar-insights.md)
+2. **Voter & choisir le track** (10 min) : [`brainstorm/decision-matrix.md`](brainstorm/decision-matrix.md)
+3. **Affiner & crash-tester l'idée** (15 min) : [`brainstorm/ideas.md`](brainstorm/ideas.md) + [`docs/open-data-sources.md`](docs/open-data-sources.md)
+4. **Rédiger & soumettre avant 22h59 CET** (15 min) : [`brainstorm/submission-draft.md`](brainstorm/submission-draft.md)

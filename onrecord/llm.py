@@ -77,7 +77,7 @@ def provider():
 
 
 def model(step):
-    default = {"understand": "claude-haiku-5-5", "choose": "claude-sonnet-5-5"}[step]
+    default = {"understand": "claude-haiku-5-5", "choose": "claude-sonnet-5-5"}.get(step, "claude-opus-5-5")
     return os.environ.get(f"ONRECORD_MODEL_{step.upper()}", default)
 
 
@@ -99,7 +99,8 @@ def _claude_cli(step, prompt, schema):
         ["claude", "-p", "--model", model(step), "--setting-sources", "project", "--strict-mcp-config",
          "--no-session-persistence", "--tools", "", "--system-prompt", SYSTEM, "--output-format", "json",
          "--json-schema", json.dumps(schema)],
-        input=prompt, capture_output=True, text=True, timeout=120, cwd=tempfile.mkdtemp())
+        input=prompt, capture_output=True, text=True, cwd=tempfile.mkdtemp(),
+        timeout=120 if step in ("understand", "choose") else 900)
     if r.returncode:
         raise LLMError(f"claude -p failed ({r.returncode}): {r.stderr[-500:]}")
     d = json.loads(r.stdout)
@@ -154,3 +155,19 @@ def choose(question, facts):
     reading = out.get("reading")
     return {"lines": [{"fact_id": f} for f in lines], "reading": reading if isinstance(reading, str) else None,
             "rejected": rejected, "_meta": meta}
+
+
+def extract(step, prompt, schema):
+    """Offline extraction at collection time (timelines, letters, press): claude -p on Opus, cached on disk.
+
+    Never used at answer time; its outputs are verified by code (V1, V2) before they become facts.
+    """
+    if provider() == "replay":
+        return _replay(step, prompt, schema)[0]
+    path = Path(os.environ.get("ONRECORD_EXTRACT_CACHE", "data/extract")) / f"{key(step, prompt, schema)}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    out = _claude_cli(step, prompt, schema)[0]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    return out

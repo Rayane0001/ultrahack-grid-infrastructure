@@ -5,7 +5,6 @@
   - **Elia Transmission Belgium**: Belgian high-voltage grid (30–380 kV).
   - **50Hertz**: North & East Germany transmission grid (high wind/solar penetration).
   - **WindGrid** (non-regulated offshore/interconnectors) & **re.alto** (energy data/API marketplace).
-- **AI maturity**: Internal **AI TSP** (Technology Service Provider) + **The Nest / AI Incubator**. Winning hackathon teams are eligible for the AI Incubator and start-up/SME partnerships.
 
 ## Why Market Intelligence Is Getting Harder for Elia
 1. **Deeper EU market coupling**: Belgium's market is tightly coupled to neighbouring EU markets — balancing platforms **PICASSO** (aFRR) and **MARI** (mFRR), plus day-ahead/intraday coupling.

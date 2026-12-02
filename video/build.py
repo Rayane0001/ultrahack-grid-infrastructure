@@ -17,8 +17,10 @@ SCENES = [  # (file, scene, chapter title or None)
     ("ch2_market", "EliaGroup", "2. Elia and the Belgian electricity market"), ("ch2_market", "Balancing", None),
     ("ch2_market", "Prices", None), ("ch2_market", "Regulation", None), ("ch2_market", "OpenData", None),
     ("ch3_onrecord", "Product", "3. On Record"), ("ch3_onrecord", "CoreRules", None), ("ch3_onrecord", "Chain", None),
-    ("ch3_onrecord", "Recipes", None), ("ch3_onrecord", "Proactive", None), ("ch3_onrecord", "Build", None),
-    ("ch4_results", "Parties", "4. What we measured"), ("ch4_results", "Stance", None), ("ch4_results", "Spikes", None),
+    ("ch3_onrecord", "Recipes", "3. On Record: questions, alerts, build"), ("ch3_onrecord", "Proactive", None),
+    ("ch3_onrecord", "Build", None),
+    ("ch4_results", "Parties", "4. What we measured"), ("ch4_results", "Stance", None),
+    ("ch4_results", "Spikes", "4. What we measured: the market"),
     ("ch4_results", "Outages", None), ("ch4_results", "NewFormula", None), ("ch4_results", "Tihange", None),
     ("ch4_results", "Limits", None), ("ch4_results", "Outro", "Wrap-up"),
 ]
@@ -88,6 +90,17 @@ def main():
                     "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-c:s", "mov_text",
                     "-metadata:s:s:0", "language=eng", "-movflags", "+faststart",
                     str(out / "on-record-briefing.mp4")], check=True)
+    # With a subtitle track, the mp4 muxer silently drops any chapter longer than about 6 minutes.
+    got = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_chapters", "-of", "json",
+                                     str(out / "on-record-briefing.mp4")], capture_output=True, text=True,
+                                    check=True).stdout)["chapters"]
+    if [(round(float(c["start_time"])), c["tags"]["title"]) for c in got] != [(round(a), t) for a, t in marks[:-1]]:
+        sys.exit(f"chapters in the mp4 differ from {meta}: split any chapter longer than 6 minutes in SCENES")
+    # A dropped voice clip leaves the picture intact, so only the audio can show it.
+    log = subprocess.run(["ffmpeg", "-nostats", "-i", str(out / "on-record-briefing.mp4"), "-vn", "-af",
+                          "silencedetect=noise=-45dB:d=5", "-f", "null", "-"], capture_output=True, text=True).stderr
+    if "silence_start" in log:
+        sys.exit("no voice for 5 s or more:\n" + "\n".join(x for x in log.splitlines() if "silence_" in x))
     print(f"{out / 'on-record-briefing.mp4'}: {sum(durs) / 60:.1f} min, {len(clips)} scenes")
 
 

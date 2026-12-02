@@ -302,8 +302,7 @@ class Build(Narrated):
                              lag_ratio=0.5), run_time=5)
         ops = VGroup(chip("live: Claude Haiku understands, Sonnet chooses", PURPLE, 22),
                      chip("offline: headless Claude sessions, cached", PURPLE, 22),
-                     chip("one Azure VM · worker every 5 min + nightly", BLUE, 22)).arrange(RIGHT, buff=0.2)
-        ops.scale_to_fit_width(min(ops.width, 13.4))
+                     chip("one Azure VM · worker every 5 min + nightly", BLUE, 22)).arrange(DOWN, buff=0.15)
         ops.to_edge(DOWN, buff=0.3)
         self.say("Live answers use Claude: Haiku to understand, Sonnet to choose, kept only with zero errors on the "
                  "test set. Offline extraction of letters runs through headless Claude sessions, with a cache. It all "

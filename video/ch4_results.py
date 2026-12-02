@@ -38,10 +38,11 @@ class Parties(Narrated):
                  FadeIn(h), FadeIn(src), grow(st), run_time=2.5)
         self.wipe()
         h = heading("Reading test against Elia's own reports", PURPLE)
-        grid = dots(157, 150, 20, GREEN, RED, r=0.1, buff=0.13).shift(LEFT * 2.2 + DOWN * 0.3)
+        grid = dots(157, 150, 20, GREEN, RED, r=0.1, buff=0.13)
         pct = VGroup(T("150 / 157", 60, GREEN, bold=True), T("96% of the points Elia recorded", 28, FG),
                      T("5 of the 7 misses: thanks or typos", 24, MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
         pct.next_to(grid, RIGHT, buff=0.8)
+        VGroup(grid, pct).move_to(AREA)
         self.say("Then a reading test. From Elia's own consultation reports alone, we built a key: the points Elia "
                  "recorded for each party. Our extraction, made from the letters without seeing the report, covered "
                  "one hundred and fifty of those one hundred and fifty-seven points. Ninety-six percent. Five of the "
@@ -58,7 +59,7 @@ class Stance(Narrated):
     def construct(self):
         h = heading("Can we anticipate a party's stance?", PURPLE)
         sub = T("4 latest consultations · 125 topics · graded by a model", 24, MUTED).next_to(h, DOWN, buff=0.3
-                                                                                           ).align_to(h, LEFT)
+                                                                                           ).align_to(h[1], LEFT)
         b = bars([("with the party's history", 62, GREEN), ("without history", 55, BLUE),
                   ("\"same as usual\" baseline", 38, MUTED)], 100, length=7, size=28).move_to(UP * 0.1 + RIGHT * 1.8)
         self.say("Next: can we anticipate a party's stance? On the four latest consultations, for one hundred and "
@@ -69,7 +70,7 @@ class Stance(Narrated):
         f = bars([("specific points, with history", 19, RED), ("without history", 17, RED)], 100, length=7, size=26)
         f.next_to(b, DOWN, buff=0.9).align_to(b, LEFT)
         f.shift(RIGHT * (b[0][1].get_left()[0] - f[0][1].get_left()[0]))
-        stamp = T("FAILED", 48, RED, bold=True).rotate(0.15).next_to(f, RIGHT, buff=0.2).shift(LEFT * 1.5)
+        stamp = T("FAILED", 48, RED, bold=True).rotate(0.15).next_to(f, RIGHT, buff=0.4)
         self.say("And what failed: guessing which specific points a party will raise. Twelve of sixty-four came true "
                  "with history, nineteen percent, against eleven without. It does not work yet, and we say so, in the "
                  "pitch and in the product.", grow(f), FadeIn(stamp, scale=1.6), run_time=2.5)
@@ -121,7 +122,7 @@ class Outages(Narrated):
     def construct(self):
         h = heading("After a forced-outage notice of 300 MW or more", PURPLE)
         sub = T("85 first notices since 22 May 2024 · price within the next 90 minutes", 24, MUTED
-                ).next_to(h, DOWN, buff=0.3).align_to(h, LEFT)
+                ).next_to(h, DOWN, buff=0.3).align_to(h[1], LEFT)
         b = bars([("top-1% price, after a notice", 12, RED), ("top-1% price, any 90 min", 4, MUTED),
                   ("top-5% price, after a notice", 33, AMBER), ("top-5% price, any 90 min", 14, MUTED)], 40,
                  length=4.5, size=24).move_to(DOWN * 0.1 + LEFT * 0.5)
@@ -147,11 +148,12 @@ class Outages(Narrated):
         lead.clear_updaters()
         self.wipe()
         h = heading("The 30 deepest shortfalls: explained?", PURPLE)
-        grid = dots(30, 26, 10, GREEN, MUTED, r=0.22, buff=0.3).shift(LEFT * 2.5)
+        grid = dots(30, 26, 10, GREEN, MUTED, r=0.18, buff=0.24)
         txt = VGroup(T("26 with a public driver ≥ 200 MW", 28, GREEN, bold=True),
                      T("4 \"not explained\"", 28, MUTED, bold=True),
                      T("median share explained: 78%", 26, FG)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        txt.next_to(grid, RIGHT, buff=0.8)
+        txt.next_to(grid, RIGHT, buff=0.7)
+        VGroup(grid, txt).move_to(AREA)
         warn = T("Found at the same time is a coincidence, not proven cause.", 24, AMBER).to_edge(DOWN, buff=0.5)
         self.say("Explaining spikes after the fact: on the thirty deepest shortfalls since May 2024, our code found a "
                  "public driver of two hundred megawatts or more in twenty-six, and said not explained in four. "
@@ -166,7 +168,7 @@ class NewFormula(Narrated):
     def construct(self):
         h = heading("A rule change: the new imbalance price formula", PURPLE)
         sub = T("Elia's simulation (ods212) vs actual prices (ods134) · Jan to Jul 2026 · 20,352 quarter-hours",
-                22, MUTED).next_to(h, DOWN, buff=0.3).align_to(h, LEFT)
+                22, MUTED).next_to(h, DOWN, buff=0.3).align_to(h[1], LEFT)
         self.say("Rule changes. Elia consulted on a new imbalance price formula in May 2026, and published a "
                  "simulation. We compared it with actual prices from January to July 2026: over twenty thousand "
                  "quarter-hours.", FadeIn(h), FadeIn(sub), run_time=1.5)
@@ -177,7 +179,7 @@ class NewFormula(Narrated):
         for i in (1, 3, 5):
             b[i][1].set_fill(opacity=0.5)
         gap = panel(VGroup(T("gap short − long", 24, FG), T("95.5 → 58.5", 34, AMBER, bold=True),
-                           T("−39%", 48, AMBER, bold=True)).arrange(DOWN, buff=0.15), AMBER).to_corner(DR, buff=0.5)
+                           T("−39%", 48, AMBER, bold=True)).arrange(DOWN, buff=0.15), AMBER).to_corner(DR, buff=0.5).shift(UP * 0.6)
         self.say("Average prices barely move: ninety-five point two actual, ninety-six point seven simulated.",
                  grow(b[:2]), run_time=2)
         self.say("But the gap between short and long prices shrinks from ninety-five point five to fifty-eight point "
@@ -221,7 +223,7 @@ class Tihange(Narrated):
         isi = min(range(len(rows)), key=lambda i: rows[i]["systemimbalance"])
         pk = VGroup(Dot(ax_p.c2p(hours[ip], rows[ip]["imbalanceprice"]), color=AMBER, radius=0.09),
                     T("1,234.34 at 19:30", 20, AMBER, bold=True).next_to(ax_p.c2p(hours[ip], rows[ip]["imbalanceprice"]),
-                                                                       RIGHT, buff=0.2))
+                                                                       UR, buff=0.08))
         lo = VGroup(Dot(ax_s.c2p(hours[isi], rows[isi]["systemimbalance"]), color=RED, radius=0.09),
                     T("−1,440 MW at 20:15", 20, RED, bold=True).next_to(ax_s.c2p(hours[isi], rows[isi]["systemimbalance"]),
                                                                        RIGHT, buff=0.2))
@@ -298,7 +300,7 @@ class Outro(Narrated):
                                                    "How do you add a source?", "Personal data?"]]
                     ).arrange_in_grid(3, 2, buff=(0.4, 0.3)).shift(DOWN * 0.6)
         read = T("Read: HANDOFF.md · docs/spec.md (your package) · docs/pitch-notes.md", 26, FG).next_to(h, DOWN, 0.5)
-        read.align_to(h, LEFT)
+        read.align_to(h[1], LEFT)
         self.say("Before the third of December, read the handoff file, and the parts of the spec your package touches. "
                  "Then rehearse the jury's likely questions, from the pitch notes: who graded the ninety-six percent? "
                  "What if the model makes something up? What does it cost? What does not work?", FadeIn(h), FadeIn(read),

@@ -135,7 +135,7 @@ class Prices(Narrated):
         peak = max(rows, key=lambda r: r["imbalanceprice"])
         px = hours[rows.index(peak)]
         star = VGroup(Dot(ax.c2p(px, peak["imbalanceprice"]), color=RED, radius=0.1),
-                      T("1,234.34", 24, RED, bold=True).next_to(ax.c2p(px, peak["imbalanceprice"]), RIGHT, buff=0.2))
+                      T("1,234.34", 24, RED, bold=True).next_to(ax.c2p(px, peak["imbalanceprice"]), UR, buff=0.08))
         with self.voice("Since our data history starts, on the twenty-second of May 2024, the top five percent of "
                         "quarter-hours are above two hundred and eighty-six euros per megawatt-hour, and the top one "
                         "percent above four hundred. On the evening of the ninth of November 2026, it reached one "

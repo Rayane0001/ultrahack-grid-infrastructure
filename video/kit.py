@@ -3,6 +3,7 @@ import hashlib, json, re, textwrap
 from contextlib import contextmanager
 from pathlib import Path
 
+import manimpango
 import soundfile as sf
 from manim import *
 
@@ -12,13 +13,23 @@ VOICE, SPEED, GAP = "af_heart", 0.9, 0.45
 BG, PANEL, LINE = "#0E1420", "#18212F", "#2A3547"
 FG, MUTED = "#E8ECF2", "#8A96A8"
 AMBER, BLUE, GREEN, RED, PURPLE = "#F5B83D", "#4EA8DE", "#5CC98A", "#EF6461", "#A78BFA"
-SANS, MONO = "Adwaita Sans", "JetBrainsMono Nerd Font"
+
+
+def _font(*names):
+    """First installed family: Pango silently swaps a missing font for a wider one, which breaks layouts."""
+    have = set(manimpango.list_fonts())
+    return next(n for n in names if n in have)
+
+
+SANS = _font("Adwaita Sans", "Inter", "Segoe UI")
+MONO = _font("JetBrainsMono Nerd Font", "JetBrains Mono", "Consolas")
 AREA = DOWN * 0.45  # centre of the space below a heading
 
 # How the voice must say what the screen spells; subtitles keep the written form.
 SAY = {r"\bTihange\b": "Tee-ahnzh", r"\bCREG\b": "Kreg", r"\baFRR\b": "a-F-R-R", r"\bmFRR\b": "m-F-R-R",
        r"\bFCR\b": "F-C-R", r"\bTSOs?\b": "T-S-O", r"\bDSOs\b": "D-S-Os", r"\bDSO\b": "D-S-O",
-       r"\bBRPs\b": "B-R-Ps", r"\bBSPs\b": "B-S-Ps", r"\bVREG\b": "V-Reg", r"\bCWaPE\b": "C-W-A-P-E",
+       r"\bBRPs\b": "B-R-Ps", r"\bBSPs\b": "B-S-Ps", r"\bVREG\b": "V-Regg", r"\bCWaPE\b": "C-W-A-P-E",
+       r"\bORES\b": "Oress", r"\bResa\b": "Rayza", r"\bSibelga\b": "See-belga",
        r"\bBRUGEL\b": "Brugel", r"\bABOUSCO\b": "Abousco", r"\bVRT\b": "V-R-T", r"\bVM\b": "V-M",
        r"\bEIC\b": "E-I-C", r"\bCC BY\b": "C-C BY", r"\bQ([1-6])\b": r"Q-\1", r"\bHarelbeke\b": "Harrel-bayka",
        r"\bFebeliec\b": "Feb-uh-leek", r"\buv\b": "u-v", r"\bEUR/MWh\b": "euros per megawatt-hour",
@@ -57,7 +68,8 @@ class Narrated(Scene):
     def voice(self, text):
         path, dur = speak(text)
         t0 = self.renderer.time
-        self.add_sound(str(path))
+        # Not self.add_sound: Manim drops a sound that follows an animation loaded from its cache.
+        self._get_manager().file_writer.add_sound(str(path), t0)
         self.cues.append([t0, t0 + dur, text])
         yield dur
         rest = t0 + dur + GAP - self.renderer.time
@@ -115,6 +127,8 @@ def panel(content, color=LINE, pad=0.3, w=None, h=None, fill=PANEL):
 
 def card(title, body=None, color=AMBER, w=3.6, h=None, size=28):
     parts = [T(title, size, color, bold=True)]
+    if parts[0].width > w - 0.6:
+        parts[0].scale_to_fit_width(w - 0.6)
     if body:
         parts.append(T(body, int(size * 0.8), FG, width=max(12, int((w - 0.6) * 140 / (size * 0.8)))))
     content = VGroup(*parts).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
@@ -177,7 +191,7 @@ def kind_line(kind, text, source, color, width=58, size=24):
 def count_up(end, fmt, size=96, color=AMBER, start=0):
     """A number that counts up when its tracker is animated: returns (mobject, tracker)."""
     tr = ValueTracker(start)
-    num = T(fmt.format(start), size, color, bold=True)
+    num = T(fmt.format(end), size, color, bold=True)  # final width, so what is placed next to it never overlaps
     num.add_updater(lambda m: m.become(T(fmt.format(tr.get_value()), size, color, bold=True).move_to(m)))
     return num, tr
 

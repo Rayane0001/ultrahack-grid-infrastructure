@@ -1,0 +1,42 @@
+[project]
+name = "onrecord"
+version = "0.1.0"
+description = "On Record: sourced, dated market intelligence for Elia's market teams"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic",
+    "fastapi",
+    "httpx",
+    "jinja2",
+    "mcp",
+    "numpy",
+    "python-multipart",
+    "pyyaml",
+    "qrcode",
+    "scikit-learn",
+    "uvicorn",
+    "vl-convert-python",
+]
+
+[project.optional-dependencies]
+teams = ["microsoft-teams-apps"]
+
+[project.scripts]
+onrecord = "onrecord.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["proof"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

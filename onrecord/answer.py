@@ -1,0 +1,76 @@
+"""The answer object: the one contract between the core and every surface (spec §11)."""
+from dataclasses import asdict, dataclass, field
+
+KINDS = ("fact", "quote", "reading", "prediction", "absence", "tally")
+
+
+@dataclass
+class Source:
+    title: str
+    url: str
+    published: str
+    first_seen: str
+    stale_since: str | None = None  # D7: collection down since this date
+    dead_link: bool = False  # V4
+
+
+@dataclass
+class Line:
+    kind: str
+    text: str
+    fact_ids: list[str] = field(default_factory=list)
+    source: Source | None = None
+    query: str | None = None
+    why: str | None = None  # U6: the profile rule that selected the item
+    summary: str | None = None  # F6: our English claim under a quote in another language
+    age_months: int | None = None  # F5: source older than 12 months
+
+    def __post_init__(self):
+        if self.kind not in KINDS:
+            raise ValueError(f"unknown line kind {self.kind!r}")
+
+
+@dataclass
+class Searched:
+    sources: list[str]
+    start: str
+    end: str
+    documents: int
+
+
+@dataclass
+class Receipt:
+    links_ok: int = 0
+    quotes_verified: int = 0
+    figures_recomputed: int = 0
+    lines_rejected: int = 0
+    seconds: float = 0.0
+    sources: list[str] = field(default_factory=list)
+    added: list[str] = field(default_factory=list)  # D8: what was just collected
+
+
+@dataclass
+class Answer:
+    type: str
+    language: str
+    as_of: str
+    lines: list[Line]
+    searched: Searched
+    receipt: Receipt
+    reading: str | None = None
+    brief_available: bool = False
+    chart: dict | None = None
+    notice: str | None = None  # e.g. "no profile: unfiltered" (U7), "not covered" (F7), refusal (V10)
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["searched"]["from"], d["searched"]["to"] = d["searched"].pop("start"), d["searched"].pop("end")
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Answer":
+        d = dict(d)
+        s = dict(d["searched"])
+        s["start"], s["end"] = s.pop("from"), s.pop("to")
+        lines = [Line(**{**x, "source": Source(**x["source"]) if x.get("source") else None}) for x in d["lines"]]
+        return cls(**{**d, "lines": lines, "searched": Searched(**s), "receipt": Receipt(**d["receipt"])})

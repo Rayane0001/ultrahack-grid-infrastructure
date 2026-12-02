@@ -1,0 +1,41 @@
+Reactie Fluvius
+
+
+
+
+Consultatie
+LFC BOA
+
+
+
+
+Brusselsesteenweg 199, 9090 Melle • www.fluvius.be
+Consultatie LFC BOA
+Op 11 december 2024 startte Elia een publieke consultatie over een voorstel tot wijzigingen aan de
+operationele overeenkomst voor het LFC-blok van Elia (LFC BOA). We willen Elia bedanken voor deze
+consultatie en de voorafgaande afstemming met de distributienetbeheerders. Via deze reactie wil
+Fluvius enkele resterende opmerkingen en bezorgdheden delen op de voorgestelde aanpassingen
+aan de LFC BOA.
+
+Art. 7 Maatregelen om de FRCE te verminderen
+In §7.4 wordt gesteld dat bij gebruik van de Technische Maatregelen om een positieve FRCE te
+reguleren, de fotovoltaïsche en windproductie eerst worden beperkt. Fluvius meent echter dat ook
+injectie bij energieopslag eerst kan worden beperkt, gezien de verwachte beperkte impact op
+eventuele achterliggende processen.
+Wat de compensatie betreft, zoals beschreven in §7.6, stelt Fluvius vast dat een eventuele
+vergoeding voor de onbalansimpact hier geen onderdeel van uitmaakt. Gezien de voorziene
+correctie van de evenwichtsperimeter, is dit element niet voorzien in de compensatie aan de
+netgebruiker, en lijkt het ons aanvaardbaar dat deze niet expliciet vermeld wordt in de opsomming.
+Elia stelt in de begeleidende nota dat er tegen 2029 voldoende marktaanbod zal zijn, waardoor een
+compensatie voor Technische Maatregelen niet langer gerechtvaardigd is. Indien dit het geval zou
+zijn, dan lijkt het ons beter om de maatregel als geheel in de tijd te beperken en niet enkel de
+compensatie aan de DNB. Fluvius verwacht daarentegen dat de Technische Maatregel als
+noodmaatregel zal blijven bestaan, ook na 2029. Als de DNB een (gereguleerde) compensatie moet
+betalen vanwege een activatie op verzoek van Elia, verwacht de DNB steeds dat deze volledig wordt
+terugbetaald.
+
+
+
+
+1
+

@@ -1,0 +1,463 @@
+CO N S ULT ATI O N R E P O RT
+
+
+Report on the public consultation
+on the proposal for amendments
+to the terms & conditions for
+Balance Responsible Parties (T&C
+BRP)
+
+November 2025
+
+
+
+
+                                    1
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+
+
+Contents
+
+1.     Introduction .......................................................................................................................................................... 3
+
+
+2.     Feedback received ............................................................................................................................................... 3
+
+
+3.     Changes resulting from the public consultation ............................................................................................... 4
+
+
+4.     Instructions for reading this document ............................................................................................................. 4
+
+
+5.     Comments received during the public consultation ......................................................................................... 5
+
+
+5.1    General positioning with respect to Elia’s analysis and proposals ................................................................ 5
+
+
+5.2    Comments on BRP perimeter correction in context of flexible connection agreements .............................. 5
+
+
+5.3    Comments on faster settlement ......................................................................................................................... 7
+
+
+6.     Next steps ........................................................................................................................................................... 13
+
+
+7.     Attachments ....................................................................................................................................................... 13
+
+
+
+
+                                                                                                                                                                              2
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+
+
+     1. Introduction
+Elia organized a public consultation from 3 September 2025 to 3 October 2025 regarding the proposal for
+amendments of the Terms and Conditions for Balance Responsible Parties (hereafter referred to as “T&C
+BRP”). The purpose of the public consultation was to obtain comments and feedback from the market parties
+on the proposed amendments. The feedback is taken into account, leading to the current revised version of
+the T&C BRP, submitted to the relevant competent regulatory authorities.
+
+
+The proposed amendments to the T&C BRP serve to accommodate a number of evolutions in the market,
+as well as requests from the market parties and authorities. All details related to the amendments can be
+found in the explanatory note. In summary, the changes were proposed to:
+     -     Implement the faster settlement design developed in the frame of a CREG incentive;
+     -     To introduce the BRP perimeter correction in case of activation in the framework of a flexible con-
+           nection agreement;
+     -     To precise that Peppol standard shall be applicable for e-invoicing as from 1st of January 2026, for
+           all Belgian VAT taxpayer companies; and
+     -     To define the Digital platform (EPIC) as the way to communicate and update contact details of the
+           BRP.
+
+
+The proposition for amendments has been publicly consulted. This document serves as a summary of the
+market feedback received, as well as a response to the feedback from Elia.
+
+
+
+
+     2. Feedback received
+In response to the public consultation, Elia received non-confidential answers from the following parties:
+     1) FEBELIEC
+     2) FEBEG
+
+All the non-confidential answers received are available in the Annexes of this report. These non-confidential
+reactions, together with the consultation report, will be made available on Elia’s website.
+
+
+Elia did not receive any confidential answer.
+
+
+
+
+                                                                                                                             3
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+
+
+     3. Changes resulting from the public consulta-
+       tion
+     •     Article 20.9: the introduction of the BRP perimeter correction in case of activation in the framework of a flexible
+           connection agreement has been removed from this version of the T&C BRP and will be reinserted in a next
+           amendment. The objective is to provide the opportunity to market parties to react once all aspects of the design
+           are finalized. Further information is provided in section 5.2.
+     •     Article 18.1: it is precised that BRPs are allowed to provide a financial guarantee combined of bank guaran-
+           tee(s) and cash deposit(s).
+     •     Article 18.4.5: it is added that, at the explicit request of the BRP, and if the BRP is allowed to decrease their
+           financial guarantee as described in the T&C BRP, Elia will provide written confirmation to the BRP of Elia’s
+           consent as beneficiary, that the bank guarantee can be lowered, within 5 working days after such request by
+           the BRP.
+
+
+
+     4. Instructions for reading this document
+This consultation report is structured as follows:
+     •     Section 1 contains the introductory context,
+     •     Section 2 gives a brief overview of the responses received,
+     •     Section 3 contains instructions for reading this document,
+     •     Section 4 discusses the various comments received during the public consultation and Elia’s position
+           on them,
+     •     Section 5 discusses the next steps,
+     •     Section 6 contains the Annexes of the consultation report.
+
+
+
+This consultation report is not a ‘stand-alone’ document but should be read together with the proposal sub-
+mitted for consultation (and its explanatory note), the reactions received from the market participants (an-
+nexed to this document) and the final proposal submitted for validation to the CREG.
+
+
+Section 4 of the document is structured as follows:
+           -    The comments received by the different stakeholders have been clustered by topic. Each sub-
+                section addresses one such cluster;
+           -    Each subsection consists in the following table, with additional information on the content per
+                column below.
+
+
+     Subject/Article/Title                        Stakeholder                            Comment                             Justification
+              A                                        B                                    C                                      D
+
+     A. Subject matter covered by the various responses received.
+     B. Stakeholder providing the comment.
+     C. Description of the comment received.
+     D. Elia’s answer to the comment, including arguments as to why a comment was or was not included
+        in the final proposal.
+                                                                                                                                             4
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+
+     5. Comments received during the public consultation
+
+     5.1 General positioning with respect to Elia’s analysis and proposals
+
+This section provides an overview of the general reactions and concerns of market players that Elia received to the document submitted for consultation.
+
+
+      SUBJECT                 STAKEHOLDER                                   FEEDBACK RECEIVED                                                                     ELIA’S VIEW
+
+ General position           FEBELIEC                      Febeliec would like to thank Elia for this public consulta-        Elia thanks all respondents for their participation in the public consultation and for their
+ towards         Elia’s                                   tion on the proposal for amendment of the Terms and                feedback regarding Elia’s proposal for amendments to the T&C BRP.
+ analysis and pro-                                        Conditions for Balance Responsible Parties.
+ posals                     FEBEG                         FEBEG appreciates the consultation on the T&C BRP.
+                                                          The proposed changes are very important for the
+                                                          FEBEG members.
+
+
+
+
+     5.2 Comments on BRP perimeter correction in context of flexible connection agreements
+      SUBJECT                 STAKEHOLDER                                   FEEDBACK RECEIVED                                                                     ELIA’S VIEW
+
+ Position towards           FEBEG                         FEBEG especially wishes to underline that real-time ac-            The implementation of CREG’s decision (B)2899 requires amendment of several regu-
+ the principle                                            tivations in the context of a flexible access connection           lated documents, a.o. the T&C BRP, the connection contract and the rules for coordi-
+                                                          have a detrimental effect on business cases for invest-            nation and congestion management.
+                                                          ments which are vital to ensure the transition towards a
+                                                          sustainable and low carbon economy: it is impossible to            In the TF Grid Flex, Elia presented the related timing for these amendments. A pro-
+                                                          properly assess the risk linked to the exposure to the im-         posal for the Grid User's contribution and the ‘Modulated Volume’ and a planning to
+                                                          balance price in a business plan. In this context FEBEG            pursue the discussion with market parties has also been presented.
+
+
+
+                                                                                                                                                                                                                       5
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                          welcomes the introduction of the BRP-perimeter correc-             This being said, Elia understands the concerns of the market parties. The design re-
+                                                          tion provided it is combined with a grid user contribution         sulting from decision (B)2899 is indeed still under discussion in the TF Grid Flex, in-
+                                                          based on the day-ahead market price.                               cluding the Grid User contribution and the full definition of the concept ‘Modulated Vol-
+ Position on the            FEBEG                         FEBEG notes that the changes in the T&C BRP are ra-                ume’. In order to give the opportunity to market parties to react once the design discus-
+ details for perim-                                       ther minimalistic, and that Elia refers to the (future) con-       sions have completed in the TF Grid Flex, the amendments related to GUFlex will be
+ eter correction                                          nection contact.                                                   removed from this version of the T&C BRP and included in a next version. A new con-
+                                                                                                                             sultation will be organized, giving the opportunity to market parties to react on an ex-
+                                                          This being said, FEBEG is strongly supporting the pro-             haustive design.
+                                                          posal to foresee the possibility to make a perimeter cor-          Elia wants to clarify that the objective to correct the BRP perimeter in case of GFlex ac-
+                                                          rection in the context of flexible connection provided it is       tivation is in no way impacted.
+                                                          combined with a grid user contribution based on the day-           Elia also clarifies that the planned go-live date of the implementation of decision
+                                                          ahead market price. However, we also consider it to be             (B)2899 is not impacted.
+                                                          somewhat strange that we are to give feedback on the
+                                                          consultation on T&C BRP (which enables the perimeter
+                                                          correction) before the finalization of the overall design
+                                                          around flexible connections (which will determine the
+                                                          modalities).
+
+
+                                                          FEBEG is urging Elia to thus prioritise the needed
+                                                          amendments to the connection contract, to complete the
+                                                          overall design. Any changes on the connection contract
+                                                          must be fully aligned with the CREG decision (B)2899
+                                                          from April 10th, 2025 which clearly refers to the Day-
+                                                          Ahead market as reference.
+
+
+                                                          We also wish to clarify that our support for a BRP correc-
+                                                          tion cannot be used as an implicit approval of the market
+                                                          design on flexible connection (GU contribution) and fol-
+                                                          lowing updates of connection contracts. They are still un-
+                                                          der discussion and largely challenged by
+
+                                                                                                                                                                                                                        6
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                          the market participants.
+
+
+                                                          The Concept of ‘Modulated Volume’ is not accurately de-
+                                                          fined in T&C BRP (as we understand it will be done in
+                                                          the connection contract) which does not allow us to make
+                                                          remarks on the content. It is difficult to make accurate
+                                                          assessments on the process of activation, the baseline
+                                                          methodology, ... since this discussion is also ongoing
+                                                          with market participants.
+                            Febeliec                      Febeliec does not oppose the introduction of the concept
+                                                          of Modulated Volume in order to cope in the future with
+                                                          flexible connection agreements. However, this should in
+                                                          no way be considered as an approval of any design of
+                                                          such flexible connection agreements as many issues are
+                                                          still to be resolved.
+
+
+
+
+     5.3 Comments on faster settlement
+      SUBJECT                 STAKEHOLDER                                   FEEDBACK RECEIVED                                                                     ELIA’S VIEW
+
+ Faster         Settle-     FEBEG                         FEBEG regrets that Elia did not retain FEBEG's request             Elia thanks FEBEG for their comments regarding BRP faster settlement, both via the
+ ment                                                     (see FEBEG's reaction to the public consultation of Sep-           public consultation and in bilateral discussion.
+                                                          tember 2024) to keep the current system and grant BRPs
+                                                          the choice to remain under the current system or to move           Elia acknowledges that FEBEG indeed proposed the idea of having BRPs select be-
+                                                          towards the new approach. Elia is clearly choosing to fa-          tween the current settlement approach and the new one, the latter now consulted in this
+                                                          cilitate the wishes of certain BRP’s while ignoring the im-        proposal for amendment of the T&C BRP. Elia does not believe it’s a viable option to
+                                                          pact on other BRP’s, as the proposals will – as stated in          allow BRPs to select their settlement regime. Allowing a BRP to select their settlement
+                                                          previous FEBEG position - (1) lead to a faster payment,            regime would likely lead to a self-selection effect where BRPs that generally receive
+
+                                                                                                                                                                                                                  7
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                          (2) increased administrative burden, (3) higher financial          payment from Elia via the imbalance invoice would opt for a 14-day payment term; and
+                                                          guarantees and (4) need to increase credit limits.                 a BRP who generally has to pay imbalance amounts to Elia would rather opt for a 30-
+                                                          FEBEG therefore deeply regrets that the compromise                 day payment term. This would lead to an increase in risk for Elia, which would in turn
+                                                          proposal to keep the current system next to the new ap-            require an increase in financial guarantee to cover the risk for Elia and consequently
+                                                          proach is not considered.                                          society.
+
+
+                                                          FEBEG opposes the reduction of the payment term of                 FEBEG lists 4 points of impact on the BRPs. Elia acknowledges indeed point 1; there is
+                                                          the base invoice to 14 calendar days and requests it to            a faster payment, both by the BRP, but also by Elia.
+                                                          remain 30 calendar days. This period is necessary to
+                                                          perform the control of the invoice, and any objection must         For point 2, there will indeed be an increased administrative burden, in the sense that an
+                                                          be sent before the due date of the invoice. At the very            additional invoice type is added (the provisional invoice), to be analyzed and treated by
+                                                          least, the term to contest invoices should be maintained           the BRP.
+                                                          at 30 calendar days after receipt of the invoices.
+                                                                                                                             However, Elia does not agree with point 3, that there would be higher financial guaran-
+                                                                                                                             tees. Within the incentive, Elia studied the financial guarantee amounts in the current
+                                                                                                                             and in the proposed new system; where the finding was that the current system indeed
+                                                                                                                             came with a risk for Elia. As demonstrated in point 3.2.3 of the incentive report1, at the
+                                                                                                                             height of the energy crisis, the financial guarantee of certain BRPs would have covered
+                                                                                                                             as little as 20% of outstanding invoices, if that BRP would have defaulted. Without a
+                                                                                                                             faster settlement, on average an increase of up to 61% of the financial guarantee would
+                                                                                                                             have been required to adequately cover the risk for Elia and society. The faster settle-
+                                                                                                                             ment via provisional invoicing, as introduced in the amendments to the T&C BRP, allows
+                                                                                                                             to mostly mitigate this effect. Within the Incentive report, Elia asked market parties to
+                                                                                                                             indicate a preference for a faster settlement without decrease in payment term; though
+                                                                                                                             with a financial guarantee that would slightly increase, or a faster settlement with reduc-
+                                                                                                                             tion in payment from 30 to 14 days, with a related decrease in financial guarantee of 11%
+
+
+
+
+1 The design note on BRP Faster Settlement can be found here
+
+                                                                                                                                                                                                                      8
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                                                                                             on average. Since no market party expressed a clear preference for either scenario, Elia
+                                                                                                                             proposed to continue with the latter, as discussed in the Working Group Balancing of
+                                                                                                                             16/12/’242. In context of writing the corresponding changes in the T&C BRP, Elia reran
+                                                                                                                             the analysis on the data of 2025 to date; where again the results show that on average
+                                                                                                                             the financial guarantees will be lower. Additionally, the individual financial guarantee will
+                                                                                                                             decrease for nearly all BRPs. Consequently, Elia cannot agree with this point made by
+                                                                                                                             FEBEG. Elia argues that while points 1 and 2 made by FEBEG are valid, they actually
+                                                                                                                             lead to a decrease in financial guarantee, opposite to FEBEG’s point 3.
+
+
+                                                                                                                             Related to point 4 made by FEBEG, on the need for increased credit limits, Elia under-
+                                                                                                                             stands that this need arises for certain BRPs, who might have temporarily larger required
+                                                                                                                             financial guarantee amounts than today. While Elia believes that (temporarily) larger
+                                                                                                                             guarantee amounts are justified if these follow from risks in the market; Elia can under-
+                                                                                                                             stand that these credit limits imply a cost for the BRP. Elia therefore agrees with the
+                                                                                                                             suggestion made later in the FEBEG response, to allow BRPs to fulfill their financial
+                                                                                                                             guarantee obligation through a combination of one or more bank guarantee(s) and/or
+                                                                                                                             cash deposits. The related amendments to the T&C BRP have been made in art. 18.1.
+
+
+                                                                                                                             Elia regrets the remark by FEBEG that Elia would facilitate the wishes of certain BRPs,
+                                                                                                                             and not others. Even though Elia does not retain the FEBEG request to maintain the
+                                                                                                                             payment term at 14 days, Elia did agree with a point made by FEBEG in their reaction to
+                                                                                                                             the public consultation of the incentive that ‘Overall, we would advice Elia that this new
+                                                                                                                             approach (15 CD) will also be applied to the other balancing contracts (BSP, FSP) for
+                                                                                                                             sake of consistency and to remove barriers for all involved market parties.’; as discussed
+                                                                                                                             in the Working Group Balancing of 16/12/2024. The payment term for Elia towards BSPs
+                                                                                                                             in the T&C BRP aFRR/mFRR/FCR was indeed reduced to 14 days, as introduced in the
+
+
+
+
+2 The minutes and slides of the WG Balancing Design & Solution of 16/12/2024 can be found here
+
+                                                                                                                                                                                                                        9
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                                                                                             proposal for amendments to these documents, which were publicly consulted from
+                                                                                                                             28/05/’25 until 30/06/‘25.
+
+
+                                                                                                                             Finally, Elia cannot agree with the request by FEBEG to retain a contestation term at 30
+                                                                                                                             days for the base invoice, while the payment term would be 14 days. Elia puts at disposal
+                                                                                                                             the means for the BRP to better follow up on their invoice, since Elia has introduced a
+                                                                                                                             daily publication of imbalance volumes. The volumes for a certain delivery day are made
+                                                                                                                             available to the BRP at day + 11 working days. In the current system, the BRP simply
+                                                                                                                             receives this invoice at M + 30 working days. Therefore, even though the payment term
+                                                                                                                             is reduced, Elia considers that in the proposed system the BRP actually has quite a bit
+                                                                                                                             more time to analyze the data and point out any errors if they should arise. Additionally,
+                                                                                                                             as described in article 4.1.4 of the incentive3, Elia notes that TSOs of neighboring coun-
+                                                                                                                             tries have similar or more stringent rules. In the Netherlands, for example, the responsi-
+                                                                                                                             bility for verifying provisional allocations is with the BRP, and without contestation to
+                                                                                                                             provisional allocations, the imbalance invoice is to be paid within 2 working days. In Ger-
+                                                                                                                             many, an imbalance invoice is to be paid within 14 calendar days, i.e. similar to the Elia
+                                                                                                                             proposal. Consequently, while Elia acknowledges that there is an increase in adminis-
+                                                                                                                             trative work for the BRP, Elia retains the responsibility to validate the volumes and only
+                                                                                                                             invoice when the data is qualitative; and brings the payment terms in line with practices
+                                                                                                                             in neighboring countries. In summary, Elia considers that by the time the BRP receives
+                                                                                                                             the base invoice (M + 30 working days), the BRP will already have been able to analyze
+                                                                                                                             the volumes as published on a daily basis and will have received and been able to ana-
+                                                                                                                             lyze the provisional invoice. Elia also points out that if, despite the additional controls that
+                                                                                                                             were implemented by Atrias and Elia of the provisional allocations, and the expected
+                                                                                                                             analysis by the BRP of both the provisional and base invoice, there would still be an error
+                                                                                                                             in the volumes, the system still provides for a final fall back in the form of a regularization
+
+
+
+
+3 The design note on BRP Faster Settlement can be found here
+
+                                                                                                                                                                                                                         10
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                                                                                             invoice. As described in the explanatory note of this public consultation, Elia is also bring-
+                                                                                                                             ing the date of the regularization invoice closer to the delivery period in order to ensure
+                                                                                                                             that any error is resolved more quickly (regularization of month M in M +7 months).
+
+
+                            FEBEG                         FEBEG requests Elia to put in place a flexible system,             As outlined in the response to FEBEG’s remark just above, Elia agrees to allowing the
+                                                          allowing a combination of several bank guarantees and              BRP to provide a financial guarantee combined of bank guarantee(s) and/or cash de-
+                                                          a cash deposit to cover the full required amount, similar          posit(s). The related amendments to the T&C BRP have been made in art. 18.1.
+                                                          to the system applied in CRM. Indeed with the proposed
+                                                          method of calculation of the bank guarantee (especially
+                                                          the link with the monthly imbalance price), huge varia-
+                                                          tions of the required amount can occur. In a period of
+                                                          energy crisis it may be difficult to obtain in due time one
+                                                          new or amended bank guarantee for a suddenly much
+                                                          higher amount.
+                            FEBEG                         As already mentioned in FEBEG's reaction to the public             Elia agrees with this request from FEBEG. At the explicit request of the BRP, and if the
+                                                          consultation of September 2024, FEBEG requests that                BRP is allowed to decrease their financial guarantee as described in the T&C BRP, Elia
+                                                          in the event of a decrease of the bank guarantee in place,         will provide written confirmation to the BRP of Elia’s consent as beneficiary, that the bank
+                                                          Elia, at the request of the BRP, would send a formal letter        guarantee can be lowered, within 5 working days after such request by the BRP. The
+                                                          of partial release directly to the issuing bank (as in the         corresponding change has been made in the T&C BRP, art 18.4.5.
+                                                          CRM) and provide the BRP with a copy of this letter for
+                                                          follow up. This is very important since the bank accepts
+                                                          to release (part of) a guarantee only on the request of the
+                                                          beneficiary of the guarantee.
+                            Febeliec                      Regarding the modifications made for the faster settle-            Elia wishes to assure Febeliec that the updated financial guarantee is the result of thor-
+                                                          ment, Febeliec would like to refer to the many comments            ough analysis, as set out in the design note presented in 2024 of the Incentive Faster
+                                                          it made during the discussions on faster settlement, in            Settlement. Within this design note, Elia demonstrated that the new financial guarantee
+                                                          particular to the need to have a very close follow-up of           system allows the financial security for Elia to follow risk more closely in the market, by
+                                                          the new approach, to ensure that a good balance is                 carefully calibrating the weights of an invoice-based financial guarantee of invoices of
+                                                          maintained between more flexibility for BRPs regarding             the past three months, and by using the observed imbalance price for the position-based
+                                                          financial obligations and the financial security presented         financial guarantee.
+
+                                                                                                                                                                                                                       11
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+                                                          to the TSO and ultimately the grid users who are ex-
+                                                          posed to grid tariffs with regard to sufficient guarantees.        A reduction in financial guarantee was realized, not by reducing the financial security for
+                                                          Febeliec strongly insists to a very stringent and diligent         Elia, but by reducing the payment term and the general faster settlement approach. The
+                                                          follow-up by Elia and CREG to this effect, with if neces-          incentive design note shows that there is an increase in coverage of the risk for Elia,
+                                                          sary fast modifications to ensure that grid users are not          while realizing a reduction in financial guarantee for the BRP.
+                                                          financially exposed to the more lenient approach which
+                                                          is being introduced.                                               Elia assures the market parties that in the coming years it will continuously monitor the
+                                                                                                                             provisional allocation system, and further reduce the settlement process as soon as pos-
+                                                                                                                             sible. The financial guarantee system is inherently linked to this. It will be monitored as
+                                                                                                                             well and adjusted as necessary.
+
+
+
+
+                                                                                                                                                                                                                     12
+Elia | Consultation report – Proposal for amendments to the terms and conditions for Balance Responsible Parties (T&C BRP)
+
+
+
+
+     6. Next steps
+Elia will make the necessary changes in its proposal for amendments to the T&C BRP, as outlined above,
+and will submit the T&C BRP for regulatory approval to the competent regulators for their decision.
+
+
+
+
+     7. Attachments
+The non - confidential reactions Elia received to the document submitted for consultation:
+     1) FEBEG
+     2) FEBELIEC
+
+
+
+
+ Contact
+
+ Elia Consultations
+ Consultations@elia.be
+
+ Elia System Operator SA/NV
+ Boulevard de l’Empereur 20 | Keizerslaan 20 | 1000 Brussels | Belgium
+
+
+
+
+     13
+

@@ -1,0 +1,135 @@
+                                                                                               POSITION
+
+
+
+
+             FEBEG response to the public consultation on the proposal for
+Subject:     amendment to the balancing rules in the context of an adaptation of the
+             FRR activation strategy
+Date:        26 June 2025
+
+Contact:
+Telephone:
+Mail:
+
+
+
+
+             Introduction
+             FEBEG thanks Elia for organizing this public consultation and for its continued efforts to
+             improve the balancing mechanism. FEBEG wishes to thank Elia for the constructive
+             approach when it comes to concrete actions which aim to lower the total costs for
+             balancing the grid. Lowering the total (societal) costs for balancing should be one of the
+             main objectives of the TSO, and FEBEG is fully supporting any proposals which contribute
+             to reaching such objective.
+
+             In general, FEBEG welcomes the proposed changes to the FRR activation strategy, as they
+             contribute to reducing overall balancing costs and help refine the imbalance price
+             formation mechanism. However, we would like to share the following comments and
+             suggestions, aiming to improve the proposal.
+
+             Detailed comments
+             Amendment to the Balancing Rules in the context of an adaptation of the FRR activation
+             strategy
+
+             1. Broader Objective for Activation Strategy
+
+             We believe the objective of the activation strategy should be broader. The chosen strategy
+             should be based on a thorough analysis of the CMOL. If aFRR proves more expensive, the
+             strategy should prioritize mFRR, and vice versa. A dynamic and data-driven approach is
+             essential for achieving cost efficiency.
+
+             2. aFRR Procurement Volume Adjustment
+
+             Given Elia’s acknowledgement of an increasing need for aFRR — and considering that aFRR
+             capacity prices have significantly decreased and are now converging with mFRR — FEBEG
+             questions why additional aFRR volumes are not being procured. This appears to be a
+             missed opportunity for further cost optimization.
+
+
+
+
+                                                                                                Page 1 of 3
+                                                                                   POSITION
+
+
+
+3. Risk of Structural Dependence on Foreign aFRR
+
+FEBEG emphasizes the importance of avoiding structural overreliance on foreign aFRR
+providers. While European balancing platforms are designed to foster cooperation and
+efficiency, we caution against a situation where a TSO systematically procures volumes
+beyond its domestic needs. Such behavior risks being perceived as free-riding and could
+undermine trust and progress in European integration if other TSOs begin imposing limits
+or protective measures in response.
+
+4. Transparency and Reporting on the Proof of Concept (PoC)
+
+FEBEG appreciates Elia’s commitment to publish reporting and KPIs related to the Proof of
+Concept. We propose including the following additional KPIs to increase transparency and
+allow market participants to assess the impacts effectively:
+
+   •   Impact on Imbalance Price: What is the average absolute imbalance price under the
+       new activation strategy compared to the previous one? Has the PoC reduced the
+       frequency or magnitude of extreme imbalance prices?
+
+   •   Cross-Border Constraints and aFRR Access: What percentage of the time are
+       Available Transfer Capacities (ATCs) limited, thereby preventing Belgium from
+       importing cheaper aFRR? Within this context, what would be the optimal
+       procurement volume to encourage additional aFRR bids domestically?
+
+5. Clarification and Amendment of Balancing Rules Text
+
+FEBEG believes that the current wording in the proposed amendment to the balancing rules
+lacks precision and could benefit from clearer guidance on Elia's intended activation
+strategy. While we understand the need for flexibility, the following paragraph would
+benefit from rewording to balance clarity with operational leeway:
+
+“Until 6 months after the last connection of a TSO among a specific list of countries (the
+Netherlands, Germany, France, Spain, Portugal, Italy and Poland) to the aFRR-Platform and
+to the mFRR-Platform, and/or but at the latest until June 2027, Elia may as a proof-of-
+concept adapt the activation strategy with the objective to reduce the average FRR
+balancing activation costs. Elia may therefore adapt the part of the System Imbalance to be
+covered by aFRR and mFRR respectively. As this is subject to operational limits which are
+evolving continuously (such as the balancing border capacity limits), Elia may increase or
+decrease the degree to which it does so to maintain safe operations.”
+
+We suggest that Elia provide further explanation of how it intends to adapt the FRR
+activation approach during the PoC period. It is also crucial that Elia clearly communicates
+the exact timing of the PoC go-live and its end. Also, we consider the POC should not have
+an evergreen application and wish to limit it to June 2027. In this regard, we proposed the
+track changes in the text ( and/or but)
+
+
+
+
+                                    Ref:   Click here to enter text.                    2-3
+                                                                                   POSITION
+
+
+
+Amendment to the high-price mitigation measures for aFRR when Elia is disconnected
+from the aFRR-Platform
+
+Febeg is very happy to see that Elia is suggesting to implement its proposal, made in a
+previous consultation.
+
+Currently, when Elia is disconnected from the aFRR-Platform, as a high-price mitigation
+measure, Elia caps the local merit order to the dimensioned aFRR volume.
+
+FEBEG has indeed shared a different perspective on the approach, indicating that upward
+(downward) aFRR Energy Bids below (above) the price threshold for the upward (downward)
+elastic aFRR demand should not be capped. FEBEG appreciated that Elia has indicated to
+consider the proposal of FEBEG for a future revision of the Balancing Rules. The CREG has
+indicated in its Decision (B)2843 of September 2024 to agree with this approach. Elia thus
+proposes to implement the proposal of FEBEG, which is obviously a very positive element
+for FEBEG.
+
+We support the proposed approach on this matter and encourage continued constructive
+dialogue between Elia and market participants.
+
+
+
+
+                                    Ref:   Click here to enter text.                      3-3
+

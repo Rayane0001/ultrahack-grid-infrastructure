@@ -1,0 +1,291 @@
+                                                                                                  POSITION
+
+
+
+
+             FEBEG response to the public Consultation on a proposal for
+             modification of the Terms and Conditions for the Outage Planning
+Subject:     Agent (T&C OPA), in the framework of the Release 1 of the phase 2 of
+             iCAROS project
+
+Date:        3 March 2025
+
+Contact:
+Telephone:
+Mail:
+
+             General feedback
+             FEBEG would like to thank Elia for the proposed evolutions which FEBEG members support
+             on the main principles. We consider the continuous use of Optiflex on the full horizon and
+             the merge of transparency and outage planning flows as positive evolutions. Going more
+             into the details of the proposal behind those principles, FEBEG still sees several issues in
+             the design which will be commented in the specific feedback below. The main issues relate
+             to the large validation periods (to either accept or refuse an event) that Elia grants himself
+             which complexifies the execution of OPA management as manual intervention prevail over
+             automation, reduces the benefits of implementing modern tooling more generally and puts
+             at risk the crucial role of timely and correctly publishing availabilities in IIP.
+
+             The go-live of iCAROS in May 2024 included the new continuous process (Optiflex) and
+             maintaining the gates (xls for revision, standby and RTR) for OPA communication which
+             raised significant IT problems for some FEBEG members. Considerable IT resources have
+             been spent on allowing the coexistence of optiflex and gates xls-based communication.
+             This point was transparently shared with Elia well ahead of iCAROS go-live. The proposal
+             to move to a continuous process for the full horizon is consequently a positive evolution in
+             the management of Outage plans. However, FEBEG regrets that its feedback was not
+             considered at the time (of consultations) before iCAROS go-live. It is very unfortunate that
+             considerable resources have been invested by the market parties to allow the coexistence
+             of gates (RTR, SB, etc) and Optiflex, while it is clear that they have been deployed for only a
+             limited period of time and OPA’s are now asked to dismantle them.
+
+             This consultation also includes several elements that were raised by market participants
+             after the go-live, which in general FEBEG can support and FEBEG wants to thank Elia for
+             that. For example, the proposal that a wider definition of Forced Outage which can be
+             indicated up to 45 minutes before RT.
+
+             Finally, FEBEG acknowledges that several workshops have been organized since May 2024
+             and considers it is good practice to involve the market. For the sake of timing and giving
+             transparency to Outage planning Agent, the technical guides have been delivered before
+
+
+
+
+                                                                                                  Page 1 of 6
+                                                                                       POSITION
+
+
+
+the consultation started. FEBEG has always repeated that this approach should not come
+with the consequence that valid points raised on the market design consultation should be
+ignored because it is too impactful on the technical guides.
+
+Specific feedback
+Management of Outage Plans
+As stated in the general feedback, FEBEG considers that Elia grants itself very long and
+loose validation windows in several processes detailed below. It has several negative
+impacts as (i) it complexifies the execution of availability management and (ii) puts at risk
+the crucial role of timely and correctly publishing availabilities in IIP. Furthermore, FEBEG
+notices that the validation process is run manually which creates additional issues because
+the events pushed for a given Technical Facility in Optiflex are not treated in First-in First-
+out basis and some events are simply not validated at all (remaining without status). 1
+Respecting the sequence in the queue is quite crucial for a correct management of the
+events pushed in Optiflex.
+
+iCAROS came with the promise to benefit from modern tooling with state-of-the-art
+communication processes. Reserving the right to benefit from large validation windows is
+contradictory with the ambitions of iCAROS projects and does not currently allow the OPA’s
+to automate their processes.
+
+More specifically for the validation windows, FEBEG has following remarks regarding the
+different timeline:
+
+For the Year-ahead planning: Elia has a large window (from Aug 1st to Nov 1st) to validate
+the planned unavailability. While FEBEG understands the complexity to coordinate the
+revisions for the entire market, FEBEG believes faster feedback could be shared because it
+strongly impacts the accuracy of REMIT publications. Also, FEBEG believes that the point of
+moving excel based communication to Optiflex should be to get rid of gates and use only
+continuous communication. If the point is to move what is currently done in excel as an
+exact copy to Optiflex, then FEBEG prefers current processes. FEBEG proposes to
+continuously introduce events for the next year; this way, Elia does not need to wait until
+August 1st to start analysing the revision planning for the year after. Elia should have the
+ambition to validate the events by September 1st which leaves one month to validate the
+events.
+
+Elia introduces the auto-accept of an extension of a current outage which is a very good
+evolution. Based on experience, FEBEG recommends to review the threshold of 5 days to
+period of auto-accept without limitation. In the end, it is in no one's interest to extend an
+outage and a threshold of 5 days does not play a role in the ability of a unit to be back
+
+
+
+1 For example, an OPA wants to send a planned unavailability for a full week (7 days) and a
+
+Test for one day within this week. It is crucial that the first event in the queue (here the
+planned unavailability of one week) is validated before the second event (the test of one
+day).
+
+
+
+                                      Ref:   Click here to enter text.                     2-6
+                                                                                      POSITION
+
+
+
+sooner. FEBEG also appreciates that Elia will start sending the reason of an event being
+refused.
+
+For the planification of tests, FEBEG does not understand why it should be communicated
+one month ahead at the latest. If a test needs to be planned in 2 weeks and it enables a
+Technical Unit to be available earlier, Elia should allow it and in case of conflicts, make use
+of the reasons to request a shift in the proposed timing.
+
+For the Test status, FEBEG reads in the document that “As from day-ahead 3 PM before the
+test, the Scheduling Agent has to provide a schedule for the test period as well. As an
+exception to the freedom of dispatch, this schedule related to a “Testing” status has to be
+validated by Elia. These modalities will be later described in the SA contract.” This timing
+makes it very difficult to organize a test as it is very late to announce to (sub-)contractors
+that works can be cancelled in such a short notice. Moreover, the energy associated with
+the test profiles have been offered to EPEX market and creates a large risk in terms of
+energy management. FEBEG believes that continuous communication means such tests will
+be announced earlier than 3 PM in D-1 by OPA. Elia should move away from the concept of
+gates and preferably react promptly any time a Test is announced in Optiflex. We could
+consider a validation following automatic rules which would enable OPA to reschedule the
+test in case of conflicts. Coming in the day-ahead and ID timeframe, Elia may still use
+Redispatching in the situation where a test would happen to be in conflict with high or
+medium CRI.
+
+For continuous planned unavailability, the fact that Elia has 24h to validate an unplanned
+unavailabilities brings a lot of complexity to FEBEG members as stated above.
+
+FEBEG strongly believes that the validation of events should evolve to an automated
+process which would promptly give feedback to the OPA and would handle the events of a
+given Technical Facility submitted in Optiflex in the order in the queue with First-in First-
+out principle.
+
+FEBEG notes that the full horizon is to be understood as Intraday until Year + 5 and
+Optiflex cannot accept events more in the future. This raises significant challenges in the
+management of availabilities because OPA will need to store events which cannot be
+accepted in Optiflex and send those events at the moment it fits the Year +5 horizon. For
+instance, an unavailability covering the period 2026 until 2031 can only be partially pushed
+in Optiflex: This unavailability needs to be split into two events: (i) one event covering the
+period 2026 until 2030 can already be pushed in Optiflex and (ii) a second event covering
+the period 2031 can only be sent as of January 1st 2026. FEBEG asks Elia to consider the
+full horizon without limitation until Year +5 because it will help a lot in the daily
+management of outage plans and it will be aligned with the time horizon of IIP’s.
+
+
+
+
+                                     Ref:    Click here to enter text.                     3-6
+                                                                                     POSITION
+
+
+
+Feedback and introduction of reasons to refuse an event
+FEBEG notices that Elia has added the possibility to add a reason next to the rejection of an
+event. This is a very positive evolution which will help the management of unavailabilities.
+
+FEBEG reads that an OPA needs to send a justification to perform some Tests or submit an
+answer for a MNR request. However, we struggle to see how it will work in Optiflex and
+hope it can be automated as much as possible.
+
+Forced Outage
+FEBEG notes that a larger window is foreseen to invoke Forced Outages and considers it to
+be a very positive evolution. FEBEG believes the definition of FO in T&C OPA should be
+aligned with this time window (read possibility to declare a FO 45’ before RT).
+
+FEBEG also wants to remind that an OPA should have the right to invoke a Forced Outage
+anytime within a day. This would typically occur when a maintenance needs to be
+scheduled later that day. This cannot be indicated as Planned Unavailable because OPA
+cannot afford to wait up to 24 hours that Elia would validate this event.
+
+Need of a Migration
+Elia mentions that “… from an implementation point of view (see section 4.4), Elia
+considers that a delivery point is Available unless stated otherwise”. This creates significant
+challenges in terms of DB management and requires a migration. FEBEG is very worried
+about this cut-off where Optiflex will cover the full horizon (from one day to the other)
+whereas many events do exist in IIP and ETP but have never been pushed in Optiflex. Also,
+there are still a lot of events in Optiflex which do not have a status either accepted or
+refused as a result of the manual validation process (as indicated above). FEBEG strongly
+believes that opening Optiflex to the full horizon comes with the prerequisite to organize a
+migration between OPA & Elia. Unfortunately, “a delivery point is Available unless stated
+otherwise” is not a reasonable solution to the challenge raised by the evolutions of
+Optiflex. A database population or migration of already existing events is a necessity
+without which it will be impossible to implement the proposed design.
+
+Link Transparency, OPA, REMIT
+FEBEG appreciates the evolution to merge the flows of Transparency (ETP) and OPA
+(Optiflex). This is clearly an improvement in terms of IT because no more maintenance of
+Transprod will be required as in terms of consistency between OPA and Transparency data
+because both flows will rely on a unique source of data.
+
+FEBEG calls to Elia’s attention the fact that regulation requires different things when it
+comes to Transparency and Outage planning. While the flows and sources of both
+processes would be aligned, FEBEG considers that Elia must publish on ETP only the data
+that is strictly required by Transparency and not more than that. This means that a unit of
+25 MW will share outage plans in Optiflex but Elia does not have to push this data in ETP.
+In such a case, the unit is deemed relevant for congestion management and info shall be
+
+
+
+
+                                     Ref:    Click here to enter text.                    4-6
+                                                                                      POSITION
+
+
+
+used in the grid security analysis; however, such unit would not be relevant for
+publications on ENTSOE platform.
+
+Indeed, only information of capacities of more than 100 MW are relevant for publication on
+the ENTSO-E platform. Elia cannot unilaterally lower filters without explicit consent of
+involved market actor. Market actors are responsible for the information they publish and
+should therefore be in control of the information that is disclosed. They need to be able to
+explain, ensure consistency, etc.… which is operationally and contractually a lot more
+challenging for smaller capacities, below 100 MW and certainly below 25 MW.
+
+FEBEG is very concerned about the possibility to merge the flows of OPA and Transparency
+with REMIT. While Elia just offers it as a possibility, it must remain the only choice of each
+market party to freely choose its IIP and by no means Elia may use OPA data on its own IIP
+without the consent of this market party. FEBEG wants to remind that OPA and REMIT serve
+different purposes. Accurate and timely publications on IIP is of utmost importance and a
+market party may freely choose to perform this task on the platform of its choice. OPA and
+transparency flows in Optiflex can in no way have impacts on the ability to publish
+information on an IIP which is not owned by Elia.
+
+Lastly, Elia should also strengthen the contractual set up – especially regarding
+accountability and liability – for the availability and functioning of the hardware and
+software processing the information flows.
+
+Scope iCAROS steps and release
+In the explanatory note, the scope of the iCAROS project is detailed in steps and releases.
+However, the content of each of the releases has not been discussed with the market but
+was pushed top-down by Elia without giving proper justification on why some evolutions
+would prevail over others nor did Elia came up with an analysis on congestion (e.g. CRI
+impact) which would help reducing the total costs of congestion management. This last
+point is key for FEBEG. FEBEG misses a fact-based analysis showing which evolutions
+should be prioritized in a view of maximizing social welfare. We do not support the
+approach presented by Elia which is clearly lacking a consistent methodology. For instance,
+FEBEG cannot understand why an injection unit of 1 MW DSO-connected would be in the
+same release as a large TSO-connected demand facility of 100 MW +. Similarly, relevant
+assets in terms of congestion management should provide MW schedules to help
+decreasing the total costs. Or ad minima, an analysis should demonstrate that this must
+prioritized differently.
+
+
+
+
+                                     Ref:    Click here to enter text.                    5-6
+                                                                                    POSITION
+
+
+
+Conclusion
+FEBEG believes that several proposals of the consultation are positive. The use of Optiflex
+on the full horizon and the merge of OPA and transparency flows are good evolutions.
+
+Unfortunately FEBEG does not agree with the way this is being implemented. The
+advantages of having a modern tool are being hampered by trying to implement a 20th
+century Excel-process without changes into the new tool. This almost fully cancels the
+advantages the new tooling landscape could bring. As indicated in the text, processes such
+as the manual validation of events are undermining the ambitions of icaros to modernize
+the congestion management and at the same time, creates a lot of difficulties in the daily
+management of outage plans. FEBEG strongly believes that the validation of events should
+evolve to an automated process with nearly immediate feedback to the OPA while handling
+the events submitted in Optiflex for a given Technical Facility in the order in the queue
+with First-in First-out principle.
+
+Considerable resources have been spent in iCAROS phase 1 to implement the coexistence
+of Optiflex and gates relying on xls (SB & RTR). This feedback was raised in all
+transparency before the go-live but was not considered as applicable for the go-live.
+FEBEG regrets that we now have to dismantle a solution that we identified as costly and not
+future proof at the time. These are very difficult messages to share within companies as it
+indicates resources are not spent optimally and, what is worse, at the expense of other
+projects. FEBEG urges Elia to not repeat the same mistake by trying to fit the current Excel-
+based process “as is” into the Optiflex tool, but to equally rethink the process behind,
+shortening the delays, avoiding manual processing and go for a maximum of automation.
+
+
+
+
+                                    Ref:    Click here to enter text.                   6-6
+

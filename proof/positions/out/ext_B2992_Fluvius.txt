@@ -1,0 +1,40 @@
+```json
+[
+  {
+    "topic": "Consultation process and prior coordination with DSOs",
+    "stance": "supports",
+    "claim": "Fluvius thanks Elia for the consultation and for the prior coordination with the distribution system operators.",
+    "quote": "We willen Elia bedanken voor deze consultatie en de voorafgaande afstemming met de distributienetbeheerders."
+  },
+  {
+    "topic": "Curtailment order under Technical Measures for positive FRCE (§7.4)",
+    "stance": "asks_change",
+    "claim": "Energy storage injection should also be curtailed first, alongside PV and wind, because the impact on underlying processes is expected to be limited.",
+    "quote": "Fluvius meent echter dat ook injectie bij energieopslag eerst kan worden beperkt, gezien de verwachte beperkte impact op eventuele achterliggende processen."
+  },
+  {
+    "topic": "Exclusion of imbalance impact from compensation (§7.6)",
+    "stance": "supports",
+    "claim": "Because the balance perimeter is corrected, Fluvius finds it acceptable that imbalance compensation is not explicitly listed in the compensation to grid users.",
+    "quote": "is dit element niet voorzien in de compensatie aan de netgebruiker, en lijkt het ons aanvaardbaar dat deze niet expliciet vermeld wordt in de opsomming."
+  },
+  {
+    "topic": "Time-limiting DSO compensation for Technical Measures until 2029",
+    "stance": "asks_change",
+    "claim": "If sufficient market supply exists by 2029, the whole measure should be time-limited, not only the compensation to the DSO.",
+    "quote": "Indien dit het geval zou zijn, dan lijkt het ons beter om de maatregel als geheel in de tijd te beperken en niet enkel de compensatie aan de DNB."
+  },
+  {
+    "topic": "Continuation of Technical Measure after 2029",
+    "stance": "other",
+    "claim": "Fluvius expects the Technical Measure to remain in place as an emergency measure after 2029.",
+    "quote": "Fluvius verwacht daarentegen dat de Technische Maatregel als noodmaatregel zal blijven bestaan, ook na 2029."
+  },
+  {
+    "topic": "Full reimbursement of DSO compensation for Elia-requested activations",
+    "stance": "asks_change",
+    "claim": "When the DSO must pay regulated compensation for an activation requested by Elia, it expects to always be fully reimbursed.",
+    "quote": "Als de DNB een (gereguleerde) compensatie moet betalen vanwege een activatie op verzoek van Elia, verwacht de DNB steeds dat deze volledig wordt terugbetaald."
+  }
+]
+```

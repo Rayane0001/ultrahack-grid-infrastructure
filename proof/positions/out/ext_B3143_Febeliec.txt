@@ -1,0 +1,28 @@
+```json
+[
+  {
+    "topic": "Introduction of Modulated Volume concept for flexible connection agreements",
+    "stance": "supports",
+    "claim": "Febeliec does not oppose introducing the Modulated Volume concept to accommodate future flexible connection agreements.",
+    "quote": "Febeliec does not oppose the introduction of the concept of Modulated Volume in order to cope in the future"
+  },
+  {
+    "topic": "Design of flexible connection agreements",
+    "stance": "other",
+    "claim": "Accepting Modulated Volume does not imply approval of any flexible connection agreement design, since many issues remain unresolved.",
+    "quote": "However, this should in no way be considered as an approval of any"
+  },
+  {
+    "topic": "Faster settlement: balance between BRP flexibility and financial security",
+    "stance": "asks_change",
+    "claim": "Refers to earlier comments. Calls for close follow-up so BRP financial flexibility stays balanced against financial security for the TSO and grid users.",
+    "quote": "the new approach, to ensure that a good balance is maintained between more flexibility for BRPs regarding"
+  },
+  {
+    "topic": "Monitoring of faster settlement by Elia and CREG",
+    "stance": "asks_change",
+    "claim": "Insists that Elia and CREG follow up stringently, with fast modifications if needed, so grid users are not financially exposed to the more lenient approach.",
+    "quote": "diligent follow-up by Elia and CREG to this effect, with if necessary fast modifications to ensure that grid users"
+  }
+]
+```

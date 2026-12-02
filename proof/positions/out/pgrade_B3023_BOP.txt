@@ -1,0 +1,1 @@
+{"rows":[{"i":0,"X":false,"Y":false},{"i":1,"X":false,"Y":false},{"i":2,"X":false,"Y":false},{"i":3,"X":false,"Y":false},{"i":4,"X":false,"Y":true},{"i":5,"X":false,"Y":false},{"i":6,"X":false,"Y":false},{"i":7,"X":false,"Y":false},{"i":8,"X":false,"Y":false},{"i":9,"X":true,"Y":true},{"i":10,"X":false,"Y":false},{"i":11,"X":true,"Y":false},{"i":12,"X":false,"Y":true}]}

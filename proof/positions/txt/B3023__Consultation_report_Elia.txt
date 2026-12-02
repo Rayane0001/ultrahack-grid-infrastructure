@@ -1,0 +1,430 @@
+CO N S ULT ATI O N R E P O RT
+
+
+Report on the public consultation regarding the three
+modifications of the terms and conditions for the
+scheduling agent following the return of experience of
+phase 1 of the ICAROS project
+
+
+
+
+18th April 2025
+
+
+
+
+                                                         1
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+Contents
+
+1.     Introduction .......................................................................................................................................................... 3
+
+
+2.     Feedback received ............................................................................................................................................... 3
+
+
+3.     Instructions for reading this document ............................................................................................................. 3
+
+
+4.     Comments received during the public consultation ......................................................................................... 5
+
+
+4.1    General comments received during the public consultation ........................................................................... 5
+
+
+4.2    Specific comments received during the public consultation on T&C SA ....................................................... 6
+
+
+5.     Next steps ........................................................................................................................................................... 11
+
+
+6.     Annexes .............................................................................................................................................................. 11
+
+
+
+
+                                                                                                                                                                              2
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+     1. Introduction
+Elia organized a public consultation from 6th of March 2025 to 7th of April 2025 regarding the Terms and
+Conditions for the Scheduling Agent (T&C SA) in the framework of the return of experience of the iCAROS
+Phase 1.
+
+
+The purpose of this report is to consolidate the feedback received from the public consultation, while at the
+same time reflecting Elia’s position on these reactions.
+
+
+
+
+     2. Feedback received
+In response to the public consultation, Elia received the following non-confidential replies from the following
+parties:
+     -     Belgian Offshore Platform (BOP)
+     -     FEBEG
+     -     FEBELIEC
+     -     YUSO
+
+All responses received have been appended to this report. These reactions, together with this consultation
+report, will be made available on Elia’s website.
+
+
+
+
+     3. Instructions for reading this document
+This consultation report is structured as follows:
+     •     Section 1 contains the introductory context;
+     •     Section 2 gives the list of the parties who sent a response to the public consultation;
+     •     Section 3 contains instructions for reading this document;
+     •     Section 4 summarizes the various comments received during the public consultation and ELIA’s
+           position on each of them;
+     •     Section 5 describes the next steps that will follow public consultation;
+     •     Section 6 contains the annexes of the consultation report.
+
+
+
+This consultation report is not a ‘stand-alone’ document and should be read together with the proposal sub-
+mitted for consultation, the reactions received from the market participants (annexed to this document) and
+final proposal.
+
+
+Section 4 of the document is structured as follows with additional information on the content per column
+below.
+
+
+
+
+                                                                                                             3
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+     Subject/Article/Title                      Stakeholder                          Comment         ELIA’s view
+              A                                      B                                  C                 D
+
+     A. Subject covered by the question(s)/feedback(s) received.
+     B. Stakeholder having provided the question/feedback.
+     C. Question/feedback received by the stakeholder.
+     D. ELIA’s answer to the question/feedback received, including the reasons why ELIA has or has not
+          taken the stakeholder’s feedback into account in the final proposal.
+
+
+
+
+                                                                                                                   4
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+     4. Comments received during the public consultation
+     4.1 General comments received during the public consultation
+
+This section provides an overview of the general reactions and concerns of market players that Elia received to the document submitted for consultation.
+
+
+        Subject              Stakeholder                                      FEEDBACK RECEIVED                                                                          ELIA’S VIEW
+
+   General comment              Febeliec         Febeliec would like to thank Elia for this public consultation on the Terms and         The modifications proposed by Elia should allow the SA to offer their flexibility
+                                                 Conditions for the Scheduling Agent following the return of experience of iCAROS        while respecting the technical constraints of their assets, as such Elia is con-
+                                                 phase 1.                                                                                vinced that the modifications will lead to offering more flexibility for solving
+                                                                                                                                         operational security issues and not less.
+                                                 Regarding the proposed modifications and as mentioned during all the discus-
+                                                 sions, Febeliec is strongly of the opinion that in no case these should lead to a re-
+                                                 duction in the capabilities for Elia to cope with congestion issues which could
+                                                 jeopardize grid security and/or would lead to increases in the costs of redispatch-
+                                                 ing which would increase even more the already increasing grid tariffs for con-
+                                                 sumers.
+                                 FEBEG           FEBEG wishes to thank Elia for the very useful REX exercise regarding iCAROS and        Elia appreciates the willingness of market parties to limit the scope of the cur-
+                                                 encourages Elia to repeat this kind of collaborative efforts. The iCAROS project is     rent public consultation and confirms its willingness to further discuss with im-
+                                                 very important for FEBEG and any further improvements are necessary and very            pacted parties possible additional improvements to be included in future public
+                                                 much welcome for the FEBEG members.                                                     consultations.
+
+                                                 FEBEG wishes to remind Elia that many of the important points raised during the
+                                                 informal consultation are still valid. Some have been tackled by Elia, for this we
+                                                 are very grateful, however, some issues still remain on the table, as not all of
+                                                 these were included in the formal consultation.
+                                                 While we appreciate that some improvements have been made, we also regret
+                                                 that not all of the elements put forward by FEBEG members are taken into ac-
+                                                 count in the new (formal) proposal of Elia. Generally speaking, FEBEG members
+                                                 still have some issues which need to be addressed, and which were not in the
+                                                 scope of this consultation. We ask Elia to continue the dialogue with the stake-
+                                                 holders to further improve the overall framework.
+                                  BOP            BOP took notice of the public consultation launched by Elia on 06 March 2025 on
+                                                 “the three modifications of the terms and conditions for the scheduling agent fol-
+                                                 lowing the return of experience of phase 1 of the iCAROS project”. In this reaction
+                                                                                                                                                                                                                         5
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+                                                 we would like to respond to this consultation and thank Elia for the constructive
+                                                 approach in clarifying and modifying the implementation. We remain available for
+                                                 further collaboration and questions whenever deemed necessary.
+
+
+
+
+     4.2 Specific comments received during the public consultation on T&C SA
+
+
+        Subject              Stakeholder                                      FEEDBACK RECEIVED                                                                           ELIA’S VIEW
+
+    Return to Daily               BOP            As indicated in the informal consultation on the REX of iCAROS from February             As indicated in the explanatory note, Elia took note of the problem to steer un-
+  Schedule control –                             2025, some wind parks cannot be steered under a Pmin and other wind parks can            der a Pmin for wind parks. Furthermore, Elia believes this impact is valid for all
+                                                 be steered under Pmin, but with jeopardizing their technical lifetime.                   technologies. As such Elia proposed to modify the Return to Daily Schedule
+      inclusion of                               Avoiding curtailments of wind parks is not a matter of missing market opportuni-         control by considering the DP_Pmininj/off of the Delivery Points. The
+      DP_Pmininj/of                              ties, it has a technical impact on the lifetime of the turbines and financial implica-   DP_Pmininj/off, however, is a technical parameter for which the SA shall provide
+                                                 tions for buying energy.                                                                 a technical justification before it can be accepted. The procedure for providing
+                                                                                                                                          this technical parameter is explained in the Art. II.3.14 of the T&C SA.
+                                                 For some wind parks it is not technically possible to steer the wind park below a
+                                                 Pmin value. If for reasons of grid security, the active capacity of these wind parks
+                                                 needs to be limited below the Pmin, the setpoint has to be reduced to zero. In this
+                                                 case an indivisible shutdown bid is unavoidable, but also comes with some limita-
+                                                 tions on restart time as well as with a financial impact.
+
+                                                 For other wind parks, it is possible to steer the wind park to a value between zero
+                                                 and Pmin but comes with technical limitations and both a technical and financial
+                                                 impact.
+
+                                                 We want to highlight that all curtailments have an impact on the lifetime (and
+                                                 component replacement risk) of the wind turbines and its foundations. Especially
+                                                 the combination of the depth and the frequency of occurrence is important. The
+                                                 deeper and more frequent curtailments occur, the higher the impact on the life-
+                                                 time. Curtailments below Pmin automatically induce deeper curtailments. These
+                                                 kind of curtailments needs to be limited to the largest extend possible, but also
+                                                 the ‘variability’ of the curtailment setpoints or number of ‘curtailment cycles’ (to-
+                                                 wards or below Pmin) needs to be kept at an absolute minimum. Several short
+                                                 curtailments are more harmful for the wind turbine lifetime than one long curtail-
+                                                 ment.
+
+
+                                                                                                                                                                                                                          6
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+                                                 Furthermore, if a wind park is not producing due to curtailments, it becomes a
+                                                 consumer of active power and has to purchase energy on the spot market to keep
+                                                 the assets operational. This obviously comes with a financial cost.
+                                Febeliec         In this light, Febeliec remains not in favor of the integration of a Pmin for genera-
+                                                 tion technologies as it believes that such introduction is not necessary; e.g. al-
+                                                 ready today and without apparently any substantial impact wind operators re-
+                                                 duce the generation of their assets, even up to zero, whenever market conditions
+                                                 and/or other regulations (e.g. related to legal requirements on the impact on the
+                                                 immediate vicinity of the assets) require such reductions. Despite many discus-
+                                                 sions and requests from Febeliec, still no quantified arguments have been pre-
+                                                 sented which would justify the introduction of a Pmin for wind parks or other
+                                                 technologies. Febeliec reads in the explanatory note that for a Pmin the Schedul-
+                                                 ing Agent shall provide a technical justification, but did not find the scope and ex-
+                                                 tent of this justification back in the Terms and Conditions nor the governance re-
+                                                 garding approval (or not) of this justification. Moreover, Febeliec has understood
+                                                 that all asset classes (or even individual assets) would have different thresholds,
+                                                 which would make it on the one hand necessary to define a clear, transparent and
+                                                 non-discriminatory regulated methodology for determining any Pmin thresholds
+                                                 and on the other hand could lead to endless discussions and decisions on such
+                                                 Pmin levels at the detriment of grid security. Febeliec insists that, while as men-
+                                                 tioned above no quantitative (or even qualitative) arguments have been pre-
+                                                 sented, this would come with, yet again, an additional burden for Elia and costs to
+                                                 be borne, yet again, by consumers as generation hardly pays any grid fees (and
+                                                 which are moreover capped leading to any cost increases to be shifted towards
+                                                 consumers).
+                                  BOP            The price of a specific (indivisible) bid needs to reflect the impact on the lifetime       As indicated in the Art. I.10.2 general part of the T&C SA specifying the condi-
+                                                 of the wind turbines (i.e. also shortened remaining useful lifetime of components)          tions for the amendments to party-specific annexes, any annex containing
+                                                 and its foundation. (Academic) research in combination with in-situ tests (of               party-specific information can be modified after agreement by both Parties
+                                                 which the results may vary per site given the site specific curtailment characteris-        (but only for the party-specific information itself). As such it is indeed possible
+                                                 tics) on this topic is still preliminary, so it should always be possible to revise the     to revise any party-specific information in annex of T&C SA if both parties
+                                                 technical justification, the bid prices as well as the divisible or indivisible nature of   agree.
+                                                 the bid when more refined results become available. Likewise, in case turbine
+                                                 OEM would impose more stringent technical limitations on the Pmin, this should
+                                                 also be possible to reflect such in a revised bid regime.
+
+                                  BOP            Concerning the impact on return to schedule (RTS), Elia proposes to consider the            Elia notes the confirmations of the proposed modification.
+                                                 Pmin in the RTS control. This means that, if the last valid schedule provided to Elia       Regarding the general concept of RTS, Elia wants to repeat the argumentation
+                                                 has values below Pmin and a downward RTS is requested, the Technical Unit is ex-            already given in previous public consultation. Elia wants first to clarify some im-
+                                                 pected to return to its Pmin for the relevant quarter hours. This rule will be ap-          portant elements related to the RTS requests:
+                                                 plied for all types of Technical Facilities”.
+
+                                                                                                                                                                                                                               7
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+                                                 BOP agrees that in the context of return to schedule, the wind parks are to return         •    Elia first reminds the fundamental link between a RTS request and
+                                                 to Pmin (instead of the value below Pmin) in case the last valid schedule provided              the CRI level i.e. a RTS can only be requested in case of High or Me-
+                                                 to Elia has values below Pmin. We therefore welcome the proposed modifications                  dium CRI level in the concerned electrical zone, as described in the
+                                                 to the T&C SA related to this topic.                                                            Rules for Coordination and Congestion Management. As the CRI are
+                                                                                                                                                 determined at predefined timings as from Day-Ahead, updated three
+                                                 This agreement is not to be interpreted as BOP agreeing with the general concept                times in Intraday and published by Elia at each iteration, the risk for a
+                                                 of return to schedule. As indicated in previous consultations and reactions, BOP                SA to be exposed to a RTS is transparent and known in advance in
+                                                 expects a more elaborated justification of the need for RTS, based on an extensive              most of the cases. Besides, any deviations from the last validated
+                                                 data analysis with objective criteria, and demands it use to be of last resort only             schedule provided at RD GCT are allowed in the direction of a Low
+                                                 and with full remuneration for renewable (or weather dependent) energy produc-                  CRI.
+                                                 ers in accordance with the EU Electricity Regulation.
+                                 FEBEG           FEBEG thanks Elia for the proposed modifications which cover the technical re-             •   Weather dependent energy producers are of course to be considered
+                                                 quirements of renewable assets. It is correct to assume that a wind park could                 as non-coordinable in the upward direction so that a RTS will never
+                                                 have sent a schedule below its Pmin and consequently, has no means to correctly                be requested in the upward direction i.e. these units will never be re-
+                                                 execute a return to schedule. Same goes for a thermal (e.g. from standstill to run-            quested to increase their power production (as it is of course not
+                                                 ning above Pmin, schedules during ramp up could be below Pmin). In such a case,                possible in the absence of wind/sun). An RTS is in fact always sent
+                                                 the return to schedule should be requested to Pmin and not to the last accepted                consistently to the agreed level of coordinability (applicable to all
+                                                 schedule. FEBEG appreciates the amendments of the rules apply for all technol-                 type of Technical Facilities).
+                                                 ogy.                                                                                  Considering these elements, Elia thinks that the RTS framework also fits for
+                                                                                                                                       weather-dependent assets.
+
+                                                                                                                                       Process-wise, Elia would like to clearly distinguish the scopes of the RTS and
+                                                                                                                                       the redispatching activations:
+                                                                                                                                            •    In case Elia detects an operational security risk during a security anal-
+                                                                                                                                                 ysis that is based, a.o., on the schedules provided by the scheduling
+                                                                                                                                                 agents, Elia will use remedial actions as defined in the Rules for Coor-
+                                                                                                                                                 dination and Congestion Management to resolve them. One of these
+                                                                                                                                                 actions can be the request of activation of a RD energy bid.
+
+                                                                                                                                            •    The return to daily schedule is only used in case real-time deviations
+                                                                                                                                                 from the last validated daily schedules (i.e. at RD GCT) would cause or
+                                                                                                                                                 aggravate a congestion risk in real-time. This risk is known before-
+                                                                                                                                                 hand with the publication of the CRI level as explained previously.
+                                                                                                                                                 The RTS is then not considered as a remedial action but as a request
+                                                                                                                                                 to follow the last validated schedule (that was used by Elia in its last
+                                                                                                                                                 grid security analysis) in case deviations would endanger the opera-
+                                                                                                                                                 tional security.
+                                                                                                                                       This view is confirmed by the Article 21 paragraph 4 of the European Coordi-
+                                                                                                                                       nated Security Analysis (CSA) methodology amended in 2021 stating that: “Re-
+                                                                                                                                       medial actions included pursuant to paragraphs (1) and (3) shall be clearly dis-
+                                                                                                                                       tinguishable from the injections and withdrawals established in accordance
+                                                                                                                                                                                                                          8
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+                                                                                                                                         with Article 40(4) of the SO Regulation and the network topology without re-
+                                                                                                                                         medial actions applied. The injections and withdrawals shall by default be de-
+                                                                                                                                         termined by each TSO based on the latest market schedules and forecasts of
+                                                                                                                                         load and intermittent generation in accordance with Articles 38 and 37, respec-
+                                                                                                                                         tively. Any deviation from these default assumptions shall be considered as a
+                                                                                                                                         remedial action.” This methodology makes a clear distinction between the "in-
+                                                                                                                                         jections and withdrawals" used for security analysis and that are based on a.o.
+                                                                                                                                         the schedules provided by the SA according to the SOGL and the remedial ac-
+                                                                                                                                         tions that are a request to deviate from these schedules. As a RTS is a request
+                                                                                                                                         to return to the last validated schedule provided to Elia, this is not to be consid-
+                                                                                                                                         ered as a remedial action and so not subject to any remuneration.
+
+                                                                                                                                         Article 110 paragraph 1 of SOGL authorizes TSO to define additional opera-
+                                                                                                                                         tional conditions related to scheduling process depending on the needs of the
+                                                                                                                                         local design if compliant with Article 16 of CACM. This article foresees that
+                                                                                                                                         TSOs can specify the timings in which this information needs to be delivered
+                                                                                                                                         (Article 16(6)). As such this article confirms that setting a contractual require-
+                                                                                                                                         ment to deliver schedules 45 min before RT and respecting these values is not
+                                                                                                                                         to be seen as a remedial action but as respecting the contractual conditions for
+                                                                                                                                         scheduling.
+    Return to Daily              YUSO            YUSO welcomes the correction to the T&C SA for FCR during a RTS and agrees the          Elia takes note of this feedback and wants to indicate that schedules can still be
+  Schedule control –                             solution should align with the solutions already in place for aFRR and mFRR. YUSO       updated during the day up to RD GCT. As such, the SA can introduce intraday
+                                                 agrees with the proposed solution, although it is still missing a crucial element for   (ID) updates to the daily schedule while respecting the RD GCT, and this regard-
+   inclusion of FCR                              LER.                                                                                    less of whether a RTS would be requested or not. This gives the BSP the possi-
+       Requested                                                                                                                         bility to comply with an Energy Management Strategy (EMS) that would be
+                                                 LERs also need to comply with an EMS approved by Elia (for both FCR and aFRR),          based on ID trades.
+                                                 which can’t be executed during a RTS event, because the necessary actions can’t         In addition, in absence of a RTS request, deviating from the schedule and a bal-
+                                                 be executed anymore: 1) intraday updates to the daily schedule are rejected dur-        anced position in order to maintain the balance of the Belgian control area is
+                                                 ing this period and 2) the schedule needs to be followed so the LER can’t use reac-     allowed and could also help to restore the state-of-charge to a more desirable
+                                                 tive balancing to manage energy content.                                                level. However, Elia would like to remind that an EMS solely based on such op-
+                                                 In other words, during an RTS event there is no way for the BSP to follow its EMS       portunities is not considered to be sufficient to guarantee that the requested
+                                                 to ensure sufficient energy capacity to continue the delivery of the ancillary ser-     service can be delivered.
+                                                 vice (FCR or aFRR).                                                                     As such, possible limitations imposed by the RTS do not hinder compliance with
+                                                 Therefore, YUSO kindly asks Elia to thoroughly investigate this issue during this       balancing obligations.
+                                                 consultation phase, as it here is again a clear conflict between T&C BSP (following
+                                                 the EMS rules) and T&C SA (following the RTS rules).
+                                                 YUSO proposes that Elia exempts BSPs from FCR and aFRR activation control pen-
+                                                 alties for all affected quarter hours in which intraday schedule updates are re-
+                                                 jected due to congestion management measures.
+                                                 In this way, Elia will show clear preference for congestion management services
+                                                 from the SA during a period with high congestion risk, while balancing services
+                                                                                                                                                                                                                           9
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+                                                 can still be delivered, although only to the point the LER’s energy content allows
+                                                 for.
+                                                 Given the low frequency of RTS events, there should still be sufficient incentive
+                                                 for the BSP to deliver high quality aFRR/FCR outside of these RTS periods.
+                                                 In the case Elia would notice very low quality aFRR/FCR delivery during these RTS
+                                                 periods, Elia could request the BSP to proof in an ex-post manner that the energy
+                                                 content didn’t allow correct delivery.
+                                 FEBEG           FEBEG understands the amendments and thinks it is crucial that the general mar-
+                                                 ket design remains consistent in case of combo activations (RTS, RD, FCR, aFRR
+                                                 and mFRR). If the service is correctly delivered, this should not lead to a penalty.
+                                                 We ask to be vigilant on the potential impacts this might have on T&C BSP FCR.
+  Redispatching En-              FEBEG           FEBEG thanks for this evolution as it is crucial to have the necessary bid character-     Elia thanks FEBEG for its positive feedback and confirms its willingness to fur-
+       ergy Bid –                                istics to correctly represent the flexibility available within a portfolio.               ther discuss with impacted parties possible additional improvements to be in-
+                                                 We call Elia attention that some other use cases could be identified in the future        cluded in future public consultations.
+  Conditional linking                            and want this exercise of return on experience remains possible in the future.
+  Submission of RD              Febeliec         Last but not least, and while not explicitly part of this consultation, Febeliec is ad-   Elia takes note of the worry of Febeliec that not all flexibility is offered for solv-
+      Energy Bids                                amant that under iCAROS Phase 1 there is an obligation for the concerned assets           ing operational security issues today. Elia is following up this issue and will
+                                                 to provide bids to Elia. Febeliec is not convinced that such bids, which are manda-       come back with an assessment during a WG GRID meeting (as soon as results
+                                                 tory, are currently being submitted and request a thorough follow-up of this by           are available these will be presented, target next WG GRID meeting of
+                                                 Elia and CREG, with complete transparency to all market actors and if required the        16/6/2025).
+                                                 introduction of additional measures, including penalties, as the omission of these
+                                                 mandatory bids could severely jeopardize grid security.
+        Febeliec               Annex 13 -        Additionally, Febeliec noticed that in Annex 13 regarding the contact details for         Elia thanks Febeliec for this feedback and will modify the contact details.
+                            Contact details      Elia, still the contact details of people who have left Elia in the meantime are in-
+                                                 cluded. Febeliec insists that any regulatory document contains correct details and
+                                                 wonders to what extent nominative details are the best approach, taking into ac-
+                                                 count the (numerous and continuous) changes on that level at Elia.
+
+
+
+
+                                                                                                                                                                                                                              10
+Elia | Consultation report – T&C SA in the framework of the return of experience of iCAROS Phase 1
+
+
+
+
+     5. Next steps
+Based on the reactions received from market players and its views, as set out in this consultation report,
+Elia will adapt the Terms and Conditions for the Scheduling Agent (T&C SA) and will submit these docu-
+ments, together with this consultation report, for regulatory approval.
+
+
+After submission to the regulators, the updated versions of the T&C SA and the consultation report will be
+published on ELIA’s website.
+
+
+
+     6. Annexes
+The non-confidential reactions Elia received to the document submitted for consultation:
+     -     Belgian Offshore Platform (BOP)
+     -     FEBEG
+     -     FEBELIEC
+     -     YUSO
+
+
+
+
+ Contact
+
+ Elia Consultations
+ Consultations@elia.be
+
+ Elia System Operator SA/NV
+ Boulevard de l’Empereur 20 | Keizerslaan 20 | 1000 Brussels | Belgium
+
+
+
+
+     11
+

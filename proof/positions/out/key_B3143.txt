@@ -1,0 +1,13 @@
+```json
+[
+  {"party": "Febeliec", "point": "Thanks Elia for the public consultation on the proposed amendments to the T&C BRP."},
+  {"party": "FEBEG", "point": "Appreciates the consultation on the T&C BRP; the proposed changes are very important for FEBEG members."},
+  {"party": "FEBEG", "point": "Real-time flexible-connection activations harm investment business cases because imbalance price exposure cannot be assessed. Welcomes BRP perimeter correction if combined with a grid user contribution based on day-ahead price."},
+  {"party": "FEBEG", "point": "Changes are minimalistic and consulted before the flexible connection design is final. Urges prioritising connection contract aligned with CREG (B)2899. Support isn't design approval; Modulated Volume insufficiently defined."},
+  {"party": "Febeliec", "point": "Does not oppose introducing the Modulated Volume concept for flexible connections, but this is not approval of any flexible connection agreement design, as many issues remain unresolved."},
+  {"party": "FEBEG", "point": "Regrets that BRPs cannot choose between the current and new settlement systems, citing faster payment, admin burden, higher guarantees and credit limits. Opposes 14-day payment term; wants 30 days."},
+  {"party": "FEBEG", "point": "Requests a flexible system allowing several bank guarantees combined with a cash deposit, as in CRM, because required guarantee amounts may vary hugely, especially in an energy crisis."},
+  {"party": "FEBEG", "point": "When a bank guarantee decreases, Elia should, at the BRP's request, send a formal partial release letter to the issuing bank and copy the BRP, as in CRM."},
+  {"party": "Febeliec", "point": "Refers to its earlier comments on faster settlement. Insists on stringent follow-up by Elia and CREG, with fast modifications if needed, so grid users aren't exposed to the more lenient approach."}
+]
+```

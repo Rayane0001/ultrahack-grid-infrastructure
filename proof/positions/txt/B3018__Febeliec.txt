@@ -1,0 +1,40 @@
+                                                                                                                             FEBELIEC vzw/asbl
+                                                                                 Silver Building, Bld. A. Reyerslaan 70, 1030 – Brussel/Bruxelles
+                                                                         Tel: +32 (0)496 59 36 20, e-mail: febeliec@febeliec.be, www.febeliec.be
+                                                                                                       RPR Brussel - TVA/BTW BE 0439 877 578
+
+
+
+Febeliec answer to the Elia public consultation on the modification of the Terms and Conditions
+for the Outage Planning Agent
+
+Febeliec would like to thank Elia for its public consultation on the modification of the Terms and Conditions for the
+Outage Planning Agent I the framework of the Release 1 of Phase 2 of the iCAROS project. Febeliec has no direct
+comments on the proposed amendments for release 1 of phase 2, but supports the need for an improved outage
+planning, to ensure that the grid, mostly paid by the consumers, is used and made available in an optimal way, avoiding
+undue (additional) limitations on (new or extended) connections.
+
+Regarding further releasees, in particular release 3, which would also include TSO-connected demand sites, Febeliec can
+only reiterate its position that it is adamant that a pragmatical solution is implemented that does not lead to an
+additional burden for consumers. This is even more so the case when scheduling processes will be extended to (TSO-
+connected) demand facilities, as this entails a totally new obligation for them and the quality of the provided data and
+information will be in phase with the user-friendliness and usability of the tools provided by Elia, including the possibility
+for multi-purpose use of the data and information to be provided.
+
+Febeliec also wants to stress that certain processes which are relevant or clear in the context of generation and/or
+storage, are not necessarily straightforward or even feasible for demand, such as a.o. the proposed change request
+process (which would create a myriad of issues at demand level), the pricing of offers, the testing status, forced outage
+status, must-run, may-not-run, and so on. Febeliec understands that Elia has such issues in mind for the development
+of the terms and conditions and tools for an extension to demand but nevertheless insists to remind all involved parties
+of the fundamental differences which require a thorough analysis and potentially different implementation track.
+
+
+
+
+Febeliec represents corporate energy consumers in Belgium for whom energy is a significant component of production costs and a key
+factor of competitiveness. Febeliec strives for competitive prices for electricity and natural gas for its members, and for more security
+of energy supply in the context of the energy transition. Febeliec’s members are 5 sector federations and more than 40 companies
+from various sectors (chemistry and life sciences, petroleum products, glass, pulp & paper and cardboard, mining, textiles and wood
+processing, brick, non-ferrous metals, steel, transportation, construction materials, data centers, telecommunications). Together they
+represent some 80% of industrial electricity and natural gas consumption in Belgium and 225.000 jobs (www.febeliec.be).
+

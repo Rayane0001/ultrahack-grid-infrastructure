@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "topic": "Optimizing use of balancing reserves",
+    "stance": "supports",
+    "claim": "YUSO appreciates Elia's efforts to optimize the use of balancing reserves for the Belgian grid.",
+    "quote": "YUSO appreciates Elia's efforts to optimize the use of balancing reserves for the Belgian grid."
+  },
+  {
+    "topic": "Missing assessment of activation strategy impact on reactive balancing",
+    "stance": "asks_change",
+    "claim": "The proposal does not address how changing the activation strategy affects reactive balancing, which is a key part of Elia's balancing philosophy.",
+    "quote": "However, we note that the impact of changing the activation strategy on reactive balancing - a key part of Elia's balancing philosophy - has not been addressed."
+  },
+  {
+    "topic": "Effect of activation strategy change on BRP responses",
+    "stance": "asks_clarification",
+    "claim": "Asks whether Elia has researched how the activation strategy change would affect BRPs' responses to the real-time price.",
+    "quote": "YUSO requests that Elia clarify whether they have researched how this change in activation strategy would affect BRPs' responses to the real-time price."
+  },
+  {
+    "topic": "Net benefit across active and reactive balancing volumes",
+    "stance": "asks_clarification",
+    "claim": "Asks whether the activation strategy change yields an overall positive impact when both active and reactive balancing volumes are considered.",
+    "quote": "We also ask whether there would be any overall positive impact from changing the activation strategy when considering both active and reactive balancing volumes."
+  },
+  {
+    "topic": "Risk of aFRR-only activation for reactive balancing",
+    "stance": "other",
+    "claim": "Using the 2025-06-08 example, activating only aFRR would likely lose the whole reactive balancing merit order, because the price would not trigger responses.",
+    "quote": "If Elia were to activate only aFRR on such a day, it would likely lose the entire \"reactive balancing merit order\" because the real-time price would not trigger any reactive balancing response."
+  },
+  {
+    "topic": "Sensitivity of overall balancing volumes to small strategy changes",
+    "stance": "other",
+    "claim": "A minor activation strategy change involving modest mFRR volumes can significantly affect overall balancing volumes, both active and reactive.",
+    "quote": "This example illustrates how a minor change in activation strategy (involving just modest mFRR volumes) can significantly impact the overall balancing volumes when both active and reactive balancing resources are considered."
+  },
+  {
+    "topic": "Internal knowledge sharing and holistic balancing approach",
+    "stance": "asks_change",
+    "claim": "Elia should ensure knowledge sharing between its teams and adopt a holistic approach to achieve the most effective balancing strategy.",
+    "quote": "YUSO believes Elia should ensure knowledge sharing between its teams and adopt a holistic approach to achieve the most effective balancing strategy."
+  },
+  {
+    "topic": "Coordination between public consultations",
+    "stance": "asks_change",
+    "claim": "Public consultations should be coordinated rather than conducted in isolation.",
+    "quote": "For example, public consultations should be coordinated rather than conducted in isolation."
+  },
+  {
+    "topic": "Activation strategy impact on imbalance price forecast accuracy",
+    "stance": "asks_change",
+    "claim": "Because Elia proposes using imbalance price forecasts in the RTP design, it must consider how its activation strategy affects forecast accuracy.",
+    "quote": "consider how its activation strategy affects the accuracy of these forecasts in this public consultation."
+  }
+]
+```

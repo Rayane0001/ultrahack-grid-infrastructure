@@ -1,0 +1,440 @@
+CO N S ULT ATI O N R E P O RT
+
+
+Report on the public consultation
+regarding the Proposal for
+Amendment to the Balancing
+Rules in the context of an
+adaptation of the FRR activation
+strategy
+July 7th 2025
+
+
+
+
+                                    1
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+
+Contents
+
+1.      Introduction .......................................................................................................................................................... 3
+
+
+2.      Feedback received ............................................................................................................................................... 3
+
+
+3.      Instructions for reading this document ............................................................................................................. 3
+
+
+4.      Comments received during the public consultation ......................................................................................... 4
+
+
+5.      Next steps ........................................................................................................................................................... 12
+
+
+6.      Attachments ....................................................................................................................................................... 12
+
+
+
+
+                                                                                                                                                                               2
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+
+     1. Introduction
+Elia organized a public consultation from June 5th to June 26th 2025 regarding the Proposal for Amend-
+ment to the Balancing Rules in the context of an adaptation of the FRR activation strategy.
+The purpose of this report is to consolidate the feedback received from the public consultation, while at the
+same time reflecting Elia’s position on these reactions.
+
+
+
+     2. Feedback received
+In response to the public consultation, Elia received the following non-confidential replies from the following
+parties:
+     -     FEBEG
+     -     Febeliec
+     -     Yuso
+
+There wasn’t any confidential submitted feedback.
+All responses received haven been appended to this report. These reactions, together with this consultation
+report, will be made available on Elia’s website.
+
+
+
+     3. Instructions for reading this document
+This consultation report is structured as follows:
+     •     Section 1 contains the introductory context,
+     •     Section 2 gives a brief overview of the responses received,
+     •     Section 3 contains instructions for reading this document,
+     •     Section 4 discusses the various comments received during the public consultation and Elia’s position
+           on them,
+     •     Section 5 discusses the next steps,
+     •     Section 6 contains the annexes of the consultation report.
+
+
+
+This consultation report is not a ‘stand-alone’ document, but should be read together with the proposal sub-
+mitted for consultation, the reactions received from the market participants (annexed to this document) and
+final proposal.
+
+
+Section 4 of the document is structured as follows, while grouping comments of same topic together:
+              Subject                               Stakeholder                       Feedback received                          Elia’s view
+                A                                        B                                   C                                        D
+
+     A.    Subject matter covered by the various responses received.
+     B.    It is indicated who made the comment.
+     C.    This column contains the feedback on the document submitted for consultation.
+     D.    This column contains Elia’s view towards the comments.
+
+
+
+                                                                                                                                               3
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+
+     4. Comments received during the public consultation
+
+      SUBJECT                  STAKEHOLDER                                                 FEEDBACK RECEIVED                                                                ELIA’S VIEW
+
+                                                             In general, FEBEG welcomes the proposed changes to the FRR activa-                 Elia thanks FEBEG for taking the time to answer this public consulta-
+                             FEBEG                           tion strategy, as they contribute to reducing overall balancing costs and          tion and for their constructive feedback.
+                                                             help refine the imbalance price formation mechanism.
+
+                                                             Febeliec as always strives for the lowest possible system cost, which in-          Elia thanks Febeliec for taking the time to answer this public consul-
+                                                             cludes a.o. the balancing activation strategies which provide the lowest           tation and for their constructive feedback.
+                             Febeliec                        overall cost. As such, Febeliec is in favor of the proposed amendments of
+                                                             Elia, insofar the expectation of lower aFRR costs compared to mFRR ma-
+                                                             terializes and of course system security is not jeopardized.
+                                                             YUSO appreciates Elia's efforts to optimize the use of balancing reserves          Elia thanks Yuso for taking the time to answer this public consultation
+                                                             for the Belgian grid. However, we note that the impact of changing the ac-         and for their constructive feedback.
+ General position                                            tivation strategy on reactive balancing - a key part of Elia's balancing phi-
+ of the stake-                                               losophy - has not been addressed. We understand (from the RTP design               Elia reaffirms its commitment to balancing the grid through a harmo-
+ holder                                                      note) that Elia aims to balance explicit and implicit flexibility by introducing   nious coexistence of implicit responses to price signals and explicit
+                                                             the BRP supply curve and cost optimum alongside the BSP merit order                activations. To achieve this, Elia aims to strike a balance between
+                                                             list.                                                                              implicit and explicit flexibility by identifying the cost-optimal point at
+                             Yuso                                                                                                               the intersection of the BSP merit order and the BRP supply curve.
+                                                                                                                                                The proposed changes to the activation strategy enable a close align-
+                                                                                                                                                ment between actual activations and the global merit order (consist-
+                                                                                                                                                ing of aFRR and mFRR) and are hence specifically designed to move
+                                                                                                                                                closer to this objective.
+
+
+                                                                                                                                                Although Elia sees important benefits from the implicit balancing ac-
+                                                                                                                                                tions taken by assets that cannot participate in explicit balancing, Elia
+
+
+                                                                                                                                                                                                                         4
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                                                                                                            wishes to incentivize the participation in explicit balancing of flexible
+                                                                                                                                            assets that can do so, especially of those capable of offering aFRR
+                                                                                                                                            services. Activating more aFRR when aFRR is less expensive than
+                                                                                                                                            mFRR serves this objective.
+
+                                                             FEBEG believes that the current wording in the proposed amendment to           With respect to the timing of the proof-of-concept, Elia would like to
+                                                             the balancing rules lacks precision and could benefit from clearer guid-       clarify that the intention was indeed to maintain the proof-of-concept
+                                                             ance on Elia's intended activation strategy. While we understand the           until June 2027 at the latest. In that sense, Elia agrees with FEBEG’s
+                                                             need for flexibility, the following paragraph would benefit from rewording     proposed reformulation (to include a “but” instead of “and/or”, as indi-
+                                                             to balance clarity with operational leeway:                                    cated in bold in FEBEG’s feedback) to avoid any misunderstanding.
+                                                             “Until 6 months after the last connection of a TSO among a specific list of
+                                                             countries (the Netherlands, Germany, France, Spain, Portugal, Italy and        With respect to how Elia intends to adapt the FRR activation ap-
+                                                             Poland) to the aFRR-Platform and to the mFRR-Platform, but at the latest       proach, Elia would like to recall (as communicated during the work-
+                                                             until June 2027, Elia may as a proof-of-concept adapt the activation strat-    shop on 21st May 2025 and in the WG ES on 19th June 2025) that the
+                                                             egy with the objective to reduce the average FRR balancing activation          proof-of-concept’s principle on the short term is to reduce the volume
+                                                             costs. Elia may therefore adapt the part of the System Imbalance to be         of mFRR activations when ATC is largely available (leading to avoid-
+ Suggested
+                                                             covered by aFRR and mFRR respectively. As this is subject to opera-            ing low-volume mFRR activations in situations where the forecasted
+ amendment to                FEBEG
+                                                             tional limits which are evolving continuously (such as the balancing bor-      |SI| is low). As presented by Elia, this should allow to capture a sig-
+ balancing rules
+                                                             der capacity limits), Elia may increase or decrease the degree to which it     nificant share of potential savings without compromising the opera-
+                                                             does so to maintain safe operations.”                                          tional safety.
+                                                             We suggest that Elia provide further explanation of how it intends to adapt
+                                                             the FRR activation approach during the PoC period. It is also crucial that     The proposed approach will be reminded in the communication e-mail
+                                                             Elia clearly communicates the exact timing of the PoC go-live and its end.     that will be sent to the market a few days before launching the proof-
+                                                             Also, we consider the POC should not have an evergreen application and         of-concept after approval of the balancing rules by CREG. Any further
+                                                             wish to limit it to June 2027. In this regard, we proposed the track           change of the proof-of-concept as well as its ending will be commu-
+                                                             changes in bold in the above text (but instead of and/or).                     nicated.
+
+
+                                                                                                                                            However, it is not foreseen to include a detailed description of the
+                                                                                                                                            activation strategy in the Balancing Rules. This because, as acknowl-
+
+
+
+                                                                                                                                                                                                                    5
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                                                                                                            edged by FEBEG and also Febeliec, it is important to keep the flexi-
+                                                                                                                                            bility to be able to adapt the activation strategy when important market
+                                                                                                                                            changes occur (for example, when RTE connects to MARI) or if fur-
+                                                                                                                                            ther improvements would be identified. Furthermore, it is not excluded
+                                                                                                                                            that Elia might need to revert to the current activation strategy.
+                                                             From a broader perspective, YUSO believes Elia should ensure                   Such as communicated by Elia in the presentation of its finetuned
+                                                             knowledge sharing between its teams and adopt a holistic approach to           System Balancing Philosophy during the WG Energy Solutions of
+                                                             achieve the most effective balancing strategy.                                 April 4, Elia believes that implicit responses to the imbalance price
+                                                             For example, public consultations should be coordinated rather than con-       should be facilitated for assets that are unable to participate in explicit
+                                                             ducted in isolation. When Elia proposes using imbalance price forecasts        balancing products, such as aFRR. By “facilitated,” we mean ac-
+                                                             in its RTP design consultation, it must consider how its activation strategy   knowledging the existence of these implicit responses and guiding
+                                                             affects the accuracy of these forecasts in this public consultation.           them as efficiently as possible. This involves ensuring that the imbal-
+                                                                                                                                            ance price accurately reflects real-time grid conditions over the Im-
+                                                                                                                                            balance Settlement Period (ISP), and providing near real-time infor-
+                                                                                                                                            mation about the system state and the expected imbalance price.
+ Need of a holistic                                                                                                                         However, implicit responses cannot be controlled with the same level
+                             Yuso
+ approach                                                                                                                                   of precision as assets participating in explicit balancing products. For
+                                                                                                                                            example, in the case of aFRR, the Transmission System Operator
+                                                                                                                                            (TSO) can send a setpoint every four seconds to the asset. Therefore,
+                                                                                                                                            an asset capable of delivering aFRR provides greater value to the
+                                                                                                                                            system when it offers its flexibility to the TSO—potentially even as a
+                                                                                                                                            non-contracted bid—rather than by reacting to the quarter-hourly im-
+                                                                                                                                            balance price.
+
+
+                                                                                                                                            This difference in value should be reflected in the revenues available
+                                                                                                                                            to these assets: those participating in aFRR should ideally earn more
+                                                                                                                                            by doing so than by responding passively to the imbalance price.
+
+
+
+
+                                                                                                                                                                                                                      6
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                                                                                                            To ensure that fast and reliable assets delivering explicit balancing
+                                                                                                                                            services to Elia are appropriately rewarded, improvements are
+                                                                                                                                            needed in two key areas:
+                                                                                                                                            1.         The imbalance price formula – to prevent situations where
+                                                                                                                                            reacting to the imbalance price becomes significantly more profitable
+                                                                                                                                            than participating in explicit balancing products.
+                                                                                                                                            2.         The strategy for activating balancing products – to en-
+                                                                                                                                            sure that these assets have sufficient opportunities to monetize their
+                                                                                                                                            flexibility in the explicit balancing markets, as well as to reduce the
+                                                                                                                                            gap between imbalance price and FRR remuneration.
+                                                                                                                                            The first aspect was addressed in the RTP Design Note II, which was
+                                                                                                                                            open for consultation from April 4 to May 16. The second aspect is
+                                                                                                                                            the focus of this current public consultation.
+
+
+                                                                                                                                            Elia has taken care to ensure consistency between these two public
+                                                                                                                                            consultations. As a reminder, the RTP Design Note outlined five key
+                                                                                                                                            guiding principles for the design of the imbalance price, including:
+                                                                                                                                            • Targeting assets that cannot participate explicitly,
+                                                                                                                                            • Ensuring the design is future proof as the balancing strategy
+                                                                                                                                            evolves,
+                                                                                                                                            • Enabling publication of relevant information close to real-time.
+                                                                                                                                            While Elia acknowledges the challenge of fully achieving all these ob-
+                                                                                                                                            jectives simultaneously, this approach reflects its commitment to con-
+                                                                                                                                            sidering the impact of evolving FRR activation strategies on the im-
+                                                                                                                                            balance price design and related publications.
+                                                             YUSO requests that Elia clarify whether they have researched how this          Elia reaffirms its commitment to balancing the grid through a harmo-
+
+ Impact on reac-                                             change in activation strategy would affect BRPs' responses to the real-        nious coexistence of implicit responses to price signals and explicit
+                             Yuso                                                                                                           activations. As previously communicated, Elia is convinced that a
+ tive balancing
+
+
+
+                                                                                                                                                                                                                   7
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                             time price. We also ask whether there would be any overall positive im-        combination of both mechanisms will be essential to meet the sys-
+                                                             pact from changing the activation strategy when considering both active        tem’s growing need for fast flexibility, while ensuring a secure and
+                                                             and reactive balancing volumes.                                                cost-effective energy transition.
+                                                             As an example, we observed that on 2025-06-08, Elia Dispatch was acti-
+                                                             vating small volumes of mFRR Down, which had a significant impact on           To achieve this, Elia aims to strike a balance between implicit and
+                                                             the real-time imbalance price. While aFRR down prices remained modest          explicit flexibility by identifying the cost-optimal point at the intersec-
+                                                             (up to -10 EUR/MWh), the first mFRR down bid in the MARI merit order           tion of the BSP merit order and the BRP supply curve. The proposed
+                                                             was below -150 EUR/MWh:                                                        changes to the activation strategy enable a close alignment between
+                                                             - If Elia were to activate only aFRR on such a day, it would likely lose the   actual activations and the global merit order (consisting of aFRR and
+                                                             entire "reactive balancing merit order" because the real-time price would      mFRR) and are hence specifically designed to move closer to this
+                                                             not trigger any reactive balancing response.                                   objective.
+                                                             - If Elia continued to use mFRR, it would also activate all reactive balanc-
+                                                             ing resources, as at prices below -150 EUR/MWh, most of the "reactive          Although Elia sees important benefits from the implicit balancing ac-
+                                                             balancing merit order" would respond to the real-time price.                   tions taken by assets that cannot participate in explicit balancing, Elia
+                                                             This example illustrates how a minor change in activation strategy (involv-    wishes to incentivize the participation in explicit balancing of flexible
+                                                             ing just modest mFRR volumes) can significantly impact the overall bal-        assets that can do so, especially of those capable of offering aFRR
+                                                             ancing volumes when both active and reactive balancing resources are           services. Activating more aFRR when aFRR is less expensive than
+                                                             considered.                                                                    mFRR serves this objective.
+
+
+                                                                                                                                            In the example provided by Yuso, the imbalance price incentivized
+                                                                                                                                            units to reduce their injection or increase their consumption at opera-
+                                                                                                                                            tional costs of up to 150€/MWh. However, it is likely that more afford-
+                                                                                                                                            able flexibility was still available in the system, particularly in the form
+                                                                                                                                            of aFRR. As a result, the system did not reach an optimal dispatch of
+                                                                                                                                            resources.
+
+
+                                                                                                                                            Had Elia relied more heavily on aFRR that day—following an activa-
+                                                                                                                                            tion strategy that incorporates economic efficiency—the aFRR price
+                                                                                                                                            might have decreased (though not necessarily to -150€/MWh). This
+
+
+                                                                                                                                                                                                                       8
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                                                                                                            would have encouraged implicit responses from assets with opera-
+                                                                                                                                            tional costs below the aFRR price (in absolute terms) that were una-
+                                                                                                                                            ble to participate explicitly, while avoiding the implicit reaction of more
+                                                                                                                                            expensive resources. Elia believes this approach supports its objec-
+                                                                                                                                            tive of achieving a cost-optimal dispatch in a healthy and efficient
+                                                                                                                                            manner.
+                                                             We believe the objective of the activation strategy should be broader. The     The incentive on economic use of balancing products itself aims to
+                                                             chosen strategy should be based on a thorough analysis of the CMOL. If         study if a dynamic and data-driven methodology (including CMOL
+                                                             aFRR proves more expensive, the strategy should prioritize mFRR, and           analyses) can be developed to optimize the use of balancing products
+                                                             vice versa. A dynamic and data-driven approach is essential for achieving      for the next quarter-hour in the future. In other words, it is precisely
+ Broader Objec-                                              cost efficiency.                                                               the aim of the incentive (ending in December 2025) to study if such
+ tive for Activa-            FEBEG                                                                                                          approach can be developed and implemented.
+ tion Strategy                                                                                                                              The proof-of-concept subject of the update of the balancing rules shall
+                                                                                                                                            be seen as a quick win until a more robust long-term methodology is
+                                                                                                                                            developed. This proof-of-concept intends to capture a significant
+                                                                                                                                            share of potential savings identified in the past months, since the con-
+                                                                                                                                            nection of Elia to Picasso, as soon as possible.
+                                                             Given Elia’s acknowledgement of an increasing need for aFRR — and              The procurement of aFRR and mFRR balancing capacity falls outside
+                                                             considering that aFRR capacity prices have significantly decreased and         the scope of this public consultation.
+ aFRR Procure-                                               are now converging with mFRR — FEBEG questions why additional                  Nevertheless, Elia recognizes the relevance of the question raised by
+ ment Volume Ad-             FEBEG                           aFRR volumes are not being procured. This appears to be a missed op-           FEBEG and proposed to carry out a study on the economic optimiza-
+ justment                                                    portunity for further cost optimization.                                       tion of the FRR procurement in 2026, as communicated in the Work-
+                                                                                                                                            ing Group Energy Solutions of 19th of June, 2025, during which the
+                                                                                                                                            2025-2028 roadmap was presented.
+                                                             FEBEG emphasizes the importance of avoiding structural overreliance on         Elia takes note of the concerns raised by FEBEG with respect to
+ Risk of Structural                                          foreign aFRR providers. While European balancing platforms are de-             structural reliance on aFRR volumes outside of Belgium. In this re-
+ Dependence on               FEBEG                           signed to foster cooperation and efficiency, we caution against a situation    gard, Elia would like to indicate that it is committed to shortly follow-
+ Foreign aFRR                                                where a TSO systematically procures volumes beyond its domestic                up on discussions on such topics that could take place between trans-
+                                                                                                                                            mission system operators at European level. However, Elia would like
+
+
+                                                                                                                                                                                                                      9
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                             needs. Such behavior risks being perceived as free-riding and could un-        to already highlight that Elia does procure aFRR (and mFRR) Capac-
+                                                             dermine trust and progress in European integration if other TSOs begin         ity in line with the dimensioning methodology as specified in the LFC
+                                                             imposing limits or protective measures in response.                            Block Operational Agreement and in line with the system operations
+                                                                                                                                            guideline. In that sense, Elia would be able to take over with mFRR if
+                                                                                                                                            this would be needed or economically more efficient. In addition, it is
+                                                                                                                                            important to highlight that, in case not all inelastic aFRR demands
+                                                                                                                                            could be satisfied, each TSO has a priority access to the aFRR En-
+                                                                                                                                            ergy Bids available within its LFC Area.
+                                                             FEBEG appreciates Elia’s commitment to publish reporting and KPIs re-          Elia appreciates the suggestions of FEBEG with additional relevant
+                                                             lated to the Proof of Concept. We propose including the following addi-        KPIs and agrees to include a KPI on the evolution of the imbalance
+                                                             tional KPIs to increase transparency and allow market participants to as-      price (evolution of the difference between imbalance price and day-
+                                                             sess the impacts effectively:                                                  ahead price) and a KPI on the cross-border constraints to the KPI list
+                                                             • Impact on Imbalance Price: What is the average absolute imbalance            for the PoC monitoring. It should also be kept in mind that the (IP-DA)
+                                                             price under the new activation strategy compared to the previous one?          KPI could be influenced by fluctuations of market conditions.
+                             FEBEG                           Has the PoC reduced the frequency or magnitude of extreme imbalance
+                                                             prices?                                                                        With respect to the optimal procurement volume, Elia would like to
+ Transparency                                                • Cross-Border Constraints and aFRR Access: What percentage of the             refer to the response provided above.
+ and Monitoring                                              time are Available Transfer Capacities (ATCs) limited, thereby preventing
+ on the Proof of                                             Belgium from importing cheaper aFRR? Within this context, what would
+ Concept (PoC)                                               be the optimal procurement volume to encourage additional aFRR bids
+                                                             domestically?
+                                                             Regarding the proposed KPIs, Febeliec would also like to include a what-       Elia takes note of the request of Febeliec and will investigate the fea-
+                                                             if scenario, comparing the current active strategy with the proposed strat-    sibility of such a KPI. At this stage, Elia cannot guarantee that it would
+                                                             egy, taking into consideration assumptions regarding the ceteris paribus       be feasible.
+                             Febeliec                        situation, in order to have a benchmark (even if not perfect).                 In addition, Elia would like to highlight that indirectly, the proposed
+                                                                                                                                            KPIs (e.g., the KPI with respect to the average spread between the
+                                                                                                                                            aFRR and mFRR CBMPs) do provide an indication about the effi-
+                                                                                                                                            ciency of the activation strategy.
+
+
+
+
+                                                                                                                                                                                                                    10
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+                                                             Febeliec also strongly asks that in case the proposed amendments to the        Elia takes note of the comment of Febeliec and confirms that its po-
+                                                             FRR activation strategy would not lead to the expected results, it should      sition is aligned. In the explanatory note of the present public consul-
+                                                             be possible to revert these without undue delay. As in previous changes        tation, Elia indicated that during the proof-of-concept, it is possible
+ Possibility to re-
+                                                             to the regulatory framework, such option should be foreseen from the be-       that Elia will revert to the current activation strategy if needed (i.e if
+ vert to the cur-
+                             Febeliec                        ginning, as not only the assumptions to propose this amendment could           results of the proof-of-concept are not as expected). With the pro-
+ rent activation
+                                                             have been erroneous, but also the context could change drastically (e.g.       posed update of the balancing rules, this adaptation will be possible
+ strategy
+                                                             connection of France to the European platforms, leading to a different         without undue delay.
+                                                             outcome as compared to the current situation). Febeliec insists that a roll-
+                                                             back is already foreseen to limit the negative cost effects.
+                                                             Febeg is very happy to see that Elia is suggesting to implement its pro-       Elia thanks FEBEG for the positive feedback.
+                                                             posal, made in a previous consultation. Currently, when Elia is discon-
+ Amendment to                                                nected from the aFRR-Platform, as a high-price mitigation measure, Elia
+ the high-price                                              caps the local merit order to the dimensioned aFRR volume.
+ mitigation                                                  FEBEG has indeed shared a different perspective on the approach, indi-
+ measures for                                                cating that upward (downward) aFRR Energy Bids below (above) the
+                             FEBEG
+ aFRR when Elia                                              price threshold for the upward (downward) elastic aFRR demand should
+ is disconnected                                             not be capped. FEBEG appreciated that Elia has indicated to consider the
+ from the aFRR-                                              proposal of FEBEG for a future revision of the Balancing Rules. The
+ Platform                                                    CREG has indicated in its Decision (B)2843 of September 2024 to agree
+                                                             with this approach. Elia thus proposes to implement the proposal of
+                                                             FEBEG, which is obviously a very positive element for FEBEG.
+
+
+
+
+                                                                                                                                                                                                                    11
+Elia | Consultation report – Proposal for Amendment to the Balancing Rules in the context of an adaptation of the FRR activation strategy
+
+
+
+
+     5. Next steps
+Based on the reactions received from the stakeholders, as set out in this consultation report, Elia proposes
+the following next steps:
+     •     Submission of the Proposal for Amendment to the Balancing Rules to the CREG,
+     •     Following an approval decision of the CREG, Elia will publish the Balancing Rules on its website
+           indicating the date of the entry-into-force. In addition, Elia would send an e-mail to the stakeholders
+           to inform them about the timing of the start of the proof-of-concept,
+     •     The proposed KPIs and, where feasible, the additional KPIs proposed during this consultation will
+           be monitored and shared in the Working Group Energy Solutions meetings that will take place after
+           the go-live of the proof-of-concept.
+
+
+
+
+     6. Attachments
+The reactions Elia received to the document submitted for consultation:
+     -     FEBEG
+     -     Febeliec
+     -     Yuso
+
+
+
+
+ Contact
+
+ Elia Consultations
+ Consultations@elia.be
+
+ Elia System Operator SA/NV
+ Boulevard de l’Empereur 20 | Keizerslaan 20 | 1000 Brussels | Belgium
+
+
+
+
+     12
+

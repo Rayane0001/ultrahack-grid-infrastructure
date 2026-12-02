@@ -1,0 +1,15 @@
+[
+{"party": "FEBEG", "point": "Welcomes the proposed FRR activation strategy changes because they reduce overall balancing costs and help refine imbalance price formation."},
+{"party": "Febeliec", "point": "Favors the amendments, seeking lowest system cost, provided expected lower aFRR costs versus mFRR materialize and system security is not jeopardized."},
+{"party": "Yuso", "point": "Appreciates Elia's optimization efforts but notes the impact of the changed activation strategy on reactive balancing, key to Elia's philosophy, has not been addressed."},
+{"party": "FEBEG", "point": "Proposed wording lacks precision. Asks Elia to explain the PoC activation approach, communicate go-live and end timing, and limit the PoC to June 2027 ('but' instead of 'and/or')."},
+{"party": "Yuso", "point": "Elia should share knowledge across teams and coordinate consultations holistically, e.g., considering how the activation strategy affects accuracy of imbalance price forecasts proposed in RTP design."},
+{"party": "Yuso", "point": "Asks whether Elia studied effects on BRPs' real-time price responses and net impact. Cites 2025-06-08 small mFRR down activations strongly affecting imbalance price and reactive balancing."},
+{"party": "FEBEG", "point": "Activation strategy objective should be broader: based on thorough CMOL analysis, prioritizing whichever of aFRR/mFRR is cheaper, using a dynamic, data-driven approach."},
+{"party": "FEBEG", "point": "Given increasing aFRR need and aFRR capacity prices converging with mFRR, questions why additional aFRR volumes are not procured; sees a missed cost-optimization opportunity."},
+{"party": "FEBEG", "point": "Warns against structural overreliance on foreign aFRR beyond domestic needs, which risks being seen as free-riding and prompting other TSOs to impose limits."},
+{"party": "FEBEG", "point": "Proposes additional PoC KPIs: impact on imbalance prices, including extreme prices, and how often ATC limits block cheaper aFRR imports, plus optimal procurement volume."},
+{"party": "Febeliec", "point": "Requests a what-if KPI comparing the current and proposed activation strategies under ceteris paribus assumptions, to serve as a benchmark."},
+{"party": "Febeliec", "point": "Strongly asks that reverting the amendments without undue delay be foreseen from the outset if results disappoint or context changes, e.g., France connecting to platforms."},
+{"party": "FEBEG", "point": "Very happy Elia implements FEBEG's earlier proposal not to cap aFRR bids within elastic-demand price thresholds when disconnected from the aFRR-Platform, which CREG endorsed."}
+]

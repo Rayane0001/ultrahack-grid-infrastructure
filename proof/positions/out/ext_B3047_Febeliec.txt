@@ -1,0 +1,34 @@
+```json
+[
+  {
+    "topic": "Lowest overall system cost as guiding principle for activation strategies",
+    "stance": "other",
+    "claim": "Febeliec seeks the lowest possible system cost, including balancing activation strategies that deliver the lowest overall cost.",
+    "quote": "Febeliec as always strives for the lowest possible system cost, which includes a.o. the balancing activation strategies which provide the lowest overall cost."
+  },
+  {
+    "topic": "Proposed amendments to FRR activation strategy",
+    "stance": "supports",
+    "claim": "Febeliec favours the amendments, provided aFRR costs actually turn out lower than mFRR costs and system security is not jeopardized.",
+    "quote": "Febeliec is in favor of the proposed amendments of Elia, insofar the expectation of lower aFRR costs compared to mFRR materializes and of course system security is not jeopardized."
+  },
+  {
+    "topic": "KPIs: add what-if scenario benchmark",
+    "stance": "asks_change",
+    "claim": "Febeliec wants the KPIs to include a ceteris paribus what-if scenario comparing the current and proposed strategies as a benchmark, even if imperfect.",
+    "quote": "Regarding the proposed KPIs, Febeliec would also like to include a what-if scenario, comparing the current active strategy with the proposed strategy, taking into consideration assumptions regarding the ceteris paribus situation"
+  },
+  {
+    "topic": "Ability to revert amendments without undue delay",
+    "stance": "asks_change",
+    "claim": "Febeliec strongly asks that the amendments can be reverted without undue delay if they do not deliver the expected results.",
+    "quote": "Febeliec also strongly asks that in case the proposed amendments to the FRR activation strategy would not lead to the expected results, it should be possible to revert these without undue delay."
+  },
+  {
+    "topic": "Rollback option foreseen from the start",
+    "stance": "asks_change",
+    "claim": "A rollback should be built in from the beginning to limit negative cost effects, since assumptions may be wrong or the context may change, e.g. France joining European platforms.",
+    "quote": "such option should be foreseen from the beginning, as not only the assumptions to propose this amendment could have been erroneous, but also the context could change drastically"
+  }
+]
+```

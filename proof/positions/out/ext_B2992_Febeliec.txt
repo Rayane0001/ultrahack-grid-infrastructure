@@ -1,0 +1,94 @@
+```json
+[
+  {
+    "topic": "BRP responsibility for balancing and minimising residual imbalances",
+    "stance": "other",
+    "claim": "Balancing is the responsibility of individual BRPs, with Elia covering only residual imbalances. Every effort should be made to keep residual imbalances as small as possible.",
+    "quote": "balancing is the responsibility of the individual BRPs, each for their own"
+  },
+  {
+    "topic": "Delayed implementation of previously foreseen balancing changes",
+    "stance": "asks_change",
+    "claim": "Surprised that many changes are not implemented despite past deadlines, which may raise volumes, prices and consumer costs. Elia should deliver on time and on budget.",
+    "quote": "have not yet been implemented and this despite implementation dates now in the past (aFRR dynamic dimensioning,"
+  },
+  {
+    "topic": "Exceptional balancing measures: mFRR procurement in tight market situations",
+    "stance": "opposes",
+    "claim": "Worried that procuring mFRR in tight markets removes capacity Elia may not need, which would worsen price and cost increases for consumers.",
+    "quote": "measures, in particular Elia’s proposal regarding procurement of mFRR in case of potential liquidity issues during what Elia considers"
+  },
+  {
+    "topic": "Monitoring and regulatory oversight of exceptional measures",
+    "stance": "asks_change",
+    "claim": "Insists these events and Elia's actions are closely monitored and swiftly modified if needed. Regulatory oversight is required because Elia directly interferes with energy markets.",
+    "quote": "Febeliec remains as in previous years insistent that these events and Elia’s actions are closely monitored and if needed"
+  },
+  {
+    "topic": "mFRR bidding obligations for BSPs",
+    "stance": "asks_clarification",
+    "claim": "Does not necessarily oppose bidding obligations, but only available capacity should be bid, considering technical limits. Past participation does not indicate future availability.",
+    "quote": "However, Febeliec considers that it should be made clear that only available mFRR capacity should be bid"
+  },
+  {
+    "topic": "Minimum reserve capacity thresholds considering imbalance netting",
+    "stance": "supports",
+    "claim": "Supports CREG's comments on minimum thresholds accounting for imbalance netting. Otherwise Elia would over-procure balancing capacity and increase overall costs.",
+    "quote": "Febeliec wants to support the comments of CREG regarding the minimum thresholds for reserve capacity, taking into"
+  },
+  {
+    "topic": "Conservative removal of reserve sharing capacity in non-tight situations",
+    "stance": "opposes",
+    "claim": "Disapproves of Elia's excessively conservative approach, which assumes simultaneous dimensioning incidents in Belgium and all neighbouring countries, which seems extremely unlikely.",
+    "quote": "Febeliec wants to reiterate its disapproval of Elia’s approach excessively conservative approach regarding reserve"
+  },
+  {
+    "topic": "All-or-nothing approach to reserve sharing volume determination",
+    "stance": "asks_change",
+    "claim": "Strongly opposes the all-or-nothing approach for the reserve sharing volume and believes a more granular approach should be possible.",
+    "quote": "regarding the determination of the volume to be taken into account for reserve sharing and believes it should be"
+  },
+  {
+    "topic": "Filtering exceptional data points in dimensioning methodology",
+    "stance": "asks_change",
+    "claim": "Exceptional data points should be filtered out, such as resolved design flaws or decommissioned assets, so they do not inflate volumes and consumer costs for years.",
+    "quote": "On the methodology, Febeliec remains very strongly of the opinion that exceptional data points should be filtered out"
+  },
+  {
+    "topic": "Article 7.3: cost and compensation methodology for demand units",
+    "stance": "asks_clarification",
+    "claim": "It is unclear which methodology determines costs and compensation for activating demand units, which are not only active in energy markets. This issue was never addressed.",
+    "quote": "which methodology would be applied to determine the costs and thus compensation for the activation of demand units,"
+  },
+  {
+    "topic": "Article 7.3: omission of storage",
+    "stance": "asks_change",
+    "claim": "Finds it very strange that Article 7.3 mentions only power generating modules and demand units and completely omits storage.",
+    "quote": "modules and demand units are mentioned and storage is completely omitted, which seems at the least very strange."
+  },
+  {
+    "topic": "Article 7.3: compensation to distribution grid operators",
+    "stance": "asks_clarification",
+    "claim": "It is completely unclear what compensation Elia will pay to DSOs. The limiting elements ignore possible cost reductions such as fuel savings.",
+    "quote": "it remains completely unclear which compensation will be paid by Elia to the “operators of impacted"
+  },
+  {
+    "topic": "Article 7.3: compensating all flexibility activations",
+    "stance": "opposes",
+    "claim": "Questions whether all flexibility should always be compensated by Elia, including for incompressibility caused by actors' insufficient measures, as costs and tariffs could explode.",
+    "quote": "on article 7.3 on demand but also wonders whether all flexibility should always be compensated by Elia, as this might"
+  },
+  {
+    "topic": "Article 7.3: perverse incentives for market actors",
+    "stance": "opposes",
+    "claim": "Totally unacceptable if actors wait for compensated Elia activation instead of acting themselves. This would raise grid costs and tariffs and endanger the grid.",
+    "quote": "Febeliec would find it totally unacceptable that this could lead to a situation where market actors would be waiting for"
+  },
+  {
+    "topic": "Insufficient stakeholder discussion of Article 7.3 topics",
+    "stance": "other",
+    "claim": "Regrets these topics were not extensively discussed and considers this a dangerous precedent.",
+    "quote": "these topics have not extensively been discussed and considers this a dangerous precedent."
+  }
+]
+```

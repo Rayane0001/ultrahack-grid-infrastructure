@@ -1,0 +1,27 @@
+```json
+[
+  {"party": "FEBEG", "point": "Supports including technical measures in LFC BOA but several elements need elaboration; Elia is responsible for warnings, BRP notification, clear (de-)activation signals, correct volume calculation and market reporting."},
+  {"party": "FEBEG", "point": "Consultation documents were already submitted when measures were presented in WG Energy Solutions, so market feedback could no longer improve them; FEBEG strongly regrets this."},
+  {"party": "Febeliec", "point": "Surprised that previously agreed changes (aFRR dynamic dimensioning, FAT changes, exceptional balancing measures, fallback, bidding obligations) are not implemented despite past dates; Elia should deliver on time and budget."},
+  {"party": "Febeliec", "point": "Concerned about exceptional balancing measures and mFRR procurement in tight markets. Wants monitoring, available-only bidding, CREG's netting thresholds, granular reserve sharing, and filtering of exceptional data points."},
+  {"party": "FEBEG", "point": "Under the modified legal framework, technical flexibility can now be activated for two quite different purposes: congestion management and incompressibility."},
+  {"party": "Febeliec", "point": "Surprised that article 7.3 mentions only power generating modules and demand units, completely omitting storage."},
+  {"party": "Fluvius", "point": "In §7.4, energy storage injection could also be curtailed first, alongside PV and wind, given the expected limited impact on underlying processes."},
+  {"party": "Febeliec", "point": "Unclear which methodology determines costs and compensation for activating demand units, which are not only active in energy markets; a long-unresolved general question."},
+  {"party": "Febeliec", "point": "Unclear what compensation Elia pays DSOs; limits ignore fuel savings. Questions compensating all flexibility: risks cost explosion, higher tariffs, and actors awaiting paid activation instead of acting."},
+  {"party": "FEBEG", "point": "DSO compensation must balance: not so generous it blocks supplier/BRP offers, yet services shouldn't be free. Asks whether regional congestion compensation is a valid legal basis and how imbalance costs apply."},
+  {"party": "Fluvius", "point": "§7.6 compensation excludes imbalance impact; given the foreseen balance perimeter correction, it is acceptable that this is not explicitly listed."},
+  {"party": "Fluvius", "point": "If market supply suffices by 2029, limit the whole measure in time, not just DSO compensation; Fluvius expects the measure to persist and wants DSO costs fully repaid."},
+  {"party": "FEBEG", "point": "Large system imbalances should be tackled by market-based solutions; regrets Elia discards additional downward FRR procurement, which would signal investment in downward flexibility and address incompressibility."},
+  {"party": "FEBEG", "point": "Non-market-based measures need a legal basis; respecting the priority order from standard balancing to exceptional means and finally technical measures is absolutely key."},
+  {"party": "FEBEG", "point": "Technical measures entail Elia duties: adapt contracts, create operational set-ups, ensure back-office processes. Requests detail on warnings, real-time notification distinguishing congestion from incompressibility, and transparent (de-)activation, with examples."},
+  {"party": "FEBEG", "point": "References to articles and paragraphs are confusing, e.g. 7.3 called both 'paragraph 3' and 'article 7.3' in article 7.4; unclear which article paragraphs refer to."},
+  {"party": "FEBEG", "point": "Questions on triggers: other criteria, back-testing, relevance of the 25% threshold and 30-minute duration given slow units. Recommends a separate Art 7.1(c) so measures follow full depletion."},
+  {"party": "FEBEG", "point": "DSOs should develop accurate baselines; proposes PV forecast-based baseline; activations started before the request should not be corrected; asks how perimeter correction is allocated among multiple BRPs."},
+  {"party": "ABOUSCO", "point": "Welcomes alignment with Regulation (EU) 2017/1485 on security, reliability and transparency, but asks for clarification of how amendments contribute to interregional cooperation and the integrated electricity market."},
+  {"party": "ABOUSCO", "point": "A plain-language version or simplified explanatory note for non-technical actors would aid understanding by all stakeholders, in line with the transparency principle."},
+  {"party": "ABOUSCO", "point": "Recommends an explicit economic impact assessment of the amendments, covering suppliers, operators and final consumers, and highlighting long-term economic benefits."},
+  {"party": "ABOUSCO", "point": "FRCE reduction measures address grid stability objectives, but an assessment of their compatibility with growing renewable energy integration should be included."},
+  {"party": "ABOUSCO", "point": "The timeline should include a testing or transition period to assess practical impacts before final adoption, allowing necessary adjustments in line with interregional coordination."}
+]
+```

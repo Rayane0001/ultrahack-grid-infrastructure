@@ -1,0 +1,24 @@
+```json
+{"points":[
+{"party":"FEBEG","point":"Appreciates the consultation on the T&C BRP; the proposed changes are very important for FEBEG members.","covered":false,"match":null},
+{"party":"FEBEG","point":"Real-time activations under flexible access connections harm investment business cases; imbalance price exposure risk cannot be assessed in business plans.","covered":true,"match":0},
+{"party":"FEBEG","point":"Strongly supports the BRP perimeter correction for flexible connections, provided it is combined with a grid user contribution based on day-ahead price.","covered":true,"match":1},
+{"party":"FEBEG","point":"Notes the T&C BRP changes are rather minimalistic and that Elia refers to the future connection contract.","covered":true,"match":2},
+{"party":"FEBEG","point":"Finds it strange to give feedback on T&C BRP before the overall flexible connection design, which determines the modalities, is finalised.","covered":true,"match":3},
+{"party":"FEBEG","point":"Urges Elia to prioritise the connection contract amendments needed to complete the overall design.","covered":true,"match":4},
+{"party":"FEBEG","point":"Connection contract changes must fully align with CREG decision (B)2899, which refers to the day-ahead market as reference.","covered":true,"match":5},
+{"party":"FEBEG","point":"Support for BRP correction is not implicit approval of the flexible connection market design or connection contract updates, which remain challenged.","covered":true,"match":6},
+{"party":"FEBEG","point":"'Modulated Volume' is not accurately defined in T&C BRP, preventing assessment of the activation process, baseline methodology and content.","covered":true,"match":7},
+{"party":"FEBEG","point":"Regrets Elia did not retain its request to let BRPs choose between the current system and the new approach.","covered":true,"match":10},
+{"party":"FEBEG","point":"Elia favours certain BRPs and ignores impacts on others: faster payment, administrative burden, higher guarantees, higher credit limits.","covered":true,"match":11},
+{"party":"FEBEG","point":"Opposes reducing the base invoice payment term to 14 calendar days; wants 30 days kept for invoice control and objections.","covered":true,"match":8},
+{"party":"FEBEG","point":"At the very least, the term to contest invoices should remain 30 calendar days after receipt.","covered":true,"match":9},
+{"party":"FEBEG","point":"Requests a flexible system combining several bank guarantees and a cash deposit, as in CRM, given large variations in required amounts.","covered":true,"match":12},
+{"party":"FEBEG","point":"On a bank guarantee decrease, Elia should send a formal partial release letter to the issuing bank on BRP request and copy the BRP.","covered":true,"match":13},
+{"party":"Febeliec","point":"Thanks Elia for the public consultation on the proposed amendments to the T&C BRP.","covered":false,"match":null},
+{"party":"Febeliec","point":"Does not oppose introducing the Modulated Volume concept to cope with future flexible connection agreements.","covered":true,"match":14},
+{"party":"Febeliec","point":"This is not an approval of any flexible connection agreement design, as many issues are still unresolved.","covered":true,"match":15},
+{"party":"Febeliec","point":"Refers to earlier faster settlement comments; needs close follow-up balancing BRP financial flexibility against financial security for TSO and grid users.","covered":true,"match":16},
+{"party":"Febeliec","point":"Insists on stringent follow-up by Elia and CREG, with fast modifications if needed, so grid users are not exposed to the more lenient approach.","covered":true,"match":17}
+],"not_in_report":[]}
+```

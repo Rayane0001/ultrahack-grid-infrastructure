@@ -1,0 +1,3402 @@
+[
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Considering TSO reserve sharing only when actually available",
+  "stance": "supports",
+  "claim": "FEBEG welcomes counting reserves only when genuinely available. It calls procuring extra domestic capacity to cover unavailable sharing prudent, since fixed sharing values ignored regional events.",
+  "quote": "Procuring additional domestic capacities to compensate for any unavailability of these shares is a prudent decision.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Dynamic dimensioning of balancing capacity",
+  "stance": "asks_change",
+  "claim": "FEBEG advocates dynamic dimensioning. It argues reserves should match needs rather than stay fixed year-round, calling this the most efficient way to manage the grid.",
+  "quote": "FEBEG has consistently advocated for dynamic dimensioning, a methodology aimed at safeguarding grid security, procuring reserves as needed without imposing quick fixes on the market.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Short-notice measures imposed on market",
+  "stance": "opposes",
+  "claim": "FEBEG regrets the short-notice measures (2022 winter plan, June 2023 incompressibility issue). It says they forced rushed processes, strained IT systems and required rapid operator training.",
+  "quote": "despite numerous discussions and warnings about FRR dimensioning, several short-notice measures, such as the 2022 winter plan and the incompressibility issue presented in June 2023, have been imposed on the market.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Increasing regulation and obligations on market participants",
+  "stance": "opposes",
+  "claim": "FEBEG is concerned about the growing trend of regulation and obligations. It says this contradicts the view that a fully liberalized market benefits end consumers.",
+  "quote": "FEBEG expresses concerns about the increasing trend of regulating and imposing obligations on market participants.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "mFRR bidding obligation on specific companies",
+  "stance": "opposes",
+  "claim": "FEBEG accepts the need for 250 MW extra domestically and is willing to help. It strongly disagrees with an obligation targeting specific companies, which it calls discriminatory.",
+  "quote": "we strongly disagree with the additional market obligation imposed on specific companies.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Proportionality of bidding obligation volumes",
+  "stance": "opposes",
+  "claim": "FEBEG says the obligation forces companies to offer excessive capacity compared to ELIA's 250 MW requirement.",
+  "quote": "Disproportionate, as it forces companies to offer excessive capacities compared to ELIA's requirement of 250 MW.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Financial risk and impact on EPEX prices",
+  "stance": "opposes",
+  "claim": "FEBEG says forcing injection units normally offered on EPEX into mFRR may affect EPEX prices and therefore Belgian end-consumer prices.",
+  "quote": "Financially risky, as it forces companies to offer injection units on mFRR market while those units are usually offered on EPEX, potentially impacting EPEX prices",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Timing of mFRR auction results versus EPEX gate",
+  "stance": "opposes",
+  "claim": "FEBEG says mFRR results arrive (10:05-10:30) too close to the EPEX offer deadline (12:00). It calls this an operational risk, especially in the tight conditions when CGS applies.",
+  "quote": "mFRR auction results (10:05 - 10:30) are communicated shortly before the EPEX offering window, leading to operational challenges to properly prepare the EPEX offers",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Market conformity of bidding obligation",
+  "stance": "opposes",
+  "claim": "FEBEG says the obligation is non-market-conforming and adds to overregulation instead of letting the market operate liberally.",
+  "quote": "Non-market-conforming, contributing to overregulation rather than allowing the market to operate liberally.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Temporary nature of bidding obligation",
+  "stance": "asks_change",
+  "claim": "FEBEG asks that the obligation be temporary. It should end once BSPs are familiar with the fully dynamic FRR procurement ELIA will likely implement.",
+  "quote": "This obligation should be temporary and terminated once BSPs are familiar with a fully dynamic FRR reserve procurement that ELIA will likely implement.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Cap obligation at 250 MW above usual volumes",
+  "stance": "asks_change",
+  "claim": "FEBEG asks that BSPs not be forced to offer more than 250 MW beyond usual capacities. It says this keeps control over EPEX bidding and limits operational risk.",
+  "quote": "The obligation should remain proportionate, with BSPs not forced to offer more than the required 250 MW in addition to their usual capacities.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Liability and compensation for operational mistakes",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks who bears the consequences of operational mistakes caused by the obligation, and whether ELIA intends to compensate for them.",
+  "quote": "In the end, who will suffer from operational mistakes? Does ELIA intend to compensate for them?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Fallback when mFRR auction process fails",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks what happens when the mFRR auction does not follow the automated normal flow, which occurs a few times per year.",
+  "quote": "What will happen if the mFRR auction process does not follow the automated happy flow (as it happens a few times per year).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Fixed 117 MW aFRR procurement based on FRCE quality",
+  "stance": "opposes",
+  "claim": "FEBEG reiterates its earlier 2023 position. It says the fixed 117 MW aFRR procurement lacks proper justification and a clear methodology.",
+  "quote": "the current fixed procurement of 117 MW lacks proper justification and a clear methodology.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Cost effectiveness of aFRR measure for consumers",
+  "stance": "opposes",
+  "claim": "FEBEG says the measure fails to reduce consumer costs and now costs more, since marginal mFRR capacity is far more expensive than marginal aFRR.",
+  "quote": "At the time of writing this answer, marginal mFRR capacity price is much more costly than the marginal aFRR.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Rationale behind the aFRR measure",
+  "stance": "opposes",
+  "claim": "FEBEG says the measure was adopted emotionally. It ignored that gas prices could fall back and that new volumes are rapidly entering the aFRR market.",
+  "quote": "This measure has been implemented emotionally without considering that gas prices could evolve back to more moderate levels.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Transition to 5-minute Full Activation Time",
+  "stance": "supports",
+  "claim": "FEBEG understands European FAT harmonization and supports moving to FAT 5' in Belgium with no further remarks.",
+  "quote": "supports the transition to FAT 5' in Belgium without further remarks.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "CGS as intermediate step to dynamic FRR",
+  "stance": "supports",
+  "claim": "FEBEG supports implementing CGS as an intermediate step toward dynamic FRR procurement, with reserves procured according to actual needs and grid conditions.",
+  "quote": "FEBEG supports the implementation of a CGS as an intermediate step toward dynamic FRR procurement",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "FEBEG",
+  "topic": "Permanent obligations versus temporary winter obligation",
+  "stance": "opposes",
+  "claim": "FEBEG opposes permanent obligations. It accepts an obligation for the upcoming winter only if it stays temporary and proportionate, at most 250 MW above usual volumes.",
+  "quote": "FEBEG opposes the continuous imposition of permanent obligations and can accept a temporary obligation for the upcoming winter only if it remains temporary and proportionate",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "mFRR procurement during tight market situations in Belgium",
+  "stance": "opposes",
+  "claim": "Febeliec is very worried that procuring mFRR in tight Belgian markets removes capacity from tight energy markets, possibly unneeded, raising prices and costs for consumers.",
+  "quote": "Febeliec remains very much worried by Elia’s proposal regarding procurement of mFRR in case of potential liquidity issues during what Elia considers tight market situations in Belgium",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Monitoring and regulatory oversight of Elia's tight-market actions",
+  "stance": "asks_change",
+  "claim": "Febeliec demands close monitoring and swift modifications if needed, plus regulatory oversight, since Elia's actions directly interfere with energy markets.",
+  "quote": "Febeliec insists that these events and Elia’s actions are closely monitored and if needed swift modifications are made to ensure that negative spillover effects do not continue to negatively impact costs",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "BRP responsibility and minimising residual imbalances",
+  "stance": "other",
+  "claim": "Balancing is the BRPs' responsibility, with Elia covering only residual imbalances; every effort should be made to keep residual imbalance as small as possible.",
+  "quote": "any endeavor should be undertaken to ensure that this residual imbalance is as small as possible, as this would make the task of finding sufficient balancing capacity less difficult",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Additional 250MW mFRR in neighbouring tight market situations",
+  "stance": "opposes",
+  "claim": "Contracting 250MW extra mFRR is excessively conservative, ignores 1400MW of sharing agreements with neighbours, and worsens tight markets and prices.",
+  "quote": "Febeliec considers Elia’s approach excessively conservative, as it omits taking into account the 350MW of sharing agreements it has with all four electrical neighbors, for a total of 1400MW",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Only 250MW reserve sharing in non-tight situations",
+  "stance": "opposes",
+  "claim": "Counting only 250MW of the 1400MW available assumes simultaneous dimensioning incidents in Belgium and all neighbours, which seems extremely unlikely.",
+  "quote": "Febeliec also wants to reiterate its disapproval of only taking into account 250MW of reserve sharing capacity under non-tight situations according to Elia, when, as described above, 1400MW of such capacity is available.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "All-or-nothing approach to reserve sharing volume",
+  "stance": "opposes",
+  "claim": "Febeliec opposes the all-or-nothing approach, finds Elia's justification insufficient, and wants a better approach so no volumes are unduly excluded.",
+  "quote": "Febeliec also strongly continues to oppose the all or nothing approach taken by Elia regarding the determination of the volume to be taken into account for reserve sharing",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Vague proposal on potential modifications without timelines",
+  "stance": "asks_change",
+  "claim": "Febeliec is greatly unsatisfied that Elia's proposal on modifications is vague with no timelines, as past experience shows unacceptable cost increases.",
+  "quote": "Febeliec is also greatly unsatisfied with Elia’s very vague proposal regarding potential modifications as no timelines are foreseen",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "mFRR bidding obligations for BSPs",
+  "stance": "asks_clarification",
+  "claim": "Febeliec does not necessarily oppose bidding obligations but wants clarity that only available mFRR capacity must be bid, considering technical limits and future availability.",
+  "quote": "Febeliec considers that it should be made clear that only available mFRR capacity should be bid in by BSPs, taking into account technical limitations",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "aFRR capacity volume of 117MW",
+  "stance": "supports",
+  "claim": "Febeliec supports 117MW aFRR as sufficiently covering system risks in trade-off with consumer costs, which may rise with the more stringent PICASSO product.",
+  "quote": "On the aFRR capacity volume to be procured, Febeliec supports the determination of this volume at 117MW",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Imbalance netting in FRR dimensioning",
+  "stance": "asks_change",
+  "claim": "All imbalance netting potential should be considered for FRR dimensioning, first on aFRR and any extra capacity on mFRR.",
+  "quote": "Febeliec also insists that all imbalance netting potential should be taken into account for FRR need dimension, thus firstly on aFRR and any extra available capacity on mFRR.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Dynamic (a)FRR needs methodology",
+  "stance": "opposes",
+  "claim": "The methodology for a more dynamic (a)FRR value is extremely conservative, with cost implications from overprocurement.",
+  "quote": "Febeliec continues to find the methodology applied by Elia to be extremely conservative, with all related cost implications in case of overprocurement.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Timing of dynamic FRR change on 1 October 2024",
+  "stance": "asks_clarification",
+  "claim": "Febeliec asks why the change is fixed for 1 October 2024 rather than tied to criteria like market liquidity or platform coupling.",
+  "quote": "Febeliec wonders why this change is planned for October 1st 2024 and not depending on some clear criteria regarding a.o. market liquidity",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Filtering exceptional data points in dimensioning methodology",
+  "stance": "asks_change",
+  "claim": "Exceptional data points, e.g. from fixed design flaws or removed assets, should be filtered out to avoid inflating volumes and consumer costs for years.",
+  "quote": "Febeliec remains very strongly of the opinion that exceptional data points should be filtered out in the analysis, in order to avoid that these negatively impact the volume determination during several years",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Abolition of mFRR Flex product",
+  "stance": "opposes",
+  "claim": "Febeliec regrets abolishing the Belgian mFRR Flex product and refers to its earlier comments on extending it.",
+  "quote": "Febeliec most strongly want to refer to its comments on the extension of the Belgian mFRR Flex product and its regret on the abolishing of this product.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2748",
+  "consultation": "LFC block operational agreement v6 (2023)",
+  "party": "Febeliec",
+  "topic": "Facilitation services mimicking mFRR Flex",
+  "stance": "other",
+  "claim": "Febeliec appreciates Elia's facilitation services to mimic a similar profile but notes they are not yet operational.",
+  "quote": "While Febeliec appreciates the efforts taken by Elia to provide facilitation services to mimic a similar profile, these have to Febeliec’s knowledge not yet been put into operation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Overall mFRR market design",
+  "stance": "supports",
+  "claim": "Apart from the stringent penalty regime, FEBEG sees the proposed design as an acceptable compromise compared to the current situation.",
+  "quote": "Except for the stringent penalty regime, we consider the proposed design to be an acceptable compromise, compared to the current situation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Separate ELIA teams for MARI and iCAROS",
+  "stance": "other",
+  "claim": "Separate teams caused consistency issues between the designs and made feedback difficult. A transversal team would have been easier.",
+  "quote": "FEBEG regrets that MARI and iCAROS were handled by different teams at ELIA side. This created some consistency issues between both designs",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Remuneration based on marginal bid prices",
+  "stance": "supports",
+  "claim": "FEBEG endorses marginal bid price remuneration as a crucial and integral aspect of market design.",
+  "quote": "remuneration based on marginal bid prices, a principle that FEBEG can endorse as a crucial and integral aspect of market design",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Balancing perimeter correction with block approach (Art II.11.10)",
+  "stance": "opposes",
+  "claim": "The block-approach perimeter correction is no longer appropriate because ELIA pushes decorrelation of CBMP and imbalance price.",
+  "quote": "we consider the balancing perimeter correction (as per Art II.11.10 with block approach) to no longer be appropriate",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Settlement of ramping quarter-hours",
+  "stance": "asks_change",
+  "claim": "Proper activation should cause no financial exposure. Upward ramps should settle at max(imbalance price, CBMPup), downward RD ramps at min(imbalance price, CBMPdown).",
+  "quote": "the settlement of each quarter-hour of ramping should be the maximum value between the imbalance price and CBMPup,SA,DA",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Bid volume modification after Gate Closure Time",
+  "stance": "supports",
+  "claim": "FEBEG thanks ELIA for enabling BSPs to modify mFRR energy bid volumes after GCT for valid reasons.",
+  "quote": "FEBEG wants to thank ELIA for the efforts made to facilitate BSPs to modify mFRR energy bid volumes after Gate Closure Time (GCT) for a set of valid reasons.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Rigid activation control for wind assets",
+  "stance": "opposes",
+  "claim": "Wind forecasts cannot be perfect and BSPs must offer all flexibility, so large penalties under rigid activation control are too strict and unfair.",
+  "quote": "Being charged large penalties is therefore regretful and we consider it to be too strict and unfair towards the BSPs.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Rigid activation control with 12.5-minute FAT",
+  "stance": "opposes",
+  "claim": "Rigid control combined with a 12.5-minute FAT and manual activation will likely reduce market liquidity.",
+  "quote": "applying a rigid activation control with Full Activation Time of 12.5’ and mFRR still being a manual activation will likely be at the expense of the market liquidity.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "GCT misalignment and schedule updates under iCAROS",
+  "stance": "asks_change",
+  "claim": "Updated bids and schedules should be used in activation control and must never lead to penalties under iCAROS.",
+  "quote": "We appreciate this, but we like to stress that by no means it should lead to penalties under iCAROS.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Conditions for strict activation control with tolerance",
+  "stance": "asks_change",
+  "claim": "Strict activation control is acceptable only if bids can be updated after GCT and there is no stringent penalty regime.",
+  "quote": "A strict activation control with tolerance can only exist under 2 conditions: (i) the ability to update energy bids after GCT and (ii) the absence of a stringent penalty regime",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Combo activation energy allocation (Annex 12.F)",
+  "stance": "asks_change",
+  "claim": "Allocating energy first to RD is unjustified. RD in same-direction combo activations should be remunerated at CBMP, which would make the control acceptable.",
+  "quote": "RD should be remunerated at the CBMP in this case as the issue is broader than the electrical zone and is activated for balancing purposes.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Justification for introducing penalties",
+  "stance": "opposes",
+  "claim": "ELIA has never shown poor BSP performance, so penalties seem unjustified and opportunistic. FEBEG demands a transparent, comprehensive analysis.",
+  "quote": "FEBEG insists that ELIA provide a transparent and comprehensive analysis to support the need for penalties.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Cost impact of penalties",
+  "stance": "opposes",
+  "claim": "BSPs will price penalty risk into energy bids, increasing total costs for all market parties.",
+  "quote": "The inclusion of penalties is likely to prompt BSPs to include provisions for penalties in the pricing of energy bids, therefore, the total costs will increase for all market parties.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Scope of penalty application and double penalization",
+  "stance": "asks_change",
+  "claim": "Penalties should apply only when BSPs have an incentive not to deliver. Otherwise imbalance exposure already penalizes them, causing double penalization.",
+  "quote": "FEBEG suggests that penalties should only be applicable in cases where there is an incentive for the BSPs to not execute the activation",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Penalty Factor of 25% on mFRR energy bids",
+  "stance": "opposes",
+  "claim": "The 25% Penalty Factor is very excessive, lacks justification and was never shown to be necessary.",
+  "quote": "FEBEG finds the proposed Penalty Factor of 25% applied to mFRR energy bids to be very excessive, it also lacks justification",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Penalty Factors and tolerance bands as T&C parameters",
+  "stance": "asks_change",
+  "claim": "Both should be T&C parameters set at 0% at go-live, raised only after at least 12 months of data show a clear need.",
+  "quote": "As a matter of principle, they should be set at to 0% at go-live date and until the moment ELIA managed to demonstrate it would be essential to increase them",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Availability test penalties (Annex 11)",
+  "stance": "asks_change",
+  "claim": "These penalties are too punitive, disproportionate to BSP income and lack continuity. FEBEG asks ELIA to recalibrate the formula.",
+  "quote": "the penalties applied on the availability tests (in Annex 11) are very punitive and somehow disproportionate compared to the income a BSP can make.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Availability test trigger methodology (Art II.13.2)",
+  "stance": "asks_change",
+  "claim": "Frequently activated, well-performing units should not be tested like rarely activated ones. The test trigger should follow a transparent, published methodology.",
+  "quote": "FEBEG asks ELIA that the trigger to launch an availability test should follow a transparent and published methodology.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Prequalification tests for profiled technologies (Annex 6)",
+  "stance": "asks_change",
+  "claim": "A random 24-hour trigger does not suit profiled technologies such as wind, solar and BESS, and harms market liquidity.",
+  "quote": "FEBEG regrets that the prequalification tests (Annex 6) are not properly adapted to cope with technologies with a profile.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Energy bidding facilitation and bid characteristics",
+  "stance": "supports",
+  "claim": "FEBEG thanks ELIA for facilitating energy bidding. The new bid characteristics will increase market liquidity and BSP bidding.",
+  "quote": "FEBEG would like to thank ELIA for the facilitation on the energy bidding",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Missing Maximum Energy Limits characteristic (Art II.10.6)",
+  "stance": "asks_change",
+  "claim": "Art II.10.6 omits the MEL bid characteristic, which certain technologies need.",
+  "quote": "Art II.10.6 does not include the bid characteristic ‘Maximum Energy Limits’ (MEL) which is needed for certain technologies",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Parent-child bid pricing constraint",
+  "stance": "other",
+  "claim": "Requiring the parent to be cheaper than the child is a MARI requirement but causes strange pricing effects for thermal units.",
+  "quote": "We understand it is a requirement enforced by MARI but still want to make the remark that it will lead to strange pricing effects.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Divisibility requirements for DPsu bids (Annex 9.A.2)",
+  "stance": "opposes",
+  "claim": "Some assets can only offer indivisible stop bids. Forcing divisible bids should not lead to penalties.",
+  "quote": "FEBEG disagrees with the sentence ‘only non-started DPSU can be included in (partially) indivisible mFRR Energy Bids’.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Baseline updates after GCT (Annex 9.E.1)",
+  "stance": "asks_change",
+  "claim": "Baseline updates must not create unwarranted penalties under T&C Scheduling Agent. The resulting schedule should be accepted as the last ID schedule.",
+  "quote": "We draw ELIA's attention to the fact that this process must avoid yielding unwarranted penalties in the framework of T&C Scheduling Agent.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Bid modification after GCT as design cornerstone",
+  "stance": "supports",
+  "claim": "Modifying bids after GCT is a cornerstone of the design and logically follows from ELIA's accuracy expectations and penalty approach.",
+  "quote": "FEBEG wants again to remind that the ability to modify bids after GCT is a cornerstone of the design and makes it consistent.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Definition of netted upward activation (Annex 12.A)",
+  "stance": "asks_clarification",
+  "claim": "The concept of netted upward activation is unclear and not defined.",
+  "quote": "We are still struggling with the understanding of netted upward activation in annex 12.A? Netted does not seem to be defined.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Settlement tolerance for complex formulas (Annex 12.C, 12.D)",
+  "stance": "asks_change",
+  "claim": "The formulas are highly complex and hard to implement, so settlement tolerance should apply in the early post-go-live period.",
+  "quote": "Formulas in Annex 12.C and 12.D are highly complex and hard to implement. Settlement tolerance should be foreseen for the early days post go-live.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Example settlement files for Annex 12 use cases",
+  "stance": "asks_clarification",
+  "claim": "FEBEG requests example settlement files covering the use cases.",
+  "quote": "Examples of settlement files using those use cases would be highly appreciated.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Designation of scheduled activations as unavailable (Art II.10.28)",
+  "stance": "asks_change",
+  "claim": "BSPs should not have to provide both SA and DA for non-contracted bids. The applicable conditions should be reviewed.",
+  "quote": "This should prevent requiring the BSP to provide both scheduled activations (SA) and direct activations (DA) for non-contracted bids. The applicable conditions should be reviewed.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Remuneration of mFRR bids activated for RD (Art II.18.10)",
+  "stance": "asks_change",
+  "claim": "If an upward direct mFRR bid is activated in the same QH, RD-activated bids should get max(bid price, MP SA, MP DA).",
+  "quote": "if ELIA activates during the same QH a direct mFRR energy bids in the upward direction, the remuneration of the energy bid activated for RD purposes should be the following",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Activation type covered by obligation to offer",
+  "stance": "asks_change",
+  "claim": "The obligation to offer should cover only scheduled activations, not SA plus DA.",
+  "quote": "FEBEG considers that the obligation to offer should only cover scheduled activation type (and not SA+DA).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Pooling of DPsu on contracted energy bids",
+  "stance": "asks_change",
+  "claim": "Banning DPsu pooling undermines the level playing field with DPpg. Pooling eligibility should depend on size (e.g. under 25 MW), not technology.",
+  "quote": "FEBEG regrets that pooling DPsu on contracted energy bids is not authorized. This undermines the level playing field with DPpg.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Move to 12.5-minute FAT",
+  "stance": "other",
+  "claim": "Although outside the T&C mFRR scope, the 12.5-minute FAT will reduce the capacity offered overall.",
+  "quote": "FEBEG wants to reiterate that the move to a FAT of 12.5 min will lead to less capacity offered in general.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Allocation of congestion costs from bid filtering",
+  "stance": "opposes",
+  "claim": "Congestions are the TSO's prerogative. Pushing their costs onto BSPs misplaces the incentive because BSPs cannot influence congestions.",
+  "quote": "Pushing back the cost of those congestions to the BSPs is not putting the incentive at the right party because BSPs cannot do much (or anything) about congestions.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Transparency on filtered-out mFRR bids",
+  "stance": "asks_change",
+  "claim": "FEBEG wants tangible monitoring, reporting and transparency on filtered-out bid volumes in MWh and euros.",
+  "quote": "we are eager to read tangible elements regarding the monitoring, reporting, and transparency of the amount of bids filtered out (in terms of MWh and Euros).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Initiatives to reduce bid filtering",
+  "stance": "asks_change",
+  "claim": "FEBEG values initiatives to reduce filtering, such as more frequent CRI updates and schedules from large industrial customers.",
+  "quote": "we attach great importance to any initiatives aimed at reducing the necessity for such filtering. (e.g. more frequent CRI updates, receive schedules from large industrial customers, etc).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Action plan and feedback loop on CRI filtering",
+  "stance": "asks_change",
+  "claim": "An action plan should reduce filtering, with a feedback loop to adjust criteria where CRI is misused.",
+  "quote": "FEBEG considers an action plan is necessary to reduce such occurrences, along with a feedback loop to adjust criteria in cases where CRI is misused.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Remuneration of BSPs for filtered bids",
+  "stance": "asks_change",
+  "claim": "If filtering is too frequent, ELIA should reconsider remunerating BSPs for the missed opportunity.",
+  "quote": "if the occurrences of filtering are too frequent, ELIA should reconsider remunerating the BSP for the missed opportunity.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Best efforts on medium and high CRI (Art II.10.24)",
+  "stance": "asks_change",
+  "claim": "BSPs reallocate bids on a best-efforts basis, so ELIA should also make best efforts to restrict use of high and medium CRI.",
+  "quote": "It is worth noting that ELIA should also be encouraged to make their best efforts in restricting the utilization of high and medium CRI.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Imbalance price formula comments deferred to BRP consultation",
+  "stance": "other",
+  "claim": "FEBEG will comment on the imbalance calculation in the BRP contract consultation. Silence here is not approval.",
+  "quote": "ELIA should certainly not consider absence of comments on the formula as an implicit approval by FEBEG of the ELIA proposals or approach regarding the imbalance price formula.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Priority of remaining capacity under medium CRI (Art 10)",
+  "stance": "asks_change",
+  "claim": "Remaining capacity should go to the cheapest FRR bids, not first to aFRR then mFRR.",
+  "quote": "FEBEG believes that the remaining capacity (hence the bids not filtered out) should be allocated to the cheapest FRR energy bids",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "Activation order of mFRR versus aFRR",
+  "stance": "asks_change",
+  "claim": "Cheap mFRR bids should be activated before more expensive aFRR bids. Otherwise costs eventually pass to end consumers.",
+  "quote": "FEBEG believes that mFRR energy bids - certainly the cheap ones – should be activated before a part of the (more expensive) available aFRR energy bids",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "mFRR demand definition and activation methodology",
+  "stance": "asks_clarification",
+  "claim": "ELIA should clarify how mFRR demand is defined for both activation types and present the most cost-efficient activation methodology.",
+  "quote": "FEBEG asks ELIA to give more transparency on the definition of mFRR demand for both activation types and also to present the most cost-efficient activation methodology.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "FEBEG",
+  "topic": "CRI reporting in publication provisions (Art 17, 18)",
+  "stance": "asks_change",
+  "claim": "The publication and reporting articles should include paragraphs on FEBEG's CRI-related requests.",
+  "quote": "FEBEG expects the inclusion of paragraphs addressing the CRI related requests as specified earlier in this document.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Overall Elia proposal reflecting WG Balancing compromise",
+  "stance": "supports",
+  "claim": "Febeliec confirms the proposal is a good reflection of the compromise reached during lengthy WG Balancing discussions.",
+  "quote": "confirms that the proposal by Elia is a good reflection of the compromise reached during those discussions",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Maximising mFRR participation and liquidity",
+  "stance": "asks_change",
+  "claim": "Ultimate goal must be maximum participation and liquidity in mFRR capacity and energy; Elia should keep evaluating impact of changes on this goal.",
+  "quote": "urges Elia to continue to evaluate the impact of the proposed changes on this ultimate goal",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Prequalification as barrier to entry or BSP switching",
+  "stance": "asks_change",
+  "claim": "Prequalification must be reviewed so it no longer is a barrier to entry or switching BSPs; earlier comments from parallel discussions remain valid.",
+  "quote": "insists that prequalification is reviewed in order to avoid that it remains a barrier for entry/switching BSPs for some participants",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Annual prequalification test for every delivery point",
+  "stance": "opposes",
+  "claim": "Yearly retesting of every delivery point is an undue burden and cost; smarter solutions can verify delivery capability.",
+  "quote": "every delivery point has to complete a new prequalification test every year as an undue burden and cost",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Penalty scheme balance between reliability and financial burden",
+  "stance": "asks_change",
+  "claim": "Penalties must balance reliable balancing services against undue financial burden and entry barriers, avoiding a free lunch for non-compliance.",
+  "quote": "insists that a good balance is maintained between ensuring that balancing services are reliable and not creating an undue financial burden",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Delivery of activated volumes to limit contracted volumes",
+  "stance": "other",
+  "claim": "Actual delivery of activated volumes is important to avoid ever-increasing contracted volumes given future balancing needs.",
+  "quote": "important that activated volumes are actually delivered, in order to avoid ever-increasing contracted volumes if previously activated volumes could not be counted upon to deliver",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Need for smart penalty system",
+  "stance": "supports",
+  "claim": "A smart penalty system is essential to achieve reliability and no-entry-barrier objectives.",
+  "quote": "Febeliec in any case considers a smart penalty system essential to guarantee that the above objectives are reached",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Bidding facilitation services as precondition for new T&Cs",
+  "stance": "asks_change",
+  "claim": "Deploying bidding facilitation services (neutralization time, maximum activation time) is a sine qua non, package deal compensating abolition of mFRR Flex.",
+  "quote": "Febeliec considers the deployment of these bidding facilitation services a conditio sine qua non for the implementation of the new T&Cs BSP",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Responsibility for translating tool input into mFRR Standard bids",
+  "stance": "asks_change",
+  "claim": "Once correct input is provided in Elia's tool, Elia should bear full responsibility for translating it into mFRR Standard bids.",
+  "quote": "all responsibility for correctly translating this input into the corresponding mFRR Standard bids lies with Elia",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Rationale for art II.10.6 justification/refusal provision",
+  "stance": "asks_clarification",
+  "claim": "Febeliec wants to understand why Elia may request justification or refuse facilitations, and which use cases Elia envisages.",
+  "quote": "Febeliec wants to better understand why such provision is foreseen, which use cases Elia has in mind",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Elia right to refuse bidding facilitations (art II.10.6)",
+  "stance": "opposes",
+  "claim": "Absent valid argumentation like preventing market manipulation, Febeliec opposes the provision; Elia should not decide how parties bid flexibility.",
+  "quote": "Febeliec opposes such provision as it is not up to Elia to decide how market parties should bid their flexibility",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Conditional transfer of obligations framework",
+  "stance": "supports",
+  "claim": "Supports the framework as it unlocks more flexibility for mFRR capacity, improves market functioning and lowers overall system costs.",
+  "quote": "Considering the conditional transfer of obligations, Febeliec supports the provision of such framework as it would clearly enable unlocking the participation of more flexibility",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Safeguard against negative market impact of transfer",
+  "stance": "supports",
+  "claim": "Febeliec agrees with the provision addressing possible negative impact of conditional transfer on market functioning.",
+  "quote": "Febeliec can also agree with the provision foreseen on possible negative impact of this on market functioning",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Febeliec",
+  "topic": "Suspension procedure for BSPs/delivery points",
+  "stance": "asks_change",
+  "claim": "Discussion with Elia and/or CREG must remain possible before suspension, so only intentionally market-distorting BSPs/delivery points are suspended.",
+  "quote": "insists that it remains possible to enter into discussion with Elia and/or CREG prior to any such suspension",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Overall alignment of T&C mFRR with 2022 design note",
+  "stance": "supports",
+  "claim": "Centrica welcomes that the T&C mFRR follows most 2022 design note proposals and workshop outcomes, including the changes to activation profiles, activation timing and activation of all Delivery Points.",
+  "quote": "We are pleased to see that the consulted T&C mFRR aligns with most of the proposals from the 2022 mFRR design note and the outcomes of stakeholder workshops.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Delivery Points restriction in activation acknowledgement messages (Annex 10)",
+  "stance": "opposes",
+  "claim": "Requiring all Delivery Points to appear in the first acknowledgement message restricts flexibility and has no valid reason. Elia should remove it.",
+  "quote": "we urgently request Elia to reconsider and remove this restriction, allowing BSPs the freedom to include Delivery Points in subsequent acknowledgement messages if required.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "100 MW bid cap drawbacks",
+  "stance": "other",
+  "claim": "The 100 MW bid cap hinders portfolio effects and exposes BSPs to unwarranted penalties, which makes backup delivery points critical.",
+  "quote": "Indeed, it hinders portfolio effects and exposes BSPs to the risk of unwarranted penalties.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Backup Delivery Points for availability tests (Section II.13.4)",
+  "stance": "asks_clarification",
+  "claim": "Section II.13.4 should clarify that backup Delivery Points may be used for availability tests, as announced in the 2022 design note.",
+  "quote": "we urge for further clarification in Section II.13.4 of the consulted T&C mFRR, which currently restricts BSPs to use only the Delivery Points included in the activated contracted mFRR Energy Bid(s) for the availability test.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Annex 11B guidance on availability tests",
+  "stance": "asks_change",
+  "claim": "Annex 11B should be revised to provide clear guidance on availability tests.",
+  "quote": "Similarly, Annex 11B should be revised to provide clear guidance.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Late launch of the consultation",
+  "stance": "opposes",
+  "claim": "The consultation started nearly a year after the planned date, which limits stakeholders' time to react and adapt their implementation projects.",
+  "quote": "Elia chose to initiate the consultation at a very late stage, nearly one year after the initial planning, which limits stakeholder’s time to react and adapt their implementation projects",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Simultaneous parallel consultations",
+  "stance": "opposes",
+  "claim": "Running this consultation alongside nine others by Elia and CREG adds complexity and makes it hard to focus on each.",
+  "quote": "The consultation is conducted simultaneously with nine other ongoing consultations launched by Elia and CREG, adding unnecessary complexity",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Consultations scheduled during summer break",
+  "stance": "opposes",
+  "claim": "Holding all ten consultations in July-August impedes stakeholder participation.",
+  "quote": "All ten consultations are scheduled during July-August, commonly known as the summer break, further impeding participation from stakeholders",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Improvement of future consultation processes",
+  "stance": "asks_change",
+  "claim": "Elia should reconsider its consultation process and ensure more effective and inclusive stakeholder engagement in future.",
+  "quote": "we respectfully request Elia to reconsider the consultation process and take measures to ensure more effective and inclusive stakeholder engagement in future consultations.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Inclusion of REMIT provisions",
+  "stance": "supports",
+  "claim": "Centrica recognises the importance and value of including REMIT surveillance provisions in the T&Cs.",
+  "quote": "We acknowledge the importance of introducing provisions regarding REMIT in sections II.2.6 and II.2.7.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "REMIT response time",
+  "stance": "asks_change",
+  "claim": "The REMIT response time should be extended to 14 Working Days, in line with wholesale market rules.",
+  "quote": "we kindly ask Elia to reconsider the response time, proposing a more reasonable delay of 14 Working Days to provide sound justifications.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Online Grid User Declaration database",
+  "stance": "asks_change",
+  "claim": "Elia should maintain an online GUD database so providers can sign GUDs independently for various TSO services, including the CRM.",
+  "quote": "we propose the establishment of an online Grid User Declaration (GUD) database maintained by Elia.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Communication test timeframe",
+  "stance": "asks_change",
+  "claim": "The 20 Working Days timeframe for communication tests is too long. It should be aligned with the 10 Working Days for prequalification tests.",
+  "quote": "we strongly recommend aligning the timing with the prequalification test, which takes 10 Working Days after the request's reception",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Notice period for message content modifications",
+  "stance": "asks_change",
+  "claim": "The 20 Working Days notice for Elia's unilateral message changes is insufficient. Elia should extend it.",
+  "quote": "We find this timeframe to be insufficient, particularly if there are no limitations on the types of modifications that Elia can introduce in the message contents.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Transfer of Obligation initiation deadline",
+  "stance": "asks_change",
+  "claim": "BSPs should be able to initiate a Transfer of Obligation closer to delivery, for example 30 minutes before the quarter hour.",
+  "quote": "we request Elia to consider allowing a BSP to initiate a Transfer of Obligation closer to the start of the quarter hours of concern.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "BSP facilitations MAT and NT",
+  "stance": "supports",
+  "claim": "Centrica appreciates the additional possibilities offered by the Maximum Activation Time and Neutralization Time facilitations.",
+  "quote": "We appreciate the additional possibilities offered by the ‘BSP facilitations’ i.e., the Maximum Activation Time (MAT) and Neutralization Time (NT)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Validation criteria for BSP facilitation requests",
+  "stance": "asks_change",
+  "claim": "Elia should define clear criteria for assessing whether a BSP facilitation request is satisfactory.",
+  "quote": "Clear criteria should be defined to assess whether a BSP request is considered satisfying or not.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "CREG involvement in dismissing facilitation requests",
+  "stance": "asks_change",
+  "claim": "Elia should notify CREG before dismissing a BSP justification it deems unsatisfactory.",
+  "quote": "Elia should involve CREG by notifying them if a BSP’s justification is deemed unsatisfactory before dismissing the request.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Impact of MAT and NT on bids and external documentation",
+  "stance": "asks_clarification",
+  "claim": "The impact of MAT and NT on contracted bids is unclear. References to external technical documentation should be more explicit.",
+  "quote": "Additionally, we find that the impact of the MAT and NT on contracted mFRR Energy Bids remains unclear.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Timeline for Maximum Energy Level introduction",
+  "stance": "asks_clarification",
+  "claim": "Elia should confirm the exact timeline for introducing the Maximum Energy Level.",
+  "quote": "While we understand that the MEL is expected to be introduced at a later stage, we seek further confirmation from Elia regarding the exact timeline.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Mention of MEL in T&C mFRR",
+  "stance": "asks_change",
+  "claim": "The T&C mFRR should at least mention the concept and key features of MEL.",
+  "quote": "we strongly believe that the consulted T&C mFRR should, at the very least, mention the concept and key features of MEL.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Removal of email notification of Forced Outages",
+  "stance": "opposes",
+  "claim": "Removing the email option for Forced Outage notification harms communication efficiency and prompt response.",
+  "quote": "The removal of the option for BSPs to inform Elia via email as soon as they notice a Forced Outage raises concerns about the efficiency of communication.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Forced Outages in mFRR penalty discussions",
+  "stance": "asks_change",
+  "claim": "Forced Outage considerations should be included in the ongoing discussions on mFRR penalty incentives.",
+  "quote": "we strongly believe that considerations on Forced Outages should be included in discussions on the incentive on penalties for the mFRR service",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Postponement of new Forced Outage provisions",
+  "stance": "asks_change",
+  "claim": "Elia should put the new Forced Outage provisions on hold until the mFRR penalty scheme is finalised.",
+  "quote": "we urge Elia to put the new provisions on hold until the mFRR penalty scheme is finalized.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Renomination penalties for linked bids with high CRI",
+  "stance": "asks_change",
+  "claim": "The obligation definition should account for exceptional cases, such as linked bids unavailable due to high CRI, so they avoid renomination penalties.",
+  "quote": "In such scenarios, it would be unfair to subject market participants to renomination penalties.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Restoration of mFRRmax after failed availability tests",
+  "stance": "asks_clarification",
+  "claim": "Elia should clarify which Delivery Points must be included in the prequalification test to restore mFRRmax.",
+  "quote": "it does not specify which Delivery Points should be included in this test. We kindly ask Elia to clarify this point.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Block approach for balancing perimeter correction",
+  "stance": "opposes",
+  "claim": "Elia should adjust the perimeter over all quarter hours based on the assumed activation profile instead of the block approach, avoiding undue financial impacts on the BRPFSP.",
+  "quote": "We want to emphasize our strong recommendation to Elia to consider a perimeter adjustment during all quarter hours based on the assumed activation profile.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: article in Section II.5.1",
+  "stance": "asks_change",
+  "claim": "Section II.5.1 should read 'a BSP contract' instead of 'an BSP contract'.",
+  "quote": "A Delivery Point part of an BSP contract mFRR",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: wording of Section II.5.2",
+  "stance": "asks_change",
+  "claim": "The Section II.5.2 sentence is unclear and should be split into two sentences.",
+  "quote": "The wording in this sentence is unclear, and it might be better to reformulate it as two separate sentences.",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: SOGL reference in Section II.7.8",
+  "stance": "asks_change",
+  "claim": "Section II.7.8 should keep the reference to Article 159(6) SOGL.",
+  "quote": "It might be worthwhile keeping the reference to the relevant European legislation i.e., Art. 159(6) of the SOGL.",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: nomenclature alignment in Sections II.14.2 and II.13.9",
+  "stance": "asks_change",
+  "claim": "The phrasing of the Missing MW condition differs between Sections II.14.2 and II.13.9 and should be aligned.",
+  "quote": "It might be useful to align the nomenclature.",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: bullet list formatting consistency",
+  "stance": "asks_change",
+  "claim": "Bullet lists throughout the document are inconsistent in capitalisation and punctuation.",
+  "quote": "Bullet point lists throughout the document tend to differ regarding capitalization and punctuation",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: Figure 7 scheduled activation chart",
+  "stance": "asks_clarification",
+  "claim": "In Figure 7, the 'mFRR to be supplied' block appears larger than 80% of mFRR Requested.",
+  "quote": "Shouldn’t mFRR to be supplied = 80% * mFRR Requested?",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: Figure 8 direct activation chart",
+  "stance": "asks_clarification",
+  "claim": "In Figure 8, the 'mFRR to be supplied' block widths appear inconsistent with the 90% and 72% calculations.",
+  "quote": "However, the width of the ‘mFRR to be supplied’ displayed on the chart is greater than 72% of mFRR Requested.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: Figure 11 ramp-up timing",
+  "stance": "asks_clarification",
+  "claim": "In Figure 11, the Direct Activation ramp-up should start after a 2.5-minute flat period, i.e. in QH3.",
+  "quote": "Shouldn’t the blue dashed ramp up phase of the Direct Activation start after a 2.5 minute long flat",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: simplification of Annex 12.D formula",
+  "stance": "asks_change",
+  "claim": "The Annex 12.D formula could be simplified to a sum of supplied energy limited to the energy to be supplied.",
+  "quote": "energy suppliedQH = sum (mFRR Energy SuppliedDP) limited to [0, mFRR energy to be suppliedQH]?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2755",
+  "consultation": "T&C BSP mFRR and balancing rules (Oct 2023)",
+  "party": "Centrica",
+  "topic": "Editorial: brackets in Annex 12.F wording",
+  "stance": "asks_change",
+  "claim": "The Annex 12.F wording could be simplified by removing the brackets.",
+  "quote": "Wording could be simplified by removing the brackets",
+  "quote_verbatim": false
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Consultation process timing and stakeholder input",
+  "stance": "opposes",
+  "claim": "FEBEG regrets that documents were submitted before WG feedback, so market parties' comments could no longer improve the consulted documents.",
+  "quote": "market parties were in a position where the delivered comments and inputs could no longer be considered to improve the documents under consultation. FEBEG strongly regrets this situation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Additional procurement of downward FRR reserves",
+  "stance": "asks_change",
+  "claim": "FEBEG wants market-based solutions; Elia should procure additional downward FRR, which would signal investment in downward flexibility and address incompressibility.",
+  "quote": "strongly regrets (and does not understand) why additional procurement of downward FRR reserves is not considered by Elia as a key solution",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Legal basis for non-market based measures",
+  "stance": "other",
+  "claim": "FEBEG holds that no non-market based measures may be implemented without a legal basis.",
+  "quote": "According to FEBEG, no non-market based measures can be implemented without a legal basis.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Priority order of measures before technical measures",
+  "stance": "supports",
+  "claim": "Following and respecting the order of priority from standard balancing to technical measures is absolutely key.",
+  "quote": "and ultimately triggering technical measures. Following and respecting this order is absolutely key for FEBEG.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Balancing perimeter correction for technical measures",
+  "stance": "supports",
+  "claim": "FEBEG supports the balancing perimeter correction because it incentivizes market parties to trigger curtailments themselves.",
+  "quote": "FEBEG understands and supports the need to apply a balancing perimeter correction because it will incentivize market parties to trigger the curtailments on their own.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Explanation of DSO compensation in paragraph 7.6",
+  "stance": "asks_clarification",
+  "claim": "The consultation gives little explanation of new paragraph 7.6 on compensating DSOs for remuneration paid to grid users.",
+  "quote": "The consultation does not provide a lot of explanation to this new paragraph 7.6 of the LFC BOA.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Neutralizing DSO congestion management activations for BRPs",
+  "stance": "asks_change",
+  "claim": "DSO congestion activations disrupt BRPs unforeseeably and should be fully neutralized through redispatch or financial compensation.",
+  "quote": "Therefore, FEBEG is of the opinion that this intervention should be completely neutralized. To that end, FEBEG advocates for redispatch or a financial compensation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Reuse of congestion compensation scheme for incompressibility",
+  "stance": "opposes",
+  "claim": "The congestion management compensation scheme cannot simply be copied for incompressibility, where the situation differs.",
+  "quote": "Therefore, the compensation scheme for congestion management cannot just be copied 1 on 1.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Generosity level of regulated DSO compensation scheme",
+  "stance": "asks_change",
+  "claim": "Regulated remuneration must not be too generous, as this would deter market offers to counter incompressibility.",
+  "quote": "a too generous regulated remuneration might be considered as a barrier for the development of market products and offerings to counter incompressibility.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Grid users should be remunerated for technical flexibility",
+  "stance": "asks_change",
+  "claim": "Grid users deliver a service and should not provide it free; remuneration also incentivizes system operators to seek market solutions.",
+  "quote": "It would go against all economic principles that a service would have to be delivered for free.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Legal basis of regional compensation for balancing use",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks whether regional congestion compensation rules are a sufficient legal basis for balancing use of technical flexibility.",
+  "quote": "is this a sufficient legal basis to use the same compensation for the use of this flexibility for balancing purposes?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Exclusion of imbalance costs in paragraph 7.6",
+  "stance": "asks_clarification",
+  "claim": "Paragraph 7.6 excludes imbalance costs although regional compensation may include them; inconsistency raises questions.",
+  "quote": "Paragraph 7.6. of the LFC BOA excludes the imbalance costs while this cost might be included in the compensation of technical flexibility at the regional level.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Remuneration on the local transmission grid",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks what the situation is on the local transmission grid regarding regulated remuneration of technical flexibility.",
+  "quote": "What is the situation on the local transmission grid as a regulated remuneration of technical flexibility is also considered?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Real-time price signals during incompressibility",
+  "stance": "asks_change",
+  "claim": "FEBEG expects Elia to send the right real-time price signals in case of incompressibility.",
+  "quote": "We also want to make clear that we expect Elia to send the right real-time price signals in case of incompressibility.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Elia responsibilities for operational set-up of technical measures",
+  "stance": "asks_change",
+  "claim": "Elia must adapt contracts, create operational set-ups and ensure back-office processes work, like standard balancing activations.",
+  "quote": "It becomes Elia’s duty to (i) adapt the contractual frameworks, (ii) create the operational set-ups (e.g. warnings, (de-)activation messages, publications, reporting)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Graduated warning scheme before technical measures",
+  "stance": "asks_change",
+  "claim": "Elia should set up a detailed warning scheme on proximity to technical measures so market actors can calibrate product activation.",
+  "quote": "Elia should set up a more detailed scheme of warnings informing market actors on how close Elia is to use the technical measure (early warning, alert, emergency, etc.)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Real-time notification of activation purpose to BRPs",
+  "stance": "asks_change",
+  "claim": "System operators should notify BRPs in real time whether activation is for congestion management or incompressibility, as BRP reactions differ.",
+  "quote": "the system operators should notify the BRP’s in real- time if the activation occurred in the context of congestion management or incompressibility.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Transparent communication of activation and deactivation",
+  "stance": "asks_change",
+  "claim": "Activation and deactivation must be communicated transparently so BRPs can act and know when to restart assets.",
+  "quote": "The activation and de-activation of technical measures should be communicated very transparently.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Detailed description of information flows with examples",
+  "stance": "asks_clarification",
+  "claim": "FEBEG requests detailed descriptions and illustrations of signals, IIP publications and reporting of technical measures.",
+  "quote": "FEBEG would welcome a detailed description of the abovementioned information flows and worked out illustrations, e.g. some examples of activation and deactivation signals",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Confusing article and paragraph references in article 7.4",
+  "stance": "asks_change",
+  "claim": "References in article 7.4 are inconsistent; FEBEG assumes unspecified paragraphs refer to article 7.2.",
+  "quote": "The references to the articles and paragraphs are sometimes a bit confusing, e.g. 7.3 is referred to as ‘paragraph 3’ in article 7.4 but also as ‘article 7.3’ in article 7.4.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Additional criteria for triggering technical measures",
+  "stance": "asks_clarification",
+  "claim": "Since Elia has a right not obligation, FEBEG asks whether other unstated criteria trigger technical activation.",
+  "quote": "Are there other relevant criteria to trigger a technical activation that were not described in LFCBOA?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Back-test of technical measure activation on past data",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks whether Elia back-tested activations on historical data and how often they would have occurred.",
+  "quote": "did Elia make a back-test on past data whether such technical measures would have been activated? If yes, what is the occurrences",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "25% FRCE threshold for technical measures",
+  "stance": "asks_clarification",
+  "claim": "FEBEG questions whether the 25% reference incident threshold is relevant for technical measures and must match preceding measures.",
+  "quote": "However, is this threshold of 25% also relevant to trigger technical measures? Is it strictly necessary to align the threshold of technical measures with the one of preceding measures?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "30-minute FRCE duration and slow scheduling agent flexibility",
+  "stance": "asks_clarification",
+  "claim": "30 minutes may be too short given slow scheduling agent flexibility, risking technical measures before other measures are depleted.",
+  "quote": "Is 30 min a relevant duration considering that flexibility from T&C Scheduling Agent (as indicated in Art 7.2 (c)) is slow-starting/ slow-stopping",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Separate article for technical measure thresholds",
+  "stance": "asks_change",
+  "claim": "FEBEG recommends a separate article (Art 7.1 (c)) for clearer thresholds so technical measures follow truly depleted measures.",
+  "quote": "FEBEG recommends to create a separate article (i.e. Art 7.1 (c)) which would allow a clearer cut for the thresholds on FRCE exceeding 25% and more than 30 consecutive minutes.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "DSO baselines for activated volume calculation",
+  "stance": "asks_change",
+  "claim": "DSOs should develop accurate technology-specific baselines, essential for accurate BRP perimeter correction.",
+  "quote": "FEBEG strongly invites the DSOs to step up efforts to develop accurate baselines to be able to accurately define the activated volume for the different technologies.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Proposed PV baseline methodology",
+  "stance": "asks_change",
+  "claim": "FEBEG proposes a PV baseline using day-ahead forecast scaled to installed capacity and corrected for measured error.",
+  "quote": "A more correct baseline for PV could for example be: a profile based on PV day-ahead forecast, adapted to the installed capacity (MWp)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Activations started before technical measure request",
+  "stance": "other",
+  "claim": "Activations started before technical measures were requested fall outside scope and should not receive perimeter correction.",
+  "quote": "any activation which started before the technical measures were requested (even a few seconds before) fall outside of the scope of this consultation and no correction of the balancing perimeter should be done.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Perimeter correction with multiple BRPs on Activated Point",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks how volume is allocated when multiple BRPs serve an Activated Point, expecting both perimeters corrected.",
+  "quote": "It seems logical that in such a case the BRP perimeter of the two involved BRPs is corrected. FEBEG would welcome a confirmation and clarification of Elia in this respect.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "FEBEG",
+  "topic": "Inclusion of technical measures in LFC BOA",
+  "stance": "supports",
+  "claim": "FEBEG supports including technical measures in the LFC BOA but says several elements need further elaboration.",
+  "quote": "FEBEG supports the inclusion of the technical measures in LFC BOA. However, FEBEG is of the opinion that several elements – as explained in this note – need to be further elaborated and improved..",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "BRP responsibility for balancing and minimising residual imbalances",
+  "stance": "other",
+  "claim": "Balancing is the responsibility of individual BRPs, with Elia covering only residual imbalances. Every effort should be made to keep residual imbalances as small as possible.",
+  "quote": "balancing is the responsibility of the individual BRPs, each for their own",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Delayed implementation of previously foreseen balancing changes",
+  "stance": "asks_change",
+  "claim": "Surprised that many changes are not implemented despite past deadlines, which may raise volumes, prices and consumer costs. Elia should deliver on time and on budget.",
+  "quote": "have not yet been implemented and this despite implementation dates now in the past (aFRR dynamic dimensioning,",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Exceptional balancing measures: mFRR procurement in tight market situations",
+  "stance": "opposes",
+  "claim": "Worried that procuring mFRR in tight markets removes capacity Elia may not need, which would worsen price and cost increases for consumers.",
+  "quote": "measures, in particular Elia’s proposal regarding procurement of mFRR in case of potential liquidity issues during what Elia considers",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Monitoring and regulatory oversight of exceptional measures",
+  "stance": "asks_change",
+  "claim": "Insists these events and Elia's actions are closely monitored and swiftly modified if needed. Regulatory oversight is required because Elia directly interferes with energy markets.",
+  "quote": "Febeliec remains as in previous years insistent that these events and Elia’s actions are closely monitored and if needed",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "mFRR bidding obligations for BSPs",
+  "stance": "asks_clarification",
+  "claim": "Does not necessarily oppose bidding obligations, but only available capacity should be bid, considering technical limits. Past participation does not indicate future availability.",
+  "quote": "However, Febeliec considers that it should be made clear that only available mFRR capacity should be bid",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Minimum reserve capacity thresholds considering imbalance netting",
+  "stance": "supports",
+  "claim": "Supports CREG's comments on minimum thresholds accounting for imbalance netting. Otherwise Elia would over-procure balancing capacity and increase overall costs.",
+  "quote": "Febeliec wants to support the comments of CREG regarding the minimum thresholds for reserve capacity, taking into",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Conservative removal of reserve sharing capacity in non-tight situations",
+  "stance": "opposes",
+  "claim": "Disapproves of Elia's excessively conservative approach, which assumes simultaneous dimensioning incidents in Belgium and all neighbouring countries, which seems extremely unlikely.",
+  "quote": "Febeliec wants to reiterate its disapproval of Elia’s approach excessively conservative approach regarding reserve",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "All-or-nothing approach to reserve sharing volume determination",
+  "stance": "asks_change",
+  "claim": "Strongly opposes the all-or-nothing approach for the reserve sharing volume and believes a more granular approach should be possible.",
+  "quote": "regarding the determination of the volume to be taken into account for reserve sharing and believes it should be",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Filtering exceptional data points in dimensioning methodology",
+  "stance": "asks_change",
+  "claim": "Exceptional data points should be filtered out, such as resolved design flaws or decommissioned assets, so they do not inflate volumes and consumer costs for years.",
+  "quote": "On the methodology, Febeliec remains very strongly of the opinion that exceptional data points should be filtered out",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Article 7.3: cost and compensation methodology for demand units",
+  "stance": "asks_clarification",
+  "claim": "It is unclear which methodology determines costs and compensation for activating demand units, which are not only active in energy markets. This issue was never addressed.",
+  "quote": "which methodology would be applied to determine the costs and thus compensation for the activation of demand units,",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Article 7.3: omission of storage",
+  "stance": "asks_change",
+  "claim": "Finds it very strange that Article 7.3 mentions only power generating modules and demand units and completely omits storage.",
+  "quote": "modules and demand units are mentioned and storage is completely omitted, which seems at the least very strange.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Article 7.3: compensation to distribution grid operators",
+  "stance": "asks_clarification",
+  "claim": "It is completely unclear what compensation Elia will pay to DSOs. The limiting elements ignore possible cost reductions such as fuel savings.",
+  "quote": "it remains completely unclear which compensation will be paid by Elia to the “operators of impacted",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Article 7.3: compensating all flexibility activations",
+  "stance": "opposes",
+  "claim": "Questions whether all flexibility should always be compensated by Elia, including for incompressibility caused by actors' insufficient measures, as costs and tariffs could explode.",
+  "quote": "on article 7.3 on demand but also wonders whether all flexibility should always be compensated by Elia, as this might",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Article 7.3: perverse incentives for market actors",
+  "stance": "opposes",
+  "claim": "Totally unacceptable if actors wait for compensated Elia activation instead of acting themselves. This would raise grid costs and tariffs and endanger the grid.",
+  "quote": "Febeliec would find it totally unacceptable that this could lead to a situation where market actors would be waiting for",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Febeliec",
+  "topic": "Insufficient stakeholder discussion of Article 7.3 topics",
+  "stance": "other",
+  "claim": "Regrets these topics were not extensively discussed and considers this a dangerous precedent.",
+  "quote": "these topics have not extensively been discussed and considers this a dangerous precedent.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Consultation process and prior coordination with DSOs",
+  "stance": "supports",
+  "claim": "Fluvius thanks Elia for the consultation and for the prior coordination with the distribution system operators.",
+  "quote": "We willen Elia bedanken voor deze consultatie en de voorafgaande afstemming met de distributienetbeheerders.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Curtailment order under Technical Measures for positive FRCE (§7.4)",
+  "stance": "asks_change",
+  "claim": "Energy storage injection should also be curtailed first, alongside PV and wind, because the impact on underlying processes is expected to be limited.",
+  "quote": "Fluvius meent echter dat ook injectie bij energieopslag eerst kan worden beperkt, gezien de verwachte beperkte impact op eventuele achterliggende processen.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Exclusion of imbalance impact from compensation (§7.6)",
+  "stance": "supports",
+  "claim": "Because the balance perimeter is corrected, Fluvius finds it acceptable that imbalance compensation is not explicitly listed in the compensation to grid users.",
+  "quote": "is dit element niet voorzien in de compensatie aan de netgebruiker, en lijkt het ons aanvaardbaar dat deze niet expliciet vermeld wordt in de opsomming.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Time-limiting DSO compensation for Technical Measures until 2029",
+  "stance": "asks_change",
+  "claim": "If sufficient market supply exists by 2029, the whole measure should be time-limited, not only the compensation to the DSO.",
+  "quote": "Indien dit het geval zou zijn, dan lijkt het ons beter om de maatregel als geheel in de tijd te beperken en niet enkel de compensatie aan de DNB.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Continuation of Technical Measure after 2029",
+  "stance": "other",
+  "claim": "Fluvius expects the Technical Measure to remain in place as an emergency measure after 2029.",
+  "quote": "Fluvius verwacht daarentegen dat de Technische Maatregel als noodmaatregel zal blijven bestaan, ook na 2029.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "Fluvius",
+  "topic": "Full reimbursement of DSO compensation for Elia-requested activations",
+  "stance": "asks_change",
+  "claim": "When the DSO must pay regulated compensation for an activation requested by Elia, it expects to always be fully reimbursed.",
+  "quote": "Als de DNB een (gereguleerde) compensatie moet betalen vanwege een activatie op verzoek van Elia, verwacht de DNB steeds dat deze volledig wordt terugbetaald.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Alignment of balancing methodologies with Regulation (EU) 2017/1485",
+  "stance": "supports",
+  "claim": "Welcomes the initiative to integrate balancing methodologies and rules compliant with Regulation 2017/1485, particularly on security, reliability and transparency.",
+  "quote": "Je salue l’initiative visant à intégrer les méthodologies et règles d’équilibrage conformes au règlement (UE) 2017/1485, en particulier sur les aspects liés à la sécurité, à la fiabilité et à la transparence.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Contribution to interregional cooperation and integrated electricity market",
+  "stance": "asks_clarification",
+  "claim": "Asks Elia to specify how the proposed amendments contribute to interregional cooperation and strengthening the integrated electricity market.",
+  "quote": "il serait utile de préciser davantage comment les modifications proposées contribuent à la coopération interrégionale et au renforcement du marché intégré de l’électricité",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Simplified explanatory note for non-technical stakeholders",
+  "stance": "asks_change",
+  "claim": "Requests a simplified version or explanatory note for non-technical actors to improve understanding by all stakeholders, in line with transparency.",
+  "quote": "une version vulgarisée ou une note explicative simplifiée destinée aux acteurs non techniques serait un ajout précieux",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Economic impact assessment of proposed amendments",
+  "stance": "asks_change",
+  "claim": "Recommends an explicit economic impact assessment covering suppliers, operators and end consumers, highlighting long-term economic benefits.",
+  "quote": "je recommande une évaluation explicite de l’impact économique des modifications proposées. Cette analyse devrait inclure les répercussions potentielles sur les fournisseurs, les opérateurs et les consommateurs finaux",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Measures to reduce prolonged high FRCE",
+  "stance": "supports",
+  "claim": "Considers measures to reduce prolonged FRCE deviations directly meet the regulation's grid stability objectives.",
+  "quote": "Les mesures visant à réduire les écarts prolongés de fréquence (FRCE) répondent directement aux objectifs de stabilité du réseau définis par le règlement.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "FRCE measures compatibility with renewable energy integration",
+  "stance": "asks_change",
+  "claim": "Asks to include an assessment of FRCE measures' compatibility with increasing renewable energy integration, a European priority.",
+  "quote": "il serait pertinent d’inclure une évaluation de leur compatibilité avec l’intégration croissante des énergies renouvelables, qui constitue une priorité européenne.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B2992",
+  "consultation": "LFC block operational agreement v7 (2024)",
+  "party": "ABOUSCO",
+  "topic": "Implementation timeline and test or transition period",
+  "stance": "asks_change",
+  "claim": "Requests a test or transition period to assess practical impacts before final adoption, allowing necessary adjustments by Elia and stakeholders.",
+  "quote": "Le calendrier proposé devrait inclure une période de test ou de transition pour évaluer les impacts pratiques des modifications avant leur adoption définitive.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Continuous Optiflex use on full horizon and merging flows",
+  "stance": "supports",
+  "claim": "FEBEG supports the main principles and calls continuous Optiflex use on the full horizon and the merging of transparency and outage planning flows positive evolutions.",
+  "quote": "We consider the continuous use of Optiflex on the full horizon and the merge of transparency and outage planning flows as positive evolutions.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Length of Elia's validation windows",
+  "stance": "opposes",
+  "claim": "Elia's long, loose validation windows complicate availability management, favour manual work over automation and put timely IIP publication at risk.",
+  "quote": "FEBEG considers that Elia grants itself very long and loose validation windows in several processes detailed below.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Past investment in coexistence of gates and Optiflex",
+  "stance": "other",
+  "claim": "FEBEG regrets its earlier feedback was ignored before go-live. Members spent considerable resources on gate/Optiflex coexistence and must now dismantle it.",
+  "quote": "FEBEG regrets that its feedback was not considered at the time (of consultations) before iCAROS go-live.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Market workshops since May 2024",
+  "stance": "supports",
+  "claim": "FEBEG says the workshops held since May 2024 are good practice for involving the market.",
+  "quote": "FEBEG acknowledges that several workshops have been organized since May 2024 and considers it is good practice to involve the market.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Technical guides delivered before consultation",
+  "stance": "other",
+  "claim": "Publishing technical guides early must not lead Elia to ignore valid market design comments because they affect the guides.",
+  "quote": "this approach should not come with the consequence that valid points raised on the market design consultation should be ignored because it is too impactful on the technical guides.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Manual validation, ordering and unvalidated events",
+  "stance": "opposes",
+  "claim": "Manual validation does not process events first-in first-out, and some events never get a status. Respecting the queue order is crucial.",
+  "quote": "Respecting the sequence in the queue is quite crucial for a correct management of the events pushed in Optiflex.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Large validation windows versus iCAROS automation ambitions",
+  "stance": "opposes",
+  "claim": "Large validation windows contradict iCAROS's modern tooling ambitions and prevent OPAs from automating their processes.",
+  "quote": "Reserving the right to benefit from large validation windows is contradictory with the ambitions of iCAROS projects and does not currently allow the OPA’s to automate their processes.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Year-ahead validation window (Aug 1 to Nov 1)",
+  "stance": "asks_change",
+  "claim": "Elia should give faster feedback on year-ahead planned unavailability because the delay affects the accuracy of REMIT publications.",
+  "quote": "FEBEG believes faster feedback could be shared because it strongly impacts the accuracy of REMIT publications.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Copying Excel gate process into Optiflex",
+  "stance": "opposes",
+  "claim": "Moving to Optiflex should eliminate gates. If the Excel process is merely copied, FEBEG prefers the current processes.",
+  "quote": "If the point is to move what is currently done in excel as an exact copy to Optiflex, then FEBEG prefers current processes.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Continuous submission of next-year events",
+  "stance": "asks_change",
+  "claim": "Next-year events should be submitted continuously so Elia does not have to wait until August 1st to start its analysis.",
+  "quote": "FEBEG proposes to continuously introduce events for the next year; this way, Elia does not need to wait until August 1st to start analysing the revision planning for the year after.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Year-ahead validation deadline",
+  "stance": "asks_change",
+  "claim": "Elia should aim to validate year-ahead events by September 1st.",
+  "quote": "Elia should have the ambition to validate the events by September 1st which leaves one month to validate the events.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Auto-accept of outage extensions",
+  "stance": "supports",
+  "claim": "Auto-accepting extensions of current outages is a very good evolution.",
+  "quote": "Elia introduces the auto-accept of an extension of a current outage which is a very good evolution.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "5-day threshold for auto-accept of extensions",
+  "stance": "asks_change",
+  "claim": "The 5-day threshold should be replaced by auto-accept without limitation, since extending an outage is in no one's interest.",
+  "quote": "FEBEG recommends to review the threshold of 5 days to period of auto-accept without limitation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Reasons given for refused events",
+  "stance": "supports",
+  "claim": "Adding a reason when an event is rejected is very positive and will help unavailability management.",
+  "quote": "This is a very positive evolution which will help the management of unavailabilities.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "One-month advance notice for tests",
+  "stance": "opposes",
+  "claim": "FEBEG sees no reason for one-month advance notice. Shorter-notice tests should be allowed, and Elia should request shifts only in case of conflict.",
+  "quote": "FEBEG does not understand why it should be communicated one month ahead at the latest.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Elia validation of test schedules from D-1 3 PM",
+  "stance": "opposes",
+  "claim": "Validating test schedules so late makes tests hard to organise with contractors and creates energy management risk, since the energy was already offered on EPEX.",
+  "quote": "This timing makes it very difficult to organize a test as it is very late to announce to (sub-)contractors that works can be cancelled in such a short notice.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Prompt, rule-based validation of tests",
+  "stance": "asks_change",
+  "claim": "Elia should drop gates and react promptly to tests in Optiflex, possibly with automatic validation rules that let OPAs reschedule when conflicts arise.",
+  "quote": "Elia should move away from the concept of gates and preferably react promptly any time a Test is announced in Optiflex.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Redispatching for tests conflicting with CRI",
+  "stance": "other",
+  "claim": "In day-ahead and intraday, Elia can still use redispatching if a test conflicts with high or medium CRI.",
+  "quote": "Elia may still use Redispatching in the situation where a test would happen to be in conflict with high or medium CRI.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "24h validation for continuous planned unavailability",
+  "stance": "opposes",
+  "claim": "Elia having 24 hours to validate unavailabilities creates a lot of complexity for members.",
+  "quote": "the fact that Elia has 24h to validate an unplanned unavailabilities brings a lot of complexity to FEBEG members as stated above.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Automated first-in first-out event validation",
+  "stance": "asks_change",
+  "claim": "Event validation should be automated, with prompt feedback and first-in first-out handling per Technical Facility.",
+  "quote": "FEBEG strongly believes that the validation of events should evolve to an automated process which would promptly give feedback to the OPA",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Year+5 limit of Optiflex horizon",
+  "stance": "asks_change",
+  "claim": "Elia should accept events beyond Year+5 to avoid splitting and storing events, and to align with IIP horizons.",
+  "quote": "FEBEG asks Elia to consider the full horizon without limitation until Year +5 because it will help a lot in the daily management of outage plans",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Justifications for tests and MNR answers in Optiflex",
+  "stance": "asks_clarification",
+  "claim": "FEBEG does not see how sending justifications for tests or MNR answers will work in Optiflex and hopes it will be automated.",
+  "quote": "we struggle to see how it will work in Optiflex and hope it can be automated as much as possible.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Wider window to invoke Forced Outages",
+  "stance": "supports",
+  "claim": "The larger window for invoking Forced Outages is a very positive evolution.",
+  "quote": "FEBEG notes that a larger window is foreseen to invoke Forced Outages and considers it to be a very positive evolution.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Forced Outage definition in T&C OPA",
+  "stance": "asks_change",
+  "claim": "The Forced Outage definition in the T&C OPA should be aligned with the possibility to declare 45 minutes before real time.",
+  "quote": "FEBEG believes the definition of FO in T&C OPA should be aligned with this time window (read possibility to declare a FO 45’ before RT).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Right to invoke Forced Outage anytime within day",
+  "stance": "asks_change",
+  "claim": "OPAs should be able to invoke a Forced Outage at any time within a day, because they cannot wait up to 24 hours for planned-unavailability validation.",
+  "quote": "FEBEG also wants to remind that an OPA should have the right to invoke a Forced Outage anytime within a day.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Migration of existing events and 'Available unless stated otherwise'",
+  "stance": "opposes",
+  "claim": "The default 'available unless stated otherwise' is not reasonable. A migration or database population of existing events is a prerequisite for the design.",
+  "quote": "A database population or migration of already existing events is a necessity without which it will be impossible to implement the proposed design.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Merging Transparency (ETP) and OPA flows",
+  "stance": "supports",
+  "claim": "Merging the flows improves IT, since Transprod maintenance ends, and improves consistency through a single data source.",
+  "quote": "FEBEG appreciates the evolution to merge the flows of Transparency (ETP) and OPA (Optiflex).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Scope of data published on ETP",
+  "stance": "asks_change",
+  "claim": "Elia must publish on ETP only the data strictly required by Transparency. For example, data for 25 MW units need not be published.",
+  "quote": "FEBEG considers that Elia must publish on ETP only the data that is strictly required by Transparency and not more than that.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Publication thresholds and market party consent",
+  "stance": "opposes",
+  "claim": "Only capacities above 100 MW are relevant for ENTSO-E publication. Elia cannot lower filters without the market actor's explicit consent.",
+  "quote": "Elia cannot unilaterally lower filters without explicit consent of involved market actor.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Merging OPA/Transparency flows with REMIT/IIP",
+  "stance": "opposes",
+  "claim": "Each market party must freely choose its IIP. Elia must not use OPA data on its own IIP without the party's consent.",
+  "quote": "it must remain the only choice of each market party to freely choose its IIP and by no means Elia may use OPA data on its own IIP without the consent of this market party.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Contractual accountability and liability for IT systems",
+  "stance": "asks_change",
+  "claim": "Elia should strengthen accountability and liability provisions for the availability and functioning of the systems processing information flows.",
+  "quote": "Elia should also strengthen the contractual set up – especially regarding accountability and liability – for the availability and functioning of the hardware and software processing the information flows.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Top-down definition of iCAROS release scope",
+  "stance": "opposes",
+  "claim": "Release content was imposed top-down without discussion, justification or congestion analysis. FEBEG does not support this approach, which lacks a consistent methodology.",
+  "quote": "We do not support the approach presented by Elia which is clearly lacking a consistent methodology.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Fact-based prioritisation of evolutions",
+  "stance": "asks_change",
+  "claim": "A fact-based analysis, for example of CRI impact, is needed to prioritise evolutions so as to maximise social welfare.",
+  "quote": "FEBEG misses a fact-based analysis showing which evolutions should be prioritized in a view of maximizing social welfare.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Grouping of small DSO and large TSO assets",
+  "stance": "asks_clarification",
+  "claim": "FEBEG does not understand why a 1 MW DSO-connected unit is in the same release as a 100 MW+ TSO-connected demand facility.",
+  "quote": "FEBEG cannot understand why an injection unit of 1 MW DSO-connected would be in the same release as a large TSO-connected demand facility of 100 MW +.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "MW schedules for congestion-relevant assets",
+  "stance": "asks_change",
+  "claim": "Assets relevant to congestion management should provide MW schedules to reduce costs, or an analysis should justify a different prioritisation.",
+  "quote": "relevant assets in terms of congestion management should provide MW schedules to help decreasing the total costs.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "FEBEG",
+  "topic": "Overall implementation approach mirroring Excel processes",
+  "stance": "opposes",
+  "claim": "Copying a 20th-century Excel process into Optiflex cancels the tool's benefits. Elia should rethink the process, shorten delays and maximise automation.",
+  "quote": "The advantages of having a modern tool are being hampered by trying to implement a 20th century Excel-process without changes into the new tool.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Proposed amendments for Release 1 of Phase 2",
+  "stance": "other",
+  "claim": "Febeliec has no direct comments on the proposed amendments for release 1 of phase 2.",
+  "quote": "Febeliec has no direct comments on the proposed amendments for release 1 of phase 2",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Need for improved outage planning",
+  "stance": "supports",
+  "claim": "Supports improved outage planning so the consumer-funded grid is used optimally, avoiding undue limitations on new or extended connections.",
+  "quote": "supports the need for an improved outage planning, to ensure that the grid, mostly paid by the consumers, is used and made available in an optimal way",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Release 3 extension to TSO-connected demand sites",
+  "stance": "asks_change",
+  "claim": "Insists on a pragmatic solution for future releases, especially release 3, that adds no extra burden for consumers.",
+  "quote": "it is adamant that a pragmatical solution is implemented that does not lead to an additional burden for consumers",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Usability of Elia tools and data quality for demand",
+  "stance": "asks_change",
+  "claim": "Data quality from demand facilities will depend on user-friendliness and usability of Elia's tools; scheduling is a totally new obligation for them.",
+  "quote": "the quality of the provided data and information will be in phase with the user-friendliness and usability of the tools provided by Elia",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Multi-purpose use of provided data",
+  "stance": "asks_change",
+  "claim": "Tools should allow multi-purpose use of the data and information demand facilities must provide.",
+  "quote": "including the possibility for multi-purpose use of the data and information to be provided",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Change request process applied to demand",
+  "stance": "opposes",
+  "claim": "The proposed change request process is not straightforward or feasible for demand and would create many issues at demand level.",
+  "quote": "the proposed change request process (which would create a myriad of issues at demand level)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Generation/storage concepts applied to demand facilities",
+  "stance": "asks_change",
+  "claim": "Pricing of offers, testing status, forced outage, must-run and may-not-run are not necessarily straightforward or feasible for demand.",
+  "quote": "are not necessarily straightforward or even feasible for demand, such as a.o. the proposed change request process",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "Febeliec",
+  "topic": "Separate analysis and implementation track for demand",
+  "stance": "asks_change",
+  "claim": "Acknowledges Elia is aware, but insists fundamental differences require thorough analysis and potentially a different implementation track for demand.",
+  "quote": "insists to remind all involved parties of the fundamental differences which require a thorough analysis and potentially different implementation track",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Year-ahead quarter-hourly availability planning for weather-dependent units",
+  "stance": "opposes",
+  "claim": "Year-ahead quarter-hourly planning may suit predictable units but not weather-dependent ones. Offshore maintenance is weather dependent and cannot be accurately forecast at that granularity.",
+  "quote": "This timing might make sense for traditional and predictable production units, but seems rather odd for weather-dependent production units.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Usefulness of quarter-hourly data at year-ahead horizon",
+  "stance": "asks_clarification",
+  "claim": "BOP asks whether Elia would draw conclusions from quarter-hourly year-ahead data that it could not draw from daily or hourly data.",
+  "quote": "would Elia already draw any conclusions from that quarter-hourly data that Elia would not be able to draw if only daily (or hourly, as an intermediate step) data would have been provided?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Timing of move to quarter-hourly granularity",
+  "stance": "asks_change",
+  "claim": "BOP proposes requiring quarter-hourly granularity only much closer to real time, for example one month before.",
+  "quote": "BOP proposes to only move to quarter hourly basis much closer to real-time, e.g. 1 month before.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Manual approval risk for offshore wind maintenance planning",
+  "stance": "other",
+  "claim": "Offshore maintenance is confirmed only D-3 to D-1. Offshore wind farms therefore always risk rejection or conditional acceptance of their maintenance planning, causing costs.",
+  "quote": "Offshore wind farms will thus always be at risk (as opposed to other technologies) of having their internal maintenance planning rejected or conditionally accepted (leading to costs for the OWF).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Explanatory Note on fast handling of change requests",
+  "stance": "other",
+  "claim": "BOP finds some comfort in the Explanatory Note's statement that a 24/7 Elia team will handle change requests fast.",
+  "quote": "Some comfort is given in the Explanatory Note provided with this public consultation that change request will be handled fast",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Rarity of rejections of offshore change requests",
+  "stance": "asks_clarification",
+  "claim": "BOP asks Elia to confirm that rejections of offshore change requests will be rare, for the four reasons discussed bilaterally.",
+  "quote": "from bilateral discussions, we understood that rejection of change requests for offshore wind parks will be rare",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Formalising handling guarantees for change requests in T&C OPA",
+  "stance": "asks_change",
+  "claim": "The T&C should formalise best-effort handling, refusal only for serious grid issues without market alternatives, and sufficient justification of refusals.",
+  "quote": "the T&C OPA does not provide any comfort to the OPA that (i) a request will be dealt with as soon as possible (a ‘best effort’ obligation on Elia)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Automation of change request approval process",
+  "stance": "asks_change",
+  "claim": "Elia should investigate (semi-)automating approvals where there is no security risk, limiting manual approvals to situations with security risks.",
+  "quote": "request Elia to further investigate options to (semi-)automate the approval process, especially under circumstances without operational security risks",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Missing reference to Rules for Coordination and Congestion Management",
+  "stance": "asks_change",
+  "claim": "Art. II.8 does not refer to the Rules for Coordination and Congestion Management, although change requests are evaluated against them.",
+  "quote": "no reference is made to the Rules for Coordination and Congestion Management in Art. II.8 “Changes to the availability plan” of the T&C OPA.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Insufficient detail on change request evaluation in existing rules",
+  "stance": "other",
+  "claim": "The Rules (Art. 4) and the Congestion Management report to CREG lack detail on how change requests are evaluated.",
+  "quote": "the Rules for Coordination and Congestion Management (Art. 4) lack of detail with regards to how change requests will be evaluated.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Transparent evaluation criteria for change requests",
+  "stance": "asks_change",
+  "claim": "BOP insists on transparent approval and rejection criteria to ensure freedom of dispatch and prevent 'grid security' being used as a black-box reason.",
+  "quote": "We insist on including transparent evaluation criteria that will be used to approve or reject the status change request in the T&C OPA and/or the Rules for Coordination and Congestion Management.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Maintenance prolongation rule and Forced Outages",
+  "stance": "asks_clarification",
+  "claim": "BOP asks Elia to confirm that the 5-day extension rule does not cover unplanned events leading to a Forced Outage, which cannot be refused.",
+  "quote": "Can Elia confirm that this extension does not cater to unplanned events during a maintenance campaign which lead to a Forced Outage?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Treatment of prolongations beyond 5 Working Days",
+  "stance": "asks_clarification",
+  "claim": "The wording suggests extensions beyond 5 days are automatically rejected, whereas the intent seems to be treating them as normal change requests.",
+  "quote": "The current wording also seems to indicate that an extension beyond the 5 days would automatically be rejected?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "5-day prolongation timeframe",
+  "stance": "supports",
+  "claim": "BOP considers 5 days a reasonable timeframe for most maintenance campaigns.",
+  "quote": "BOP considers 5 days a reasonable timeframe for most maintenance campaigns.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Longer prolongation for long maintenance campaigns",
+  "stance": "asks_change",
+  "claim": "Additional prolongation days could be allowed for non-standard maintenance campaigns longer than about 30 days.",
+  "quote": "additional days could be given for non-standard (i.e. longer) maintenance campaigns of more than [30] days.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "T&C OPA impact on Royal Decree compensations",
+  "stance": "asks_change",
+  "claim": "Changes to the T&C OPA must not affect compensations under the RD Liabilities, RD MOG and forthcoming RD MOG2.",
+  "quote": "We want to raise that any changes to the T&C OPA may not have any effect on compensations foreseen in these royal decrees.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Interference between T&C OPA and Royal Decree protections",
+  "stance": "asks_clarification",
+  "claim": "BOP asks Elia to confirm there is no interference between the T&C OPA and offshore wind park protection under the Royal Decrees.",
+  "quote": "Could Elia please confirm there is no interference between the T&C OPA and the protection of the offshore wind parks as provided for in the RD Liabilities, RD MOG and RD MOG2?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Allocation of RD Liabilities compensation costs after change request",
+  "stance": "asks_clarification",
+  "claim": "BOP asks confirmation that compensation Elia owes other OWFs under RD Liabilities is not a change-request cost charged to the postponing OWF.",
+  "quote": "Can Elia confirm that the compensation due by Elia under RD Liabilities to other OWF would not be a cost associated with the change request",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Preferred route for curtailment during MOG unavailability",
+  "stance": "other",
+  "claim": "BOP prefers accepting the change request and sending a real-time curtailment signal over refusing the change request.",
+  "quote": "Given the real-time nature of the curtailment signal, BOP prefers the latter option.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3018",
+  "consultation": "T&C outage planning agent (2025)",
+  "party": "BOP",
+  "topic": "Compensation entitlement under both curtailment routes",
+  "stance": "asks_clarification",
+  "claim": "BOP asks Elia to confirm it has no grounds to refuse RD Liabilities compensation to the OWF, whether the request is refused or accepted with curtailment.",
+  "quote": "Can Elia however confirm that in both cases, Elia has no grounds to refuse compensation due to the OWF based on the RD Liabilities?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "REX exercise on iCAROS phase 1",
+  "stance": "supports",
+  "claim": "FEBEG thanks Elia for the useful REX exercise and encourages repeating such collaborative efforts; iCAROS improvements are necessary and welcome.",
+  "quote": "FEBEG wishes to thank Elia for the very useful REX exercise regarding iCAROS and encourages Elia to repeat this kind of collaborative efforts.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Unaddressed issues from informal consultation",
+  "stance": "asks_change",
+  "claim": "Many points raised in the informal consultation remain valid; some were tackled, but others were not included in the formal consultation.",
+  "quote": "many of the important points raised during the informal consultation are still valid. Some have been tackled by Elia, for this we are very grateful",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Pmin consideration in Return to Schedule control",
+  "stance": "supports",
+  "claim": "FEBEG thanks Elia for modifications covering renewable assets' technical requirements, noting wind parks may schedule below Pmin and cannot execute return to schedule.",
+  "quote": "FEBEG thanks Elia for the proposed modifications which cover the technical requirements of renewable assets.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Return to schedule target when schedule below Pmin",
+  "stance": "supports",
+  "claim": "When schedule is below Pmin, including thermal ramp-up, return to schedule should be requested to Pmin, not last accepted schedule.",
+  "quote": "In such a case, the return to schedule should be requested to Pmin and not to the last accepted schedule.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Pmin rules applying to all technologies",
+  "stance": "supports",
+  "claim": "FEBEG appreciates that the amended rules apply to all technologies.",
+  "quote": "FEBEG appreciates the amendments of the rules apply for all technology.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Including FCR Requested in Daily Schedule control",
+  "stance": "supports",
+  "claim": "FEBEG understands the amendments and stresses market design consistency for combined activations; correct service delivery should not be penalised.",
+  "quote": "FEBEG understands the amendments and thinks it is crucial that the general market design remains consistent in case of combo activations (RTS, RD, FCR, aFRR and mFRR).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "No penalty for correct service delivery",
+  "stance": "asks_change",
+  "claim": "If a service is correctly delivered, this should not result in a penalty.",
+  "quote": "If the service is correctly delivered, this should not lead to a penalty.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Impact of FCR inclusion on T&C BSP FCR",
+  "stance": "asks_change",
+  "claim": "FEBEG asks Elia to be vigilant about potential impacts on the T&C BSP FCR.",
+  "quote": "We ask to be vigilant on the potential impacts this might have on T&C BSP FCR.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Conditional links for start-up/shut-down RD bids",
+  "stance": "supports",
+  "claim": "FEBEG welcomes the evolution, as proper bid characteristics are crucial to represent portfolio flexibility.",
+  "quote": "FEBEG thanks for this evolution as it is crucial to have the necessary bid characteristics to correctly represent the flexibility available within a portfolio.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Future use cases and continued return of experience",
+  "stance": "asks_change",
+  "claim": "Other use cases may arise later; FEBEG wants the return-on-experience exercise to remain possible in future.",
+  "quote": "We call Elia attention that some other use cases could be identified in the future and want this exercise of return on experience remains possible in the future.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Member input not fully reflected in proposal",
+  "stance": "opposes",
+  "claim": "FEBEG appreciates improvements but regrets not all member input was taken into account in the formal proposal.",
+  "quote": "we also regret that not all of the elements put forward by FEBEG members are taken into account in the new (formal) proposal of Elia.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "FEBEG",
+  "topic": "Continued stakeholder dialogue on out-of-scope issues",
+  "stance": "asks_change",
+  "claim": "Members still have issues outside this consultation's scope; FEBEG asks Elia to continue dialogue to improve the framework.",
+  "quote": "We ask Elia to continue the dialogue with the stakeholders to further improve the overall framework.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Modifications must not reduce Elia's congestion management capabilities",
+  "stance": "asks_change",
+  "claim": "Modifications must never reduce Elia's ability to handle congestion, risking grid security or raising redispatch costs and consumer grid tariffs.",
+  "quote": "in no case these should lead to a reduction in the capabilities for Elia to cope with congestion issues which could jeopardize grid security",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Introduction of Pmin for generation technologies",
+  "stance": "opposes",
+  "claim": "Febeliec opposes a Pmin for generation technologies as unnecessary; wind operators already curtail output, even to zero, without apparent substantial impact.",
+  "quote": "Febeliec remains not in favor of the integration of a Pmin for generation technologies as it believes that such introduction is not necessary",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Lack of quantified justification for Pmin",
+  "stance": "opposes",
+  "claim": "Despite repeated requests, no quantified arguments have been presented to justify a Pmin for wind parks or other technologies.",
+  "quote": "still no quantified arguments have been presented which would justify the introduction of a Pmin for wind parks or other technologies",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Scope and governance of technical justification for Pmin",
+  "stance": "asks_clarification",
+  "claim": "The T&C do not define the scope and extent of the Scheduling Agent's technical justification for Pmin, nor its approval governance.",
+  "quote": "did not find the scope and extent of this justification back in the Terms and Conditions nor the governance regarding approval (or not) of this justification",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Methodology for differentiated Pmin thresholds per asset",
+  "stance": "asks_change",
+  "claim": "Different thresholds per asset class or asset require a clear, transparent, non-discriminatory regulated methodology for setting Pmin.",
+  "quote": "necessary to define a clear, transparent and non-discriminatory regulated methodology for determining any Pmin thresholds",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Risk of endless Pmin discussions harming grid security",
+  "stance": "opposes",
+  "claim": "Differentiated Pmin thresholds could lead to endless discussions and decisions on Pmin levels to the detriment of grid security.",
+  "quote": "could lead to endless discussions and decisions on such Pmin levels at the detriment of grid security",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Cost burden of Pmin borne by consumers",
+  "stance": "opposes",
+  "claim": "Pmin adds burden for Elia and costs borne by consumers, as generators pay hardly any capped grid fees.",
+  "quote": "this would come with, yet again, an additional burden for Elia and costs to be borne, yet again, by consumers as generation hardly pays any grid fees",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Enforcement of mandatory bids under iCAROS Phase 1",
+  "stance": "asks_change",
+  "claim": "Doubts mandatory bids are submitted; requests thorough Elia and CREG follow-up, full transparency, and possibly penalties, as omissions endanger grid security.",
+  "quote": "Febeliec is not convinced that such bids, which are mandatory, are currently being submitted and request a thorough follow-up of this by Elia and CREG",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Outdated contact details in Annex 13",
+  "stance": "asks_change",
+  "claim": "Annex 13 still lists contact details of people who left Elia; regulatory documents must contain correct details.",
+  "quote": "in Annex 13 regarding the contact details for Elia, still the contact details of people who have left Elia in the mean time are included",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Febeliec",
+  "topic": "Use of nominative contact details in regulatory documents",
+  "stance": "asks_clarification",
+  "claim": "Questions whether nominative contact details are the best approach given frequent staff changes at Elia.",
+  "quote": "wonders to what extent nominative details are the best approach, taking into account the (numerous and continuous) changes on that level at Elia",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Elia's overall approach to the consultation",
+  "stance": "supports",
+  "claim": "BOP thanks Elia for its constructive approach to clarifying and modifying the implementation, and offers further collaboration.",
+  "quote": "thank Elia for the constructive approach in clarifying and modifying the implementation. We remain available for further collaboration and questions whenever deemed necessary.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Rationale for avoiding wind park curtailments",
+  "stance": "other",
+  "claim": "Avoiding curtailments is not about missed market opportunities. Curtailments affect turbine lifetime and create financial costs for buying energy.",
+  "quote": "Avoiding curtailments of wind parks is not a matter of missing market opportunities, it has a technical impact on the lifetime of the turbines and financial implications for buying energy.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Wind parks that cannot be steered below Pmin",
+  "stance": "other",
+  "claim": "Some wind parks cannot go below Pmin, so their setpoint must drop to zero. An indivisible shutdown bid is then unavoidable, with restart limits and financial impact.",
+  "quote": "In this case an indivisible shutdown bid is unavoidable, but also comes with some limitations on restart time as well as with a financial impact.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Lifetime impact of curtailments on turbines and foundations",
+  "stance": "other",
+  "claim": "All curtailments reduce turbine and foundation lifetime, and the impact grows with curtailment depth and frequency.",
+  "quote": "We want to highlight that all curtailments have an impact on the lifetime (and component replacement risk) of the wind turbines and its foundations.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Limiting depth and frequency of curtailment cycles",
+  "stance": "asks_change",
+  "claim": "Curtailments below Pmin, setpoint variability and the number of curtailment cycles should be minimised. Several short curtailments are more harmful than one long one.",
+  "quote": "the ‘variability’ of the curtailment setpoints or number of ‘curtailment cycles’ (towards or below Pmin) needs to be kept at an absolute minimum.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Energy purchase cost during curtailment",
+  "stance": "other",
+  "claim": "A curtailed wind park becomes a power consumer and must buy spot-market energy to stay operational, which is a financial cost.",
+  "quote": "if a wind park is not producing due to curtailments, it becomes a consumer of active power and has to purchase energy on the spot market to keep the assets operational.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Bid price reflecting lifetime impact",
+  "stance": "asks_change",
+  "claim": "The price of an indivisible bid should reflect the impact on the lifetime of turbines, their components and foundations.",
+  "quote": "The price of a specific (indivisible) bid needs to reflect the impact on the lifetime of the wind turbines (i.e. also shortened remaining useful lifetime of components) and its foundation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Right to revise DP_Pmininj/off justification, price and bid nature",
+  "stance": "asks_change",
+  "claim": "Because research is preliminary, it should always be possible to revise the technical justification, bid prices and divisible or indivisible nature of the bid.",
+  "quote": "so it should always be possible to revise the technical justification, the bid prices as well as the divisible or indivisible nature of the bid when more refined results become available.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Revising the bid regime after OEM Pmin limitations",
+  "stance": "asks_change",
+  "claim": "If turbine manufacturers impose stricter Pmin limits, it should be possible to reflect this in a revised bid regime.",
+  "quote": "in case turbine OEM would impose more stringent technical limitations on the Pmin, this should also be possible to reflect such in a revised bid regime.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Return to Pmin in return-to-schedule control",
+  "stance": "supports",
+  "claim": "BOP agrees wind parks should return to Pmin, not below it, during RTS, and welcomes the proposed T&C SA modifications.",
+  "quote": "BOP agrees that in the context of return to schedule, the wind parks are to return to P min (instead of the value below Pmin) in case the last valid schedule provided to Elia has values below Pmin.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "General concept of return to schedule",
+  "stance": "opposes",
+  "claim": "BOP's support for the Pmin rule does not mean it agrees with the general concept of return to schedule.",
+  "quote": "This agreement is not to be interpreted as BOP agreeing with the general concept of return to schedule.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "Justification of the need for RTS",
+  "stance": "asks_change",
+  "claim": "BOP expects a more elaborate justification of the need for RTS, based on extensive data analysis with objective criteria.",
+  "quote": "BOP expects a more elaborated justification of the need for RTS, based on an extensive data analysis with objective criteria",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "BOP",
+  "topic": "RTS as last resort with full remuneration",
+  "stance": "asks_change",
+  "claim": "RTS should be used only as a last resort, with full remuneration for renewable producers in line with the EU Electricity Regulation.",
+  "quote": "demands it use to be of last resort only and with full remuneration for renewable (or weather dependent) energy producers in accordance with the EU Electricity Regulation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Correction of T&C SA for FCR during return to schedule",
+  "stance": "supports",
+  "claim": "Yuso welcomes the correction for FCR during an RTS and agrees it should align with existing aFRR and mFRR solutions.",
+  "quote": "YUSO welcomes the correction to the T&C SA for FCR during a RTS and agrees the solution should align with the solutions already in place for aFRR and mFRR.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Missing element for limited energy reservoirs in proposal",
+  "stance": "asks_change",
+  "claim": "Yuso agrees with the proposed solution but says it lacks a crucial element for limited energy reservoirs (LER).",
+  "quote": "YUSO agrees with the proposed solution, although it is still missing a crucial element for\n      LER.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "LER energy management strategy impossible during RTS events",
+  "stance": "other",
+  "claim": "LERs must follow an Elia-approved EMS, which cannot be executed during RTS because intraday updates are rejected and reactive balancing is impossible.",
+  "quote": "LERs also need to comply with an EMS approved by Elia (for both FCR and aFRR),\n      which can’t be executed during a RTS event, because the necessary actions can’t be\n      executed anymore",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Conflict between T&C BSP and T&C SA rules",
+  "stance": "asks_clarification",
+  "claim": "Yuso asks Elia to investigate the conflict between T&C BSP EMS rules and T&C SA RTS rules during this consultation.",
+  "quote": "YUSO kindly asks Elia to thoroughly investigate this issue during this\n      consultation phase, as it here is again a clear conflict between T&C BSP (following the\n      EMS rules) and T&C SA (following the RTS rules).",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Exemption from activation control penalties during rejected schedule updates",
+  "stance": "asks_change",
+  "claim": "Yuso proposes exempting BSPs from FCR and aFRR activation control penalties for quarter-hours where intraday updates are rejected due to congestion management.",
+  "quote": "YUSO proposes that Elia exempts BSPs from FCR and aFRR activation control penalties\n      for all affected quarterhours in which intraday schedule updates are rejected due to\n      congestion management measures.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Prioritising congestion management while preserving balancing delivery",
+  "stance": "other",
+  "claim": "The exemption would prioritise congestion management by the SA during high congestion risk while balancing services continue as far as LER energy allows.",
+  "quote": "Elia will show clear preference for congestion management services from the\n      SA during a period with high congestion risk, while balancing services can still be\n      delivered",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Incentives for quality delivery outside RTS periods",
+  "stance": "other",
+  "claim": "Because RTS events are infrequent, BSPs would still have enough incentive to deliver high-quality aFRR/FCR outside RTS periods.",
+  "quote": "Given the low frequency of RTS events, there should still be sufficient incentive for the\n      BSP to deliver high quality aFRR/FCR outside of these RTS periods.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3023",
+  "consultation": "T&C scheduling agent (2025)",
+  "party": "Yuso",
+  "topic": "Ex-post proof of energy content limitations",
+  "stance": "asks_change",
+  "claim": "If delivery quality is very low during RTS periods, Elia could require the BSP to prove ex post that energy content prevented correct delivery.",
+  "quote": "Elia could request the BSP to proof in an expost manner that the energy content\n      didn’t allow correct delivery.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "General assessment of FRR activation strategy changes",
+  "stance": "supports",
+  "claim": "FEBEG welcomes the proposed FRR activation strategy changes because they reduce overall balancing costs and refine imbalance price formation.",
+  "quote": "In general, FEBEG welcomes the proposed changes to the FRR activation strategy, as they contribute to reducing overall balancing costs and help refine the imbalance price formation mechanism.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Lowering total societal balancing costs as TSO objective",
+  "stance": "supports",
+  "claim": "Lowering total societal balancing costs should be a main TSO objective, and FEBEG fully supports proposals contributing to it.",
+  "quote": "Lowering the total (societal) costs for balancing should be one of the main objectives of the TSO, and FEBEG is fully supporting any proposals which contribute to reaching such objective.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Scope of activation strategy objective",
+  "stance": "asks_change",
+  "claim": "The activation strategy objective should be broader, based on CMOL analysis, prioritising mFRR or aFRR depending on cost, using a dynamic data-driven approach.",
+  "quote": "The chosen strategy should be based on a thorough analysis of the CMOL. If aFRR proves more expensive, the strategy should prioritize mFRR, and vice versa.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "aFRR capacity procurement volume",
+  "stance": "asks_change",
+  "claim": "Given rising aFRR needs and falling aFRR capacity prices converging with mFRR, FEBEG questions why more aFRR is not procured; a missed optimisation opportunity.",
+  "quote": "FEBEG questions why additional aFRR volumes are not being procured. This appears to be a missed opportunity for further cost optimization.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Reliance on foreign aFRR via European platforms",
+  "stance": "opposes",
+  "claim": "FEBEG warns against structural overreliance on foreign aFRR; systematically procuring beyond domestic needs risks free-riding perceptions and countermeasures by other TSOs.",
+  "quote": "Such behavior risks being perceived as free-riding and could undermine trust and progress in European integration if other TSOs begin imposing limits or protective measures in response.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Proof of Concept reporting and KPIs",
+  "stance": "supports",
+  "claim": "FEBEG appreciates Elia's commitment to publish reporting and KPIs on the Proof of Concept.",
+  "quote": "FEBEG appreciates Elia’s commitment to publish reporting and KPIs related to the Proof of Concept.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Additional KPI on imbalance price impact",
+  "stance": "asks_change",
+  "claim": "FEBEG requests a KPI comparing average absolute imbalance prices under old and new strategy, and frequency/magnitude of extreme prices.",
+  "quote": "What is the average absolute imbalance price under the new activation strategy compared to the previous one? Has the PoC reduced the frequency or magnitude of extreme imbalance prices?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Additional KPI on cross-border constraints and aFRR access",
+  "stance": "asks_change",
+  "claim": "FEBEG requests KPIs on how often ATCs limit cheaper aFRR imports and on the optimal procurement volume to encourage domestic aFRR bids.",
+  "quote": "What percentage of the time are Available Transfer Capacities (ATCs) limited, thereby preventing Belgium from importing cheaper aFRR?",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Precision of balancing rules wording on PoC",
+  "stance": "asks_change",
+  "claim": "The proposed amendment wording lacks precision; the PoC paragraph should be reworded to balance clarity with operational leeway.",
+  "quote": "FEBEG believes that the current wording in the proposed amendment to the balancing rules lacks precision and could benefit from clearer guidance on Elia's intended activation strategy.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Explanation of FRR activation adaptation during PoC",
+  "stance": "asks_clarification",
+  "claim": "FEBEG asks Elia to further explain how it intends to adapt the FRR activation approach during the PoC period.",
+  "quote": "We suggest that Elia provide further explanation of how it intends to adapt the FRR activation approach during the PoC period.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Timing of PoC go-live and end",
+  "stance": "asks_clarification",
+  "claim": "FEBEG considers it crucial that Elia clearly communicates the exact go-live and end dates of the PoC.",
+  "quote": "It is also crucial that Elia clearly communicates the exact timing of the PoC go-live and its end.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Time limit of PoC to June 2027",
+  "stance": "asks_change",
+  "claim": "The PoC should not be evergreen and should be limited to June 2027; FEBEG proposes replacing 'and/or' with 'but' in the text.",
+  "quote": "we consider the POC should not have an evergreen application and wish to limit it to June 2027. In this regard, we proposed the track changes in the text ( and/or but)",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Removing aFRR merit order cap when disconnected from platform",
+  "stance": "supports",
+  "claim": "FEBEG supports Elia implementing its earlier proposal not to cap aFRR bids within elastic demand price thresholds during platform disconnection.",
+  "quote": "Elia thus proposes to implement the proposal of FEBEG, which is obviously a very positive element for FEBEG.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "FEBEG",
+  "topic": "Continued dialogue between Elia and market participants",
+  "stance": "other",
+  "claim": "FEBEG encourages continued constructive dialogue between Elia and market participants.",
+  "quote": "We support the proposed approach on this matter and encourage continued constructive dialogue between Elia and market participants.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Febeliec",
+  "topic": "Lowest overall system cost as guiding principle for activation strategies",
+  "stance": "other",
+  "claim": "Febeliec seeks the lowest possible system cost, including balancing activation strategies that deliver the lowest overall cost.",
+  "quote": "Febeliec as always strives for the lowest possible system cost, which includes a.o. the balancing activation strategies which provide the lowest overall cost.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Febeliec",
+  "topic": "Proposed amendments to FRR activation strategy",
+  "stance": "supports",
+  "claim": "Febeliec favours the amendments, provided aFRR costs actually turn out lower than mFRR costs and system security is not jeopardized.",
+  "quote": "Febeliec is in favor of the proposed amendments of Elia, insofar the expectation of lower aFRR costs compared to mFRR materializes and of course system security is not jeopardized.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Febeliec",
+  "topic": "KPIs: add what-if scenario benchmark",
+  "stance": "asks_change",
+  "claim": "Febeliec wants the KPIs to include a ceteris paribus what-if scenario comparing the current and proposed strategies as a benchmark, even if imperfect.",
+  "quote": "Regarding the proposed KPIs, Febeliec would also like to include a what-if scenario, comparing the current active strategy with the proposed strategy, taking into consideration assumptions regarding the ceteris paribus situation",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Febeliec",
+  "topic": "Ability to revert amendments without undue delay",
+  "stance": "asks_change",
+  "claim": "Febeliec strongly asks that the amendments can be reverted without undue delay if they do not deliver the expected results.",
+  "quote": "Febeliec also strongly asks that in case the proposed amendments to the FRR activation strategy would not lead to the expected results, it should be possible to revert these without undue delay.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Febeliec",
+  "topic": "Rollback option foreseen from the start",
+  "stance": "asks_change",
+  "claim": "A rollback should be built in from the beginning to limit negative cost effects, since assumptions may be wrong or the context may change, e.g. France joining European platforms.",
+  "quote": "such option should be foreseen from the beginning, as not only the assumptions to propose this amendment could have been erroneous, but also the context could change drastically",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Optimizing use of balancing reserves",
+  "stance": "supports",
+  "claim": "YUSO appreciates Elia's efforts to optimize the use of balancing reserves for the Belgian grid.",
+  "quote": "YUSO appreciates Elia's efforts to optimize the use of balancing reserves for the Belgian grid.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Missing assessment of activation strategy impact on reactive balancing",
+  "stance": "asks_change",
+  "claim": "The proposal does not address how changing the activation strategy affects reactive balancing, which is a key part of Elia's balancing philosophy.",
+  "quote": "However, we note that the impact of changing the activation strategy on reactive balancing - a key part of Elia's balancing philosophy - has not been addressed.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Effect of activation strategy change on BRP responses",
+  "stance": "asks_clarification",
+  "claim": "Asks whether Elia has researched how the activation strategy change would affect BRPs' responses to the real-time price.",
+  "quote": "YUSO requests that Elia clarify whether they have researched how this change in activation strategy would affect BRPs' responses to the real-time price.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Net benefit across active and reactive balancing volumes",
+  "stance": "asks_clarification",
+  "claim": "Asks whether the activation strategy change yields an overall positive impact when both active and reactive balancing volumes are considered.",
+  "quote": "We also ask whether there would be any overall positive impact from changing the activation strategy when considering both active and reactive balancing volumes.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Risk of aFRR-only activation for reactive balancing",
+  "stance": "other",
+  "claim": "Using the 2025-06-08 example, activating only aFRR would likely lose the whole reactive balancing merit order, because the price would not trigger responses.",
+  "quote": "If Elia were to activate only aFRR on such a day, it would likely lose the entire \"reactive balancing merit order\" because the real-time price would not trigger any reactive balancing response.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Sensitivity of overall balancing volumes to small strategy changes",
+  "stance": "other",
+  "claim": "A minor activation strategy change involving modest mFRR volumes can significantly affect overall balancing volumes, both active and reactive.",
+  "quote": "This example illustrates how a minor change in activation strategy (involving just modest mFRR volumes) can significantly impact the overall balancing volumes when both active and reactive balancing resources are considered.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Internal knowledge sharing and holistic balancing approach",
+  "stance": "asks_change",
+  "claim": "Elia should ensure knowledge sharing between its teams and adopt a holistic approach to achieve the most effective balancing strategy.",
+  "quote": "YUSO believes Elia should ensure knowledge sharing between its teams and adopt a holistic approach to achieve the most effective balancing strategy.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Coordination between public consultations",
+  "stance": "asks_change",
+  "claim": "Public consultations should be coordinated rather than conducted in isolation.",
+  "quote": "For example, public consultations should be coordinated rather than conducted in isolation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3047",
+  "consultation": "Balancing rules (2025)",
+  "party": "Yuso",
+  "topic": "Activation strategy impact on imbalance price forecast accuracy",
+  "stance": "asks_change",
+  "claim": "Because Elia proposes using imbalance price forecasts in the RTP design, it must consider how its activation strategy affects forecast accuracy.",
+  "quote": "consider how its activation strategy affects the accuracy of these forecasts in this public consultation.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Impact of real-time activations under flexible access connections",
+  "stance": "other",
+  "claim": "Real-time activations harm investment business cases because exposure to the imbalance price cannot be properly assessed in a business plan.",
+  "quote": "real-time activations in the context of a flexible access connection have a detrimental effect on business cases for investments which are vital to ensure the transition towards a sustainable and low carbon economy",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "BRP perimeter correction for flexible connections",
+  "stance": "supports",
+  "claim": "FEBEG strongly supports the perimeter correction, conditional on a grid user contribution based on the day-ahead market price.",
+  "quote": "FEBEG is strongly supporting the proposal to foresee the possibility to make a perimeter correction in the context of flexible connection provided it is combined with a grid user contribution based on the day-ahead market price.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Limited scope of T&C BRP changes",
+  "stance": "other",
+  "claim": "FEBEG notes the T&C BRP changes are minimalistic and that Elia refers to the future connection contract.",
+  "quote": "FEBEG notes that the changes in the T&C BRP are rather minimalistic, and that Elia refers to the (future) connection contact.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Sequencing of the T&C BRP consultation and flexible connection design",
+  "stance": "other",
+  "claim": "FEBEG finds it strange to give feedback on the T&C BRP before the overall flexible connection design that determines the modalities is finalised.",
+  "quote": "we also consider it to be somewhat strange that we are to give feedback on the consultation on T&C BRP (which enables the perimeter correction) before the finalization of the overall design around flexible connections",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Prioritising connection contract amendments",
+  "stance": "asks_change",
+  "claim": "FEBEG urges Elia to prioritise the connection contract amendments needed to complete the overall design.",
+  "quote": "FEBEG is urging Elia to thus prioritise the needed amendments to the connection contract, to complete the overall design.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Alignment of connection contract with CREG decision (B)2899",
+  "stance": "asks_change",
+  "claim": "Connection contract changes must fully align with CREG decision (B)2899, which uses the day-ahead market as the price reference.",
+  "quote": "Any changes on the connection contract must be fully aligned with the CREG decision (B)2899 from April 10th, 2025 which clearly refers to the Day-Ahead market",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Support not implying approval of flexible connection market design",
+  "stance": "other",
+  "claim": "Support for the BRP correction does not imply approval of the flexible connection market design or connection contract updates, which remain contested.",
+  "quote": "our support for a BRP correction cannot be used as an implicit approval of the market design on flexible connection (GU contribution) and following updates of connection contracts.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Definition of 'Modulated Volume'",
+  "stance": "asks_clarification",
+  "claim": "'Modulated Volume' is not accurately defined in the T&C BRP, which prevents assessing the activation process, the baseline methodology and related content.",
+  "quote": "The Concept of ‘Modulated Volume’ is not accurately defined in T&C BRP (as we understand it will be done in the connection contract) which does not allow us to make remarks on the content.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Base invoice payment term reduced to 14 days",
+  "stance": "opposes",
+  "claim": "FEBEG opposes the reduction to 14 calendar days and wants 30 days kept, as this time is needed to check invoices and raise objections.",
+  "quote": "FEBEG opposes the reduction of the payment term of the base invoice to 14 calendar days and requests it to remain 30 calendar days.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Term to contest invoices",
+  "stance": "asks_change",
+  "claim": "At minimum, the term to contest invoices should remain 30 calendar days after receipt.",
+  "quote": "At the very least, the term to contest invoices should be maintained at 30 calendar days after receipt of the invoices.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Option to keep current bank guarantee system",
+  "stance": "opposes",
+  "claim": "FEBEG regrets that Elia rejected its request to let BRPs choose between the current system and the new approach.",
+  "quote": "FEBEG regrets that Elia did not retain FEBEG's request (see FEBEG's reaction to the public consultation of September 2024) to keep the current system and grant BRPs the choice",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Impact of new bank guarantee approach on BRPs",
+  "stance": "opposes",
+  "claim": "Elia favours certain BRPs and ignores the impact on others: faster payment, more administrative burden, higher guarantees and higher credit limits.",
+  "quote": "Elia is clearly choosing to facilitate the wishes of certain BRP’s while ignoring the impact on other BRP’s",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Combining multiple bank guarantees and cash deposit",
+  "stance": "asks_change",
+  "claim": "FEBEG requests a flexible system, as in CRM, combining several bank guarantees and cash, since required amounts may vary greatly.",
+  "quote": "FEBEG requests Elia to put in place a flexible system, allowing a combination of several bank guarantees and a cash deposit to cover the full required amount, similar to the system applied in CRM.",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "FEBEG",
+  "topic": "Partial release letter when bank guarantee decreases",
+  "stance": "asks_change",
+  "claim": "On a guarantee decrease, Elia should send a formal partial release letter to the issuing bank on BRP request and copy the BRP.",
+  "quote": "in the event of a decrease of the bank guarantee in place, Elia, at the request of the BRP, would send a formal letter of partial release directly to the issuing bank",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "Febeliec",
+  "topic": "Introduction of Modulated Volume concept for flexible connection agreements",
+  "stance": "supports",
+  "claim": "Febeliec does not oppose introducing the Modulated Volume concept to accommodate future flexible connection agreements.",
+  "quote": "Febeliec does not oppose the introduction of the concept of Modulated Volume in order to cope in the future",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "Febeliec",
+  "topic": "Design of flexible connection agreements",
+  "stance": "other",
+  "claim": "Accepting Modulated Volume does not imply approval of any flexible connection agreement design, since many issues remain unresolved.",
+  "quote": "However, this should in no way be considered as an approval of any",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "Febeliec",
+  "topic": "Faster settlement: balance between BRP flexibility and financial security",
+  "stance": "asks_change",
+  "claim": "Refers to earlier comments. Calls for close follow-up so BRP financial flexibility stays balanced against financial security for the TSO and grid users.",
+  "quote": "the new approach, to ensure that a good balance is maintained between more flexibility for BRPs regarding",
+  "quote_verbatim": true
+ },
+ {
+  "creg_decision": "B3143",
+  "consultation": "T&C BRP (Oct 2025)",
+  "party": "Febeliec",
+  "topic": "Monitoring of faster settlement by Elia and CREG",
+  "stance": "asks_change",
+  "claim": "Insists that Elia and CREG follow up stringently, with fast modifications if needed, so grid users are not financially exposed to the more lenient approach.",
+  "quote": "diligent follow-up by Elia and CREG to this effect, with if necessary fast modifications to ensure that grid users",
+  "quote_verbatim": true
+ }
+]

@@ -1,0 +1,88 @@
+```json
+[
+  {
+    "topic": "Impact of real-time activations under flexible access connections",
+    "stance": "other",
+    "claim": "Real-time activations harm investment business cases because exposure to the imbalance price cannot be properly assessed in a business plan.",
+    "quote": "real-time activations in the context of a flexible access connection have a detrimental effect on business cases for investments which are vital to ensure the transition towards a sustainable and low carbon economy"
+  },
+  {
+    "topic": "BRP perimeter correction for flexible connections",
+    "stance": "supports",
+    "claim": "FEBEG strongly supports the perimeter correction, conditional on a grid user contribution based on the day-ahead market price.",
+    "quote": "FEBEG is strongly supporting the proposal to foresee the possibility to make a perimeter correction in the context of flexible connection provided it is combined with a grid user contribution based on the day-ahead market price."
+  },
+  {
+    "topic": "Limited scope of T&C BRP changes",
+    "stance": "other",
+    "claim": "FEBEG notes the T&C BRP changes are minimalistic and that Elia refers to the future connection contract.",
+    "quote": "FEBEG notes that the changes in the T&C BRP are rather minimalistic, and that Elia refers to the (future) connection contact."
+  },
+  {
+    "topic": "Sequencing of the T&C BRP consultation and flexible connection design",
+    "stance": "other",
+    "claim": "FEBEG finds it strange to give feedback on the T&C BRP before the overall flexible connection design that determines the modalities is finalised.",
+    "quote": "we also consider it to be somewhat strange that we are to give feedback on the consultation on T&C BRP (which enables the perimeter correction) before the finalization of the overall design around flexible connections"
+  },
+  {
+    "topic": "Prioritising connection contract amendments",
+    "stance": "asks_change",
+    "claim": "FEBEG urges Elia to prioritise the connection contract amendments needed to complete the overall design.",
+    "quote": "FEBEG is urging Elia to thus prioritise the needed amendments to the connection contract, to complete the overall design."
+  },
+  {
+    "topic": "Alignment of connection contract with CREG decision (B)2899",
+    "stance": "asks_change",
+    "claim": "Connection contract changes must fully align with CREG decision (B)2899, which uses the day-ahead market as the price reference.",
+    "quote": "Any changes on the connection contract must be fully aligned with the CREG decision (B)2899 from April 10th, 2025 which clearly refers to the Day-Ahead market"
+  },
+  {
+    "topic": "Support not implying approval of flexible connection market design",
+    "stance": "other",
+    "claim": "Support for the BRP correction does not imply approval of the flexible connection market design or connection contract updates, which remain contested.",
+    "quote": "our support for a BRP correction cannot be used as an implicit approval of the market design on flexible connection (GU contribution) and following updates of connection contracts."
+  },
+  {
+    "topic": "Definition of 'Modulated Volume'",
+    "stance": "asks_clarification",
+    "claim": "'Modulated Volume' is not accurately defined in the T&C BRP, which prevents assessing the activation process, the baseline methodology and related content.",
+    "quote": "The Concept of ‘Modulated Volume’ is not accurately defined in T&C BRP (as we understand it will be done in the connection contract) which does not allow us to make remarks on the content."
+  },
+  {
+    "topic": "Base invoice payment term reduced to 14 days",
+    "stance": "opposes",
+    "claim": "FEBEG opposes the reduction to 14 calendar days and wants 30 days kept, as this time is needed to check invoices and raise objections.",
+    "quote": "FEBEG opposes the reduction of the payment term of the base invoice to 14 calendar days and requests it to remain 30 calendar days."
+  },
+  {
+    "topic": "Term to contest invoices",
+    "stance": "asks_change",
+    "claim": "At minimum, the term to contest invoices should remain 30 calendar days after receipt.",
+    "quote": "At the very least, the term to contest invoices should be maintained at 30 calendar days after receipt of the invoices."
+  },
+  {
+    "topic": "Option to keep current bank guarantee system",
+    "stance": "opposes",
+    "claim": "FEBEG regrets that Elia rejected its request to let BRPs choose between the current system and the new approach.",
+    "quote": "FEBEG regrets that Elia did not retain FEBEG's request (see FEBEG's reaction to the public consultation of September 2024) to keep the current system and grant BRPs the choice"
+  },
+  {
+    "topic": "Impact of new bank guarantee approach on BRPs",
+    "stance": "opposes",
+    "claim": "Elia favours certain BRPs and ignores the impact on others: faster payment, more administrative burden, higher guarantees and higher credit limits.",
+    "quote": "Elia is clearly choosing to facilitate the wishes of certain BRP’s while ignoring the impact on other BRP’s"
+  },
+  {
+    "topic": "Combining multiple bank guarantees and cash deposit",
+    "stance": "asks_change",
+    "claim": "FEBEG requests a flexible system, as in CRM, combining several bank guarantees and cash, since required amounts may vary greatly.",
+    "quote": "FEBEG requests Elia to put in place a flexible system, allowing a combination of several bank guarantees and a cash deposit to cover the full required amount, similar to the system applied in CRM."
+  },
+  {
+    "topic": "Partial release letter when bank guarantee decreases",
+    "stance": "asks_change",
+    "claim": "On a guarantee decrease, Elia should send a formal partial release letter to the issuing bank on BRP request and copy the BRP.",
+    "quote": "in the event of a decrease of the bank guarantee in place, Elia, at the request of the BRP, would send a formal letter of partial release directly to the issuing bank"
+  }
+]
+```

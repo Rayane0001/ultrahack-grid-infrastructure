@@ -1,0 +1,696 @@
+CO N S ULT ATI O N R E P O RT
+
+
+Report on the public consultation on a
+proposal for amendment to Elia’s LFC
+block operational agreement
+03/04/2025
+
+
+
+
+                                  1
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+
+Contents
+
+1.     Introduction .......................................................................................................................................................... 3
+
+
+2.     Feedback received ............................................................................................................................................... 3
+
+
+3.     Instructions for reading this document ............................................................................................................. 3
+
+
+4.     Comments received during the public consultation ......................................................................................... 5
+
+
+4.1    General comments received during the public consultation ........................................................................... 5
+
+
+4.2    Specific comments received during the public consultation ........................................................................... 6
+
+
+5.     Next steps ........................................................................................................................................................... 17
+
+
+6.     Attachments ....................................................................................................................................................... 17
+
+
+
+
+                                                                                                                                                                              2
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+
+
+     1. Introduction
+Elia organized a public consultation from December 19, 2024 to January 30, 2025 regarding a Proposal for
+Amendment to Elia’s LFC block operational agreement. The context of the amendment is a request from the
+CREG to formalize the technical measure, integrate a DSO compensation in case of activation and foresee
+a reporting towards CREG. Prior to this public consultation, the proposed amendments have been discussed
+thoroughly with the DSOs and presented to the stakeholders during two workgroups energy solutions (on
+26/11/2024 and 26/12/2024)
+
+
+The purpose of this report is to consolidate the feedback received during the public consultation and to reflect
+Elia’s response and position.
+
+
+
+     2. Feedback received
+During the public consultation, Elia received the non-confidential replies from the following parties:
+     •    ABOUSCO
+     •    Febeliec
+     •    FEBEG
+     •    Fluvius
+
+All responses have been appended to this report.
+
+
+
+     3. Instructions for reading this document
+This consultation report is structured as follows:
+     •    Section 1 contains the introductory context,
+     •    Section 2 gives an overview of the responses received,
+     •    Section 3 contains instructions for reading this document,
+     •    Section 4 discusses the various comments received during the public consultation and Elia’s position
+          related to the provided comments,
+     •    Section 5 contains the annexes of the consultation report.
+
+This consultation report is not a ‘stand-alone’ document but should be read together with the documents
+published for consultation, the reactions received from the market participants (annexed to this document)
+and the final Proposal for Amendment to Elia’s LFC block operational agreement.
+Section 4 of the document is structured as follows with additional information on the content per column
+below.
+             Subject                             Stakeholder         Comment                 Justification
+               A                                      B                 C                          D
+
+     A. Subject matter covered by the various responses received.
+     B. Stakeholder making the comment. In general, the comments are listed alphabetically in the name of
+        the parties concerned.
+
+                                                                                                              3
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+     C. This document contains an overview of the main, but also specific comments on the document sub-
+        mitted for consultation.
+            o In doing so, an attempt was made to list/consolidate all comments received.
+            o In order to maintain authenticity, the comments have been copied as much as possible in
+                 this document. However, the comments have sometimes been shortened and the terminol-
+                 ogy has been harmonized to make the report easier to read.
+     D. This column contains Elia’s arguments as to why a comment was or was not included in the final
+        Proposal for Amendment to the LFC BOA
+
+
+
+
+                                                                                                     4
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+
+     4. Comments received during the public consultation
+     4.1 General comments received during the public consultation
+This section provides an overview of the general reactions and concerns of market players that Elia received to the document submitted for consultation.
+
+
+                                                   STAKE-
+                SUBJECT                                                                FEEDBACK RECEIVED                                                              ELIA’S VIEW
+                                                  HOLDER
+
+                                                 FEBEG               FEBEG thanks Elia again for having launched this consulta-          Elia would like to thank FEBEG for its general support and takes note
+                                                                     tion. FEBEG supports the inclusion of the technical measures        of the things that should not be overlooked. Elia would like to remind
+                                                                     in LFC BOA. However, FEBEG is of the opinion that several el-       that the changes aim at formalizing and clarifying the process around
+                                                                     ements – as explained in this note – need to be further elabo-      measures that were already part of the LFC BOA before. The technical
+                                                                     rated and improved..                                                measure is not a new inclusion.
+                                                                     While it is likely that the technical measures will (hopefully)
+                                                                     never be activated, FEBEG insists that all the processes            Warnings as well as activation and deactivation signals will be sent
+                                                                     around the usage of this measure fall under the responsibilities    through the Inside Information Platform of Elia. Reporting is also fore-
+                                                                     and duties of Elia. The following non-exhaustive elements           seen in case of usage of the technical measure.
+                                                                     should not be overlooked: warnings to the market, notification
+                                                                     of the BRP, clear (de-)activation signals, correct calculation of
+                                                                     the activated volumes, and reporting to the market.
+                                                 FEBEG               FEBEG wishes to underline that, while the usage of technical        Elia is sorry to hear this feedback.
+                                                                     measures was presented in WG Energy Solutions late 2024,
+                                                                     where market parties were given the opportunity to give valua-      Elia would like to remind that the foreseen changes were presented at
+                                                                     ble (instant)feedback, FEBEG noted that the consultation doc-       the WGES’ of 26/11/2024 and 16/12/2024 while the documents were
+                                                                     uments were already submitted. Consequently, market parties         submitted for consultation on 19/12/2024.
+                                                                     were in a position where the delivered comments and inputs
+                                                                     could no longer be considered to improve the documents un-          Elia would also like to highlight that some feedback was shared by
+                                                                     der consultation. FEBEG strongly regrets this situation.            stakeholders during these WGES and taken into consideration by Elia
+                                                                                                                                         (e.g. request to create a clearer notification towards the BRP in case of
+                                                                                                                                         usage of the technical measure, which was tackled by adding new
+                                                                                                                                         UMMs).
+
+
+
+
+                                                                                                                                                                                                                    5
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+
+     4.2 Specific comments received during the public consultation
+
+                              STAKE-
+        SUBJECT                                                      FEEDBACK RECEIVED                                                                      ELIA’S VIEW
+                              HOLDER
+
+ Entry into force of       Febeliec         Febeliec is surprised to read in the explanatory note that many        Elia would like to clarify that there is a versioning issue in the explanatory note (pub-
+ previously agreed                          changes which have been foreseen in previous versions have             lished for information and not part of the consultation). All the mentioned measures
+                                            not yet been implemented and this despite implementation dates         have been implemented and are in place (i.e.):
+ measures
+                                            now in the past (aFRR dynamic dimensioning, FAT change for                  •    new dynamic aFRR dimensioning methodology (1/10/2024)
+                                            mFRR and aFRR, exceptional balancing measures, fallback pro-                •    reduced full activation time of mFRR (22/5/2024) and aFRR (4/12/2024)
+                                            cedures, bidding obligations, …) with potentially negative impact           •    bidding obligation under tight market conditions (1/11/2023)
+                                            on the volumes to be procured and as such the system costs, as              •    fallback procedure for aFRR dimensioning (1/10/2024)
+                                            well as potentially impact on prices during activation and thus
+                                            the total costs for consumers.                                         Elia wishes to apologize for this mistake and will ensure it is corrected in the final ver-
+                                                                                                                   sion.
+                                            While Febeliec understands that there are many sides to the im-
+                                            plementation of products and design changes, it is important that
+                                            also Elia strives to deliver its products on time and according to
+                                            budget, especially in a core competence such as balancing.
+ Remarks on                Febeliec         Febeliec also still is worried about the implementation of excep-      Elia takes note of the comments of Febeliec.
+ measures previ-                            tional balancing measures, in particular Elia’s proposal regarding
+                                            procurement of mFRR in case of potential liquidity issues during       Elia would like to highlight that these reactions are not relative to any of the articles sub-
+ ously agreed and
+                                            what Elia considers tight market situations in Belgium, as this will   ject to an amendment during this public consultation. In particular, Elia would like to
+ implemented                                remove additional capacity out of already tight energy markets,        clarify that the procurement of mFRR during tight market conditions is part of the esca-
+                                            capacity which might prove not to have been needed or used by          lation procedure and not part of the measures to reduce the FRCE.
+                                            Elia, while exacerbating price and cost increases for consumers.
+                                            Febeliec remains as in previous years insistent that these events
+                                            and Elia’s actions are closely monitored and if needed swift
+                                            modifications are made to ensure that negative spillover effects
+                                            do not continue to negatively impact costs and wreak havoc on
+                                            already suffering consumers. Febeliec is mostly concerned be-
+                                            cause the actions of Elia will have a direct interference with the
+                                            energy markets and thus regulatory oversight to mitigate avoida-
+                                            ble side effects is required.
+
+
+
+
+                                                                                                                                                                                                                 6
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                            Concerning bidding obligations, Febeliec does not necessarily
+                                            opposes such approach as system security is of the utmost im-
+                                            portance. However, Febeliec considers that it should be made
+                                            clear that only available mFRR capacity should be bid in by
+                                            BSPs, taking into account technical limitations, as some assets
+                                            are not capable of running limitless, while also participation of
+                                            assets to balancing products in the past are not necessarily an
+                                            indication of their availability in the future.
+
+                                            Febeliec wants to support the comments of CREG regarding the
+                                            minimum thresholds for reserve capacity, taking into account im-
+                                            balance netting, as Elia would otherwise procure too much bal-
+                                            ancing capacity as these volumes can have a significant impact
+                                            on the dimensioning needs, and this has an impact on the over-
+                                            all costs.
+
+                                            Febeliec wants to reiterate its disapproval of Elia’s approach ex-
+                                            cessively conservative approach regarding reserve sharing ca-
+                                            pacity under non-tight situations according to Elia. By removing
+                                            this capacity, Elia estimates that in Belgium the dimensioning in-
+                                            cident for the balancing capacity occurs simultaneously with the
+                                            dimensioning incident for the determination of the required ca-
+                                            pacity reservation in all neighbouring countries with whom it has
+                                            such an agreement, which seems extremely unlikely. Febeliec
+                                            also strongly continues to oppose the all or nothing approach
+                                            taken by Elia regarding the determination of the volume to be
+                                            taken into account for reserve sharing and believes it should be
+                                            possible to have a more granular approach.
+
+                                            On the methodology, Febeliec remains very strongly of the opin-
+                                            ion that exceptional data points should be filtered out in the anal-
+                                            ysis, in order to avoid that these negatively impact the volume
+                                            determination during several years, directly negatively impacting
+                                            costs for consumers. This should for example be the case for im-
+                                            balances resulting from design flaws that have in the meantime
+                                            been addressed or at least mitigated or data points related to as-
+                                            sets that no longer remain in the system or where additional
+                                            measures have been taken to address the impact of outages on
+                                            the overall system.
+
+                                                                                                                   7
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+ Extension of the          FEBEG            In this context, FEBEG would like to point out that the technical      Elia’s opinion is that technical flexibility (as defined in “het Energiedecreet”) is not re-
+ “technical flexibil-                       flexibility can now – with the modified legal framework – be acti-     lated to balancing issues (i.e. also not to incompressibility).
+                                            vated for two quite different purposes, i.e. congestion manage-        The technical measure defined in the LFC BOA should not be considered as an exten-
+ ity” scheme
+                                            ment and incompressibility.                                            sion of “technical flexibility”. The tooling and control chain is common, but both proce-
+                                                                                                                   dures have a different legal basis and are to be used in completely different contexts.
+                                                                                                                   The technical measure defined in the LFC BOA relies on article 152(13) of the SOGL.
+ No batteries in-          Febeliec         Febeliec is surprised to read in article 7.3 that only power gen-      Elia has further discussed this feedback with the stakeholders. Following this discus-
+ cluded in the tech-                        erating modules and demand units are mentioned and storage is          sion, it was decided to extend the scope of Technical Measures so they apply to energy
+                                            completely omitted, which seems at the least very strange.             storage units (batteries) as well. In the SOK, it will be further specified that this is how-
+ nical measure
+                                                                                                                   ever limited to only batteries that are injecting during incompressibility. Batteries that are
+                           Fluvius          In §7.4 wordt gesteld dat bij gebruik van de Technische Maatre-
+                                                                                                                   injecting will be curtailed, batteries that are consuming energy or doing neither injection
+                                            gelen om een positieve FRCE te reguleren, de fotovoltaïsche en
+                                                                                                                   nor offtake will not be curtailed.
+                                            windproductie eerst worden beperkt. Fluvius meent echter dat
+                                            ook injectie bij energieopslag eerst kan worden beperkt, gezien
+                                            de verwachte beperkte impact op eventuele achterliggende pro-
+                                            cessen.
+
+                                            Translation: In §7.4, it is stated that when using the Technical
+                                            Measures to regulate a positive FRCE, photovoltaic and wind
+                                            generation would be curtailed first. However, Fluvius believes
+                                            that energy storage injection can also be curtailed first, given the
+                                            expected limited impact on any underlying processes.
+ Determination of          Febeliec         it is unclear which methodology would be applied to determine          Elia would like to clarify that it has no intention to use the technical measure outside the
+ the compensation                           the costs and thus compensation for the activation of demand           scope of incompressibility. This means that activating demand units in the context of
+                                            units, as these are (especially in the case of industrial consum-      this measure is neither foreseen nor included in any operational procedure.
+ for the activation
+                                            ers) not (only) active in the energy markets (Febeliec explicitly
+ of demand units                            also refers to comments on this topic in many other working            Reading the question, and after alignment with the CREG, Elia decided to clarify this by
+                                            groups and consultations, as this general question has up till         excluding demand units from article 7.3.
+                                            now never been fruitfully addressed)
+ Need and legal            Febeliec         it remains completely unclear which compensation will be paid          First and foremost, Elia wishes to clarify that its general position is that no grid user
+ basis for a grid                           by Elia to the “operators of impacted public distribution grids for    compensation should be paid in the case of usage of the technical measure. Elia
+                                            the remuneration paid to the grid users as a consequence of the        agrees that it is the responsibility of Balance Responsible Parties (BRPs) to balance
+ user compensa-
+                                            measure” except that there are some elements that should “limit”       their portfolio and that they should valorize the flexibility available in their portfolio in the
+ tion and computa-                          the compensation (but which do not seem to take into account           market.
+ tion methodology                           that also fuel savings might occur etcetera, which would result in
+                                            cost reductions for such assets). Febeliec (…) also wonders            It is important to note that Elia has not foreseen any compensation for the curtailment of
+                                            whether all flexibility should always be compensated by Elia, as       units connected to its grid as those units can and should already today valorize their
+                                            this might lead to a cost explosion and increasing tariffs, even       flexibility in the market.
+
+
+                                                                                                                                                                                                                       8
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                            when activation is done for a.o. incompressibility, where the acti-
+                                            vation might be the result of the fact that some actors have not         During the discussion process, it has been reported by DSOs that a grid user compen-
+                                            taken sufficient measures themselves. Moreover, Febeliec would           sation might be imposed on them at a regional level. It then sounds reasonable to cover
+                                            find it totally unacceptable that this could lead to a situation         the associated costs, as Elia is the requester of the flexibility. For the avoidance of
+                                            where market actors would be waiting for Elia to trigger an acti-        doubt, Elia would not compensate grid users in distribution grids but only cover the
+                                            vation of flexibility as this would be compensated instead of tak-       costs of the DSOs if, and only if, those had to compensate such grid users. Such a
+                                            ing the appropriate measures themselves to avoid any risk for            compensation from Elia to DSOs had also been a condition by the CREG in their re-
+                                            the stability and integrity of the grid. This would not just unduly      quest for modification to the LFC BOA dated October 17, 2024.
+                                            increase (potentially massively) grid costs and thus tariffs, but
+                                            also put at danger the grid and create perverse effects.                 However, in order not to give a "blank check”, Elia has proposed – in line with the re-
+                           FEBEG            With the correction of the BRP perimeter, the suppliers/BRP’s            quest of CREG - to limit the compensation to any demonstrable costs, with a cap de-
+                                            are incentivised to develop offers to grid users, for example to in-     scribed in Article 7.6. Although there are similarities between this cap and the remuner-
+                                            crease consumption, but certainly also to curtail PV-parks,              ation of the “technical flexibility” (as defined in “het Energiedecreet”), Elia considers that
+                                            against a compensation or as part of a more general commercial           the technical flexibility concept is not applicable to solving incompressibility and should
+                                            offer. In such a situation the envisaged regulated scheme for            therefore not be used as legal basis for a grid user compensation in the current context.
+                                            compensation by the DSO’s should strike a delicate balance:
+                                                  -     On the one hand, the compensation scheme may not             Elia wants to highlight the fact that this compensation is temporary until 2029 which cor-
+                                                        be too generous: grid users might want to prefer to wait     responds to iCaros phase 2 and the realization of the incompressibility action plan.
+                                                        for the use of the technical measure by DSO’s and the
+                                                        associated remuneration. This actually means that the        Now that the overall context has been clarified, Elia would like to address several spe-
+                                                        offer of the supplier/BRP needs to be better than the        cific concerns expressed by Febeliec and FEBEG by highlighting some design choices.
+                                                        regulated remuneration. In this sense, a too generous
+                                                        regulated remuneration might be considered as a bar-         On the fact that a compensation will significantly impact the tariff or Elia
+                                                        rier for the development of market products and offer-       While Elia understands the concern, it would like to reassure Febeliec that this has
+                                                        ings to counter incompressibility.                           been considered in the design. The potential compensation (if applicable) is planned to
+                                                  -     On the other hand, the activation of technical flexibility   be implemented together with a BRP perimeter correction. The negative impact of the
+                                                        also implies a service delivered by the grid user to the     potential compensation on the tariff is expected to be at least entirely compensated by
+                                                        DSO. It would go against all economic principles that a      the positive impact of the BRP perimeter correction.
+                                                        service would have to be delivered for free. On top of
+                                                        that, a certain level of remuneration would also safe-       On the fact that a compensation potentially creates perverse incentives and that a deli-
+                                                        guard the incentive for the system operators to look for     cate balance must be found between a too high and a too low compensation
+                                                        other market based solutions to avoid the use the cost       Elia would like to remind that it has no ability to decide whether a grid user compensa-
+                                                        of the use of technical flexibility.                         tion will be applied at regional level or not. Adding a possibility for a compensation be-
+                                            This proposed article raises some questions. Some regional reg-          tween grid operators is meant only to avoid an unfair exposure to costs for the DSOs,
+                                            ulation foresees a compensation for the use of technical flexibil-       but should not be seen as a push for grid users compensation.
+                                            ity in the context of congestion management: is this a sufficient
+                                            legal basis to use the same compensation for the use of this             Elia agrees with FEBEG that a too high compensation could make it hard for suppli-
+                                            flexibility for balancing purposes? Paragraph 7.6. of the LFC            ers/BRPs to unlock and valorize flexibility in their portfolio. Once again, Elia has no con-
+                                                                                                                     trol on if and what grid user compensation may be imposed by regulators. Elia however
+
+                                                                                                                                                                                                                  9
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                            BOA excludes the imbalance costs while this cost might be in-         believes that if the potential grid user compensation is not higher than the cap proposed
+                                            cluded in the compensation of technical flexibility at the regional   by Elia in Article 7.6, BRPs should be able to remain competitive, especially considering
+                                            level. What is the situation on the local transmission grid as a      the fact that they could valorize the flexibility all along the year and not exclusively dur-
+                                            regulated remuneration of technical flexibility is also considered?   ing a few very exceptional events.
+
+                                                                                                                  Regarding a lower compensation potentially pushing system operators to rely more on
+                                                                                                                  the technical measures, Elia wants to reassure all stakeholders that non-market-based
+                                                                                                                  flexibility is only considered as a last resort and that Elia endeavors to facilitate the par-
+                                                                                                                  ticipation of all existing flexibility to the market. A thorough multi-year action plan has
+                                                                                                                  been agreed with all system operators ensuring fast progress on market opening and
+                                                                                                                  therefore minimizing the risk to use the technical measure. This plan was presented
+                                                                                                                  during the WGES of 26/11/2024.
+
+                                                                                                                  On the fact that it creates a precedent
+                                                                                                                  Elia understands the concern from Febeliec and would like to remind that the proposi-
+                                                                                                                  tion as a whole has been designed aiming at limiting the risk of a precedent (temporary
+                                                                                                                  measure, capped compensation, inclusion in a wider incompressibility action plan)
+
+ No compensation           Fluvius          Wat de compensatie betreft, zoals beschreven in §7.6, stelt Flu-      Elia welcomes the feedback of Fluvius
+ for imblanace im-                          vius vast dat een eventuele vergoeding voor de onbalansimpact
+                                            hier geen onderdeel van uitmaakt. Gezien de voorziene correctie
+ pact
+                                            van de evenwichtsperimeter, is dit element niet voorzien in de
+                                            compensatie aan de netgebruiker, en lijkt het ons aanvaardbaar
+                                            dat deze niet expliciet vermeld wordt in de opsomming.
+
+                                            Translation: Regarding the compensation described in §7.6, Flu-
+                                            vius notes that this does not include any compensation for the
+                                            imbalance impact. Given the foreseen correction of the balance
+                                            perimeter, this element is not foreseen in the compensation to
+                                            the grid user, and it seems acceptable to us that it is not explic-
+                                            itly mentioned in the enumeration.
+ Temporary aspect          Fluvius          Elia stelt in de begeleidende nota dat er tegen 2029 voldoende        Elia takes note of the remark from Fluvius. Elia reminds however that the possibility for
+ of the compensa-                           marktaanbod zal zijn, waardoor een compensatie voor Techni-           the TSO to require the application of such technical measure is based on the system
+                                            sche Maatregelen niet langer gerechtvaardigd is. Indien dit het       operation guideline and is not conditioned to a compensation of costs.
+ tion
+                                            geval zou zijn, dan lijkt het ons beter om de maatregel als ge-
+                                            heel in de tijd te beperken en niet enkel de compensatie aan de       Nevertheless, given the situation and the request from the CREG, Elia agreed to in-
+                                            DNB. Fluvius verwacht daarentegen dat de Technische Maatre-           clude the possibility for a compensation of proven costs with a cap as a temporary
+                                            gel als noodmaatregel zal blijven bestaan, ook na 2029. Als de        measure.
+                                            DNB een (gereguleerde) compensatie moet betalen vanwege
+
+                                                                                                                                                                                                               10
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                            een activatie op verzoek van Elia, verwacht de DNB steeds dat
+                                            deze volledig wordt terugbetaald.
+
+                                            Translation: Elia states in the explanatory note that there will be
+                                            sufficient market supply by 2029, which would no longer justify
+                                            compensation for Technical Measures. If this were the case, it
+                                            seems to us that it would be better to limit the measure as a
+                                            whole in time and not just the compensation to the DSO. Fluvius,
+                                            on the other hand, expects the Technical Measure to remain as
+                                            a contingency measure even after 2029. If the DSO has to pay a
+                                            (regulated) compensation due to an activation at Elia's request,
+                                            the DSO always expects it to be repaid in full.
+ Non market-based          FEBEG            FEBEG is convinced that issues of large system imbalance                Elia agrees that non-market-based measures should be the last resort. This principle is
+ measures should                            should be tackled by market-based solutions and strongly re-            always respected in the measures described in the LFC BOA.
+                                            grets (and does not understand) why additional procurement of
+ be last resort
+                                            downward FRR reserves is not considered by Elia as a key solu-          The current opinion from Elia experts is that, given the bidding obligation, a downward
+                                            tion. This would certainly contribute to solve the incompressibility    reserve procurement would capture a significant part of flexibility which is already of-
+                                            issue. This would indeed be a clear signal to BSPs to invest in         fered today leading to a huge increase of our tariff without guaranteeing that incom-
+                                            downwards flexibility and an efficient tool for Elia to manage in-      pressibility is solved. The procurement of downward flexibility would also prevent the
+                                            traday incompressibility issues resulting from forecast errors.         dispatch of this flexibility in DA and ID market, potentially aggravating the incompressi-
+                                            FEBEG regrets this option is discarded and Elia thus needs to           bility issue.
+                                            move to non-market-based solutions.
+                                                                                                                    An in-depth study to refine Elia’s opinion and adapt its strategy if needed has been
+                                                                                                                    launched beginning of 2025.
+ Important to have         FEBEG            According to FEBEG, no non-market based measures can be                 Elia agrees that non-market-based measures should rely on strong legal bases. In gen-
+ a clear legal basis                        implemented without a legal basis. The proposed changes to the          eral, the measures to reduce the FRCE are backed by the article 152(16) of the SOGL.
+                                            LFC BOA formalize the usage of technical measures in article            In particular, the technical measure is relying on the article 152(13) of the SOGL.
+ for non-market
+                                            7.3 of the LFC BOA and indicate the order of priority of the
+ based measures                             measures, going from standard balancing activations to more             Elia agrees that it is key to respect the order standard balancing, exceptional balancing
+                                            exceptional means (exhausted FRR, escalation procedure or               measures and only then technical measure. The triggers in the LFC BOA are designed
+                                            measure to reduce FRCE) and ultimately triggering technical             in such a way that the order will be respected.
+                                            measures. Following and respecting this order is absolutely key
+                                            for FEBEG.                                                              Elia would like to draw FEBEG’s attention to the fact that exhausted FRR and escala-
+                                                                                                                    tion procedures are not applicable to incompressibility. In the scope of this amendment,
+                                                                                                                    only the measures to reduce FRCE have been modified.
+ responsibilities &        FEBEG            FEBEG considers that adding the technical measures in LFC-              Elia takes note of the remark from FEBEG
+ duties of Elia and                         BOA (and in T&C BRP) also comes with responsibilities and du-
+                                            ties at Elia’s side. It becomes Elia’s duty to (i) adapt the contrac-   Regarding the operational procedure, Elia thanks FEBEG for bringing this topic to our
+                                                                                                                    attention, and for the discussion related to this point during multiple WGESs. Indeed,
+                                                                                                                                                                                                             11
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+ Operational proce-                         tual frameworks, (ii) create the operational set-ups (e.g. warn-       Elia recognizes the need for a further clarification together with the DSOs, on the infor-
+ dures                                      ings, (de-)activation messages, publications, reporting) and (iii)     mation provision given the need for BRPs to use this information in ex post settlement.
+                                            ensure back-office processes of technical measures work cor-
+                                            rectly on the full chain. This should be done in a similar way than    Additionally, Elia has already reworked the UMMs that will be published on Elia’s IIP.
+                                            any other standard balancing activations (despite the less fre-        Those UMMs were presented during a specific session on 31/03/2025
+                                            quent usage of technical measures).
+
+                                            FEBEG invites Elia to provide more detailed information about
+                                            the following processes:
+                                                 -    Publication of warnings:
+                                            Elia should set up a more detailed scheme of warnings informing
+                                            market actors on how close Elia is to use the technical measure
+                                            (early warning, alert, emergency, etc.): this information is crucial
+                                            to market actors to be able to properly calibrate (merit order) the
+                                            activation of the market products they would have developed
+                                                 -    Real-time notification in case of the use of technical
+                                                      flexibility:
+                                            The technical flexibility can be used both for congestion man-
+                                            agement as for incompressibility. At moments of lots of wind and
+                                            PV in combination with limited consumption, the risk of conges-
+                                            tion management and incompressibility might both occur in the
+                                            same period. As the one is without BRP-meter correction and
+                                            the other with BRP-perimeter correction, the BRP’s should react
+                                            differently to the use of the technical flexibility. Therefore, the
+                                            system operators should notify the BRP’s in real-time if the acti-
+                                            vation occurred in the context of congestion management or in-
+                                            compressibility.
+                                                 -    Activation and de-activation:
+                                            The activation and de-activation of technical measures should
+                                            be communicated very transparently. Firstly, it will allow BRPs to
+                                            do their job correctly. Secondly, it is crucial that the market
+                                            knows exactly when to restart their assets.
+                                            FEBEG would welcome a detailed description of the abovemen-
+                                            tioned information flows and worked out illustrations, e.g. some
+                                            examples of activation and deactivation signals, some examples
+                                            of the publications on Elia IIP, the reporting made of such
+                                            measures, …
+
+
+
+                                                                                                                                                                                                            12
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+ Working improve-          FEBEG            The references to the articles and paragraphs are sometimes a             Elia takes note of the suggestions and improved the references before final publication.
+ ments                                      bit confusing, e.g. 7.3 is referred to as ‘paragraph 3’ in article 7.4
+                                            but also as ‘article 7.3’ in article 7.4. The paragraphs mentioned
+                                            in article 7.4 don’t mention the article: FEBEG assumes these
+                                            are the paragraphs of article 7.2.
+ Conditions to acti-       FEBEG            FEBEG Members raised several comments/questions relative to               Elia would like to thank FEBEG for its question and would like to provide some clarifica-
+ vate technical                             the triggers allowing to use technical measures:                          tions
+                                                 -     It indicates a situation where Elia has the right to use
+ measures
+                                                       the technical measures (but will maybe not strictly do         The LFC BOA define an FRCE above 25% of the reference incident for 30minutes as a
+                                                       it?):                                                          necessary condition to trigger the technical measure. But Elia doesn’t want to make it a
+                                                             o Are there other relevant criteria to trigger a         sufficient condition. This is in order for the operators to consider the frequency deviation
+                                                                   technical activation that were not described in    and coordinate with neighboring TSOs (as defined in the synchronous area framework
+                                                                   LFCBOA?                                            agreement). Elia wants to clarify that this choice has been made with the objective of
+                                                             o did Elia make a back-test on past data                 leaving enough margin for the operators to make sure that there is no other solution and
+                                                                   whether such technical measures would have         that the use of the technical measure is inevitable.
+                                                                   been activated? If yes, what is the occur-
+                                                                   rences since first issues of incompressibility     Looking at past data, Elia confirms that the triggers necessary to activate the technical
+                                                                   were announced to the market?                      measure have never been met.
+                                                 -     The FRCE of a LFC block exceeding 25 % of the refer-
+                                                       ence incident is relevant to trigger the measures pre-         Regarding the triggers, Elia would like to clarify that the technical measure can be used
+                                                       ceding the technical activation. However, is this thresh-      only after having used the exceptional balancing measures.
+                                                       old of 25% also relevant to trigger technical measures?             -     Article 7.1(a) states that Elia may use exceptional balancing measures if the 1-
+                                                       Is it strictly necessary to align the threshold of technical              minute average of the FRCE is exceeding the level 2 range (137MW) during
+                                                       measures with the one of preceding measures?                              the time necessary to restore frequency (15min)
+                                                 -     The FRCE exceeding 25% of the reference incident                    -     Article 7.1(b) states that Elia may use the technical measure only after having
+                                                       should last more than 30 consecutive minutes. Is 30                       used all the exceptional balancing measures if the FRCE is still exceeding
+                                                       min a relevant duration considering that flexibility from                 25% of the reference incident (25%x3000MW = 750MW) for more than
+                                                       T&C Scheduling Agent (as indicated in Art 7.2 (c)) is                     30minutes
+                                                       slow-starting/ slow-stopping and could potentially not         Elia believes that the current separation in articles 7.1 (a) and (b) as well as the splitting
+                                                       have delivered yet its flex within 30 min? In such a           of article 7.2 in the previous version of the LFC BOA into articles 7.2 and 7.3 in the
+                                                       case, technical measures would be activated before all         amended version makes the sequential dimension of the exceptional balancing
+                                                       other measures would be depleted.                              measures and the technical measures clear enough.
+                                            For the sake of clarity and avoidance of overlap with other
+                                            measures, FEBEG recommends to create a separate article (i.e.             Elia takes note of the remark concerning the slow stopping units. The 30 minutes delay
+                                            Art 7.1 (c)) which would allow a clearer cut for the thresholds on        is directly imposed by the application of the article 152(13) of the SOGL. Elia would like
+                                            FRCE exceeding 25% and more than 30 consecutive minutes.                  to reassure FEBEG that the technical measure can only be used after all exceptional
+                                            This way, technical measures would be considered after all other          balancing measures have been used to the full extent.
+                                            measures are truly depleted.
+
+
+                                                                                                                                                                                                                  13
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                           FEBEG                  1)   Considering the increasing challenges of congestion         Question and Answer identical as in the public consultation report of the ammendement
+                                                       management and incompressibility, a growing use of          of the T&C BRP
+                                                       the technical flexibility on the DSO grid can be ex-             1) Elia takes note of the call from FEBEG and understands the need for harmoni-
+                                                                                                                            zation on the calculation of activated volumes. Elia will share this feedback
+                                                       pected. The iCAROS-program will also be rolled out to
+                                                                                                                            with the DSOs.
+                                                       assets on the DSO grid. In this context, FEBEG                   2) Elia takes note of the baseline proposed by FEBEG and understands the re-
+                                                       strongly invites the DSOs to step up efforts to develop              mark that the baseline proposed in the T&C BRP (last Qh) could be improved.
+                                                       accurate baselines to be able to accurately define the               It is important to keep in mind, however, that in selecting a baseline methodol-
+                                                       activated volume for the different technologies. FEBEG               ogy for perimeter correction for incompressibility, other aspects needed to be
+                                                       considers an improved calculation of the activated vol-              taken into account as well. Given that the technical measures for incompressi-
+                                                       umes as essential in order to have an accurate correc-               bility are considered to be a last resort measure, and consequently to be used
+                                                                                                                            only in exceptional circumstances, Elia opted for a baseline method that would
+                                                       tion of the BRP perimeter.
+                                                                                                                            be suitable to apply manually in settlement, without industrializing the process.
+                                                  2)   A more correct baseline for PV could for example be: a               Additionally, the method needed to be uniform across the regions, and in-
+                                                       profile based on PV day-ahead forecast, adapted to the               cluded in the T&C BRP on short notice. The baseline proposed by Elia, result-
+                                                       installed capacity (MWp) and corrected with the per-                 ing from a trade-off between these different considerations, will ideally also not
+                                                       centage of error vs measured and upscaled at the time                or not often be used. In case the technical measures end up being used more
+                                                       of activation. Figure 1 at the bottom of this note indi-             than expected, Elia will reconsider the baseline methodology in concertation
+                                                       cates the volume that would (light green) and wouldn’t               with the relevant regulators, the DSOs and the market parties. Finally, Elia
+                                                                                                                            wishes to reiterate that ideally, Suppliers and BRPs will identify the flexibility in
+                                                       but should (dark green) be corrected using the current
+                                                                                                                            their portfolio and either offer it to Elia via the Balancing Services (aFRR,
+                                                       methodology. Figure 2 shows the correct volumes                      mFRR) or deactivate the flexible assets themselves before Elia considers it
+                                                       which should be corrected (in green) and which should                necessary to curtail them. In either of those cases, the proposed baseline will
+                                                       not (in red).                                                        not be applied for those assets.
+                                                  3)   FEBEG wants to remind that any activation which                  3) Elia understands the request from FEBEG to exclude assets curtailed by the
+                                                       started before the technical measures were requested                 BRP before the formal activation of the Technical Measures. However, due to
+                                                                                                                            the fact that measurements occur on a quarter-hourly basis, it will not be possi-
+                                                       (even a few seconds before) fall outside of the scope of
+                                                                                                                            ble to take into account activations by the BRP that might have taken place a
+                                                       this consultation and no correction of the balancing pe-             few seconds or minutes before the activation of technical measures. The BRP
+                                                       rimeter should be done.                                              perimeter correction will happen based on the injection of the last Qh before
+                                                  4)   FEBEG also wonders how the BRP Perimeter is cor-                     curtailment. Elia would like to point out that the BRPs will receive many signals
+                                                       rected in practice when more than one BRP is respon-                 of incompressibility long before activation of Technical Measures, via the
+                                                       sible for the Activated Point, e.g. an Activated Point               UMMs, which would allow them to understand the gravity of the situation and
+                                                       with a BRP responsible for offtake (and auto consump-                activate the flexibility in their portfolio before the activation of Technical
+                                                                                                                            Measures, avoiding curtailment by Elia (and the associated cost), and helping
+                                                       tion) and a BRP responsible for the net injection. It is
+                                                                                                                            Elia maintain the balance in the system. It seems unlikely that a BRP would
+                                                       clear that the ‘production’ is curtailed but not how the             only realize there is an incompressibility situation a few seconds before activa-
+                                                       volume is allocated to the involved BRP’s. It seems log-             tion by Elia.
+                                                       ical that in such a case the BRP perimeter of the two in-        4) Elia confirms FEBEG’s understanding, that indeed, the perimeter of both BRPs
+                                                       volved BRPs is corrected. FEBEG would welcome a                      would be corrected in the example provided by FEBEG (one BRP responsible
+                                                       confirmation and clarification of Elia in this respect.              for net offtake and one BRP responsible for net injection), entirely similar to the
+                                                                                                                            situation described in art. 13.2.2 of the ToE rules. Elia will clarify how the BRP
+                                                                                                                            perimeter is corrected when more than one BRP is responsible for the Acti-
+                                                                                                                            vated Point further within the T&C BRP to avoid confusion in the future. This
+                                                                                                                            will be done by providing an example for every situation where more than one
+                                                                                                                                                                                                               14
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                                                                                                                BRP is responsible for an Activated Point, following the appendices of the Ac-
+                                                                                                                                cess Contract.
+
+
+ Alignement avec           ABOUSCO          Je salue l’initiative visant à intégrer les méthodologies et règles        Elia would like to thank ABOUSCO for the feedback. This amendment is focused on for-
+ le règlement (UE)                          d’équilibrage conformes au règlement (UE) 2017/1485, en parti-             malizing measures to guarantee the stability of the electricity grid rather than directly im-
+                                            culier sur les aspects liés à la sécurité, à la fiabilité et à la trans-   proving the functioning of the market and the international cooperation.
+ 2017/1485
+                                            parence. Toutefois, il serait utile de préciser davantage comment
+                                            les modifications proposées contribuent à la coopération interré-
+                                            gionale et au renforcement du marché intégré de l’électricité,
+                                            comme prévu par le règlement
+
+                                            Translation : I welcome the initiative to integrate balancing meth-
+                                            odologies and rules in line with Regulation (EU) 2017/1485, in
+                                            particular on aspects related to safety, reliability and transpar-
+                                            ency. However, it would be useful to clarify more clearly how the
+                                            proposed amendments contribute to interregional cooperation
+                                            and to the strengthening of the integrated electricity market, as
+                                            provided for in the Regulation
+ Clarté et accessi-        ABOUSCO          Bien que la proposition soit conforme aux exigences techniques,            Elia takes note of the remark. Please be aware that there is an explanatory note in-
+ bilité des métho-                          une version vulgarisée ou une note explicative simplifiée desti-           cluded in the consultation aiming at providing more explanation and easing the under-
+                                            née aux acteurs non techniques serait un ajout précieux. Cela              standing. Elia will continue its effort along the years to make the methodologies as clear
+ dologies
+                                            garantirait une meilleure compréhension par toutes les parties             and understandable as possible
+                                            prenantes, conformément au principe de transparence inscrit
+                                            dans le règlement.
+
+                                            Translation : While the proposal complies with the technical re-
+                                            quirements, a plain language version or a simplified explanatory
+                                            note for non-technical actors would be a valuable addition. This
+                                            would ensure better understanding by all stakeholders, in line
+                                            with the principle of transparency enshrined in the Regulation.
+ Impact écono-             ABOUSCO          En conformité avec les dispositions du règlement, qui favorisent           As stated above, the main objective of this amendment is to guarantee the grid stability
+ mique et flexibilité                       une gestion efficace et compétitive des réseaux, je recommande             rather than the economical welfare. Nonetheless it must be highlighted that Elia will
+                                            une évaluation explicite de l’impact économique des modifica-              strive towards techno-economic efficiency in the application of the measures.
+                                            tions proposées. Cette analyse devrait inclure les répercussions
+                                            potentielles sur les fournisseurs, les opérateurs et les consom-
+                                            mateurs finaux, tout en soulignant les avantages économiques à
+                                            long terme de ces mesures.
+
+
+                                                                                                                                                                                                                  15
+Elia | Consultation report – Proposal for Amendment to the LFC BOA
+
+
+                                            Translation: In accordance with the provisions of the regulation,
+                                            which promote efficient and competitive network management, I
+                                            recommend an explicit assessment of the economic impact of
+                                            the proposed amendments. This analysis should include the po-
+                                            tential impact on suppliers, operators and final consumers, while
+                                            highlighting the long-term economic benefits of such measures.
+ Gestion des FRCE          ABOUSCO          Les mesures visant à réduire les écarts prolongés de fréquence         The very fast increase of renewable and especially solar generation is one of the main
+ élevés                                     (FRCE) répondent directement aux objectifs de stabilité du ré-         causes of the incompressibility issues that the measures added in this amendment of
+                                            seau définis par le règlement. Néanmoins, il serait pertinent d’in-    the LFC BOA aim at solving.
+                                            clure une évaluation de leur compatibilité avec l’intégration crois-   Elia therefore believes that this amendment directly fits in the context of allowing further
+                                            sante des énergies renouvelables, qui constitue une priorité eu-       renewable generation development in Belgium and in Europe.
+                                            ropéenne.
+
+                                            Translation: Measures to reduce prolonged frequency devia-
+                                            tions (FRCE) directly address the network stability objectives set
+                                            out in the Regulation. Nevertheless, it would be relevant to in-
+                                            clude an assessment of their compatibility with the increasing in-
+                                            tegration of renewable energies, which is a European priority.
+ Calendrier de             ABOUSCO          Le calendrier proposé devrait inclure une période de test ou de        Elia takes note of the remark. Unfortunately, the timeline doesn’t allow for a testing pe-
+ mise en œuvre                              transition pour évaluer les impacts pratiques des modifications        riod. Please also note that the technical measure in particular is meant to be a very ex-
+                                            avant leur adoption définitive. Cela permettrait à Elia et aux par-    ceptional procedure impacting multiple decentralized actors. This context makes it ex-
+                                            ties prenantes de procéder aux ajustements nécessaires, en             tremely difficult to organize a large-scale testing.
+                                            ligne avec le principe de coordination interrégionale mentionné
+                                            dans le règlement.
+
+                                            Translation: The proposed timeline should include a testing or
+                                            transition period to assess the practical impacts of the amend-
+                                            ments before they are finally adopted. This would allow Elia and
+                                            the stakeholders to make the necessary adjustments, in line with
+                                            the principle of interregional coordination mentioned in the Regu-
+                                            lation.
+
+
+
+
+                                                                                                                                                                                                             16
+Elia | Consultation report – study on the BRP perimeter adjustments applied in case of the activation of mFRR or redispatch energy bids
+
+
+
+
+     5. Next steps
+On the basis of the feedback received from market players and Elia’s response, as set out in this consul-
+tation report, Elia has made the following adaptations in its Proposal for Amendment to the LFC BOA:
+     -     Exclusion of the demand units from the technical measure (Article 7.3)
+     -     Clarification that “changes in the active power production” can also be requested to storage units
+     -     improved references to the articles and paragraphs
+
+
+Elia has submitted the proposal to the CREG
+
+
+
+
+     6. Attachments
+     -     Answer Abousco
+     -     Answer FEBEG
+     -     Answer Febeliec
+     -     Answer Fluvius
+
+
+
+
+ Contact
+
+ Elia Consultations
+ Consultations@elia.be
+
+ Elia System Operator SA/NV
+ Boulevard de l’Empereur 20 | Keizerslaan 20 | 1000 Brussels | Belgium
+
+
+
+
+     17
+

@@ -1,0 +1,46 @@
+```json
+[
+  {
+    "topic": "Alignment of balancing methodologies with Regulation (EU) 2017/1485",
+    "stance": "supports",
+    "claim": "Welcomes the initiative to integrate balancing methodologies and rules compliant with Regulation 2017/1485, particularly on security, reliability and transparency.",
+    "quote": "Je salue l’initiative visant à intégrer les méthodologies et règles d’équilibrage conformes au règlement (UE) 2017/1485, en particulier sur les aspects liés à la sécurité, à la fiabilité et à la transparence."
+  },
+  {
+    "topic": "Contribution to interregional cooperation and integrated electricity market",
+    "stance": "asks_clarification",
+    "claim": "Asks Elia to specify how the proposed amendments contribute to interregional cooperation and strengthening the integrated electricity market.",
+    "quote": "il serait utile de préciser davantage comment les modifications proposées contribuent à la coopération interrégionale et au renforcement du marché intégré de l’électricité"
+  },
+  {
+    "topic": "Simplified explanatory note for non-technical stakeholders",
+    "stance": "asks_change",
+    "claim": "Requests a simplified version or explanatory note for non-technical actors to improve understanding by all stakeholders, in line with transparency.",
+    "quote": "une version vulgarisée ou une note explicative simplifiée destinée aux acteurs non techniques serait un ajout précieux"
+  },
+  {
+    "topic": "Economic impact assessment of proposed amendments",
+    "stance": "asks_change",
+    "claim": "Recommends an explicit economic impact assessment covering suppliers, operators and end consumers, highlighting long-term economic benefits.",
+    "quote": "je recommande une évaluation explicite de l’impact économique des modifications proposées. Cette analyse devrait inclure les répercussions potentielles sur les fournisseurs, les opérateurs et les consommateurs finaux"
+  },
+  {
+    "topic": "Measures to reduce prolonged high FRCE",
+    "stance": "supports",
+    "claim": "Considers measures to reduce prolonged FRCE deviations directly meet the regulation's grid stability objectives.",
+    "quote": "Les mesures visant à réduire les écarts prolongés de fréquence (FRCE) répondent directement aux objectifs de stabilité du réseau définis par le règlement."
+  },
+  {
+    "topic": "FRCE measures compatibility with renewable energy integration",
+    "stance": "asks_change",
+    "claim": "Asks to include an assessment of FRCE measures' compatibility with increasing renewable energy integration, a European priority.",
+    "quote": "il serait pertinent d’inclure une évaluation de leur compatibilité avec l’intégration croissante des énergies renouvelables, qui constitue une priorité européenne."
+  },
+  {
+    "topic": "Implementation timeline and test or transition period",
+    "stance": "asks_change",
+    "claim": "Requests a test or transition period to assess practical impacts before final adoption, allowing necessary adjustments by Elia and stakeholders.",
+    "quote": "Le calendrier proposé devrait inclure une période de test ou de transition pour évaluer les impacts pratiques des modifications avant leur adoption définitive."
+  }
+]
+```

@@ -1,0 +1,31 @@
+```json
+{"points":[
+{"party":"FEBEG","point":"Welcomes proposed FRR activation strategy changes as they reduce overall balancing costs and refine imbalance price formation.","covered":true,"match":0},
+{"party":"FEBEG","point":"Current wording of proposed amendment lacks precision; PoC paragraph should be reworded to balance clarity with operational leeway.","covered":true,"match":8},
+{"party":"FEBEG","point":"Elia should further explain how it intends to adapt the FRR activation approach during the PoC period.","covered":true,"match":9},
+{"party":"FEBEG","point":"Elia must clearly communicate the exact timing of the PoC go-live and its end.","covered":true,"match":10},
+{"party":"FEBEG","point":"PoC should not be evergreen; limit to June 2027 by replacing 'and/or' with 'but'.","covered":true,"match":11},
+{"party":"FEBEG","point":"Activation strategy objective should be broader, based on CMOL analysis, prioritising cheaper product with a dynamic data-driven approach.","covered":true,"match":2},
+{"party":"FEBEG","point":"Given rising aFRR need and converging capacity prices, questions why more aFRR is not procured; missed cost optimisation opportunity.","covered":true,"match":3},
+{"party":"FEBEG","point":"Avoid structural overreliance on foreign aFRR; procuring beyond domestic needs risks free-riding perception and protective measures by other TSOs.","covered":true,"match":4},
+{"party":"FEBEG","point":"Appreciates Elia's commitment to publish reporting and KPIs on the Proof of Concept.","covered":true,"match":5},
+{"party":"FEBEG","point":"Add KPI on average absolute imbalance price under new vs old strategy and frequency/magnitude of extreme prices.","covered":true,"match":6},
+{"party":"FEBEG","point":"Add KPI on how often ATCs limit cheaper aFRR imports and optimal procurement volume to encourage domestic aFRR bids.","covered":true,"match":7},
+{"party":"FEBEG","point":"Very happy Elia implements its earlier proposal not to cap aFRR bids within elastic demand thresholds when disconnected from platform.","covered":true,"match":12},
+{"party":"Febeliec","point":"Strives for lowest possible system cost, including balancing activation strategies providing lowest overall cost.","covered":true,"match":14},
+{"party":"Febeliec","point":"Favours the amendments insofar lower aFRR costs versus mFRR materialise and system security is not jeopardised.","covered":true,"match":15},
+{"party":"Febeliec","point":"KPIs should include a ceteris paribus what-if scenario comparing current and proposed strategies as an imperfect benchmark.","covered":true,"match":16},
+{"party":"Febeliec","point":"Strongly asks that amendments can be reverted without undue delay if expected results are not achieved.","covered":true,"match":17},
+{"party":"Febeliec","point":"Rollback should be foreseen from the beginning to limit negative cost effects, as assumptions may be wrong or context change (France).","covered":true,"match":18},
+{"party":"Yuso","point":"Appreciates Elia's efforts to optimise the use of balancing reserves for the Belgian grid.","covered":true,"match":19},
+{"party":"Yuso","point":"Impact of changing activation strategy on reactive balancing, key part of Elia's balancing philosophy, has not been addressed.","covered":true,"match":20},
+{"party":"Yuso","point":"Elia should ensure knowledge sharing between its teams and adopt a holistic approach for the most effective balancing strategy.","covered":true,"match":25},
+{"party":"Yuso","point":"Public consultations should be coordinated rather than conducted in isolation.","covered":true,"match":26},
+{"party":"Yuso","point":"Since RTP design uses imbalance price forecasts, Elia must consider how activation strategy affects forecast accuracy.","covered":true,"match":27},
+{"party":"Yuso","point":"Asks whether Elia researched how the activation strategy change would affect BRPs' responses to the real-time price.","covered":true,"match":21},
+{"party":"Yuso","point":"Asks whether there is an overall positive impact considering both active and reactive balancing volumes.","covered":true,"match":22},
+{"party":"Yuso","point":"2025-06-08 example: activating only aFRR would likely lose entire reactive balancing merit order; mFRR would trigger it.","covered":true,"match":23},
+{"party":"Yuso","point":"A minor activation strategy change with modest mFRR volumes can significantly impact overall active and reactive balancing volumes.","covered":true,"match":24}
+],
+"not_in_report":[1,13]}
+```

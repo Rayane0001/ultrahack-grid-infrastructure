@@ -1,0 +1,15 @@
+[
+{"party": "Febeliec", "point": "Thanks Elia for the consultation; modifications must never reduce Elia's ability to manage congestion, jeopardize grid security, or raise redispatching costs and consumer grid tariffs."},
+{"party": "FEBEG", "point": "Thanks Elia for the iCAROS REX exercise; regrets that not all informal-consultation issues were included; asks Elia to continue stakeholder dialogue to improve the framework."},
+{"party": "BOP", "point": "Notes the consultation, thanks Elia for its constructive approach in clarifying and modifying the implementation, and remains available for further collaboration."},
+{"party": "BOP", "point": "Some wind parks cannot be steered below Pmin, or only at a cost to turbine lifetime; deep, frequent curtailments harm lifetime and force costly energy purchases."},
+{"party": "Febeliec", "point": "Opposes a Pmin for generation as unjustified and unquantified; technical justification scope and governance are missing; needs a transparent methodology; costs would fall on consumers."},
+{"party": "BOP", "point": "Indivisible bid prices must reflect turbine lifetime impact; technical justification, bid prices and bid nature should be revisable as research or OEM limits evolve."},
+{"party": "BOP", "point": "Agrees wind parks should return to Pmin under RTS, but rejects the general RTS concept; wants data-based justification, last-resort use, and full remuneration for renewables."},
+{"party": "FEBEG", "point": "Welcomes modifications covering renewables' technical requirements; RTS should be requested to Pmin, not the last schedule, when schedules are below Pmin; appreciates application to all technologies."},
+{"party": "Yuso", "point": "Supports the FCR RTS correction, but LERs cannot follow their EMS during RTS; proposes exempting BSPs from FCR/aFRR activation-control penalties when intraday updates are rejected."},
+{"party": "FEBEG", "point": "Market design must remain consistent for combo activations (RTS, RD, FCR, aFRR, mFRR); correct delivery should not be penalized; watch impacts on T&C BSP FCR."},
+{"party": "FEBEG", "point": "Welcomes conditional linking of RD energy bids to represent portfolio flexibility; other use cases may emerge, and future return-of-experience exercises should remain possible."},
+{"party": "Febeliec", "point": "Doubts mandatory iCAROS Phase 1 bids are being submitted; requests thorough Elia/CREG follow-up with full transparency and, if needed, additional measures including penalties."},
+{"party": "Febeliec", "point": "Annex 13 still lists contacts of people who have left Elia; regulatory documents must be correct; questions whether nominative contact details are the best approach."}
+]

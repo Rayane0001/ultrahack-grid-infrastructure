@@ -1,0 +1,12 @@
+```json
+[
+  {"point": "Supports considering DP_Pmininj/off in the return to Daily Schedule control and its generalisation to all technologies, since forcing units above technical minimum harms asset lifetime.", "stance": "supports", "based_on": "iCAROS Phase 1 REX and informal consultation Jan–Feb 2025 on return to Daily Schedule"},
+  {"point": "Opposes keeping settlement deviation computed against the Daily Schedule regardless of DP_Pmininj/off; settlement should use the same Pmin-based setpoint as the compliance control, not penalise all three quarter-hours.", "stance": "opposes", "based_on": "T&C SA consultations 2022–2023 on return to Daily Schedule settlement/penalties"},
+  {"point": "Asks that FCR Requested be calculated from actual frequency deviation and contracted FCR activation rather than offered FCR Energy Bid volume, which mis-estimates the expected setpoint and causes unjust non-compliance.", "stance": "asks_change", "based_on": "none"},
+  {"point": "Asks for a simple, standardised and time-bound process for the technical justification of DP_Pmininj/off, with reuse of previously submitted values and clear acceptance criteria from Elia.", "stance": "asks_change", "based_on": "T&C SA consultations on technical parameters for iCAROS Phase 1"},
+  {"point": "Supports extending conditional links to QH1 and QH2 for start-up/shut-down RD Energy Bids, but asks extension beyond QH2 so units with Minimum Activation Times over 30 minutes are covered.", "stance": "asks_change", "based_on": "iCAROS consultations on RD Energy Bids, Minimum Activation Time and conditional links"},
+  {"point": "Asks that the return to Daily Schedule control also account for ramping constraints and minimum up/down times, not only DP_Pmininj/off, during QH1–QH3 tolerance assessment.", "stance": "asks_change", "based_on": "T&C SA consultations 2022–2023 on return to Daily Schedule tolerances"},
+  {"point": "Asks the DP_Pmininj/off and FCR corrections apply retroactively to iCAROS Phase 1 non-compliance settlements, and requests a clear implementation date and IT go-live for Elia's systems.", "stance": "asks_clarification", "based_on": "iCAROS Phase 1 REX"},
+  {"point": "Asks clarification on how FCR Requested combines with aFRR and mFRR Supplied in the setpoint, and on SA–BSP information exchange when they are different parties.", "stance": "asks_clarification", "based_on": "earlier T&C SA amendment on aFRR in return to Daily Schedule control"}
+]
+```

@@ -1,0 +1,12 @@
+```json
+[
+  {"point": "BOP welcomes considering DP_Pmininj in the return to Daily Schedule control, since wind parks raised that steering above -DP_Pmininj endangers turbine technical lifetime.", "stance": "supports", "based_on": "none"},
+  {"point": "BOP asks Elia to specify what technical justification is needed to accept a wind farm's DP_Pmininj, and asks that offshore OEM or turbine-specific constraints be accepted without lengthy approval.", "stance": "asks_clarification", "based_on": "T&C outage planning agent (2025) – Transparent evaluation criteria for change requests"},
+  {"point": "BOP objects that settlement in Annex 11.B still calculates deviation against the Daily Schedule rather than DP_Pmininj. A wind farm holding at -DP_Pmininj could therefore still be penalised.", "stance": "asks_change", "based_on": "none"},
+  {"point": "BOP asks that weather-dependent offshore units not be found non-compliant when wind changes make DP_Pmininj or the Daily Schedule physically unreachable within the QH1–QH3 tolerance bands.", "stance": "asks_change", "based_on": "T&C outage planning agent (2025) – Year-ahead quarter-hourly availability planning for weather-dependent units"},
+  {"point": "BOP asks Elia to confirm that return to Daily Schedule controls and settlements leave offshore compensation under RD Liabilities, RD MOG and RD MOG2 unaffected.", "stance": "asks_clarification", "based_on": "T&C outage planning agent (2025) – T&C OPA impact on Royal Decree compensations"},
+  {"point": "BOP asks Elia to compute FCR Requested from actual frequency deviation and activated FCR, not the offered FCR Energy Bid volume, to avoid unfair non-compliance findings.", "stance": "asks_change", "based_on": "none"},
+  {"point": "BOP asks for transparent criteria and justification when Elia issues return to Daily Schedule requests to offshore parks under medium/high CRI, so grid security is not a black-box reason.", "stance": "asks_change", "based_on": "T&C outage planning agent (2025) – Transparent evaluation criteria for change requests"},
+  {"point": "BOP asks Elia to investigate automating DP_Pmininj acceptance and real-time compliance checks so offshore operators avoid manual, case-by-case validation costs.", "stance": "asks_change", "based_on": "T&C outage planning agent (2025) – Automation of change request approval process"}
+]
+```

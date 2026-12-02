@@ -1,0 +1,160 @@
+% Compile: xelatex -output-directory=/tmp/claude-1000/pdf brainstorm/on-record.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=17mm,top=14mm,bottom=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{NotoSans}[Path=/usr/share/fonts/google-noto/,Extension=.ttf,
+  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\usepackage[french]{babel}
+\frenchsetup{og=«,fg=»}
+\usepackage{xcolor,tabularx,booktabs,array,enumitem,titlesec,parskip}
+\usepackage[most]{tcolorbox}
+
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{accent}{HTML}{0B6E6E}
+\definecolor{soft}{HTML}{F1F5F5}
+\definecolor{muted}{HTML}{5B6673}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,label={\color{accent}\textbullet}}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\src}[1]{{\footnotesize\color{muted}[#1]}}
+\newcommand{\step}[1]{{\bfseries\color{accent}#1}}
+
+\begin{document}
+
+{\fontsize{24}{26}\selectfont\bfseries On Record}\\[2pt]
+{\large Une veille de marché notée contre les propres rapports et données d'Elia.}\\[1pt]
+{\small\color{muted}Hackathon Elia, Challenge 1 (Market Intelligence). Version finale du 29 novembre 2026.}
+
+\vspace{3pt}
+\begin{tcolorbox}[colback=accent,colframe=accent,coltext=white,boxrule=0pt,arc=2mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm]
+\textbf{L'idée.} Un assistant dans Teams et par e-mail pour les équipes marché d'Elia, avec deux moteurs.
+\textbf{Le premier lit les réponses aux consultations} et tient le registre de qui a dit quoi.
+\textbf{Le second surveille le marché} sur les données d'Elia et prévient avant les pics de prix.
+Chaque phrase est une citation vérifiée mot pour mot par du code. Chaque chiffre est une requête.
+\end{tcolorbox}
+
+\section{À quoi ça ressemble}
+\begin{tcolorbox}[colback=soft,colframe=soft,boxrule=0pt,arc=2mm,borderline west={2.5pt}{0pt}{accent},
+  left=5mm,right=4mm,top=2.5mm,bottom=2.5mm]
+\textbf{Question} (une des questions du brief). «Qui soutient la nouvelle stratégie d'activation des
+réserves, qui s'y oppose, et pourquoi?»
+
+\step{FEBEG} soutient, mais veut que l'essai ait une date de fin: «FEBEG welcomes the proposed changes
+to the FRR activation strategy»; «the POC should not have an evergreen application and wish to limit
+it to June 2027». \src{lettre du 26 juin 2025}
+
+\step{Febeliec} soutient sous condition: «insofar the expectation of lower aFRR costs compared to mFRR
+materializes»; «it should be possible to revert these without undue delay». \src{consultation de juin 2025}
+
+\step{Yuso} signale un manque: «the impact of changing the activation strategy on reactive balancing
+[\dots] has not been addressed». \src{consultation de juin 2025}
+
+{\small\color{muted}Réponse réelle, tirée du registre construit ce soir. Source: annexes de la décision
+CREG (B)3047. Les citations sont retrouvées mot pour mot dans les lettres.}
+\end{tcolorbox}
+
+\section{Ce qu'on a mesuré ce soir, sur des données publiques}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}L>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+\textbf{Test} & \textbf{Notre résultat} & \textbf{Référence} \\
+\midrule
+Lire les consultations &
+  21 lettres, 7 consultations d'Elia (2023 à 2025), 7 acteurs: 340 positions extraites.
+  \textbf{150 des 157 points} notés par Elia dans ses rapports sont retrouvés \textbf{(96~\%)}. &
+  Les rapports de consultation d'Elia \\
+Citer sans inventer &
+  334 citations sur 340 retrouvées mot pour mot dans la lettre. Les 6 autres sont signalées. &
+  Vérifié par du code \\
+Réaction probable d'un acteur &
+  Sur un sujet donné, la bonne position dans \textbf{62~\%} des 125 cas. &
+  «Comme d'habitude»: 38~\% \\
+Alerte de pic de prix &
+  Modèle entraîné sur 2024 et 2025, testé sur 2026: \textbf{80~\%} des alertes sont justes. &
+  «Dernier prix»: 68~\% \\
+Avis de panne (300~MW ou plus) &
+  Un prix dans le top 1~\% suit dans les 90 minutes 3,3 fois plus souvent. &
+  12~\% contre 4~\% \\
+Expliquer un déficit &
+  Un facteur public trouvé pour 26 des 30 pires déficits. «Non expliqué» pour les 4 autres. &
+  Données d'Elia depuis mai 2024 \\
+Effet d'une règle &
+  Nouvelle formule du prix de déséquilibre: l'écart entre prix «court» et «long» baisse de 39~\%.
+  914~MW de stockage concernés. &
+  Simulation publiée par Elia \\
+\bottomrule
+\end{tabularx}
+
+\section{Ce qui ne marche pas, et on le dit}
+\begin{itemize}
+\item Deviner \emph{quels points précis} un acteur va soulever: 12 prédictions justes sur 64. L'assistant
+  montre donc les citations passées et marque le reste comme supposition.
+\item L'historique d'un acteur aide peu pour sa position: 62~\% avec, 55~\% sans.
+\item Avant qu'un pic de prix ait commencé, l'alerte est plus difficile: 37~\% de justes, contre 32~\%
+  pour «dernier prix» et 6~\% en moyenne.
+\end{itemize}
+
+\newpage
+
+\section{Pourquoi on peut gagner}
+\begin{itemize}
+\item \textbf{Le terrain.} 12 projets sur ce défi, dont 6 hors sujet. Il reste 6 vrais concurrents pour
+  5 à 7 équipes invitées.
+\item \textbf{Les chiffres.} Les résumés publics des concurrents promettent «une source et une date».
+  Aucun n'annonce un résultat mesuré.
+\item \textbf{Le brief.} Elia cite comme innovation «vérifier les affirmations», «relier l'actualité aux
+  données de marché» et «anticiper les positions». On a un test pour chacune.
+\item \textbf{Les gagnants passés} (Elexide 2024, NOX et ML6 2025) avaient un résultat mesuré et une démo
+  qui marche. ML6 gardait un écart plus net que les nôtres: 65~\% d'erreur en moins.
+\end{itemize}
+
+\section{La démo du 11 décembre}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Une semaine de journal réel.} L'outil tourne depuis le 3 décembre. On montre ce qu'il a
+  dit, et tout ce qu'il a choisi de taire.
+\item \textbf{Le 9 novembre rejoué minute par minute,} avec seulement ce qui était public à chaque
+  instant: l'avis de panne de Tihange~3 à 17~h~56~UTC, l'alerte, puis le pic à 1\,234~€/MWh.
+\item \textbf{Le jury pose ses propres questions,} sur son téléphone, avec un code QR.
+\item \textbf{Une question piège} sur quelque chose qui n'existe pas. Réponse attendue: «rien trouvé,
+  voici où j'ai cherché».
+\item \textbf{Le tableau des scores,} y compris ce qui a échoué.
+\end{enumerate}
+{\small\color{muted}Les points 1 à 3 reprennent les meilleures idées des projets Vigie et ReadBack.}
+
+\section{D'ici là}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}L@{}}
+\toprule
+\textbf{Date} & \textbf{Quoi} \\
+\midrule
+29 nov., 22~h~59 & Soumettre sur Ultrahack \\
+1 déc. & Résultat de la sélection \\
+3 déc. & Appel avec les mentors: présenter les chiffres, demander un accès aux documents de elia.be \\
+3 au 8 déc. & Construire le bot Teams, brancher les deux moteurs, relire 20 lignes des tests à la main,
+  laisser tourner le journal \\
+9 et 10 déc. & Sur place: faire poser de vraies questions par les mentors, corriger, geler le code
+  le 10 à 17~h, répéter \\
+11 déc. & Supports à 9~h, pitch à 10~h, prix à 14~h \\
+\bottomrule
+\end{tabularx}
+
+\section{Limites}
+\begin{itemize}
+\item Les tests de lecture et de position sont notés par un modèle, pas encore par une personne.
+\item Petit échantillon: 7 acteurs, dont 2 présents à chaque consultation.
+\item Le bot Teams et le score quotidien ne sont pas encore construits.
+\item elia.be bloque les lecteurs automatiques: on passe par les copies publiées par la CREG.
+\end{itemize}
+
+\section{Ce soir}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Remplacer \texttt{TEAM. [one line]} dans \texttt{brainstorm/submission-draft.md} (62 caractères).
+\item Compléter les deux profils Ultrahack: c'est un des deux critères de sélection.
+\item Coller les cinq blocs, cocher «Show only title and summary publicly», soumettre.
+\end{enumerate}
+
+\end{document}

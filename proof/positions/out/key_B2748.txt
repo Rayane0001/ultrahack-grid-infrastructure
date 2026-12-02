@@ -1,0 +1,22 @@
+```json
+[
+  {"party": "Febeliec", "point": "Thanks Elia for the consultation and refers to its answers in other balancing consultations and discussions during the numerous workshops on balancing products."},
+  {"party": "Febeliec", "point": "Worried that mFRR procurement for liquidity issues in tight markets removes capacity from energy markets and raises consumer costs; demands close monitoring, regulatory oversight, and BRP responsibility for minimizing imbalances."},
+  {"party": "Febeliec", "point": "Contracting an additional 250MW mFRR when neighbours face tight markets is excessively conservative, ignoring 1400MW of sharing agreements, and depletes merit orders with high price impacts."},
+  {"party": "Febeliec", "point": "Disapproves of counting only 250MW reserve sharing in normal situations when 1400MW is available, as this assumes simultaneous dimensioning incidents in all neighbouring countries."},
+  {"party": "Febeliec", "point": "Strongly opposes Elia's all-or-nothing approach to reserve sharing volumes, finds the justification insufficient, and urges a better approach so volumes are not unduly excluded."},
+  {"party": "Febeliec", "point": "Greatly unsatisfied with Elia's vague proposal on potential modifications without timelines, citing past unacceptable cost increases due to insufficient mitigation focus."},
+  {"party": "Febeliec", "point": "Does not necessarily oppose bidding obligations, but only available mFRR capacity should be bid, considering technical limitations; past participation does not indicate future availability."},
+  {"party": "Febeliec", "point": "Supports setting aFRR capacity at 117MW as a reasonable risk-cost trade-off, noting PICASSO's more stringent product could increase future costs."},
+  {"party": "Febeliec", "point": "Insists all imbalance netting potential be considered in FRR dimensioning, first aFRR then mFRR; finds the dynamic (a)FRR methodology extremely conservative, risking over-procurement costs."},
+  {"party": "Febeliec", "point": "Wonders why the change is planned for 1 October 2024 rather than based on clear criteria such as market liquidity or sufficient Member States coupled to the platform."},
+  {"party": "Febeliec", "point": "Exceptional data points should be filtered out of the methodology analysis, e.g. imbalances from resolved design flaws or assets no longer in the system."},
+  {"party": "Febeliec", "point": "Regrets abolishing the mFRR Flex product; appreciates Elia's facilitation services mimicking it but notes they are not yet operational."},
+  {"party": "FEBEG", "point": "Supports considering reserves only when genuinely available and procuring domestic capacity; advocates dynamic dimensioning; regrets short-notice measures imposed on the market; concerned about increasing regulation and obligations."},
+  {"party": "FEBEG", "point": "Acknowledges the need for 250MW extra but strongly disagrees with the bidding obligation: disproportionate, financially and operationally risky, discriminatory, and non-market-conforming."},
+  {"party": "FEBEG", "point": "Requests amending the obligation to be temporary until dynamic FRR procurement and proportionate (max 250MW beyond usual capacities); asks who bears operational mistakes and auction failures."},
+  {"party": "FEBEG", "point": "Reiterates its position on aFRR dimensioning; the fixed 117MW lacks justification and methodology, fails to reduce consumer costs, and ignores gas price changes and new aFRR volumes."},
+  {"party": "FEBEG", "point": "Understands European harmonisation and supports the transition to a 5-minute Full Activation Time in Belgium without further remarks."},
+  {"party": "FEBEG", "point": "Supports CGS as an intermediate step toward dynamic FRR procurement, but opposes permanent obligations; accepts a temporary, proportionate obligation for the upcoming winter only."}
+]
+```

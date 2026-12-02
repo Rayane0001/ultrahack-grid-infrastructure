@@ -1,0 +1,290 @@
+                                                                                                POSITION
+
+
+
+
+             FEBEG response to the Elia consultation on a proposal for amendment
+Subject:
+             to Elia’s LFC block operational agreement
+Date:        30 January 2025
+
+Contact:
+Telephone:
+Mail:
+
+
+
+
+             Introduction
+             FEBEG would like to thank Elia for organizing this consultation on the amendments of LFC
+             BOA and the formalization of the technical measures in article 7.3 of the LFC BOA. The
+             comments and suggestions to this consultation are not confidential.
+
+             FEBEG wishes to underline that, while the usage of technical measures was presented in WG
+             Energy Solutions late 2024, where market parties were given the opportunity to give
+             valuable (instant)feedback, FEBEG noted that the consultation documents were already
+             submitted. Consequently, market parties were in a position where the delivered comments
+             and inputs could no longer be considered to improve the documents under consultation.
+             FEBEG strongly regrets this situation.
+
+             General feedback
+             Non-market based measures should be last resort
+             Before commenting on the necessity of technical measures, FEBEG would like to remind
+             what it advocated for over the last years. FEBEG is convinced that issues of large system
+             imbalance should be tackled by market-based solutions and strongly regrets (and does not
+             understand) why additional procurement of downward FRR reserves is not considered by
+             Elia as a key solution. This would certainly contribute to solve the incompressibility issue.
+             This would indeed be a clear signal to BSPs to invest in downwards flexibility and an
+             efficient tool for Elia to manage intraday incompressibility issues resulting from forecast
+             errors. FEBEG regrets this option is discarded and Elia thus needs to move to non-market-
+             based solutions.
+
+             Important to have a clear legal basis for non-market based measures
+             According to FEBEG, no non-market based measures can be implemented without a legal
+             basis. The proposed changes to the LFC BOA formalize the usage of technical measures in
+             article 7.3 of the LFC BOA and indicate the order of priority of the measures, going from
+             standard balancing activations to more exceptional means (exhausted FRR, escalation
+             procedure or measure to reduce FRCE) and ultimately triggering technical measures.
+             Following and respecting this order is absolutely key for FEBEG.
+
+
+                                                                                                Page 1 of 6
+                                                                                      POSITION
+
+
+
+Correct incentives to encourage market-based measures
+FEBEG understands and supports the need to apply a balancing perimeter correction
+because it will incentivize market parties to trigger the curtailments on their own.
+
+FEBEG also notices that Elia creates a legal basis to compensate the operators of the
+distribution grids for remuneration paid to the grid user. The consultation does not
+provide a lot of explanation to this new paragraph 7.6 of the LFC BOA.
+
+In this context, FEBEG would like to point out that the technical flexibility can now – with
+the modified legal framework – be activated for two quite different purposes, i.e.
+congestion management and incompressibility.
+
+   -   Congestion management:
+
+When DSO’s activate the technical flexibility to solve a congestion, they intervene in normal
+market functioning: BRP’s that are continuously optimising their portfolio in order to
+ensure that production matches demand, are suddenly confronted with a disruption that
+they cannot foresee, nor control. Indeed, today, BRP’s cannot offer DSO-connected delivery
+points as redispatching flexibility for congestion management. Therefore, FEBEG is of the
+opinion that this intervention should be completely neutralized. To that end, FEBEG
+advocates for redispatch or a financial compensation. Such a compensation scheme is
+already partially set up in the Flemish Region.
+
+   -   Incompressibility:
+
+When DSO’s – at the request of Elia – activate technical flexibility to solve an
+incompressibility issue, the situation is different. In this situation, there’s no congestion
+and it are rather the BRP’s that are struggling to make sure that production matches
+demand. Therefore, the compensation scheme for congestion management cannot just be
+copied 1 on 1.
+
+With the correction of the BRP perimeter, the suppliers/BRP’s are incentivised to develop
+offers to grid users, for example to increase consumption, but certainly also to curtail PV-
+parks, against a compensation or as part of a more general commercial offer. In such a
+situation the envisaged regulated scheme for compensation by the DSO’s should strike a
+delicate balance:
+
+   -   On the one hand, the compensation scheme may not be too generous: grid users
+       might want to prefer to wait for the use of the technical measure by DSO’s and the
+       associated remuneration. This actually means that the offer of the supplier/BRP
+       needs to be better than the regulated remuneration. In this sense, a too generous
+       regulated remuneration might be considered as a barrier for the development of
+       market products and offerings to counter incompressibility.
+
+   -   On the other hand, the activation of technical flexibility also implies a service
+       delivered by the grid user to the DSO. It would go against all economic principles
+       that a service would have to be delivered for free. On top of that, a certain level of
+       remuneration would also safeguard the incentive for the system operators to look
+
+
+
+
+                                     Ref:    Click here to enter text.                    2-6
+                                                                                       POSITION
+
+
+
+       for other market based solutions to avoid the use the cost of the use of technical
+       flexibility.
+
+This proposed article raises some questions. Some regional regulation foresees a
+compensation for the use of technical flexibility in the context of congestion management:
+is this a sufficient legal basis to use the same compensation for the use of this flexibility
+for balancing purposes? Paragraph 7.6. of the LFC BOA excludes the imbalance costs while
+this cost might be included in the compensation of technical flexibility at the regional level.
+What is the situation on the local transmission grid as a regulated remuneration of
+technical flexibility is also considered?
+
+We also want to make clear that we expect Elia to send the right real-time price signals in
+case of incompressibility.
+
+Further elaboration of the operational modalities
+FEBEG considers that adding the technical measures in LFCBOA (and in T&C BRP) also
+comes with responsibilities and duties at Elia’s side. It becomes Elia’s duty to (i) adapt the
+contractual frameworks, (ii) create the operational set-ups (e.g. warnings, (de-)activation
+messages, publications, reporting) and (iii) ensure back-office processes of technical
+measures work correctly on the full chain. This should be done in a similar way than any
+other standard balancing activations (despite the less frequent usage of technical
+measures).
+
+FEBEG invites Elia to provide more detailed information about the following processes:
+
+   -   Publication of warnings:
+       Elia should set up a more detailed scheme of warnings informing market actors on
+       how close Elia is to use the technical measure (early warning, alert, emergency,
+       etc.): this information is crucial to market actors to be able to properly calibrate
+       (merit order) the activation of the market products they would have developed.
+
+   -   Real-time notification in case of the use of technical flexibility:
+       The technical flexibility can be used both for congestion management as for
+       incompressibility. At moments of lots of wind and PV in combination with limited
+       consumption, the risk of congestion management and incompressibility might both
+       occur in the same period. As the one is without BRP-meter correction and the other
+       with BRP-perimeter correction, the BRP’s should react differently to the use of the
+       technical flexibility. Therefore, the system operators should notify the BRP’s in real-
+       time if the activation occurred in the context of congestion management or
+       incompressibility.
+   -   Activation and de-activation:
+       The activation and de-activation of technical measures should be communicated
+       very transparently. Firstly, it will allow BRPs to do their job correctly. Secondly, it is
+       crucial that the market knows exactly when to restart their assets.
+FEBEG would welcome a detailed description of the abovementioned information flows and
+worked out illustrations, e.g. some examples of activation and deactivation signals, some
+examples of the publications on Elia IIP, the reporting made of such measures, …
+
+
+
+                                     Ref:    Click here to enter text.                      3-6
+                                                                                      POSITION
+
+
+
+Specific feedback
+Working improvements
+The references to the articles and paragraphs are sometimes a bit confusing, e.g. 7.3 is
+referred to as ‘paragraph 3’ in article 7.4 but also as ‘article 7.3’ in article 7.4. The
+paragraphs mentioned in article 7.4 don’t mention the article: FEBEG assumes these are the
+paragraphs of article 7.2.
+
+Conditions to activate technical measures
+Elia indicates the following situation should happen to have the right (and not the
+obligation) to trigger the technical measures:
+
+“... The measures to reduce the FRCE are activated if Elia observes...
+
+... the FRCE of a LFC block exceeding 25 % of the reference incident of the synchronous
+area for more than 30 consecutive minutes and where the TSOs of that LFC block do not
+expect to reduce sufficiently the FRCE with the actions taken pursuant to Article 152(15) of
+the SOGL and specified in Section B-9-110 of the synchronous area operational
+agreement, Elia may use, after having used all the measures in article 7.2, the measure
+described in article 7.3. “
+
+This raises several comments/ questions to Febeg members:
+
+   •   It indicates a situation where Elia has the right to use the technical measures (but
+       will maybe not strictly do it?):
+
+           o   Are there other relevant criteria to trigger a technical activation that were
+               not described in LFCBOA?
+           o   did Elia make a back-test on past data whether such technical measures
+               would have been activated? If yes, what is the occurrences since first issues
+               of incompressibility were announced to the market?
+   •   The FRCE of a LFC block exceeding 25 % of the reference incident is relevant to
+       trigger the measures preceding the technical activation. However, is this threshold
+       of 25% also relevant to trigger technical measures? Is it strictly necessary to align
+       the threshold of technical measures with the one of preceding measures?
+
+   •   The FRCE exceeding 25% of the reference incident should last more than 30
+       consecutive minutes. Is 30 min a relevant duration considering that flexibility from
+       T&C Scheduling Agent (as indicated in Art 7.2 (c)) is slow-starting/ slow-stopping
+       and could potentially not have delivered yet its flex within 30 min? In such a case,
+       technical measures would be activated before all other measures would be
+       depleted.
+
+For the sake of clarity and avoidance of overlap with other measures, FEBEG recommends
+to create a separate article (i.e. Art 7.1 (c)) which would allow a clearer cut for the
+thresholds on FRCE exceeding 25% and more than 30 consecutive minutes. This way,
+technical measures would be considered after all other measures are truly depleted.
+
+
+
+
+                                     Ref:    Click here to enter text.                     4-6
+                                                                                     POSITION
+
+
+
+Calculation of the activated volume
+In article 20.9 of the T&C BRP it is described how Elia will correct the BRP Perimeter in case
+of use of the Technical Measure. Elia will basically add the volume of the curtailment to the
+balancing perimeter of the Activated Point.
+
+Considering the increasing challenges of congestion management and incompressibility, a
+growing use of the technical flexibility on the DSO grid can be expected. The iCAROS-
+program will also be rolled out to assets on the DSO grid. In this context, FEBEG strongly
+invites the DSOs to step up efforts to develop accurate baselines to be able to accurately
+define the activated volume for the different technologies. FEBEG considers an improved
+calculation of the activated volumes as essential in order to have an accurate correction of
+the BRP perimeter.
+
+A more correct baseline for PV could for example be: a profile based on PV day-ahead
+forecast, adapted to the installed capacity (MWp) and corrected with the percentage of
+error vs measured and upscaled at the time of activation. Figure 1 at the bottom of this
+note indicates the volume that would (light green) and wouldn’t but should (dark green) be
+corrected using the current methodology. Figure 2 shows the correct volumes which
+should be corrected (in green) and which should not (in red).
+
+FEBEG wants to remind that any activation which started before the technical measures
+were requested (even a few seconds before) fall outside of the scope of this consultation
+and no correction of the balancing perimeter should be done.
+
+FEBEG also wonders how the BRP Perimeter is corrected in practice when more than one
+BRP is responsible for the Activated Point, e.g. an Activated Point with a BRP responsible for
+offtake (and auto consumption) and a BRP responsible for the net injection. It is clear that
+the ‘production’ is curtailed but not how the volume is allocated to the involved BRP’s. It
+seems logical that in such a case the BRP perimeter of the two involved BRPs is corrected.
+FEBEG would welcome a confirmation and clarification of Elia in this respect.FEBEG wants to
+remind the mere fact that any activation which started before the technical measures were
+requested (even a few seconds before) fall outside of the scope of this consultation and no
+correction of the balancing perimeter should be done.
+
+Conclusion
+FEBEG thanks Elia again for having launched this consultation. FEBEG supports the
+inclusion of the technical measures in LFC BOA. However, FEBEG is of the opinion that
+several elements – as explained in this note – need to be further elaborated and improved..
+
+While it is likely that the technical measures will (hopefully) never be activated, FEBEG
+insists that all the processes around the usage of this measure fall under the
+responsibilities and duties of Elia. The following non-exhaustive elements should not be
+overlooked: warnings to the market, notification of the BRP, clear (de-)activation signals,
+correct calculation of the activated volumes, and reporting to the market.
+
+
+
+
+                                     Ref:   Click here to enter text.                     5-6
+                                                                                    POSITION
+
+
+
+Figure 1: Volumes to be remunerated (light and dark green) in case of a technical
+activation. Blue dots represent the start and stop of the technical activation.
+
+
+
+
+Figure 2: Volumes to be remunerated (light green) and not to be remunerated (in red) in
+case of a technical activation. Blue dots represent the start and stop of the technical
+activation.
+
+
+
+
+                                     Ref:    Click here to enter text.                 6-6
+

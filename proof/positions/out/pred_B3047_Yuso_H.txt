@@ -1,0 +1,12 @@
+```json
+[
+  {"point": "Supports using aFRR more extensively when cheaper than mFRR, provided operational security is maintained and the cost savings translate into lower imbalance prices and BRP invoices.", "stance": "supports", "based_on": "none"},
+  {"point": "Warns that longer and larger aFRR activations under the new strategy deplete limited energy reservoirs. Asks Elia to assess the effect on LER EMS compliance and state-of-charge management.", "stance": "asks_change", "based_on": "T&C scheduling agent (2025) - Missing element for limited energy reservoirs in proposal"},
+  {"point": "Requests exemption from, or adapted, aFRR activation control penalties when sustained aFRR use instead of mFRR exceeds the energy LERs can deliver under their Elia-approved EMS.", "stance": "asks_change", "based_on": "T&C scheduling agent (2025) - Exemption from activation control penalties during rejected schedule updates"},
+  {"point": "Asks Elia to add POC KPIs on aFRR activation duration and energy volumes per BSP and on the LER share of the aFRR merit order, beyond costs and FRCE.", "stance": "asks_change", "based_on": "none"},
+  {"point": "Asks Elia to announce in advance when the POC strategy starts, changes or reverts to the current mFRR strategy, so BSPs and BRPs can adapt their bidding and EMS.", "stance": "asks_clarification", "based_on": "none"},
+  {"point": "Asks for objective criteria for deviating from the mFRR activation strategy and for reverting to it, rather than leaving open-ended discretion until June 2027.", "stance": "asks_clarification", "based_on": "none"},
+  {"point": "Supports implementing FEBEG's proposal not to cap aFRR energy bids within the elastic demand price thresholds during disconnection from the aFRR-Platform, consistent with the connected situation.", "stance": "supports", "based_on": "none"},
+  {"point": "Asks Elia to align the activation strategy change with T&C BSP and T&C SA provisions, avoiding new conflicts between EMS obligations and other rules for batteries.", "stance": "asks_change", "based_on": "T&C scheduling agent (2025) - Conflict between T&C BSP and T&C SA rules"}
+]
+```

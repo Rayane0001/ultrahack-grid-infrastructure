@@ -1,0 +1,86 @@
+                                                                                                                             FEBELIEC vzw/asbl
+                                                                                 Silver Building, Bld. A. Reyerslaan 70, 1030 – Brussel/Bruxelles
+                                                                         Tel: +32 (0)496 59 36 20, e-mail: febeliec@febeliec.be, www.febeliec.be
+                                                                                                       RPR Brussel - TVA/BTW BE 0439 877 578
+
+
+
+Febeliec answer to the Elia public consultation on the LFC Block Operational Agreement
+
+Febeliec would like to thank Elia for this consultation on the LFC Block Operational Agreement (LFCBOA. In the
+framework of these consultations, Febeliec wants to refer to its answers in other balancing consultations as well as the
+discussions during the numerous workshops on balancing products.
+
+Febeliec explicitly wants to stress that balancing is the responsibility of the individual BRPs, each for their own
+perimeters, with Elia only being responsible for the residual imbalances. As such, Febeliec insists that there would be
+no imbalances at all if each BRP at each moment in time would maintain balance in its portfolio. While Febeliec
+understands that this is not feasible, and that Elia maintains a role to cover the residual imbalances, it should be clear
+that any endeavor should be undertaken to ensure that this residual imbalance is as small as possible, as this would
+make the task of finding sufficient balancing capacity less difficult.
+
+Febeliec is surprised to read in the explanatory note that many changes which have been foreseen in previous versions
+have not yet been implemented and this despite implementation dates now in the past (aFRR dynamic dimensioning,
+FAT change for mFRR and aFRR, exceptional balancing measures, fallback procedures, bidding obligations, …) with
+potentially negative impact on the volumes to be procured and as such the system costs, as well as potentially impact
+on prices during activation and thus the total costs for consumers.
+
+While Febeliec understands that there are many sides to the implementation of products and design changes, it is
+important that also Elia strives to deliver its products on time and according to budget, especially in a core competence
+such as balancing. Febeliec also still is worried about the implementation of exceptional balancing measures, in
+particular Elia’s proposal regarding procurement of mFRR in case of potential liquidity issues during what Elia considers
+tight market situations in Belgium, as this will remove additional capacity out of already tight energy markets, capacity
+which might prove not to have been needed or used by Elia, while exacerbating price and cost increases for consumers.
+Febeliec remains as in previous years insistent that these events and Elia’s actions are closely monitored and if needed
+swift modifications are made to ensure that negative spillover effects do not continue to negatively impact costs and
+wreak havoc on already suffering consumers. Febeliec is mostly concerned because the actions of Elia will have a direct
+interference with the energy markets and thus regulatory oversight to mitigate avoidable side effects is required.
+
+Concerning bidding obligations, Febeliec does not necessarily opposes such approach as system security is of the utmost
+importance. However, Febeliec considers that it should be made clear that only available mFRR capacity should be bid
+in by BSPs, taking into account technical limitations, as some assets are not capable of running limitless, while also
+participation of assets to balancing products in the past are not necessarily an indication of their availability in the future.
+
+Febeliec wants to support the comments of CREG regarding the minimum thresholds for reserve capacity, taking into
+account imbalance netting, as Elia would otherwise procure too much balancing capacity as these volumes can have a
+significant impact on the dimensioning needs, and this has an impact on the overall costs.
+
+Febeliec wants to reiterate its disapproval of Elia’s approach excessively conservative approach regarding reserve
+sharing capacity under non-tight situations according to Elia. By removing this capacity, Elia estimates that in Belgium
+the dimensioning incident for the balancing capacity occurs simultaneously with the dimensioning incident for the
+determination of the required capacity reservation in all neighbouring countries with whom it has such an agreement,
+which seems extremely unlikely. Febeliec also strongly continues to oppose the all or nothing approach taken by Elia
+regarding the determination of the volume to be taken into account for reserve sharing and believes it should be
+possible to have a more granular approach.
+
+On the methodology, Febeliec remains very strongly of the opinion that exceptional data points should be filtered out
+in the analysis, in order to avoid that these negatively impact the volume determination during several years, directly
+negatively impacting costs for consumers. This should for example be the case for imbalances resulting from design
+flaws that have in the meantime been addressed or at least mitigated or data points related to assets that no longer
+remain in the system or where additional measures have been taken to address the impact of outages on the overall
+system.
+
+Febeliec represents corporate energy consumers in Belgium for whom energy is a significant component of production costs and a key
+factor of competitiveness. Febeliec strives for competitive prices for electricity and natural gas for its members, and for more security
+of energy supply in the context of the energy transition. Febeliec’s members are 5 sector federations and more than 40 companies
+from various sectors (chemistry and life sciences, petroleum products, glass, pulp & paper and cardboard, mining, textiles and wood
+processing, brick, non-ferrous metals, steel, transportation, construction materials, data centers, telecommunications). Together they
+represent some 80% of industrial electricity and natural gas consumption in Belgium and 225.000 jobs (www.febeliec.be).
+Regarding the usage of measures specified in article 7.3, Febeliec has several worries. First and foremost, it is unclear
+which methodology would be applied to determine the costs and thus compensation for the activation of demand units,
+as these are (especially in the case of industrial consumers) not (only) active in the energy markets (Febeliec explicitly
+also refers to comments on this topic in many other working groups and consultations, as this general question has up
+till now never been fruitfully addressed). Second, Febeliec is surprised to read in article 7.3 that only power generating
+modules and demand units are mentioned and storage is completely omitted, which seems at the least very strange.
+Last but not least, it remains completely unclear which compensation will be paid by Elia to the “operators of impacted
+public distribution grids for the remuneration paid to the grid users as a consequence of the measure” except that there
+are some elements that should “limit” the compensation (but which do not seem to take into account that also fuel
+savings might occur etcetera, which would result in cost reductions for such assets). Febeliec refers to its first comment
+on article 7.3 on demand but also wonders whether all flexibility should always be compensated by Elia, as this might
+lead to a cost explosion and increasing tariffs, even when activation is done for a.o. incompressibility, where the
+activation might be the result of the fact that some actors have not taken sufficient measures themselves. Moreover,
+Febeliec would find it totally unacceptable that this could lead to a situation where market actors would be waiting for
+Elia to trigger an activation of flexibility as this would be compensated instead of taking the appropriate measures
+themselves to avoid any risk for the stability and integrity of the grid. This would not just unduly increase (potentially
+massively) grid costs and thus tariffs, but also put at danger the grid and create perverse effects. Febeliec regrets that
+these topics have not extensively been discussed and considers this a dangerous precedent.
+

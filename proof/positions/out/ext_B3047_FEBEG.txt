@@ -1,0 +1,88 @@
+```json
+[
+  {
+    "topic": "General assessment of FRR activation strategy changes",
+    "stance": "supports",
+    "claim": "FEBEG welcomes the proposed FRR activation strategy changes because they reduce overall balancing costs and refine imbalance price formation.",
+    "quote": "In general, FEBEG welcomes the proposed changes to the FRR activation strategy, as they contribute to reducing overall balancing costs and help refine the imbalance price formation mechanism."
+  },
+  {
+    "topic": "Lowering total societal balancing costs as TSO objective",
+    "stance": "supports",
+    "claim": "Lowering total societal balancing costs should be a main TSO objective, and FEBEG fully supports proposals contributing to it.",
+    "quote": "Lowering the total (societal) costs for balancing should be one of the main objectives of the TSO, and FEBEG is fully supporting any proposals which contribute to reaching such objective."
+  },
+  {
+    "topic": "Scope of activation strategy objective",
+    "stance": "asks_change",
+    "claim": "The activation strategy objective should be broader, based on CMOL analysis, prioritising mFRR or aFRR depending on cost, using a dynamic data-driven approach.",
+    "quote": "The chosen strategy should be based on a thorough analysis of the CMOL. If aFRR proves more expensive, the strategy should prioritize mFRR, and vice versa."
+  },
+  {
+    "topic": "aFRR capacity procurement volume",
+    "stance": "asks_change",
+    "claim": "Given rising aFRR needs and falling aFRR capacity prices converging with mFRR, FEBEG questions why more aFRR is not procured; a missed optimisation opportunity.",
+    "quote": "FEBEG questions why additional aFRR volumes are not being procured. This appears to be a missed opportunity for further cost optimization."
+  },
+  {
+    "topic": "Reliance on foreign aFRR via European platforms",
+    "stance": "opposes",
+    "claim": "FEBEG warns against structural overreliance on foreign aFRR; systematically procuring beyond domestic needs risks free-riding perceptions and countermeasures by other TSOs.",
+    "quote": "Such behavior risks being perceived as free-riding and could undermine trust and progress in European integration if other TSOs begin imposing limits or protective measures in response."
+  },
+  {
+    "topic": "Proof of Concept reporting and KPIs",
+    "stance": "supports",
+    "claim": "FEBEG appreciates Elia's commitment to publish reporting and KPIs on the Proof of Concept.",
+    "quote": "FEBEG appreciates Elia’s commitment to publish reporting and KPIs related to the Proof of Concept."
+  },
+  {
+    "topic": "Additional KPI on imbalance price impact",
+    "stance": "asks_change",
+    "claim": "FEBEG requests a KPI comparing average absolute imbalance prices under old and new strategy, and frequency/magnitude of extreme prices.",
+    "quote": "What is the average absolute imbalance price under the new activation strategy compared to the previous one? Has the PoC reduced the frequency or magnitude of extreme imbalance prices?"
+  },
+  {
+    "topic": "Additional KPI on cross-border constraints and aFRR access",
+    "stance": "asks_change",
+    "claim": "FEBEG requests KPIs on how often ATCs limit cheaper aFRR imports and on the optimal procurement volume to encourage domestic aFRR bids.",
+    "quote": "What percentage of the time are Available Transfer Capacities (ATCs) limited, thereby preventing Belgium from importing cheaper aFRR?"
+  },
+  {
+    "topic": "Precision of balancing rules wording on PoC",
+    "stance": "asks_change",
+    "claim": "The proposed amendment wording lacks precision; the PoC paragraph should be reworded to balance clarity with operational leeway.",
+    "quote": "FEBEG believes that the current wording in the proposed amendment to the balancing rules lacks precision and could benefit from clearer guidance on Elia's intended activation strategy."
+  },
+  {
+    "topic": "Explanation of FRR activation adaptation during PoC",
+    "stance": "asks_clarification",
+    "claim": "FEBEG asks Elia to further explain how it intends to adapt the FRR activation approach during the PoC period.",
+    "quote": "We suggest that Elia provide further explanation of how it intends to adapt the FRR activation approach during the PoC period."
+  },
+  {
+    "topic": "Timing of PoC go-live and end",
+    "stance": "asks_clarification",
+    "claim": "FEBEG considers it crucial that Elia clearly communicates the exact go-live and end dates of the PoC.",
+    "quote": "It is also crucial that Elia clearly communicates the exact timing of the PoC go-live and its end."
+  },
+  {
+    "topic": "Time limit of PoC to June 2027",
+    "stance": "asks_change",
+    "claim": "The PoC should not be evergreen and should be limited to June 2027; FEBEG proposes replacing 'and/or' with 'but' in the text.",
+    "quote": "we consider the POC should not have an evergreen application and wish to limit it to June 2027. In this regard, we proposed the track changes in the text ( and/or but)"
+  },
+  {
+    "topic": "Removing aFRR merit order cap when disconnected from platform",
+    "stance": "supports",
+    "claim": "FEBEG supports Elia implementing its earlier proposal not to cap aFRR bids within elastic demand price thresholds during platform disconnection.",
+    "quote": "Elia thus proposes to implement the proposal of FEBEG, which is obviously a very positive element for FEBEG."
+  },
+  {
+    "topic": "Continued dialogue between Elia and market participants",
+    "stance": "other",
+    "claim": "FEBEG encourages continued constructive dialogue between Elia and market participants.",
+    "quote": "We support the proposed approach on this matter and encourage continued constructive dialogue between Elia and market participants."
+  }
+]
+```

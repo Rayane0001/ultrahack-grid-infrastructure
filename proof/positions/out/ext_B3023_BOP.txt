@@ -1,0 +1,82 @@
+```json
+[
+  {
+    "topic": "Elia's overall approach to the consultation",
+    "stance": "supports",
+    "claim": "BOP thanks Elia for its constructive approach to clarifying and modifying the implementation, and offers further collaboration.",
+    "quote": "thank Elia for the constructive approach in clarifying and modifying the implementation. We remain available for further collaboration and questions whenever deemed necessary."
+  },
+  {
+    "topic": "Rationale for avoiding wind park curtailments",
+    "stance": "other",
+    "claim": "Avoiding curtailments is not about missed market opportunities. Curtailments affect turbine lifetime and create financial costs for buying energy.",
+    "quote": "Avoiding curtailments of wind parks is not a matter of missing market opportunities, it has a technical impact on the lifetime of the turbines and financial implications for buying energy."
+  },
+  {
+    "topic": "Wind parks that cannot be steered below Pmin",
+    "stance": "other",
+    "claim": "Some wind parks cannot go below Pmin, so their setpoint must drop to zero. An indivisible shutdown bid is then unavoidable, with restart limits and financial impact.",
+    "quote": "In this case an indivisible shutdown bid is unavoidable, but also comes with some limitations on restart time as well as with a financial impact."
+  },
+  {
+    "topic": "Lifetime impact of curtailments on turbines and foundations",
+    "stance": "other",
+    "claim": "All curtailments reduce turbine and foundation lifetime, and the impact grows with curtailment depth and frequency.",
+    "quote": "We want to highlight that all curtailments have an impact on the lifetime (and component replacement risk) of the wind turbines and its foundations."
+  },
+  {
+    "topic": "Limiting depth and frequency of curtailment cycles",
+    "stance": "asks_change",
+    "claim": "Curtailments below Pmin, setpoint variability and the number of curtailment cycles should be minimised. Several short curtailments are more harmful than one long one.",
+    "quote": "the ‘variability’ of the curtailment setpoints or number of ‘curtailment cycles’ (towards or below Pmin) needs to be kept at an absolute minimum."
+  },
+  {
+    "topic": "Energy purchase cost during curtailment",
+    "stance": "other",
+    "claim": "A curtailed wind park becomes a power consumer and must buy spot-market energy to stay operational, which is a financial cost.",
+    "quote": "if a wind park is not producing due to curtailments, it becomes a consumer of active power and has to purchase energy on the spot market to keep the assets operational."
+  },
+  {
+    "topic": "Bid price reflecting lifetime impact",
+    "stance": "asks_change",
+    "claim": "The price of an indivisible bid should reflect the impact on the lifetime of turbines, their components and foundations.",
+    "quote": "The price of a specific (indivisible) bid needs to reflect the impact on the lifetime of the wind turbines (i.e. also shortened remaining useful lifetime of components) and its foundation."
+  },
+  {
+    "topic": "Right to revise DP_Pmininj/off justification, price and bid nature",
+    "stance": "asks_change",
+    "claim": "Because research is preliminary, it should always be possible to revise the technical justification, bid prices and divisible or indivisible nature of the bid.",
+    "quote": "so it should always be possible to revise the technical justification, the bid prices as well as the divisible or indivisible nature of the bid when more refined results become available."
+  },
+  {
+    "topic": "Revising the bid regime after OEM Pmin limitations",
+    "stance": "asks_change",
+    "claim": "If turbine manufacturers impose stricter Pmin limits, it should be possible to reflect this in a revised bid regime.",
+    "quote": "in case turbine OEM would impose more stringent technical limitations on the Pmin, this should also be possible to reflect such in a revised bid regime."
+  },
+  {
+    "topic": "Return to Pmin in return-to-schedule control",
+    "stance": "supports",
+    "claim": "BOP agrees wind parks should return to Pmin, not below it, during RTS, and welcomes the proposed T&C SA modifications.",
+    "quote": "BOP agrees that in the context of return to schedule, the wind parks are to return to P min (instead of the value below Pmin) in case the last valid schedule provided to Elia has values below Pmin."
+  },
+  {
+    "topic": "General concept of return to schedule",
+    "stance": "opposes",
+    "claim": "BOP's support for the Pmin rule does not mean it agrees with the general concept of return to schedule.",
+    "quote": "This agreement is not to be interpreted as BOP agreeing with the general concept of return to schedule."
+  },
+  {
+    "topic": "Justification of the need for RTS",
+    "stance": "asks_change",
+    "claim": "BOP expects a more elaborate justification of the need for RTS, based on extensive data analysis with objective criteria.",
+    "quote": "BOP expects a more elaborated justification of the need for RTS, based on an extensive data analysis with objective criteria"
+  },
+  {
+    "topic": "RTS as last resort with full remuneration",
+    "stance": "asks_change",
+    "claim": "RTS should be used only as a last resort, with full remuneration for renewable producers in line with the EU Electricity Regulation.",
+    "quote": "demands it use to be of last resort only and with full remuneration for renewable (or weather dependent) energy producers in accordance with the EU Electricity Regulation."
+  }
+]
+```

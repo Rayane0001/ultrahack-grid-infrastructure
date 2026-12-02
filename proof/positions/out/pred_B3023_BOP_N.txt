@@ -1,0 +1,12 @@
+```json
+[
+  {"point": "Welcomes considering -DP_Pmininj in the return to Daily Schedule control, which answers offshore wind parks' REX concern that steering above minimum injection harms turbine technical lifetime.", "stance": "supports", "based_on": "iCAROS Phase 1 REX and informal consultation Jan–Feb 2025, wind park lifetime concern"},
+  {"point": "Asks Elia to specify what technical justification for DP_Pmininj is acceptable for offshore wind (OEM statements, turbine load limits), with deadlines for Elia's acceptance and no unreasonable burden of proof.", "stance": "asks_clarification", "based_on": "iCAROS Phase 1 REX, DP_Pmininj justification"},
+  {"point": "Opposes keeping Annex 11.B settlement deviation against the Daily Schedule regardless of DP_Pmininj; settlement should also use -DP_Pmininj so compliant lifetime-protecting behaviour is not penalised financially.", "stance": "opposes", "based_on": "none"},
+  {"point": "Requests DP_Pmininj be dynamic for offshore parks, varying with the number of available turbines and wind conditions, rather than a single static value per Delivery Point.", "stance": "asks_change", "based_on": "none"},
+  {"point": "Asks for rapid implementation, and application to past non-compliance assessments since iCAROS go-live, so wind parks are not penalised meanwhile for refusing to steer above -DP_Pmininj.", "stance": "asks_change", "based_on": "iCAROS Phase 1 REX, penalties for return to Daily Schedule non-compliance"},
+  {"point": "Argues the QH1 tolerance (2 MW / 2% DP_Pmaxinj) is too tight for large offshore wind parks with forecast uncertainty and ramp limits; asks for wider tolerance or a weather-dependent exemption.", "stance": "asks_change", "based_on": "iCAROS Phase 1 REX, return to Daily Schedule control for variable renewables"},
+  {"point": "Asks that return to Daily Schedule requests to offshore wind be limited or compensated, given repeated curtailment and cycling cause wear-and-tear costs not covered by the proposal.", "stance": "asks_change", "based_on": "none"},
+  {"point": "Asks that FCR Requested in the setpoint use actual activated FCR rather than the offered FCR Energy Bid volume, and requests a timeline for replacing this approximation.", "stance": "asks_change", "based_on": "none"}
+]
+```

@@ -1,0 +1,116 @@
+"""One answer object, rendered for each surface: plain text (CLI, email), Markdown (Teams), HTML (web, email)."""
+import html
+
+from onrecord.answer import Answer, Line
+from onrecord.render import day, num, t, word
+from onrecord.verify import NUMBER
+
+
+def receipt(a: Answer) -> str:
+    r = a.receipt
+    return t(a.language, "receipt", sources=len(r.sources), links=r.links_ok, quotes=r.quotes_verified,
+             figures=r.figures_recomputed, rejected=r.lines_rejected, seconds=num(r.seconds, a.language, 1))[0]
+
+
+def notes(line: Line, lang: str) -> list[str]:
+    """Flags under a line: why for you (U6), age (F5), collection down (D7), dead link (V4)."""
+    out = [f"{word(lang, 'why')}: {line.why}"] if line.why else []
+    if line.age_months:
+        out.append(t(lang, "age", months=line.age_months)[0])
+    if (s := line.source) and s.stale_since:
+        since = day(s.stale_since, lang) if s.stale_since != "never" else "-"
+        out.append(t(lang, "stale", source=s.title, since=since)[0])
+    if s and s.dead_link:
+        out.append(word(lang, "dead_link"))
+    return out
+
+
+def source_text(line: Line, lang: str) -> str:
+    s = line.source
+    return f"[{s.title} · {word(lang, 'published')} {day(s.published, lang)} · {s.url}]" if s else ""
+
+
+def plain(a: Answer) -> str:
+    lang, out = a.language, [a.notice] if a.notice else []
+    for i, line in enumerate(a.lines, 1):
+        out.append(f"{i}. {word(lang, line.kind)}  {line.text}")
+        if line.summary:
+            out.append(f"   {word(lang, 'summary_ours')}: {line.summary}")
+        if line.source:
+            out.append(f"   {source_text(line, lang)}")
+        if line.query and line.query != (line.source and line.source.url):
+            out.append(f"   {word(lang, 'query')}: {line.query}")
+        out += [f"   {n}" for n in notes(line, lang)]
+    if a.reading:
+        out.append(f"{word(lang, 'reading')}  {a.reading}")
+    if a.brief_available:
+        out.append(word(lang, "brief_offer"))
+    return "\n".join([*out, receipt(a)])
+
+
+def markdown(a: Answer) -> str:
+    lang, out = a.language, [f"_{a.notice}_"] if a.notice else []
+    for i, line in enumerate(a.lines, 1):
+        s = line.source
+        src = f" [{s.title}, {day(s.published, lang)}]({s.url})" if s else ""
+        q = f" · [{word(lang, 'query')}]({line.query})" if line.query else ""
+        out.append(f"{i}. **{word(lang, line.kind)}** {line.text}{src}{q}")
+        if line.summary:
+            out.append(f"   _{word(lang, 'summary_ours')}: {line.summary}_")
+        out += [f"   _{n}_" for n in notes(line, lang)]
+    if a.reading:
+        out.append(f"**{word(lang, 'reading')}** {a.reading}")
+    if a.brief_available:
+        out.append(word(lang, "brief_offer"))
+    return "\n\n".join([*out, f"<sub>{receipt(a)}</sub>"])
+
+
+def linked(line: Line) -> str:
+    """F3: every figure of a code-written line links to its query or computation."""
+    text = html.escape(line.text)
+    if not line.query or line.kind == "quote":
+        return text
+    q = html.escape(line.query, quote=True)
+    return NUMBER.sub(lambda m: f'<a class="fig" href="{q}">{m.group()}</a>', text)
+
+
+def html_lines(a: Answer) -> str:
+    lang, out = a.language, [f'<p class="notice">{html.escape(a.notice)}</p>'] if a.notice else []
+    out.append("<ol class=\"lines\">")
+    for line in a.lines:
+        s = line.source
+        src = (f'<div class="src"><a href="{html.escape(s.url, quote=True)}">{html.escape(s.title)}</a> · '
+               f'{word(lang, "published")} {day(s.published, lang)}</div>') if s else ""
+        summary = f'<div class="summary">{word(lang, "summary_ours")}: {html.escape(line.summary)}</div>' \
+            if line.summary else ""
+        flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang))
+        out.append(f'<li class="line {line.kind}"><span class="kind">{word(lang, line.kind)}</span> '
+                   f'<span class="text">{linked(line)}</span>{summary}{src}{flags}</li>')
+    out.append("</ol>")
+    if a.reading:
+        out.append(f'<p class="line reading"><span class="kind">{word(lang, "reading")}</span> '
+                   f'{html.escape(a.reading)}</p>')
+    if a.brief_available:
+        out.append(f'<p class="brief-offer">{word(lang, "brief_offer")}</p>')
+    out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')
+    return "\n".join(out)
+
+
+def note(a: Answer) -> tuple[str, str]:
+    """F10: copy for a note: the lines with numbered sources (title, date, link); (plain text, HTML)."""
+    lang, sources, body = a.language, [], []
+    for line in a.lines:
+        ref = ""
+        if s := line.source:
+            key = (s.title, s.url, s.published)
+            if key not in sources:
+                sources.append(key)
+            ref = f" [{sources.index(key) + 1}]"
+        body.append((f"{word(lang, line.kind)}: {line.text}{ref}", line))
+    text = "\n".join(b for b, _ in body) + f"\n\n{word(lang, 'sources')}:\n" + "\n".join(
+        f"[{i}] {ti}, {day(p, lang)}, {u}" for i, (ti, u, p) in enumerate(sources, 1))
+    items = "".join(f"<p>{html.escape(b)}</p>" for b, _ in body)
+    refs = "".join(f'<li>{html.escape(ti)}, {day(p, lang)}, <a href="{html.escape(u, quote=True)}">'
+                   f"{html.escape(u)}</a></li>" for ti, u, p in sources)
+    return text, f"{items}<p><b>{word(lang, 'sources')}</b></p><ol>{refs}</ol>"
+

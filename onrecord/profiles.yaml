@@ -1,0 +1,29 @@
+# A profile = a product + a kind of role (U1). Adding one = editing this file.
+# topics: keywords in EN, FR, NL, DE. rare: thresholds for "rare for this profile" (U5), tuned on history.
+reserves:
+  label: aFRR/mFRR reserves (BSP)
+  topics: [aFRR, mFRR, FRR, reserve, balancing capacity, activation, BSP, réserve, reserve capaciteit, Regelleistung,
+           balancing rules, LFC]
+  datasets: [ods134, ods132, ods202]
+  party_kinds: [BSP, federation]
+  rare: {price_percentile: 1, imbalance_rank: 30, outage_mw: 300}
+imbalance:
+  label: Imbalance (BRP)
+  topics: [imbalance, BRP, balance responsible, déséquilibre, onbalans, Ausgleichsenergie, Bilanzkreis,
+           imbalance price, scheduling agent, T&C BRP]
+  datasets: [ods134, ods162, ods202, ods196]
+  party_kinds: [BRP, federation]
+  rare: {price_percentile: 1, imbalance_rank: 30, outage_mw: 300, new_brp: true}
+storage:
+  label: Storage and new entrants
+  topics: [battery, BESS, storage, batterij, opslag, stockage, batterie, Speicher, new entrant, aggregator]
+  datasets: [ods179, ods202, ods134]
+  party_kinds: [BSP, BRP, developer]
+  rare: {new_unit_mw: 25, price_percentile: 1, outage_mw: 300}
+clients:
+  label: Client relations
+  topics: [connection, grid user, client, raccordement, aansluiting, Netzanschluss, offshore, industrial,
+           tariff, tarif, outage planning]
+  datasets: [ods179, ods196]
+  party_kinds: [federation, producer, consumer, BSP, BRP]
+  rare: {new_unit_mw: 25, new_brp: true}

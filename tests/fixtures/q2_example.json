@@ -1,0 +1,97 @@
+{
+ "type": "Q2",
+ "language": "en",
+ "as_of": "2026-11-12T12:00:00Z",
+ "lines": [
+  {
+   "kind": "fact",
+   "text": "Tihange 3 stopped automatically at 18:54 (Belgian time): 1,030 MW lost. Notice published at 18:56.",
+   "fact_ids": [
+    "f_q2_outage"
+   ],
+   "source": {
+    "title": "Elia Open Data ods202",
+    "url": "https://opendata.elia.be/explore/dataset/ods202/",
+    "published": "2026-11-09T17:56:00Z",
+    "first_seen": "2026-11-09T17:56:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": "https://opendata.elia.be/explore/dataset/ods202/",
+   "why": null,
+   "summary": null,
+   "age_months": null
+  },
+  {
+   "kind": "fact",
+   "text": "The shortfall reached 1,440 MW at 20:15 and the price 1,234.34 EUR/MWh at 19:30: the deepest shortfall since 29 June 2024. Wind +93 MW, load -52 MW, solar 0 MW against forecast; 451 MW not explained.",
+   "fact_ids": [
+    "f_q2_event"
+   ],
+   "source": {
+    "title": "Elia Open Data ods134",
+    "url": "https://opendata.elia.be/explore/dataset/ods134/",
+    "published": "2026-11-09T19:30:00Z",
+    "first_seen": "2026-11-09T19:30:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": "https://opendata.elia.be/explore/dataset/ods134/",
+   "why": null,
+   "summary": null,
+   "age_months": null
+  },
+  {
+   "kind": "fact",
+   "text": "Five earlier days went beyond 1,150 MW: three driven by solar, two by wind (all \"different cause\"); price peaks 454 to 800 EUR/MWh.",
+   "fact_ids": [
+    "f_q2_prec"
+   ],
+   "source": {
+    "title": "Elia Open Data ods134",
+    "url": "https://opendata.elia.be/explore/dataset/ods134/",
+    "published": "2026-11-09T19:30:00Z",
+    "first_seen": "2026-11-09T19:30:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": "https://opendata.elia.be/explore/dataset/ods134/",
+   "why": null,
+   "summary": null,
+   "age_months": null
+  }
+ ],
+ "reading": null,
+ "brief_available": true,
+ "chart": null,
+ "notice": null,
+ "searched": {
+  "sources": [
+   "ods134",
+   "ods202",
+   "ods031",
+   "ods001",
+   "ods209",
+   "ods032"
+  ],
+  "from": "2024-05-22",
+  "to": "2026-11-12",
+  "documents": 0
+ },
+ "receipt": {
+  "links_ok": 6,
+  "quotes_verified": 0,
+  "figures_recomputed": 11,
+  "lines_rejected": 0,
+  "seconds": 4.0,
+  "sources": [
+   "ods134",
+   "ods202",
+   "ods031",
+   "ods001",
+   "ods209",
+   "ods032"
+  ],
+  "added": []
+ }
+}

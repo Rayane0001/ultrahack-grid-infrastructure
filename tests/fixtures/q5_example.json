@@ -1,0 +1,87 @@
+{
+ "type": "Q5",
+ "language": "en",
+ "as_of": "2026-11-12T12:00:00Z",
+ "lines": [
+  {
+   "kind": "quote",
+   "text": "FEBEG, supports: \"In general, FEBEG welcomes the proposed changes to the FRR activation strategy, as they contribute to reducing overall balancing costs and help refine the imbalance price formation mechanism.\"",
+   "fact_ids": [
+    "f_q5_febeg"
+   ],
+   "source": {
+    "title": "FEBEG response letter, annex of CREG decision (B)3047",
+    "url": "https://www.creg.be/",
+    "published": "2025-01-01T00:00:00Z",
+    "first_seen": "2025-01-01T00:00:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": null,
+   "why": null,
+   "summary": null,
+   "age_months": null
+  },
+  {
+   "kind": "quote",
+   "text": "Febeliec, supports: \"Febeliec is in favor of the proposed amendments of Elia, insofar the expectation of lower aFRR costs compared to mFRR materializes and of course system security is not jeopardized.\"",
+   "fact_ids": [
+    "f_q5_febeliec"
+   ],
+   "source": {
+    "title": "Febeliec response letter, annex of CREG decision (B)3047",
+    "url": "https://www.creg.be/",
+    "published": "2025-01-01T00:00:00Z",
+    "first_seen": "2025-01-01T00:00:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": null,
+   "why": null,
+   "summary": null,
+   "age_months": null
+  },
+  {
+   "kind": "quote",
+   "text": "Yuso, asks for a change: \"However, we note that the impact of changing the activation strategy on reactive balancing - a key part of Elia's balancing philosophy - has not been addressed.\"",
+   "fact_ids": [
+    "f_q5_yuso"
+   ],
+   "source": {
+    "title": "Yuso response letter, annex of CREG decision (B)3047",
+    "url": "https://www.creg.be/",
+    "published": "2025-01-01T00:00:00Z",
+    "first_seen": "2025-01-01T00:00:00Z",
+    "stale_since": null,
+    "dead_link": false
+   },
+   "query": null,
+   "why": null,
+   "summary": null,
+   "age_months": null
+  }
+ ],
+ "reading": null,
+ "brief_available": true,
+ "chart": null,
+ "notice": null,
+ "searched": {
+  "sources": [
+   "CREG decisions"
+  ],
+  "from": "2023-01-01",
+  "to": "2026-11-12",
+  "documents": 3
+ },
+ "receipt": {
+  "links_ok": 3,
+  "quotes_verified": 3,
+  "figures_recomputed": 0,
+  "lines_rejected": 0,
+  "seconds": 3.0,
+  "sources": [
+   "CREG decision (B)3047"
+  ],
+  "added": []
+ }
+}

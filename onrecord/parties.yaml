@@ -1,0 +1,25 @@
+# Party seed (D4): organisations only (R7). ods196 adds every BRP automatically; this file adds the parties of the
+# position ledger, regulators, and the owners of large units (units: name patterns in ods179, case-insensitive regex).
+FEBEG: {type: federation, aliases: [Federation of Belgian Electricity and Gas Companies, Fédération Belge des Entreprises Electriques et Gazières]}
+Febeliec: {type: federation, aliases: [Federation of Belgian Industrial Energy Consumers]}
+BOP: {type: federation, aliases: [Belgian Offshore Platform]}
+Yuso: {type: BSP, aliases: [Yuso BV]}
+Centrica: {type: BSP, aliases: [Centrica Energy Trading, Centrica Business Solutions Belgium]}
+ABOUSCO: {type: association, aliases: []}
+Fluvius: {type: DSO, aliases: [Fluvius System Operator]}
+Elia: {type: TSO, aliases: [Elia Transmission Belgium, Elia Group]}
+CREG: {type: regulator, aliases: [Commission de Régulation de l'Electricité et du Gaz, Commissie voor de Regulering van de Elektriciteit en het Gas]}
+ACER: {type: regulator, aliases: [Agency for the Cooperation of Energy Regulators]}
+Engie Electrabel: {type: producer, aliases: [Electrabel, Engie], units: ['^DOEL', '^TIHANGE', '^COO ', '^AMERCOEUR', '^HERDERSBRUG', '^DROGENBOS', '^RODENHUIZE', 'Knippegroen', '^VILVOORDE', '^SAINT-GHISLAIN', '^Flémalle']}
+Luminus: {type: producer, aliases: [EDF Luminus], units: ['Luminus', '^SERAING', '^Seraing', '^RINGVAART', '^ANGLEUR']}
+Aspiravi: {type: producer, aliases: [Aspiravi Trading], units: ['^Aspiravi']}
+Norther: {type: producer, aliases: [], units: ['^Norther ']}
+Rentel: {type: producer, aliases: [], units: ['^Rentel']}
+Seastar: {type: producer, aliases: [], units: ['^Seastar']}
+Mermaid: {type: producer, aliases: [], units: ['^Mermaid']}
+Northwester 2: {type: producer, aliases: [], units: ['^Northwester']}
+Northwind: {type: producer, aliases: [], units: ['^Northwind']}
+C-Power: {type: producer, aliases: [], units: ['C-Power']}
+Belwind: {type: producer, aliases: [], units: ['^Belwind']}
+Nobelwind: {type: producer, aliases: [], units: ['^Nobelwind']}
+T-Power: {type: producer, aliases: [], units: ['^T-power']}

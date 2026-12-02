@@ -1,0 +1,63 @@
+# Every visible word that code writes, in EN, FR, NL, DE. Placeholders are filled by render.t().
+fact: {en: FACT, fr: FAIT, nl: FEIT, de: FAKT}
+quote: {en: QUOTE, fr: CITATION, nl: CITAAT, de: ZITAT}
+reading: {en: "READING (ours)", fr: "LECTURE (la nôtre)", nl: "LEZING (de onze)", de: "LESART (unsere)"}
+prediction: {en: PREDICTION, fr: PRÉDICTION, nl: VOORSPELLING, de: PROGNOSE}
+absence: {en: NOT FOUND, fr: NON TROUVÉ, nl: NIET GEVONDEN, de: NICHT GEFUNDEN}
+tally: {en: TALLY, fr: DÉCOMPTE, nl: TELLING, de: ÜBERSICHT}
+brief_offer:
+  en: "Do you want the full brief?"
+  fr: "Voulez-vous la note complète ?"
+  nl: "Wilt u de volledige nota?"
+  de: "Möchten Sie das vollständige Briefing?"
+receipt:
+  en: "Receipt: {sources} sources · {links} live links · {quotes} quotes verified · {figures} figures recomputed · {rejected} lines rejected · {seconds} s"
+  fr: "Reçu : {sources} sources · {links} liens actifs · {quotes} citations vérifiées · {figures} chiffres recalculés · {rejected} lignes rejetées · {seconds} s"
+  nl: "Bewijs: {sources} bronnen · {links} werkende links · {quotes} citaten gecontroleerd · {figures} cijfers herberekend · {rejected} regels verworpen · {seconds} s"
+  de: "Beleg: {sources} Quellen · {links} aktive Links · {quotes} Zitate geprüft · {figures} Zahlen nachgerechnet · {rejected} Zeilen verworfen · {seconds} s"
+absence_line:
+  en: "Nothing found in {sources}, {start} to {end} ({documents} documents searched)."
+  fr: "Rien trouvé dans {sources}, du {start} au {end} ({documents} documents consultés)."
+  nl: "Niets gevonden in {sources}, van {start} tot {end} ({documents} documenten doorzocht)."
+  de: "Nichts gefunden in {sources}, {start} bis {end} ({documents} Dokumente durchsucht)."
+not_covered:
+  en: "Not covered. The record holds Elia market data, CREG and ACER files, consultation positions and press about market parties."
+  fr: "Hors du périmètre. Le registre contient les données de marché d'Elia, les dossiers CREG et ACER, les positions de consultation et la presse sur les acteurs du marché."
+  nl: "Niet gedekt. Het register bevat Elia-marktdata, CREG- en ACER-dossiers, consultatieposities en pers over marktpartijen."
+  de: "Nicht abgedeckt. Das Register enthält Elia-Marktdaten, CREG- und ACER-Verfahren, Konsultationspositionen und Presse über Marktteilnehmer."
+offer_collect: {en: "Shall I collect public sources about {topic}?", fr: "Dois-je collecter des sources publiques sur {topic} ?", nl: "Zal ik publieke bronnen over {topic} verzamelen?", de: "Soll ich öffentliche Quellen zu {topic} sammeln?"}
+person:
+  en: "I do not answer questions about individual people: the record covers organisations only."
+  fr: "Je ne réponds pas aux questions sur des personnes : le registre ne couvre que des organisations."
+  nl: "Ik beantwoord geen vragen over personen: het register bevat enkel organisaties."
+  de: "Ich beantworte keine Fragen zu Einzelpersonen: das Register umfasst nur Organisationen."
+first_contact:
+  en: "What is your product?"
+  fr: "Quel est votre produit ?"
+  nl: "Wat is uw product?"
+  de: "Was ist Ihr Produkt?"
+no_profile:
+  en: "No profile set: unfiltered answer. Reply \"profile\" and your product ({profiles})."
+  fr: "Aucun profil : réponse non filtrée. Répondez « profil » et votre produit ({profiles})."
+  nl: "Geen profiel: ongefilterd antwoord. Antwoord \"profiel\" en uw product ({profiles})."
+  de: "Kein Profil: ungefilterte Antwort. Antworten Sie \"Profil\" und Ihr Produkt ({profiles})."
+collecting: {en: "Collecting public sources about {topic}; the answer will follow here.", fr: "Collecte de sources publiques sur {topic} ; la réponse suivra ici.", nl: "Publieke bronnen over {topic} worden verzameld; het antwoord volgt hier.", de: "Öffentliche Quellen zu {topic} werden gesammelt; die Antwort folgt hier."}
+stale: {en: "{source} not up to date since {since}.", fr: "{source} pas à jour depuis le {since}.", nl: "{source} niet bijgewerkt sinds {since}.", de: "{source} nicht aktuell seit {since}."}
+summary_ours: {en: summary (ours), fr: résumé (le nôtre), nl: samenvatting (de onze), de: Zusammenfassung (unsere)}
+age: {en: "source {months} months old", fr: "source vieille de {months} mois", nl: "bron van {months} maanden oud", de: "Quelle {months} Monate alt"}
+dead_link:
+  en: "link dead, stored copy cited"
+  fr: "lien mort, copie conservée citée"
+  nl: "link dood, bewaarde kopie geciteerd"
+  de: "Link tot, gespeicherte Kopie zitiert"
+why: {en: Why for you, fr: Pourquoi pour vous, nl: Waarom voor u, de: Warum für Sie}
+nothing_new: {en: "Nothing new since your last update ({since}).", fr: "Rien de nouveau depuis votre dernière mise à jour ({since}).", nl: "Niets nieuws sinds uw laatste update ({since}).", de: "Nichts Neues seit Ihrer letzten Aktualisierung ({since})."}
+query: {en: query, fr: requête, nl: query, de: Abfrage}
+sources: {en: Sources, fr: Sources, nl: Bronnen, de: Quellen}
+published: {en: published, fr: publié, nl: gepubliceerd, de: veröffentlicht}
+belgian_time: {en: Belgian time, fr: heure belge, nl: Belgische tijd, de: belgische Zeit}
+months:
+  en: [January, February, March, April, May, June, July, August, September, October, November, December]
+  fr: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  nl: [januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december]
+  de: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]

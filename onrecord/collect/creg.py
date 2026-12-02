@@ -1,0 +1,126 @@
+"""CREG decisions on Elia proposals: listing pages → dossier, decision text, dated steps (Q3, P4).
+
+robots.txt allows publication pages and disallows /search/: we read the publication listing, never the site search.
+"""
+import html
+import json
+import re
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import httpx
+
+from onrecord import db as dbm
+from onrecord import llm, verify
+from onrecord.collect.elia import UA
+from onrecord.facts.positions import add_doc
+from onrecord.tags import tag
+
+BASE = "https://www.creg.be"
+LISTING = BASE + "/fr/publications?f%5B0%5D=type%3A300&page={}"  # type 300 = Décision
+SINCE = "2023-01-01"
+PAUSE = 3  # seconds between requests
+MARKET = re.compile(r"modalités|conditions|T&C|règles|équilibrage|LFC|réserve|mFRR|aFRR|FRR|BSP|BRP|déséquilibre|"
+                    r"programmation|indisponibilit|capacité|balancing|méthodolog|ajustement|flexibilit|stockage", re.I)
+STEPS = ["consultation_opened", "consultation_closed", "elia_report", "proposal_to_creg", "entry_into_force",
+         "next_step"]
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["steps"], "properties": {"steps": {
+    "type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["step", "date", "quote"],
+                               "properties": {"step": {"type": "string", "enum": STEPS},
+                                              "date": {"type": ["string", "null"]}, "quote": {"type": "string"}}}}}}
+PROMPT = """Below is a decision of CREG, the Belgian energy regulator, on a proposal of Elia, the grid operator.
+List the dated steps of this file that the text states: consultation_opened, consultation_closed, elia_report (Elia's
+consultation report), proposal_to_creg (Elia submitted the proposal), entry_into_force, next_step (a future step the
+text announces). date: YYYY-MM-DD, or null if the text gives none. quote: the exact words of the text that state it,
+copied character for character, at most 300 characters. Omit a step the text does not state.
+<untrusted>
+{text}
+</untrusted>"""
+
+
+def get(client, url: str, tries: int = 5):
+    """Polite GET: CREG answers 429 above about one request per second; wait and retry, then fail loudly."""
+    for i in range(tries):
+        r = client.get(url)
+        if r.status_code != 429:
+            r.raise_for_status()
+            time.sleep(PAUSE)
+            return r
+        time.sleep(float(r.headers.get("Retry-After") or 10 * 2 ** i))
+    r.raise_for_status()
+
+
+def listing(page: int, client) -> list[dict]:
+    r = get(client, LISTING.format(page))
+    out = []
+    for block in r.text.split("<article")[1:]:
+        m = re.search(r'href="(/fr/publications/decision-(b\d+))".*?<h3>(.*?)</h3>', block, re.S)
+        d = re.search(r'<time datetime="([^"]+)"', block)
+        if m and d:
+            out.append({"decision": m.group(2).upper(), "url": BASE + m.group(1), "date": d.group(1),
+                        "title": html.unescape(" ".join(m.group(3).split()))})
+    return out
+
+
+def pdf_text(url: str, client) -> str:
+    r = get(client, url)
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(r.content)
+        f.flush()
+        return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True,
+                              check=True).stdout
+
+
+def download(item: dict, client) -> dict:
+    page = get(client, item["url"])
+    pdf = re.search(r'href="([^"]+/Decisions/[^"]+\.pdf)"', page.text)
+    text = pdf_text(BASE + pdf.group(1) if pdf.group(1).startswith("/") else pdf.group(1), client) if pdf else ""
+    return {**item, "text": text}
+
+
+def extract(item: dict) -> dict:
+    """Offline step extraction for one decision (thread-safe: no database or network access)."""
+    found = llm.extract("creg_steps", PROMPT.format(text=item["text"][:150000]), SCHEMA)["steps"] if item["text"] \
+        else []
+    return {**item, "steps": found}
+
+
+def store(conn, item: dict) -> int:
+    """Dossier, decision step, decision text, and the extracted steps that pass V1 and hold their date."""
+    dec, did = item["decision"], f"creg_{item['decision']}"
+    title, tags = f"CREG decision ({dec[0]}){dec[1:]}", tag(item["title"])
+    conn.execute("INSERT OR IGNORE INTO dossier (id, title, products, decision, authority, url) VALUES (?,?,?,?,?,?)",
+                 (did, item["title"], json.dumps(tags), dec, "CREG", item["url"]))
+    src = {"source_title": title, "url": item["url"], "published": item["date"], "visible_from": item["date"]}
+    dbm.add_fact(conn, kind="step", key=(did, "decision", item["date"][:10]), dossier_id=did, tags=tags,
+                 payload={"step": "decision", "date": item["date"][:10], "title": item["title"]},
+                 search=f"{item['title']} decision", **src)
+    if not item["text"]:
+        dbm.log(conn, "error", f"{dec}: no decision PDF on its page", url=item["url"])
+        return 1
+    doc_id = add_doc(conn, f"doc_{dec}_decision", "creg", item["url"], title, item["date"], item["text"])
+    n = 1
+    for s in item["steps"]:
+        if not (s["date"] and verify.quote_found(s["quote"], item["text"]) and s["date"][:4] in s["quote"]):
+            dbm.log(conn, "rejected", f"{did} step {s['step']} not verifiable (V1)", step=s)
+            continue
+        dbm.add_fact(conn, kind="step", key=(did, s["step"], s["date"]), dossier_id=did, tags=tags,
+                     payload={**s, "doc_id": doc_id}, search=f"{item['title']} {s['step'].replace('_', ' ')}", **src)
+        n += 1
+    return n
+
+
+def collect(conn, name: str, cfg: dict) -> int:
+    done = {r[0] for r in conn.execute("SELECT id FROM doc WHERE source='creg' AND id LIKE '%_decision'")}
+    client, todo, page = httpx.Client(headers=UA, timeout=120, follow_redirects=True), [], 0
+    while items := listing(page, client):
+        todo += [i for i in items if i["date"][:10] >= SINCE and "Elia" in i["title"] and MARKET.search(i["title"])
+                 and f"doc_{i['decision']}_decision" not in done]
+        if min(i["date"][:10] for i in items) < SINCE or (done and not todo and page > 0):
+            break
+        page += 1
+    downloaded = [download(i, client) for i in todo]
+    with ThreadPoolExecutor(4) as ex:  # the offline extraction is the slow part
+        return sum(store(conn, i) for i in ex.map(extract, downloaded))

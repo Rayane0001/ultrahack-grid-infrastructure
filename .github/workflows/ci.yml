@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: 500-line limit
+        run: |
+          for f in $(git ls-files '*.py' '*.md' '*.html' '*.css' '*.js'); do
+            echo "{\"tool_input\": {\"file_path\": \"$f\"}}" | python3 .claude/hooks/max_lines.py || exit 1
+          done

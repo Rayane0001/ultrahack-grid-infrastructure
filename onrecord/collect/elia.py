@@ -1,0 +1,136 @@
+"""Elia Open Data collector: one table per dataset (original columns + first_seen, visible_from).
+
+First run backfills from history start through the CSV export; later runs fetch the recent window.
+"""
+import csv
+import gzip
+import io
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import httpx
+
+from onrecord import db as dbm
+
+API = "https://opendata.elia.be/api/explore/v2.1/catalog/datasets"
+PAGE = "https://opendata.elia.be/explore/dataset"
+UA = {"User-Agent": "OnRecord/0.1 (hackathon research client)"}
+HISTORY_START = "2024-05-22T00:00:00Z"
+LAG = timedelta(minutes=30)  # quarter-hour end + 15 min until measured, as seen on live collection (spec §5.4)
+WIND = "datetime,sum(measured) as measured,sum(mostrecentforecast) as mostrecentforecast"
+
+# dataset: key columns, time column for the incremental window, select, where, group_by
+DATASETS = {
+    "ods134": dict(key=["datetime"], time="datetime",
+                   select="datetime,qualitystatus,systemimbalance,imbalanceprice"),
+    "ods162": dict(key=["datetime"], time="datetime", where="imbalanceprice is not null",
+                   select="datetime,qualitystatus,systemimbalance,imbalanceprice"),
+    "ods202": dict(key=["mrid", "version"], time="lastupdated", where='startdatetime>="2024-05-22T00:00:00Z"',
+                   select="startdatetime,enddatetime,productionunitname,uniteic,technicalpmax,"
+                          "availablepowerduringoutage,outagereason,outagestatus,type,mrid,version,lastupdated"),
+    "ods179": dict(key=["date", "technicalunit"], time="date",
+                   select="date,technicalunit,unittype,technicalpmax,fueltypepublication"),
+    "ods196": dict(key=["eiccode"], time=None, select="displayname,officialname,eiccode"),  # R7: these 3 only
+    "ods031": dict(key=["datetime"], time="datetime", select=WIND, group_by="datetime"),
+    "ods086": dict(key=["datetime"], time="datetime", where="realtime is not null", group_by="datetime",
+                   select="datetime,sum(realtime) as measured,sum(mostrecentforecast) as mostrecentforecast"),
+    "ods032": dict(key=["datetime"], time="datetime", where='region="Belgium"',
+                   select="datetime,measured,mostrecentforecast"),
+    "ods209": dict(key=["datetime"], time="datetime", where='region="Belgium" and gridconnectiontype="Total"',
+                   select="datetime,measured_upscaled as measured,mostrecentforecast"),
+    "ods210": dict(key=["datetime"], time="datetime", where='region="Belgium" and gridconnectiontype="Total" '
+                   "and measured is not null", select="datetime,measured,mostrecentforecast"),
+    "ods001": dict(key=["datetime"], time="datetime", select="datetime,totalload as measured,mostrecentforecast"),
+    "ods002": dict(key=["datetime"], time="datetime", where="measured is not null",
+                   select="datetime,measured,mostrecentforecast"),
+    "ods132": dict(key=["datetime"], time="datetime",
+                   select="datetime,afrrbeup,mfrrbesaup,mfrrbedaup,afrrbedown,mfrrbesadown,mfrrbedadown"),
+    "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
+                   published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
+}
+
+
+def columns(ds: str) -> list[str]:
+    return [c.split(" as ")[-1].strip() for c in DATASETS[ds]["select"].split(",")]
+
+
+def table(conn, ds: str) -> str:
+    name = f"elia_{ds}"
+    cols = ", ".join(f"{c} {'TEXT' if c in ('datetime', 'date', 'lastupdated') else ''}" for c in columns(ds))
+    conn.execute(f"CREATE TABLE IF NOT EXISTS {name} ({cols}, first_seen TEXT NOT NULL, visible_from TEXT NOT NULL,"
+                 f" PRIMARY KEY ({', '.join(DATASETS[ds]['key'])}))")
+    return name
+
+
+def utc(s: str) -> str:
+    return datetime.fromisoformat(s).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def history_visible(ds: str, row: dict) -> str:
+    """When a backfilled row became public (spec §5.4 visible_from)."""
+    cfg = DATASETS[ds]
+    if "published" in cfg:
+        return cfg["published"]
+    if ds == "ods202":
+        return utc(row["lastupdated"])
+    if ds == "ods179":  # Belgian calendar day of listing
+        day = datetime.fromisoformat(row["date"]).astimezone(ZoneInfo("Europe/Brussels")).date()
+        return utc(datetime.combine(day, datetime.min.time(), ZoneInfo("Europe/Brussels")).isoformat())
+    if cfg["time"] == "datetime":
+        return utc((datetime.fromisoformat(row["datetime"]) + LAG).isoformat())
+    return dbm.now()
+
+
+def fetch(ds: str, where: str | None = None, client: httpx.Client | None = None) -> list[dict]:
+    cfg = DATASETS[ds]
+    conds = [c for c in (cfg.get("where"), where) if c]
+    params = {"delimiter": ";", "select": cfg["select"]}
+    if conds:
+        params["where"] = " and ".join(f"({c})" for c in conds)
+    if "group_by" in cfg:
+        params["group_by"] = cfg["group_by"]
+    c = client or httpx.Client(headers=UA, timeout=300)
+    r = c.get(f"{API}/{ds}/exports/csv", params=params)
+    r.raise_for_status()
+    return list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig")), delimiter=";"))
+
+
+def store(conn, ds: str, rows: list[dict], live: bool) -> int:
+    """Insert rows once (D1). Live rows become visible when first seen; backfilled ones by §5.4 rules."""
+    name, cols, now = table(conn, ds), columns(ds), dbm.now()
+    before = conn.total_changes
+    conn.executemany(
+        f"INSERT OR IGNORE INTO {name} ({', '.join(cols)}, first_seen, visible_from) "
+        f"VALUES ({', '.join('?' * (len(cols) + 2))})",
+        [[_value(c, r.get(c)) for c in cols] + [now, now if live else history_visible(ds, r)] for r in rows])
+    conn.commit()
+    return conn.total_changes - before
+
+
+def _value(col: str, v):
+    if v in (None, ""):
+        return None
+    if col in ("datetime", "date", "lastupdated", "startdatetime", "enddatetime"):
+        return utc(v)
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
+
+def collect(conn, name: str, cfg: dict) -> int:
+    ds = cfg.get("dataset", name)
+    tbl, tcol = table(conn, ds), DATASETS[ds]["time"]
+    if not conn.execute(f"SELECT 1 FROM {tbl} LIMIT 1").fetchone():
+        return store(conn, ds, fetch(ds, f'{tcol}>="{HISTORY_START}"' if tcol else None), live=False)
+    if tcol is None:
+        return store(conn, ds, fetch(ds), live=True)
+    last = conn.execute(f"SELECT max({tcol}) FROM {tbl}").fetchone()[0]
+    since = (datetime.fromisoformat(last) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return store(conn, ds, fetch(ds, f'{tcol}>="{since}"'), live=True)
+
+
+def load_fixture(conn, ds: str, path) -> int:
+    """Load a recorded export (tests/fixtures/elia/<ds>.csv.gz) as history."""
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return store(conn, ds, list(csv.DictReader(f, delimiter=";")), live=False)

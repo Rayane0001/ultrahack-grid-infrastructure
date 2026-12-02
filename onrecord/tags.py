@@ -18,3 +18,13 @@ def tag(text: str = "", dataset: str | None = None) -> list[str]:
     return sorted(k for k, p in profiles().items()
                   if (dataset and dataset in p["datasets"])
                   or any(re.search(rf"\b{re.escape(t.lower())}", low) for t in p["topics"]))
+
+
+STOPWORDS = {"en": "the and of to is that", "fr": "le la les des et est que pour",
+             "nl": "de het en van een is dat voor", "de": "der die das und ist nicht für"}
+
+
+def language(text: str) -> str:
+    """Language of a text by its commonest function words (en, fr, nl, de)."""
+    words = f" {' '.join(re.findall(r'[a-zäöüéèàç]+', text.lower()[:20000]))} "
+    return max(STOPWORDS, key=lambda lang: sum(words.count(f" {w} ") for w in STOPWORDS[lang].split()))

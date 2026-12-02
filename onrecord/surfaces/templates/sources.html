@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set nav = 'sources' %}{% block title %}Sources · On Record{% endblock %}
+{% block main %}
+<h1>Sources</h1>
+<p class="hint">Each source is collected only with its terms of use checked (D9). A late source is marked in every answer that uses it.</p>
+<table class="table">
+<thead><tr><th scope="col">Source</th><th scope="col">Cadence</th><th scope="col">Last collected</th><th scope="col">Terms checked</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr class="{{ 'late' if r.name in late else '' }}">
+  <td><a href="{{ r.url }}">{{ r.name }}</a><small>{{ r.terms }}</small></td>
+  <td data-label="Cadence">{{ r.cadence }}</td>
+  <td data-label="Last collected">{% if r.last_success %}{{ r.last_success[:16] | replace('T', ' ') }} UTC{% else %}never{% endif %}{% if r.name in late %}<small class="flag">not up to date</small>{% endif %}</td>
+  <td data-label="Terms checked">{{ r.terms_checked }}</td>
+</tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

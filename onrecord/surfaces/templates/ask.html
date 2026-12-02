@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% set nav = 'ask' %}
+{% block main %}
+<form class="ask" method="post" action="/ask" data-stream="/ask/stream">
+  <label for="q">Your question</label>
+  <div class="field">
+    <textarea id="q" name="q" rows="2" maxlength="{{ max_question }}" required
+      placeholder="Prices spiked on 9 November in the evening. What happened?">{{ question or '' }}</textarea>
+    <button type="submit">Ask</button>
+  </div>
+  <p class="hint">English, français, Nederlands, Deutsch. Answers come only from the dated record.</p>
+</form>
+<ol class="steps" aria-label="Progress" hidden>
+  <li data-step="understand">Understand</li><li data-step="search">Search</li>
+  <li data-step="choose">Choose</li><li data-step="verify">Verify</li>
+</ol>
+<p class="failed" role="alert" hidden></p>
+<section id="answer" aria-live="polite">
+{% if answer %}{% include "_answer.html" %}{% endif %}
+</section>
+{% endblock %}

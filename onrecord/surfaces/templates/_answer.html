@@ -1,0 +1,19 @@
+<article class="board" data-id="{{ answer.id }}">
+  <h2 class="board-head"><span>{{ answer.type }}</span> As of {{ answer.as_of | short }} {{ answer.as_of | year }}</h2>
+  <div class="body">{{ body | safe }}</div>
+  {% if answer.chart %}
+  <figure class="chart">
+    <img src="/chart/{{ answer.id }}.png" alt="Chart: {{ answer.chart.title }}" width="600" loading="lazy">
+    <figcaption><a href="/chart/{{ answer.id }}.csv" download>Chart data (CSV)</a></figcaption>
+  </figure>
+  {% endif %}
+  <div class="actions">
+    <form method="post" action="/rate/{{ answer.id }}" class="rate">
+      <span>Was this useful?</span>
+      <button name="rating" value="useful">Useful</button>
+      <button name="rating" value="not_useful">Not useful</button>
+    </form>
+    <a class="copy" href="/note/{{ answer.id }}" data-note="{{ answer.id }}">Copy for a note</a>
+    <template id="note-{{ answer.id }}">{{ note[1] | safe }}</template>
+  </div>
+</article>

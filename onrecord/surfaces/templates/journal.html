@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% set nav = 'journal' %}{% block title %}Journal · On Record{% endblock %}
+{% block main %}
+<h1>Journal</h1>
+<p class="hint">What the tool collected, said, and kept silent, and why. Each kind of entry since the day it started being recorded (UTC).</p>
+<ul class="kinds">{% for k in since %}<li><b>{{ k.kind }}</b> {{ k.n }} since {{ k.since[:10] }}</li>{% endfor %}</ul>
+<ol class="journal">
+{% for r in rows %}<li class="{{ r.kind }}"><time>{{ r.at[:16] | replace('T', ' ') }}</time><b>{{ r.kind }}</b><span>{{ r.text }}</span></li>{% endfor %}
+</ol>
+{% endblock %}

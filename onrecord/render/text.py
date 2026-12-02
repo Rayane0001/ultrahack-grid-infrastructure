@@ -1,8 +1,9 @@
 """One answer object, rendered for each surface: plain text (CLI, email), Markdown (Teams), HTML (web, email)."""
 import html
+from datetime import datetime
 
 from onrecord.answer import Answer, Line
-from onrecord.render import day, num, t, word
+from onrecord.render import day, local, num, t, word
 from onrecord.verify import NUMBER
 
 
@@ -74,6 +75,15 @@ def linked(line: Line) -> str:
     return NUMBER.sub(lambda m: f'<a class="fig" href="{q}">{m.group()}</a>', text)
 
 
+def stamp(line: Line, lang: str) -> str:
+    """The row's date in the left column, like a departure time."""
+    if not line.source:
+        return '<span class="when"></span>'
+    d = local(line.source.published) if "T" in line.source.published else datetime.fromisoformat(line.source.published)
+    return (f'<time class="when" datetime="{line.source.published}"><b>{d.day} {word(lang, "months")[d.month - 1][:3]}'
+            f"</b><small>{d.year}</small></time>")
+
+
 def html_lines(a: Answer) -> str:
     lang, out = a.language, [f'<p class="notice">{html.escape(a.notice)}</p>'] if a.notice else []
     out.append("<ol class=\"lines\">")
@@ -84,8 +94,9 @@ def html_lines(a: Answer) -> str:
         summary = f'<div class="summary">{word(lang, "summary_ours")}: {html.escape(line.summary)}</div>' \
             if line.summary else ""
         flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang))
-        out.append(f'<li class="line {line.kind}"><span class="kind">{word(lang, line.kind)}</span> '
-                   f'<span class="text">{linked(line)}</span>{summary}{src}{flags}</li>')
+        out.append(f'<li class="line {line.kind}">{stamp(line, lang)}<div class="what">'
+                   f'<span class="kind">{word(lang, line.kind)}</span> '
+                   f'<span class="text">{linked(line)}</span>{summary}{src}{flags}</div></li>')
     out.append("</ol>")
     if a.reading:
         out.append(f'<p class="line reading"><span class="kind">{word(lang, "reading")}</span> '

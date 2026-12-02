@@ -147,10 +147,11 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
                     receipt=receipt, reading=reading, brief_available=brief_available, chart=cands.chart,
                     notice=notice)
     tokens = sum(m.get("input_tokens", 0) + m.get("output_tokens", 0) for m in meta)
-    conn.execute("INSERT INTO answer_log (at, question, profile, channel, type, facts, rejected, timings, tokens,"
-                 " answer) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                 (dbm.now(), question, profile, channel, u["type"], json.dumps([i.line.fact_ids for i in kept]),
-                  json.dumps(rejected), json.dumps({**timings, "models": meta}), tokens, json.dumps(answer.to_dict())))
+    answer.id = conn.execute(
+        "INSERT INTO answer_log (at, question, profile, channel, type, facts, rejected, timings, tokens, answer)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (dbm.now(), question, profile, channel, u["type"], json.dumps([i.line.fact_ids for i in kept]),
+         json.dumps(rejected), json.dumps({**timings, "models": meta}), tokens, json.dumps(answer.to_dict()))).lastrowid
     for r in rejected:
         dbm.log(conn, "rejected", r["text"][:200], reasons=r["reasons"])
     if urow:

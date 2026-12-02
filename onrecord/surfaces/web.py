@@ -1,0 +1,207 @@
+"""Mobile web page (S4): ask, answer with sources and receipt, ratings (S5), sources view, journal, health (O6).
+
+Opened by QR code: the link carries the secret once, then a cookie holds it. No account, no name (U4).
+"""
+import asyncio
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import sqlite3
+import time
+from collections import defaultdict, deque
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.concurrency import run_in_threadpool
+
+from onrecord import config
+from onrecord import db as dbm
+from onrecord.answer import Answer
+from onrecord.ask import MAX_QUESTION, ask
+from onrecord.render import local
+from onrecord.render.chart import png, to_csv
+from onrecord.render.text import html_lines, note
+
+HERE = Path(__file__).parent
+RATE = (10, 60)  # questions per window of seconds, per visitor
+app = FastAPI(title="On Record", docs_url=None, redoc_url=None)
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+pages = Jinja2Templates(HERE / "templates")
+pages.env.filters["short"] = lambda iso: (local(iso) if "T" in iso else datetime.fromisoformat(iso)).strftime("%d %b")
+pages.env.filters["year"] = lambda iso: iso[:4]
+recent: dict[str, deque] = defaultdict(deque)
+
+
+def token(secret: str) -> str:
+    return hmac.new(secret.encode(), b"onrecord-web", hashlib.sha256).hexdigest()
+
+
+def visitor(request: Request) -> str:
+    """Gate: the QR secret (query once, then cookie). Returns the anonymous visitor id."""
+    secret = os.environ.get("QR_SECRET")
+    if not secret:
+        raise HTTPException(503, "QR_SECRET is not configured")
+    if not hmac.compare_digest(request.cookies.get("or_key", ""), token(secret)):
+        raise HTTPException(403, "Open the page from its QR code link")
+    return request.cookies.get("or_uid") or "anonymous"
+
+
+def conn():
+    c = dbm.connect()
+    try:
+        yield c
+    finally:
+        c.close()
+
+
+Visitor = Annotated[str, Depends(visitor)]
+Conn = Annotated[sqlite3.Connection, Depends(conn)]
+
+
+def limited(uid: str) -> bool:
+    q, now = recent[uid], time.monotonic()
+    while q and now - q[0] > RATE[1]:
+        q.popleft()
+    q.append(now)
+    return len(q) > RATE[0]
+
+
+def page(request, name, **ctx):
+    return pages.TemplateResponse(request, name, {"max_question": MAX_QUESTION, **ctx})
+
+
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request, k: str | None = None):
+    if k is not None:  # QR link: trade the secret for cookies, then drop it from the address bar
+        secret = os.environ.get("QR_SECRET")
+        if not secret or not hmac.compare_digest(k, secret):
+            raise HTTPException(403, "Unknown link")
+        r = RedirectResponse("/", 303)
+        https = request.url.scheme == "https"
+        r.set_cookie("or_key", token(secret), max_age=30 * 86400, httponly=True, samesite="lax", secure=https)
+        r.set_cookie("or_uid", secrets.token_urlsafe(12), max_age=365 * 86400, httponly=True, samesite="lax",
+                     secure=https)
+        return r
+    visitor(request)
+    return page(request, "ask.html")
+
+
+def run(question: str, uid: str, progress=None) -> Answer:
+    if limited(uid):
+        raise HTTPException(429, f"At most {RATE[0]} questions per minute")
+    c = dbm.connect()
+    try:
+        return ask(question, conn=c, user=f"web:{uid}", channel="web", progress=progress)
+    finally:
+        c.close()
+
+
+@app.post("/ask", response_class=HTMLResponse)
+async def ask_form(request: Request, q: Annotated[str, Form(max_length=MAX_QUESTION)], uid: Visitor):
+    a = await run_in_threadpool(run, q, uid)
+    return page(request, "ask.html", question=q, answer=a, body=html_lines(a), note=note(a))
+
+
+@app.get("/ask/stream")
+async def ask_stream(request: Request, q: str, uid: Visitor):
+    """Server-sent events: each step as it ends, each line as soon as it is verified, then the whole answer."""
+    if not q.strip() or len(q) > MAX_QUESTION:
+        raise HTTPException(422, f"Question must be 1 to {MAX_QUESTION} characters")
+    loop, events = asyncio.get_running_loop(), asyncio.Queue()
+
+    def progress(step, line=None):
+        loop.call_soon_threadsafe(events.put_nowait, ("step", step))
+
+    async def work():
+        try:
+            a = await run_in_threadpool(run, q, uid, progress)
+            html = pages.get_template("_answer.html").render(answer=a, body=html_lines(a), note=note(a))
+            await events.put(("done", html))
+        except HTTPException as e:
+            await events.put(("failed", e.detail))
+        except Exception as e:  # shown to the visitor and logged, never swallowed
+            dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300])
+            await events.put(("failed", "The answer failed; the error is in the journal."))
+
+    async def stream():
+        task = asyncio.create_task(work())
+        while True:
+            kind, data = await events.get()
+            yield f"event: {kind}\ndata: {json.dumps(data)}\n\n"
+            if kind in ("done", "failed"):
+                break
+        await task
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/rate/{answer_id}")
+def rate(answer_id: int, rating: Annotated[str, Form()], uid: Visitor, c: Conn):
+    if rating not in ("useful", "not_useful"):
+        raise HTTPException(422, "rating is useful or not_useful")
+    n = c.execute("UPDATE answer_log SET rating=? WHERE id=? AND channel='web'", (rating, answer_id)).rowcount
+    c.commit()
+    if not n:
+        raise HTTPException(404, "No such answer")
+    return Response(status_code=204)
+
+
+def logged(c, answer_id: int) -> Answer:
+    row = c.execute("SELECT answer FROM answer_log WHERE id=?", (answer_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "No such answer")
+    return Answer.from_dict({**json.loads(row[0]), "id": answer_id})
+
+
+@app.get("/chart/{answer_id}.{fmt}")
+def chart(answer_id: int, fmt: str, uid: Visitor, c: Conn):
+    spec = logged(c, answer_id).chart
+    if not spec or fmt not in ("png", "csv"):
+        raise HTTPException(404, "No chart")
+    if fmt == "png":
+        return Response(png(spec), media_type="image/png")
+    return Response(to_csv(spec), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="on-record-{answer_id}.csv"'})
+
+
+@app.get("/note/{answer_id}", response_class=HTMLResponse)
+def note_page(request: Request, answer_id: int, uid: Visitor, c: Conn):
+    return page(request, "note.html", note=note(logged(c, answer_id)))
+
+
+@app.get("/sources", response_class=HTMLResponse)
+def sources_view(request: Request, uid: Visitor, c: Conn):
+    from onrecord.collect import register, stale
+
+    register(c)
+    rows = [dict(r) for r in c.execute("SELECT * FROM source ORDER BY kind, name")]
+    late = stale(c, [r["name"] for r in rows])
+    return page(request, "sources.html", rows=rows, late=late)
+
+
+@app.get("/journal", response_class=HTMLResponse)
+def journal(request: Request, uid: Visitor, c: Conn):
+    since = c.execute("SELECT kind, min(at) AS since, count(*) AS n FROM journal GROUP BY kind ORDER BY kind")
+    rows = c.execute("SELECT at, kind, text FROM journal ORDER BY id DESC LIMIT 200").fetchall()
+    return page(request, "journal.html", since=since, rows=rows)
+
+
+@app.get("/health")
+def health(c: Conn):
+    """O6: age of each source, last job, last evaluation, features not configured. Public: no data inside."""
+    one = lambda sql: (c.execute(sql).fetchone() or [None])[0]  # noqa: E731
+    return JSONResponse({
+        "now": dbm.now(),
+        "sources": {r[0]: {"last_success": r[1], "last_error_at": r[2]} for r in
+                    c.execute("SELECT name, last_success, last_error_at FROM source ORDER BY name")},
+        "last_job": one("SELECT max(at) FROM journal WHERE kind='job'"),
+        "last_eval": one("SELECT max(at) FROM eval_run"),
+        "not_configured": config.missing(),
+    })

@@ -61,6 +61,7 @@ class Answer:
     brief_available: bool = False
     chart: dict | None = None
     notice: str | None = None  # e.g. "no profile: unfiltered" (U7), "not covered" (F7), refusal (V10)
+    id: int | None = None  # answer_log row, for ratings (S5)
 
     def to_dict(self) -> dict:
         d = asdict(self)

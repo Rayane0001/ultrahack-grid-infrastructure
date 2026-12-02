@@ -1,9 +1,14 @@
 """Record the Elia slices the offline tests run on: uv run python scripts/record_fixtures.py"""
 import csv
 import gzip
+import json
+from datetime import date
 from pathlib import Path
 
-from onrecord.collect.elia import DATASETS, columns, fetch
+import httpx
+
+from onrecord.collect import energycharts
+from onrecord.collect.elia import DATASETS, UA, columns, fetch
 
 OUT = Path(__file__).parent.parent / "tests/fixtures/elia"
 DAYS = ["2026-11-09", "2026-11-10", "2026-04-06", "2026-08-15"]  # Tihange 3, -15,000 EUR/MWh, spike without shortfall
@@ -32,3 +37,9 @@ if __name__ == "__main__":
             w.writerows(rows)
         print(ds, len(rows))
     assert set(SLICES) <= set(DATASETS)
+    with httpx.Client(headers=UA, timeout=120) as c:
+        da = [r for d in DAYS for z in energycharts.ZONES
+              for r in energycharts.fetch(z, date.fromisoformat(d), date.fromisoformat(d), c)]
+    with gzip.open(OUT.parent / "dayahead.json.gz", "wt") as f:
+        json.dump(da, f)
+    print("dayahead", len(da))

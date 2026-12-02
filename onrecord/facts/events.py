@@ -179,7 +179,17 @@ def store(conn, c: dict) -> None:
         source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["at"], visible_from=c["visible_from"],
         query=api("ods134", where, "datetime,systemimbalance,imbalanceprice,qualitystatus"),
         tags=tag(text, "ods134"), search=text)
-    # the payload may change when history grows (rank, precedents): keep the fact current, first_seen untouched
+    if c["covered"]:  # "has this happened before?" is its own fact, so it can be chosen apart from the event
+        prec = {k: c[k] for k in ("day", "direction", "sgn", "imbalance", "precedents")} | {"event": c["fact_id"]}
+        c["precedents_fact_id"] = dbm.add_fact(
+            conn, kind="measure", key=("precedents", c["day"], c["direction"]), payload={"template": "precedents"},
+            source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["at"],
+            visible_from=c["visible_from"], tags=tag(text, "ods134"), search=f"earlier days like the {text}",
+            query=api("ods134", " or ".join(f'datetime="{p["at"]}"' for p in c["precedents"]) or where,
+                      "datetime,systemimbalance,imbalanceprice"))
+        conn.execute("UPDATE fact SET payload = ? WHERE id = ?",
+                     (json.dumps({"template": "precedents", **prec}), c["precedents_fact_id"]))
+    # payloads change when history grows (rank, precedents): keep facts current, first_seen untouched
     conn.execute("UPDATE fact SET payload = ? WHERE id = ?", (json.dumps({"template": "event", **c}), c["fact_id"]))
     conn.execute("INSERT OR REPLACE INTO event (id, day, direction, at, imbalance, price, price_at, rank, drivers,"
                  " main_driver, unexplained, visible_from) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",

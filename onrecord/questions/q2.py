@@ -1,0 +1,109 @@
+"""Q2: "Prices spiked on Tuesday evening. What happened, and has this happened before?" (both directions)."""
+from datetime import datetime, timedelta
+
+from onrecord import db as dbm
+from onrecord.answer import Line, Searched, Source
+from onrecord.collect import energycharts
+from onrecord.facts.events import SOLAR_SWITCH
+from onrecord.questions import Candidates, Item, item
+from onrecord.render import day, eur, hm, mw, t, when, word
+from onrecord.render.chart import event_chart
+
+START = "2024-05-22"
+EVENT = "json_extract(payload, '$.template') = 'event'"
+LEVEL = {"top1": 0, "bottom1": 0, "top5": 1}
+
+
+def shift(iso: str, hours: float) -> str:
+    return (datetime.fromisoformat(iso.replace("Z", "+00:00")) + timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    lang = u["language"]
+    hi = min(u.get("period_to") or as_of, as_of)
+    lo = u.get("period_from") or shift(hi, -24 * 7)
+    cards = sorted(dbm.visible(conn, as_of, f"{EVENT} AND json_extract(payload, '$.price_at') BETWEEN ? AND ?",
+                               (shift(lo, -2), shift(hi, 2))),
+                   key=lambda f: (LEVEL.get(f["payload"]["level"], 2), -abs(f["payload"]["price"])))
+    rows = conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ?",
+                        (lo, hi, as_of)).fetchone()[0]
+    solar = "ods209" if hi >= SOLAR_SWITCH else "ods032"
+    searched = Searched(["ods134", "ods202", "ods031", "ods001", solar], lo[:10], hi[:10], rows)
+    if not cards:
+        return Candidates([], searched)
+    main, c = cards[0], cards[0]["payload"]
+    items = [outage(conn, x, as_of, lang) for x in sorted(c["units"], key=lambda x: -x["lost_mw"])]
+    items.append(event(main, lang))
+    if c["covered"]:
+        items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
+    items += [event(f, lang) for f in cards[1:]]
+    return Candidates([i for i in items if i], searched, chart=chart(conn, c, as_of, lang),
+                      reading=dayahead(conn, c, as_of, lang))
+
+
+def outage(conn, unit: dict, as_of: str, lang: str) -> Item | None:
+    facts = dbm.visible(conn, as_of, "id = ?", (unit["fact_id"],))
+    if not facts:
+        return None
+    text, allowed = t(lang, "q2_outage", unit=unit["unit"], time=when(unit["start"], lang),
+                      mw=mw(unit["lost_mw"], lang), notice=hm(unit["notice"]))
+    return item(facts[0], text, allowed, source_name="ods202")
+
+
+def driver(name: str | None, lang: str) -> str:
+    return word(lang, f"d_{name}" if name else "d_none")
+
+
+def event(f: dict, lang: str) -> Item:
+    c = f["payload"]
+    common = dict(si=mw(abs(c["imbalance"]), lang), t=hm(c["at"]), price=eur(c["price"], lang), pt=hm(c["price_at"]))
+    if c["covered"]:
+        sign = {k: word(lang, "na") if v is None else mw(v, lang, signed=True) for k, v in c["drivers"].items()}
+        text, allowed = t(lang, "q2_event", direction=word(lang, c["direction"]), **common,
+                          since=day(c["deeper_since"] or START, lang), **sign,
+                          unexplained=mw(abs(c["unexplained"]), lang), main=driver(c["main_driver"], lang))
+    else:
+        text, allowed = t(lang, "q2_not_covered", **common)
+    flags = sorted({c["quality"], c["price_quality"]} - {"Validated", None})
+    if flags:  # Elia's quality status is shown with the value (spec §5.4 "Data quality")
+        note, more = t(lang, "flag", flag=", ".join(flags))
+        text, allowed = f"{text} ({note})", allowed + more
+    return item(f, text, allowed, source_name="ods134")
+
+
+def precedents(f: dict, lang: str) -> Item:
+    c = f["payload"]
+    threshold = mw(.8 * abs(c["imbalance"]), lang)
+    if not c["precedents"]:
+        text, allowed = t(lang, "q2_no_precedent", threshold=threshold, direction=word(lang, c["direction"]),
+                          start=day(START, lang))
+        return item(f, text, allowed, source_name="ods134")
+    days, allowed = [], []
+    for p in sorted(c["precedents"], key=lambda p: not p["same_cause"]):  # same cause first
+        s, a = t(lang, "q2_precedent", day=day(p["day"], lang), si=mw(abs(p["imbalance"]), lang),
+                 price=eur(p["price"], lang), main=driver(p["main_driver"], lang),
+                 cause=word(lang, "same_cause" if p["same_cause"] else "different_cause"))
+        days.append(s)
+        allowed += a
+    text, a = t(lang, "q2_precedents", threshold=threshold, direction=word(lang, c["direction"]), days="; ".join(days))
+    return item(f, text, allowed + a, source_name="ods134")
+
+
+def dayahead(conn, c: dict, as_of: str, lang: str) -> Item | None:
+    """Belgian and neighbouring day-ahead prices as context, marked "reading" (spec Q2)."""
+    rows = energycharts.at(conn, c["price_at"], as_of)
+    if not rows:
+        return None
+    text, allowed = t(lang, "q2_dayahead", prices=", ".join(f"{z} {eur(r['price'], lang)}" for z, r in rows.items()))
+    first = min(rows.values(), key=lambda r: r["visible_from"])
+    src = Source(energycharts.CREDIT, f"{energycharts.API}?bzn=BE&start={c['day']}&end={c['day']}",
+                 first["visible_from"], first["first_seen"])
+    return Item(Line(kind="reading", text=text, source=src, query=src.url), allowed, [], "energycharts")
+
+
+def chart(conn, c: dict, as_of: str, lang: str) -> dict:
+    """F8: the day around the event, values straight from ods134."""
+    rows = conn.execute("SELECT datetime AS time, imbalanceprice AS price, systemimbalance AS imbalance"
+                        " FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ? ORDER BY datetime",
+                        (shift(c["at"], -6), shift(c["at"], 6), as_of)).fetchall()
+    return event_chart([dict(r) for r in rows], lang, t(lang, "q2_chart", day=day(c["day"], lang))[0])

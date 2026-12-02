@@ -99,8 +99,11 @@ def dates_ok(fact: dict) -> bool:
 def check_line(text: str, *, kind: str, allowed=(), names=(), language="en") -> list[str]:
     """All text checks on one displayed line; returns the reasons it must be dropped (empty = keep)."""
     reasons = [f"figure without origin: {f}" for f in stray_figures(text, allowed)]
-    if kind == "reading":
-        reasons += [f"name not in party table: {w}" for w in stray_names(text, names, language)]
+    if kind == "reading":  # names inside code-inserted values come from sources; the rest must be known
+        rest = text
+        for a in sorted(set(allowed), key=len, reverse=True):
+            rest = rest.replace(a, " ") if a else rest
+        reasons += [f"name not in party table: {w}" for w in stray_names(rest, names, language)]
     if names_person(text, names):
         reasons.append("names a person (R7)")
     return reasons

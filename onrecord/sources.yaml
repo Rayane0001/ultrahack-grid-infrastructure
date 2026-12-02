@@ -1,0 +1,141 @@
+# One entry per source (D2). A source without terms + terms_checked is never collected (D9).
+
+ods134:
+  collector: elia
+  kind: dataset
+  title: "Imbalance prices and system imbalance per quarter-hour (validated)"
+  url: https://opendata.elia.be/explore/dataset/ods134/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods202:
+  collector: elia
+  kind: dataset
+  title: "Unavailability of production units (outages)"
+  url: https://opendata.elia.be/explore/dataset/ods202/
+  languages: [en]
+  cadence: 5min
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods179:
+  collector: elia
+  kind: dataset
+  title: "Production units register"
+  url: https://opendata.elia.be/explore/dataset/ods179/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods031:
+  collector: elia
+  kind: dataset
+  title: "Wind power production estimation and forecast"
+  url: https://opendata.elia.be/explore/dataset/ods031/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods032:
+  collector: elia
+  kind: dataset
+  title: "Solar PV production estimation and forecast (until 25 Oct 2026)"
+  url: https://opendata.elia.be/explore/dataset/ods032/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods209:
+  collector: elia
+  kind: dataset
+  title: "Solar PV production estimation and forecast (from 26 Oct 2026)"
+  url: https://opendata.elia.be/explore/dataset/ods209/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods001:
+  collector: elia
+  kind: dataset
+  title: "Measured and forecasted total load"
+  url: https://opendata.elia.be/explore/dataset/ods001/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods132:
+  collector: elia
+  kind: dataset
+  title: "Activated mFRR volumes"
+  url: https://opendata.elia.be/explore/dataset/ods132/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods212:
+  collector: elia
+  kind: dataset
+  title: "Simulated imbalance prices under the proposed formula"
+  url: https://opendata.elia.be/explore/dataset/ods212/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods196:
+  collector: elia
+  kind: dataset
+  title: "List of balance responsible parties (BRP)"
+  url: https://opendata.elia.be/explore/dataset/ods196/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods162:
+  collector: elia
+  kind: dataset
+  title: "Imbalance price and system imbalance, near real time"
+  url: https://opendata.elia.be/explore/dataset/ods162/
+  languages: [en]
+  cadence: 5min
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods002:
+  collector: elia
+  kind: dataset
+  title: "Total load, near real time"
+  url: https://opendata.elia.be/explore/dataset/ods002/
+  languages: [en]
+  cadence: 5min
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods086:
+  collector: elia
+  kind: dataset
+  title: "Wind power, near real time"
+  url: https://opendata.elia.be/explore/dataset/ods086/
+  languages: [en]
+  cadence: 5min
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods210:
+  collector: elia
+  kind: dataset
+  title: "Solar PV, near real time"
+  url: https://opendata.elia.be/explore/dataset/ods210/
+  languages: [en]
+  cadence: 5min
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02

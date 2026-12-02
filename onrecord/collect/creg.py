@@ -21,6 +21,7 @@ from onrecord.tags import tag
 BASE = "https://www.creg.be"
 LISTING = BASE + "/fr/publications?f%5B0%5D=type%3A300&page={}"  # type 300 = Décision
 SINCE = "2023-01-01"
+PAUSE = 3  # seconds between requests
 MARKET = re.compile(r"modalités|conditions|T&C|règles|équilibrage|LFC|réserve|mFRR|aFRR|FRR|BSP|BRP|déséquilibre|"
                     r"programmation|indisponibilit|capacité|balancing|méthodolog|ajustement|flexibilit|stockage", re.I)
 STEPS = ["consultation_opened", "consultation_closed", "elia_report", "proposal_to_creg", "entry_into_force",
@@ -39,9 +40,20 @@ copied character for character, at most 300 characters. Omit a step the text doe
 </untrusted>"""
 
 
-def listing(page: int, client) -> list[dict]:
-    r = client.get(LISTING.format(page))
+def get(client, url: str, tries: int = 5):
+    """Polite GET: CREG answers 429 above about one request per second; wait and retry, then fail loudly."""
+    for i in range(tries):
+        r = client.get(url)
+        if r.status_code != 429:
+            r.raise_for_status()
+            time.sleep(PAUSE)
+            return r
+        time.sleep(float(r.headers.get("Retry-After") or 10 * 2 ** i))
     r.raise_for_status()
+
+
+def listing(page: int, client) -> list[dict]:
+    r = get(client, LISTING.format(page))
     out = []
     for block in r.text.split("<article")[1:]:
         m = re.search(r'href="(/fr/publications/decision-(b\d+))".*?<h3>(.*?)</h3>', block, re.S)
@@ -53,8 +65,7 @@ def listing(page: int, client) -> list[dict]:
 
 
 def pdf_text(url: str, client) -> str:
-    r = client.get(url)
-    r.raise_for_status()
+    r = get(client, url)
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(r.content)
         f.flush()
@@ -62,14 +73,18 @@ def pdf_text(url: str, client) -> str:
                               check=True).stdout
 
 
-def fetch(item: dict, client) -> dict:
-    """Network and offline extraction for one decision (thread-safe: no database access)."""
-    page = client.get(item["url"])
-    page.raise_for_status()
+def download(item: dict, client) -> dict:
+    page = get(client, item["url"])
     pdf = re.search(r'href="([^"]+/Decisions/[^"]+\.pdf)"', page.text)
     text = pdf_text(BASE + pdf.group(1) if pdf.group(1).startswith("/") else pdf.group(1), client) if pdf else ""
-    found = llm.extract("creg_steps", PROMPT.format(text=text[:150000]), SCHEMA)["steps"] if text else []
-    return {**item, "text": text, "steps": found}
+    return {**item, "text": text}
+
+
+def extract(item: dict) -> dict:
+    """Offline step extraction for one decision (thread-safe: no database or network access)."""
+    found = llm.extract("creg_steps", PROMPT.format(text=item["text"][:150000]), SCHEMA)["steps"] if item["text"] \
+        else []
+    return {**item, "steps": found}
 
 
 def store(conn, item: dict) -> int:
@@ -106,7 +121,6 @@ def collect(conn, name: str, cfg: dict) -> int:
         if min(i["date"][:10] for i in items) < SINCE or (done and not todo and page > 0):
             break
         page += 1
-        time.sleep(1)
+    downloaded = [download(i, client) for i in todo]
     with ThreadPoolExecutor(4) as ex:  # the offline extraction is the slow part
-        fetched = list(ex.map(lambda i: fetch(i, client), todo))
-    return sum(store(conn, i) for i in fetched)
+        return sum(store(conn, i) for i in ex.map(extract, downloaded))

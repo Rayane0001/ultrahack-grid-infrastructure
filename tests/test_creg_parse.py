@@ -11,7 +11,8 @@ TEXT = ("La consultation publique organisée par Elia s'est déroulée du 18 mai
         "Elia a introduit sa proposition auprès de la CREG le 3 juillet 2026.")
 
 
-def test_listing_parsed_from_recorded_page():
+def test_listing_parsed_from_recorded_page(monkeypatch):
+    monkeypatch.setattr(creg, "PAUSE", 0)
     page = gzip.decompress((FIX / "listing_0.html.gz").read_bytes()).decode()
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=page)))
     items = creg.listing(0, client)

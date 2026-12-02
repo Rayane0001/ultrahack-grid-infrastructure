@@ -1,0 +1,6 @@
+# Rendered video, voice clips, frames and the TTS model stay out of git.
+media/
+out/
+models/
+*.mp4
+*.wav

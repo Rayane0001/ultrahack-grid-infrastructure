@@ -1,0 +1,187 @@
+[
+{
+"datetime": "2026-11-09T14:00:00+00:00",
+"imbalanceprice": 681.16,
+"systemimbalance": -458.063
+},
+{
+"datetime": "2026-11-09T14:15:00+00:00",
+"imbalanceprice": 778.74,
+"systemimbalance": -418.191
+},
+{
+"datetime": "2026-11-09T14:30:00+00:00",
+"imbalanceprice": 842.86,
+"systemimbalance": -75.888
+},
+{
+"datetime": "2026-11-09T14:45:00+00:00",
+"imbalanceprice": 786.92,
+"systemimbalance": -73.671
+},
+{
+"datetime": "2026-11-09T15:00:00+00:00",
+"imbalanceprice": 838.265,
+"systemimbalance": -276.549
+},
+{
+"datetime": "2026-11-09T15:15:00+00:00",
+"imbalanceprice": 922.384,
+"systemimbalance": -406.776
+},
+{
+"datetime": "2026-11-09T15:30:00+00:00",
+"imbalanceprice": 601.87,
+"systemimbalance": -63.4
+},
+{
+"datetime": "2026-11-09T15:45:00+00:00",
+"imbalanceprice": 519.067,
+"systemimbalance": -141.319
+},
+{
+"datetime": "2026-11-09T16:00:00+00:00",
+"imbalanceprice": 535.2,
+"systemimbalance": -45.06
+},
+{
+"datetime": "2026-11-09T16:15:00+00:00",
+"imbalanceprice": 500.0,
+"systemimbalance": -103.63
+},
+{
+"datetime": "2026-11-09T16:30:00+00:00",
+"imbalanceprice": 500.0,
+"systemimbalance": -100.99
+},
+{
+"datetime": "2026-11-09T16:45:00+00:00",
+"imbalanceprice": 485.22,
+"systemimbalance": -130.718
+},
+{
+"datetime": "2026-11-09T17:00:00+00:00",
+"imbalanceprice": 486.37,
+"systemimbalance": -125.925
+},
+{
+"datetime": "2026-11-09T17:15:00+00:00",
+"imbalanceprice": 428.47,
+"systemimbalance": -271.899
+},
+{
+"datetime": "2026-11-09T17:30:00+00:00",
+"imbalanceprice": 430.76,
+"systemimbalance": -225.532
+},
+{
+"datetime": "2026-11-09T17:45:00+00:00",
+"imbalanceprice": 551.526,
+"systemimbalance": -789.637
+},
+{
+"datetime": "2026-11-09T18:00:00+00:00",
+"imbalanceprice": 596.44,
+"systemimbalance": -802.511
+},
+{
+"datetime": "2026-11-09T18:15:00+00:00",
+"imbalanceprice": 663.305,
+"systemimbalance": -1420.509
+},
+{
+"datetime": "2026-11-09T18:30:00+00:00",
+"imbalanceprice": 1234.34,
+"systemimbalance": -1342.474
+},
+{
+"datetime": "2026-11-09T18:45:00+00:00",
+"imbalanceprice": 1234.34,
+"systemimbalance": -1184.015
+},
+{
+"datetime": "2026-11-09T19:00:00+00:00",
+"imbalanceprice": 533.876,
+"systemimbalance": -1239.833
+},
+{
+"datetime": "2026-11-09T19:15:00+00:00",
+"imbalanceprice": 600.0,
+"systemimbalance": -1439.866
+},
+{
+"datetime": "2026-11-09T19:30:00+00:00",
+"imbalanceprice": 820.85,
+"systemimbalance": -736.217
+},
+{
+"datetime": "2026-11-09T19:45:00+00:00",
+"imbalanceprice": 818.97,
+"systemimbalance": -561.323
+},
+{
+"datetime": "2026-11-09T20:00:00+00:00",
+"imbalanceprice": 516.2,
+"systemimbalance": -71.49
+},
+{
+"datetime": "2026-11-09T20:15:00+00:00",
+"imbalanceprice": 315.96,
+"systemimbalance": 50.477
+},
+{
+"datetime": "2026-11-09T20:30:00+00:00",
+"imbalanceprice": 315.96,
+"systemimbalance": 49.512
+},
+{
+"datetime": "2026-11-09T20:45:00+00:00",
+"imbalanceprice": 297.861,
+"systemimbalance": 159.794
+},
+{
+"datetime": "2026-11-09T21:00:00+00:00",
+"imbalanceprice": 281.287,
+"systemimbalance": 29.529
+},
+{
+"datetime": "2026-11-09T21:15:00+00:00",
+"imbalanceprice": 279.597,
+"systemimbalance": 26.261
+},
+{
+"datetime": "2026-11-09T21:30:00+00:00",
+"imbalanceprice": 352.705,
+"systemimbalance": -9.372
+},
+{
+"datetime": "2026-11-09T21:45:00+00:00",
+"imbalanceprice": 349.19,
+"systemimbalance": 4.553
+},
+{
+"datetime": "2026-11-09T22:00:00+00:00",
+"imbalanceprice": 395.35,
+"systemimbalance": -36.129
+},
+{
+"datetime": "2026-11-09T22:15:00+00:00",
+"imbalanceprice": 265.0,
+"systemimbalance": 78.925
+},
+{
+"datetime": "2026-11-09T22:30:00+00:00",
+"imbalanceprice": 265.0,
+"systemimbalance": 106.785
+},
+{
+"datetime": "2026-11-09T22:45:00+00:00",
+"imbalanceprice": 263.497,
+"systemimbalance": 158.367
+},
+{
+"datetime": "2026-11-09T23:00:00+00:00",
+"imbalanceprice": 228.575,
+"systemimbalance": 15.314
+}
+]

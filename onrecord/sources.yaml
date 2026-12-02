@@ -148,3 +148,99 @@ creg:
   cadence: daily
   terms: "robots.txt (checked 2 Dec 2026) allows publication pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents."
   terms_checked: 2026-12-02
+
+energycharts:
+  collector: energycharts
+  kind: dataset
+  title: "Day-ahead prices BE, FR, NL, DE (energy-charts.info, used until the ENTSO-E token works)"
+  url: https://api.energy-charts.info/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Bundesnetzagentur | SMARD.de' (license_info in every response); robots.txt 'Allow: /'. The API rate-limits hard: one call per month of data, back-off on 429."
+  terms_checked: 2026-12-02
+
+# Press (§7): titles, outlet, link and date only; never the text behind the link, never behind a paywall.
+press_vrt:
+  collector: rss
+  kind: press
+  outlet: VRT NWS
+  title: "VRT NWS, all articles (Dutch)"
+  url: https://www.vrt.be/vrtnws/nl/
+  feed: https://www.vrt.be/vrtnws/nl.rss.articles.xml
+  languages: [nl]
+  cadence: hourly
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-02
+
+press_lalibre:
+  collector: rss
+  kind: press
+  outlet: La Libre
+  title: "La Libre Belgique, latest (French)"
+  url: https://www.lalibre.be/
+  feed: "https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml"
+  languages: [fr]
+  cadence: hourly
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only; articles may be paywalled and are never fetched."
+  terms_checked: 2026-12-02
+
+press_brf:
+  collector: rss
+  kind: press
+  outlet: BRF
+  title: "BRF Nachrichten, Belgian public broadcaster (German)"
+  url: https://brf.be/
+  feed: https://brf.be/feed/
+  languages: [de]
+  cadence: hourly
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-02
+
+press_pvmagazine_de:
+  collector: rss
+  kind: press
+  outlet: pv magazine Deutschland
+  title: "pv magazine Deutschland (German)"
+  url: https://www.pv-magazine.de/
+  feed: https://www.pv-magazine.de/feed/
+  languages: [de]
+  cadence: daily
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-02
+
+press_pvmagazine_fr:
+  collector: rss
+  kind: press
+  outlet: pv magazine France
+  title: "pv magazine France (French)"
+  url: https://www.pv-magazine.fr/
+  feed: https://www.pv-magazine.fr/feed/
+  languages: [fr]
+  cadence: daily
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-02
+
+press_cleanenergywire:
+  collector: rss
+  kind: press
+  outlet: Clean Energy Wire
+  title: "Clean Energy Wire, German energy transition news (English)"
+  url: https://www.cleanenergywire.org/
+  feed: https://www.cleanenergywire.org/rss.xml
+  languages: [en]
+  cadence: daily
+  terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-02
+
+gdelt:
+  collector: gdelt
+  kind: press
+  title: "GDELT DOC 2.0 article search (no key), Belgian outlets in EN, FR, NL, DE"
+  url: https://api.gdeltproject.org/api/v2/doc/doc
+  languages: [en, fr, nl, de]
+  cadence: daily
+  queries:
+    - "(Elia OR CREG OR Fluvius OR Febeg OR Febeliec) sourcecountry:belgium"
+    - "(Tihange OR Doel OR Engie OR Luminus OR Aspiravi) sourcecountry:belgium"
+  terms: "Free API, no key, documented limit one query per 5 s (enforced in code). Headline, outlet, link and date only. May return nothing: never the only source."
+  terms_checked: 2026-12-02

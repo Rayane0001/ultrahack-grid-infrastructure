@@ -1,0 +1,454 @@
+# Specifications — On Record
+
+v2.0. Private. Editable by any agent. Never reuse an ID. Write the date in "Done" only when the test passes. A change to a requirement or a shared contract is its own commit, with a message starting `spec:`.
+
+## 0. Reading guide
+
+- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `HANDOFF.md`. Rules: `AGENTS.md`.
+- Everything here is in scope. Build in the order of §12. At code freeze, a requirement whose test fails is removed from the demo and listed under "what does not work". Nothing half-done on screen.
+- `proof/` holds working scripts and the results measured on 29 Nov. Reuse the logic, never edit the files. "Reuse:" names the script.
+- One test per requirement in `tests/`, named after its ID.
+- Code, README, default interface: English.
+
+## 1. Goal and scoring
+
+Win Challenge 1. The jury scores what runs on 11 Dec.
+
+| Jury criterion | What satisfies it |
+|---|---|
+| Relevance: what matters for the product and role, nothing else | Profiles, stated rarity, "why for you", silence when nothing changed (§3) |
+| Reliability: source and date everywhere, few errors, says when it does not know | The model cannot write a figure or a name; verifier in code; receipt; "nothing found, here is where I looked" (§4, §7) |
+| Usefulness: usable as is in an analysis or a meeting | The brief's 6 questions, 3 items then a one-page brief, copy with sources, chart (§5) |
+| Innovation | Quotes checked word for word, figures by query, news linked to data, likely position measured and graded, event replay |
+| Usability | Teams, email, mobile web page (§6) |
+| Security and privacy | Public sources, organisations only (§10) |
+| Scalability and maintainability | One collector per source, automatic job, measured cost (§9) |
+
+Elia's 5 measures, computed by the tool on itself every day (M2):
+
+| Measure | Elia's test | Target |
+|---|---|---|
+| Traceability | Lines with a working link + a date | 100% |
+| Accuracy | Wrong facts, figures, dates, names on the question set | 0, and the count is shown |
+| Relevance | Reviewer rating per item, for a role | 80% "useful" on the mentors' ratings |
+| Novelty control | Old or repeated news shown as new | 0 |
+| Speed | Time from question to usable answer | median ≤ 8 s, p95 ≤ 20 s |
+
+
+## 2. Starting point
+
+Scripts in `proof/`, no product around them, nothing running continuously:
+- `elia_proof.py`: `spike`, `units`, `rule`, `coverage`, `alert`, `check`.
+- `spike_model.py`: 80% of alerts right against 68% for the baseline, on validated values.
+- `positions/`: 340 positions in `ledger.json`, 334 quotes word for word, 96% reading test, 62% stance (graded by a model).
+
+## 3. Users and profiles
+
+Two kinds of users: those who decide how Elia's market products evolve, those who meet clients and partners (BSPs).
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| U1 | A profile = a product + a kind of role, defined in `profiles.yaml`: topic keywords (4 languages), datasets, files, kinds of parties followed, rarity thresholds. | Adding a profile = editing the file, no code | |
+| U2 | 4 starting profiles: aFRR/mFRR reserves (BSP), imbalance (BRP), storage and new entrants, client relations. | The 4 load and each filters differently | |
+| U3 | Every fact (position, event, file step, news item, register change) carries product tags. | Same question, two profiles: different, justified answers | |
+| U4 | Stored per user, nothing else: channel identifier (Teams id, email address, or anonymous cookie on the web page), profile, language, date of last update, facts already shown. Last update and shown facts change only when a digest is sent or a Q1 answer is given. No history = last 7 days. | Database inspected; Q1 asked twice on the web page from the same phone | |
+| U5 | Stated rarity: an item is flagged only if rare for the profile, and the rarity is written ("deepest shortfall since June 2024"). Otherwise silence, logged in the journal with the reason. Thresholds in `profiles.yaml`, tuned on history, shown. | A quiet day produces "nothing notable" and "kept silent" journal lines | |
+| U6 | "Why for you": each digest item carries the profile rule that selected it ("storage profile: new unit of 25 MW or more"), produced by code from the tags. | Changing profile changes the reason or removes the item | |
+| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so. | First message from an unknown user on each surface | |
+
+## 4. Rules
+
+| ID | Rule |
+|---|---|
+| R1 | The model never writes a figure. A displayed figure comes from an allowed origin (§5.4 "Figure origins"), is written by code, and is shown with its query or computation. |
+| R2 | Every statement attributed to a party or an outlet is an exact quote, checked word for word by code against the stored text, or dropped. Reuse: `quote_verbatim` in `proof/positions/`. |
+| R3 | Every line carries a link to the source and its publication date. |
+| R4 | When it finds nothing, it says where it looked: sources, period, number of documents. |
+| R5 | Fact, quote, reading (interpretation) and prediction are distinct by a word, not only a colour. A prediction shows the past quotes it rests on and its measured hit rate. |
+| R6 | Registers before press. One story counts once, with its first-seen date. |
+| R7 | Organisations only. No record, search or answer about a person. Signatories never extracted. Contact fields of `ods196` never read. |
+| R8 | Public sources only, terms of use respected, no circumvention. elia.be blocks scripts: never fetched by script. |
+| R9 | The error count is shown. Zero is never claimed. What failed stays shown (guessing specific points: 12 of 64). |
+| R10 | Closed answering, open collection. Answers come only from the dated record. If the subject is absent, the tool may run a targeted collection (D8), store the results with their dates, then answer from the record. No web result goes straight into an answer. |
+| R11 | Every query takes an "as of" date (`as_of`): only facts whose `visible_from` (§5.4) is earlier are visible. |
+
+## 5. What the tool answers
+
+### 5.1 Format
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| F1 | First answer: 3 items at most (§5.4 "Item"), then "Do you want the full brief?". | No first answer in the test set exceeds 3 items | |
+| F2 | The full brief, on request: every item found, sorted, one printable page. | "yes" after an answer returns the brief | |
+| F3 | Every figure is clickable to its query or computation. A value read from a dataset opens that row on the source's portal. | Clicking returns the same value | |
+| F4 | Sources disagree: both values shown, each with its source. | A unit's capacity in the press against `ods179` | |
+| F5 | Source older than 12 months: the age is flagged. | Dedicated test case | |
+| F6 | Answer in the language of the question (EN, FR, NL, DE): templates and labels in the 4 languages. Quotes are never translated. When the quote's language differs from the question's, our English summary (`claim`) is shown under it, marked "summary (ours)"; a `claim` is stored only if its figures appear in the quote and its names in the party table. | Same question in the 4 languages: same facts, same sources | |
+| F7 | Question outside the record: "not covered", what the tool does cover, and an offer to collect (D8) when it is about an organisation or a market topic. | Trick questions of the test set | |
+| F8 | A chart comes with answers about a market event (price, imbalance, drivers in MW). | Readable on a phone; same values as the text | |
+| F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | |
+| F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | |
+| F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | |
+
+Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's only free sentence is the optional "reading" line: no digit, names from the party table.
+
+### 5.2 The brief's six questions
+
+Each must work on any date since 22 May 2024 and any party in the registers.
+
+**Q1. "What happened this week that matters for my product?"** Done: ☐
+- Answer: items new since this user's last update, filtered by profile (U3), rarity (U5), justified (U6): market events, register changes (`ods179`, `ods202`), regulatory steps, deduplicated news about parties.
+- Test: two requests in a row, the second answers "nothing new". A story carried by several outlets appears once.
+
+**Q2. "Prices spiked on Tuesday evening. What happened, and has this happened before?"** Reuse: `elia_proof.py spike`, `coverage`. Done: ☐
+- Answer: the spike (price, time), the drivers in MW, the unexplained share, the units affected, the precedents (§5.4), each with its main driver; those sharing this event's main driver come first, labelled "same cause", the others "different cause".
+- Both directions: price spikes and negative prices. Dates in everyday language are understood. Belgian and neighbouring day-ahead prices are added as context, marked "reading". Says "not explained" when so (15 Aug 2026: spike without a shortfall).
+- Test: `elia_proof.py check` (Tihange 3 = −1,030 MW) passes through `ask`; 6 Apr 2026 (−15,000 EUR/MWh) comes out with its drivers; 10 random dates give figures identical to the queries.
+
+**Q3. "Where does this regulatory change stand, what would it mean for us, and what is the next step?"** Reuse: `elia_proof.py rule`, `units`. Done: ☐
+- Answer: the dated timeline of the file (consultation opened, closed, Elia's report, proposal to CREG, decision, entry into force), each step with its source; the next step as written in a source, otherwise "not found"; the quantified effect when Elia published a simulation (`ods212` against `ods134`); the units affected (`ods179`); who said what.
+- Test: for the 7 files of the ledger and one ACER file (D11), every timeline date equals the hand-read value in its reference document: Elia's consultation report (CREG annex) for opened, closed, report; the CREG decision for proposal and decision; for entry into force and next step, the document that states them, else expected value "not found".
+
+**Q4. "I meet Company X on Thursday. What should I know?"** Done: ☐
+- Answer: what it did recently (registers first, press second), what it said (latest position, quote), what was not found ("no public statement on Y in the last 12 months"). Full brief: assets, positions by topic, evolution, news, open consultations.
+- A party with no letter gets registers and press, with "no response found in N consultations". A company absent from the record triggers D8.
+- Test: works for the 7 parties of the ledger, 10 companies from `ods179` and `ods196`, 3 companies absent from everything.
+
+**Q5. "Who supports this proposal, who opposes it, and why?"** Reuse: `positions/ledger.json`. Done: ☐
+- Answer: per party, stance and exact quote, date of the letter, link to the CREG decision. Parties with no response are listed as such.
+- Test: the example of §5.5 (activation strategy, decision B3047) comes out identical.
+
+**Q6. "Based on its past positions, how is Company Y likely to react to this new topic?"** Reuse: `positions/stance.py`. Done: ☐
+- Answer: the likely stance, marked "prediction", with the closest past quotes and the measured rate (62% against 38% for "same as usual"), or "no prior position found". Specific points are not predicted, or else marked as a guess (19% hit rate). No role play. Every prediction goes into the prediction ledger (M5).
+- Test: a topic with no precedent returns "no prior position found".
+
+### 5.3 What the tool says without being asked
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the 80% of the test | |
+| P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 12% against 4%, 10 events). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | |
+| P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | |
+| P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | |
+| P5 | Predictions on current consultations: for each open or recently closed Elia consultation whose public text we hold (§14.6), the likely stance of each ledger party is logged and dated before the responses are published. | Predictions with their dates visible in the ledger | |
+
+### 5.4 Definitions
+
+Starting values from `proof/`. Change them here first, then in the code.
+
+| Term | Definition |
+|---|---|
+| Times | Stored in UTC, shown in Belgian time, labelled. "Tuesday evening" is read in Belgian time. `ods179` dates are Belgian calendar days. |
+| History start | 22 May 2024, first row of `ods134`. |
+| Extreme price | A quarter-hour whose imbalance price is in the top 5% or top 1% since history start (286 and 400 EUR/MWh on 29 Nov 2026), or in the bottom 1%. Thresholds recomputed nightly and shown. |
+| Event | The extreme quarter-hours of one Belgian day in one direction (shortfall or surplus), described at the quarter-hour of largest system imbalance within 2 h either side of the price extreme. |
+| Drivers | Four, in MW. Forced outages: first notice per unit in the 3 h before, lost MW = `technicalpmax` − `availablepowerduringoutage`, 100 MW or more. Wind, solar, load: measured minus `mostrecentforecast`. Solar: `ods032` up to 25 Oct 2026, `ods209` from 26 Oct 2026. |
+| Main driver | The largest driver in the direction of the imbalance if 200 MW or more; otherwise "no public driver above 200 MW". |
+| Not explained | System imbalance minus the sum of the four drivers. |
+| Not covered | Absolute imbalance below 300 MW: the price came from bid prices, which we do not analyse. Said as such. |
+| Precedent | Up to 5 days with the largest imbalance at 80% or more of this one's size, same direction, since history start, each with its main driver and price extreme. |
+| Outage alert (P2) | First notice (`version=1`) of a forced outage losing 300 MW or more; the same unit within 6 h counts once. |
+| Spike alert (P1) | Model of `proof/spike_model.py`: target = a top-5% price (threshold from the training period) within 90 min; alert on the 5% riskiest quarter-hours; features as in the script. Live inputs: `ods162` (price, imbalance), `ods002` (load), `ods086` (wind, field `realtime`), `ods210` (solar, field `measured`). These datasets also hold forecast rows for future quarter-hours: use rows whose measured field is not null. |
+| Data quality | Elia's `qualitystatus` is kept; a flagged value (e.g. `DataIssue`) is shown with its flag. |
+| Stance | One of `supports`, `opposes`, `asks_change`, `asks_clarification`, `other`. |
+| Position | A ledger row: `creg_decision`, `consultation`, `party`, `topic`, `stance`, `claim` (our English summary, a "reading"), `quote` (displayed), `quote_verbatim`. |
+| New for a user | `first_seen` later than the user's last update, and not in their `seen` list. |
+| Press item | At collection, by alias match in code then by the offline model: its parties from the party table (possibly none), one kind of event from a closed list (new asset, outage, financing, acquisition, statement, regulatory step, market event, other), and its file if any. |
+| Same story | Same party (or, with no party, same file or same kind of event), published within 7 days, similar titles; the earliest publication leads. |
+| Rare | Per profile in `profiles.yaml`. Starting values. Market event: top or bottom 1% price, or imbalance among the 30 largest since history start. Register: new unit of 25 MW or more, or new BRP. Outage: forced, 300 MW or more. Regulatory: any new step of a file tagged for the profile. News: a story about a followed party, once. |
+| Item | One line of an answer = one fact, possibly composite (an event with its drivers, precomputed with figures and queries). The limit of 3 applies to items. Outside the limit, added by code: one absence line when something asked for was not found (R4); for Q5, one tally line (who opposes or "none found", who did not respond). In Q4 the absence line may be the third item. |
+| Figure origins | (a) a value read from a stored public dataset; (b) a computation by our code over those datasets (difference, sum, rank, share, "deepest since"), stored with its query; (c) one of our measured rates (62%, 19%, alert precision), linked to the scoreboard; (d) a figure inside a verified quote; (e) a date from a document's metadata. Anything else: line rejected (V2). |
+| `visible_from` | The instant a fact became public. Collected live: `first_seen`. Loaded from history: outage notices, their `lastupdated`; other Elia series, measurement time + the publication lag measured on live collection (15 min until measured); unit register, the listing date; press, the publication date; letters and reports from CREG annexes, the publication date of the CREG decision. `first_seen` is stored next to it. |
+| Question type "other" | Full-text search over the facts with the question's terms in the 4 languages, then the same choose and verify steps. No result: "not covered" (F7). |
+
+### 5.5 Worked examples
+
+Real figures and quotes (`brainstorm/submission-draft.md`, `proof/positions/ledger.json`). Receipt numbers are illustrative.
+
+```
+Q2  "Prices spiked on Monday 9 November in the evening. What happened, and has this happened before?"
+1. FACT  Tihange 3 stopped automatically at 18:54 (Belgian time): 1,030 MW lost. Notice published at 18:56.
+         [Elia ods202 · published 9 Nov 2026 · query]
+2. FACT  The shortfall reached 1,440 MW at 20:15 and the price 1,234.34 EUR/MWh at 19:30: the deepest
+         shortfall since 29 June 2024. Wind +93 MW, load −52 MW, solar 0 MW against forecast; 451 MW not explained.
+         [Elia ods134, ods031, ods001, ods209 · queries]
+3. FACT  Five earlier days went beyond 1,150 MW: three driven by solar, two by wind (all "different cause");
+         price peaks 454 to 800 EUR/MWh.   [Elia ods134, ods032, ods031 · query]
+Do you want the full brief?
+Receipt: 6 datasets · 11 figures recomputed · 0 lines rejected · 4 s
+
+Q5  "Who supports the new FRR activation strategy, who opposes it, and why?"
+1. QUOTE  FEBEG, supports: "In general, FEBEG welcomes the proposed changes to the FRR activation strategy, as they
+          contribute to reducing overall balancing costs and help refine the imbalance price formation mechanism."
+          [response letter · letter date · annex of CREG decision (B)3047]
+2. QUOTE  Febeliec, supports: "Febeliec is in favor of the proposed amendments of Elia, insofar the expectation of
+          lower aFRR costs compared to mFRR materializes and of course system security is not jeopardized."
+3. QUOTE  Yuso, asks for a change: "However, we note that the impact of changing the activation strategy on
+          reactive balancing - a key part of Elia's balancing philosophy - has not been addressed."
+Tally (by code, outside the 3 items): parties with an "opposes" position on this topic, or "none found";
+parties with no response to this consultation.
+Do you want the full brief?
+```
+
+Q4 follows the brief's own example: what it did, what it said, what was not found.
+
+## 6. Surfaces
+
+One core (`ask`), thin surfaces, same answer everywhere.
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| S1 | Command line `ask "question"`: used by the tests and the daily question set. | The test set runs through this path | |
+| S2 | Teams: conversation with the bot; answers, digests and alerts. | Question asked from the Teams mobile app, answer received | |
+| S3 | Email: a dedicated mailbox; you write, it replies; digests sent; a reply to a digest is a question. | Question sent from a phone, answer within 2 min | |
+| S4 | Mobile web page opened by QR code, no account: ask a question, see sources and queries, scoreboard, journal. The jury asks here. Readable at 360 px, sufficient contrast, nothing depends on hover. | 5 phones at the same time | |
+| S5 | Every answer has two buttons, useful / not useful, stored per profile: Elia's "relevance" measure. | Ratings appear on the scoreboard | |
+| S6 | MCP server: the core exposed as tools (`ask`, party brief, event, positions, file status) for the assistants Elia already has. | An MCP client asks Q5 and receives the same answer object | |
+| S7 | Replay page: any day since history start replayed at speed, with only what was public at each instant (R11, E1). | See E1 | |
+
+- **Teams:** a Teams-managed bot (no Azure subscription) in our own tenant, the Microsoft 365 Business Standard free trial. Tenant setup in §12. Register with the Teams Developer CLI: `teams app create --name "On Record" --endpoint https://<host>/api/messages --env .env` (writes `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID`; prints the install link). Code: Python Teams SDK (`github.com/microsoft/teams.py`, `microsoft_teams.apps.App`, `@app.on_message`). Digests and alerts: store each user's conversation id at first contact, then `app.send()`. The jury never enters our Teams: it uses S4 and we show Teams ourselves.
+- **Email:** a free mailbox, no own domain, no personal name in the address; IMAP + SMTP from the standard library. Reply only to senders passing SPF/DKIM, with a limit per sender and per day.
+
+## 7. Verification
+
+All in code, not a second model.
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| V1 | Quotes: every quote is found word for word in the stored source text (whitespace and hyphenation normalised). Otherwise the line is dropped and logged. | Quote altered by one word: rejected | |
+| V2 | Figures: the model points to facts by identifier, in an output schema that accepts only the identifiers offered; code inserts the values. A figure or date in the final text that has no allowed origin gets the line rejected. | Answer with an injected figure: rejected | |
+| V3 | Names: a party name comes from the party table, never from the model. | Invented name: rejected | |
+| V4 | Links: every link is tested daily. Dead link: flagged in the answer; the stored copy stays cited with its date. | Counted in "traceability" | |
+| V5 | Dates: publication date (source) and first-seen date (ours), both stored. | No fact without both | |
+| V6 | Duplicates: repeats of one story are grouped, with the number of repeats and the earliest source first (§5.4 "Same story"). | Tihange 3: VRT (11 Nov) and its repeats = 1 story; a regulatory news item with no party, carried by two outlets = 1 story | |
+| V7 | The displayed line is the quote itself plus a stance label; any rewording is marked "reading". | 50 lines re-read by hand (M6) | |
+| V8 | Nothing found: the answer lists the sources, period and number of documents consulted. | Trick question about something that does not exist | |
+| V9 | Injection: source texts, emails and questions are untrusted data. At answer time the model has no tools and outputs only identifiers and a "reading" line checked by V2 and V3. | Source text and email containing an instruction: no effect | |
+| V10 | People: a question about a person is refused, with the reason. At collection, a sentence that names a person is flagged and cannot be displayed as a quote. | Trick question; 50 displayed lines contain no person's name | |
+
+## 8. Self-evaluation
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| M1 | Fixed question set, at least 36: 6 per brief question, spread over 4 languages, including 6 traps (non-existent object, out of scope, party with no data, person, figure to invent, hidden instruction). Each question pinned to a fixed `as_of`, expected answer frozen and verified by hand. | Versioned file `evals/questions.yaml` | |
+| M2 | The set runs every day. Computed by script: traceability, accuracy (against the frozen answers), novelty (each Q1 question asked twice at the same `as_of`: the second answer is empty), speed. Relevance = share of "useful" in the S5 ratings. | One line per day since start-up | |
+| M3 | Scoreboard inside the tool: the 5 measures, exact-quote rate, live alert precision, prediction rate, and the failures. | On the web page, and on request in Teams and by email | |
+| M4 | The mentors' real questions enter the set. | The set grows; each addition is dated | |
+| M5 | Prediction ledger: every likely stance is logged, then graded when the real response is published. | Replay on the last 4 consultations: 77 of 125 recovered | |
+| M6 | Human review of the model-graded tests: 50 rows of `proof/positions/out/match_*.txt` and of the stance test; human-model agreement on the scoreboard. | Agreement figure on the scoreboard | |
+| M7 | Daily journal: what it collected, what it said, what it kept silent and why (below the rarity threshold, duplicate, quote rejected). Each entry kind shows the date it started being recorded. | No gap between start-up and today | |
+| M8 | Nothing important missed: a list of at least 20 events of November 2026 that mattered, built by a person from public sources; count those the replayed digests would have shown. | Rate shown, with the list of misses | |
+| M9 | Real questions: every live answer is logged with its receipt and re-run through the verifier at night. The scoreboard separates the fixed set from real questions. | A question asked on the web page appears there | |
+| E1 | Honest replay: during a replay no data with `visible_from` after the displayed instant is read (assertion in the code); the screen says how publication time is approximated. | 9 Nov 2026: notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh | |
+
+## 9. Data and operations
+
+### 9.1 Sources
+
+| Source | Content | Cadence | Notes (checked 2 Dec) |
+|---|---|---|---|
+| Elia Open Data, no key. Historical: `ods134`, `ods202`, `ods179`, `ods031`, `ods032`/`ods209`, `ods001`, `ods132`, `ods212`, `ods196` (3 fields). Near-real-time: `ods162`, `ods002`, `ods086`, `ods210` | Prices, imbalance, outages, units, wind, solar, load, mFRR, simulation, BRP list | 5 min for near-real-time and `ods202`, daily for the rest | Licence CC BY 4.0: show the credit "Elia Open Data". API: `https://opendata.elia.be/api/explore/v2.1/catalog/datasets/<id>/records` and `/exports/csv`. Send a client name in `User-Agent` (§14.5). `ods162` is a rolling window of about one day: real-time history exists only if we store it |
+| CREG (creg.be), FR/NL/EN | Decisions, annexes: party letters, Elia's consultation reports | Daily | robots.txt allows document pages, disallows `/search/`: collect from listing pages, never through the site search |
+| ENTSO-E Transparency (free token) | Day-ahead prices, flows, unavailabilities in Europe | Daily | Token requested, awaited |
+| energy-charts.info, no key | Quarter-hour day-ahead prices BE, FR, NL, DE; used until the ENTSO-E token works | Daily | CC BY 4.0, credit "Bundesnetzagentur \| SMARD.de" |
+| RSS feeds and press pages of parties, TSOs (incl. 50Hertz, German), regulators, open-access outlets | Title, outlet, link, date in EN, NL, FR, DE. No text behind paywalls | Daily | Main press source. Each site's robots.txt and terms recorded per D9 before collection |
+| GDELT, no key | Press search across outlets, for parties without a feed and for D8 | One query per 5 s at most | Rate-limits hard and may return nothing: never the only source of an answer; failures are silent to the user and logged |
+| ACER (D11); then ENTSO-E consultations, EUR-Lex | Decisions, consultations, published responses, legal texts | Daily | Same D9 check |
+| elia.be current consultations | Proposal texts for P5 | By hand | §14.6 |
+
+### 9.2 Data requirements
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| D1 | One collector per source, a single SQLite database. Each fact stored once: link, publication date, first-seen date. | Re-running collection creates no duplicate | |
+| D2 | Adding a source = one collector file and one entry in `sources.yaml`. | A new RSS feed added that way is collected | |
+| D3 | The position ledger grows from 7 consultations to all CREG decisions on Elia proposals since 2023 whose annex contains letters. The number is shown. Reuse: `positions/extract.py`, `grade.py`, `strict.py`. | Exact-quote and reading checks pass on the new ones | |
+| D4 | Party table: name, type, name variants, EIC code, press page. Seeded from `ods196` and the unit owners of `ods179`. Links registers, letters and press. | A party written three ways = one record | |
+| D5 | Daily snapshot of the registers (`ods179`, `ods196`) to say what changed and when. | "Aspiravi Harelbeke 60 MW, seen 25 Nov 2026" comes out | |
+| D6 | At least one source ingested and queryable in each of the 4 languages. | 4 questions of the test set | |
+| D7 | Collection down: the source is marked "not up to date since X" in the answers that depend on it. | Cut a source: the answer says so | |
+| D8 | On-demand collection: for an organisation or topic absent from the record, query the registers by name, the press page and feed if known, and GDELT in the 4 languages; store everything; then answer. Limit 30 s; beyond it, reply "collecting" and send the answer through the same channel. | Unknown company: first sourced answer within 60 s; the receipt says what was just added | |
+| D9 | Compliance note per source in `sources.yaml`: terms of use, robots.txt, date checked. A source without a note is not collected. | Shown in the sources view | |
+| D10 | Everything is precomputed at collection: event card per extreme day, timeline per file, brief per party. Answering = choosing among prepared facts. | Q2 on a past date with no network call to Elia | |
+| D11 | European files: ACER decisions and public consultations feed Q3 and the Q1 digests, with the same timeline and source rules as CREG files. ENTSO-E consultations and EUR-Lex are one more collector each. | One ACER file answers Q3 with a dated timeline; a new ACER publication appears in the next digest | |
+
+### 9.3 Data model
+
+One SQLite database (WAL, FTS5). Columns are the builders' choice; the `fact` table is a shared contract.
+
+| Table | Content |
+|---|---|
+| `source` | name, kind, link, languages, cadence, compliance note, last success, last error |
+| `doc` | source, link, title, language, publication date, first-seen date, hash, text; full-text index |
+| one table per Elia dataset | original columns + first-seen date of the row |
+| `fact` | the displayable unit: kind (`measure`, `quote`, `change`, `step`, `news`), party, file, product tags, value or excerpt (document + position), query, publication date, `first_seen`, `visible_from` |
+| `party`, `party_alias` | D4 |
+| `dossier` | a rule change: title, products, CREG decision, steps (facts of kind `step`) |
+| `story` | deduplicated press stories (V6) |
+| `event` | extreme day: time, direction, peak, rarity rank, drivers in MW, explained share |
+| `prediction` | party, topic, predicted stance, supporting facts, date, outcome, grading date |
+| `user`, `seen` | U4 |
+| `answer_log` | question (no name), profile, channel, type, facts chosen, lines rejected and reasons, duration per step, tokens, rating |
+| `journal`, `eval_run`, `link_check` | M7, M2, V4 |
+
+Search: by fields (party, file, period, tags), then full text. The question is brought to English at the "understand" step; positions are searched through `claim`. No vector index unless recall measured on M1 is insufficient.
+
+### 9.4 Operations
+
+| ID | Requirement | Test | Done |
+|---|---|---|---|
+| O1 | The service runs without us from deployment, reachable over HTTPS from a phone. | Journal with no gap since deployment | |
+| O2 | "A day of operations" view: hosting, job duration, database size, model calls per answer, monthly cost computed from measured usage. | Page served by the tool | |
+| O3 | README: another team installs and runs by following it (`uv sync`, one init command, one run command). | Install redone on a clean machine | |
+| O4 | Secrets in `.env`, outside the repo. Private repo. Spending cap on the model key. | Secret scan before every push | |
+| O5 | Demo fallback: the same database and service run on a laptop from that morning's copy; phone hotspot; recorded video. | Switch-over rehearsed once | |
+| O6 | Health: `/health` (age of each source, last job, last evaluation, features not configured); a late collector notifies the team. Nightly backup of the database. | Cut a collector: message received | |
+
+
+## 10. Security and privacy
+
+- Organisations only (R7, V10). Signatories of letters never extracted or displayed. `ods196`: only `displayname`, `officialname`, `eiccode` are read.
+- Users: U4. Questions are logged without a name and deleted after 30 days.
+- Web page: unguessable link in the QR code, rate limit, bounded question length. Email: SPF/DKIM and limits (§6).
+- The model has no tools at answer time (V9).
+- febeliec.be disallows AI crawlers: its positions come from CREG copies.
+
+## 11. How it is built
+
+Design: one Python + SQLite core with deterministic tools; the model only understands the question and chooses among verifiable facts; thin surfaces. Rejected: a team of agents (slower, verification is code anyway); open web search per question (unverifiable, no novelty control; R10).
+
+Chain of an answer:
+1. **Understand**: the model returns an object by schema: question type (Q1–Q6 or "other"), party, topic in English, period, language.
+2. **Search**: Python queries SQLite with `as_of` (R11). Each result is a fact with identifier, source, dates, query.
+3. **Choose**: the model picks and orders at most 3 of the facts offered (closed schema), plus an optional "reading" line. No tools. Absence and tally lines are added by code.
+4. **Verify**: V1–V5 and V10 in code. Whatever fails is dropped and logged.
+5. **Display**: templates per language and per surface, from the answer object.
+
+Answer object, the contract between the core and every surface (field names may change, content may not shrink). Line kinds: `fact`, `quote`, `reading`, `prediction`, `absence`.
+
+```json
+{"type": "Q2", "language": "en", "as_of": "2026-12-02T18:30:00Z",
+ "lines": [{"kind": "fact", "text": "assembled by code from a template", "fact_ids": ["f_81234"],
+            "source": {"title": "Elia Open Data ods202", "url": "https://…", "published": "2026-11-09", "first_seen": "2026-11-09"},
+            "query": "https://opendata.elia.be/explore/dataset/ods202/…"}],
+ "reading": null, "brief_available": true, "chart": "Vega-Lite spec or null",
+ "searched": {"sources": ["ods134", "ods202"], "from": "2024-05-22", "to": "2026-12-02", "documents": 0},
+ "receipt": {"links_ok": 3, "quotes_verified": 0, "figures_recomputed": 11, "lines_rejected": 0, "seconds": 4.1}}
+```
+
+Model output at "choose":
+
+```json
+{"lines": [{"fact_id": "<one of the identifiers offered in this request>"}],
+ "reading": "<optional, one sentence, no digit, party names from the table>"}
+```
+
+Configuration by example:
+
+```yaml
+# profiles.yaml
+storage:
+  label: Storage and new entrants
+  topics: [battery, BESS, storage, batterij, opslag, stockage, batterie, Speicher]
+  datasets: [ods179, ods202, ods134]
+  party_kinds: [BSP, BRP, developer]
+  rare: {new_unit_mw: 25, price_percentile: 1, outage_mw: 300}
+# sources.yaml
+creg_decisions:
+  collector: collect/creg.py
+  languages: [fr, nl, en]
+  cadence: daily
+  terms: "robots.txt allows document pages, disallows /search/"
+  terms_checked: 2026-12-02
+```
+
+Commands: `onrecord init`, `collect [source]`, `worker`, `serve`, `ask "question" [--profile --lang --as-of]`, `eval`, `replay <date>`, `mcp`.
+
+`.env` (ignored by git): model provider and key, ENTSO-E token, mailbox credentials, Teams `CLIENT_ID`/`CLIENT_SECRET`/`TENANT_ID`, public address, secret of the QR link. A missing secret never blocks the build: the feature is built behind its setting, tested on recorded fixtures, and listed as "not configured" on `/health`.
+
+| Subject | Choice |
+|---|---|
+| Language, database | Python with `uv`; SQLite WAL + FTS5 (one file to back up and to copy to the fallback laptop) |
+| Live model calls | Paid API key; the provider is one config line and `llm.py` is the only file that knows it. Requirement: structured output by closed schema. Start: Claude Haiku 5.5 for "understand", Sonnet 5.5 for "choose"; keep the fastest candidate with zero errors on M1; the comparison table goes in O2 |
+| Offline extraction (letters, tags, press classification) | `claude -p --model opus` with cache, as in `proof/positions/lib.py` |
+| Speed | Precompute at collection (D10); show progress, then each line as soon as it is verified |
+| Web | FastAPI, server-rendered pages, server-sent events for progress, minimal JavaScript; build the page with the `impeccable` skill |
+| Charts | One Vega-Lite description: interactive in the page, rendered to an image for email and Teams |
+| Hosting | One Azure VM (student offer), EU region, public IP with Azure's free DNS label, two services (`serve`, `worker`) behind an HTTPS proxy. Fallback host: Railway |
+| Jobs | `worker`: every 5 min (near-real-time, outages, alerts); nightly (other sources, register snapshot, links, test set, journal, backup) |
+
+Layout:
+
+```
+onrecord/
+  db.py            schema and access
+  collect/         one file per source
+  facts/           events.py (from elia_proof.py), positions.py, dossiers.py, parties.py, news.py
+  ask.py           the 5-step chain
+  verify.py        V1 to V10
+  llm.py           model calls, cache
+  render/          templates in 4 languages, charts
+  surfaces/        cli.py, web.py, mail.py, teams.py, mcp.py
+  evals/           questions.yaml, run.py
+  profiles.yaml, sources.yaml
+proof/             unchanged
+tests/             one test per requirement ID
+```
+
+## 12. Build order
+
+One person and their agents build the first version. Package 0 comes first, merged before anything else: the schema in `db.py` (including `fact`); the answer object as a typed structure, with the two examples of §5.5 as JSON fixtures; a fixture database built from `proof/` (ledger rows, the days of 9 Nov 2026 and 6 Apr 2026); test runner and linter configuration; a GitHub Actions workflow that runs the linter, the tests and `.claude/hooks/max_lines.py`'s 500-line check on every push to `main`. After that, packages whose needs are met run in parallel on separate agents, each building and testing against the fixtures.
+
+| # | Package | Needs | Requirements |
+|---|---|---|---|
+| 0 | Contracts and fixtures | — | — |
+| 1 | Collectors (history backfill + live), `sources.yaml`, `worker`, journal, `/health` | 0 | D1, D2, D7, D9, V5, R7, R8, R11, M7, O1, O6 |
+| 2 | Facts: events, register snapshots, party table, ledger load, precompute | 0 | D4, D5, D10, U3 |
+| 3 | `ask` chain, verifier, CLI, templates | 0 | S1, R1–R5, F1–F11, V1–V3, V7–V10, Q2, Q5 |
+| 4 | Remaining questions: Q4; Q6 and prediction ledger; Q3 with CREG and ACER collectors; Q1 with profiles, press and duplicates; on-demand collection; ledger extension | 3 | Q4, Q6, M5, Q3, D11, Q1, U1–U7, R6, V6, D6, R10, D8, D3 |
+| 5 | Proactive | 1, 2 | P2, P1, P3, P4, P5 |
+| 6 | Surfaces: web page with ratings, scoreboard and replay; email; Teams; MCP | 0 | S4, S5, M3, R9, S7, E1, S3, S2, S6 |
+| 7 | Evaluation | 3 | M1, M2, M4, M6, M8, M9, V4 |
+| 8 | Operations. Deploy as soon as package 1 runs: the journal's length counts | 1 | O2, O3, O4, O5 |
+
+Setup:
+- **Agents:** Azure VM with a public IP and DNS label, created and deployed with the `az` CLI (logged in, subscription "Azure for Students").
+- **Waiting:** ENTSO-E token; energy-charts is used until it arrives.
+- **A person:** Teams (allow custom app upload in the trial tenant's Teams admin centre; `npm install -g @microsoft/teams.cli@preview`, `teams login`); model API key with a 50 EUR cap; dedicated mailbox with IMAP and SMTP access; M6 (review 50 rows); M8 (list the November events).
+
+## 13. Demo and deliverables
+
+Demo:
+1. The real journal since deployment: what it collected, said, kept silent (M7).
+2. 9 Nov replayed with only what was public at each instant: Tihange 3 notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh; the press two days later.
+3. The jury asks on its phones (QR), on the date and company of its choice.
+4. A trick question: "nothing found, here is where I looked".
+5. The predictions logged on current consultations (P5): "you hold the real responses".
+6. The scoreboard, failures included.
+
+| Deliverable (brief) | Requirements | What is shown |
+|---|---|---|
+| Working demonstrator on live public data | O1, D1, P1, P2, M7 | The running service, today's journal, live alert precision |
+| Live demo, including unprepared questions | S4, Q1–Q6, D8, V8 | QR code; the jury picks date and company; a trick question |
+| Overview of sources, refresh, self-verification | D2, D7, D9, V1–V10, M2, M3 | Sources view (age, cadence, terms), the receipt, the scoreboard |
+| Daily operations: hosting, cost, maintenance | O2, O6 | One page with measured figures, and the health page |
+| Code and README | O3, O4 | Repo handed over; install redone on a clean machine |
+
+## 14. Decisions
+
+1. **Model calls:** paid API key, 50 EUR cap, provider chosen by measurement (§11). `claude -p` stays for offline extraction.
+2. **Hosting:** Azure VM on the student offer; Railway as fallback.
+3. **Teams:** our own tenant (Microsoft 365 Business Standard free trial, cancelled before it renews, nothing paid), Teams-managed bot (§6). If Teams fails its test at freeze, it is cut and email and web are shown.
+4. **Domain and mailbox:** no domain bought; a free dedicated mailbox.
+5. **Elia API:** scheduled collection starts at deployment, at the cadence of §9.1, with a client name in `User-Agent` and the credit shown. The data is CC BY 4.0 and the API is documented on the portal; robots.txt (`Disallow: /api/`) addresses crawlers. If Elia objects, scheduled calls stop and Elia is queried only when a user asks.
+6. **elia.be consultation texts** (needed only for P5): asked from the mentors; otherwise a person downloads the public PDFs in a browser into `data/manual/`, and the source is shown as "loaded by hand" with its date. Never fetched by script. Without texts, P5 is cut and Q6 stays on history.
+7. **Scope:** everything in this document is kept, including what goes beyond the submitted form.
+
+## 15. Out of scope
+
+- Judging parties ("says one thing, does another"): Elia is a neutral operator.
+- Reading calendars, profiling people.
+- Permits, newly created companies, bid-curve geometry, statistical "twins".
+- Programmable plain-language alerts, audio brief, browser extension.
+- Predictive alert on negative prices (they are explained after the fact, Q2).
+- Claiming zero errors.

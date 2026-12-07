@@ -127,7 +127,7 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 | ID | Requirement | Test | Done |
 |---|---|---|---|
 | P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the 80% of the test | |
-| P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 12% against 4%, 10 events). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | |
+| P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 11% against 4% at any time, 87 notices since 22 May 2024, `elia_proof.py alert` rerun 7 Dec 2026). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | |
 | P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | |
 | P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | |
 | P5 | Predictions on current consultations: for each open or recently closed Elia consultation whose public text we hold (§14.6), the likely stance of each ledger party is logged and dated before the responses are published. | Predictions with their dates visible in the ledger | |

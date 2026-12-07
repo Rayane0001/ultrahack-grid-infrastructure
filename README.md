@@ -21,6 +21,13 @@ QR_SECRET=demo uv run onrecord serve              # then open http://localhost:8
 
 The real database is `data/onrecord.db` (not in git): `uv run onrecord collect [source]` fills it.
 
+## Deployment
+
+- Live: https://onrecord-c1.polandcentral.cloudapp.azure.com (open it once with `/?k=<QR_SECRET from .env>`), health at `/health`.
+- One Azure VM (Azure for Students, spending limit on: credit only, never a card charge; about 6 USD of credit until 11 Dec), resource group `onrecord-rg`, Poland Central, Standard_B2als_v2.
+- `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
+- **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`.
+
 ## Tasks
 
 Pick an unchecked task: put your name after it, commit, push. Check it when its tests pass on `main`. IDs refer to `docs/spec.md`.

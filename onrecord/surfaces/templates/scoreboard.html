@@ -23,7 +23,7 @@
 
 <h2>Real questions</h2>
 <p>{{ d.real.answers }} answers to real questions; {% if d.real.rated %}{{ pct(d.real.useful, d.real.rated) }} rated "useful"{% else %}none rated yet{% endif %}.
-{% if r and r.real %} Re-run at their own instant: {{ r.real.same }} of {{ r.real.rerun }} gave the same lines{% if r.real.differ %} (differ: answers {{ r.real.differ | join(', ') }}){% endif %}.{% endif %}</p>
+{% if r and r.real %} Re-run at their own instant: {{ r.real.same }} of {{ r.real.rerun }} gave the same lines{% if r.real.differ %} (differ: answers {{ r.real.differ | join(', ') }}){% endif %}{% if r.real.errors %}; {{ r.real.errors | length }} failed to run{% endif %}.{% endif %}</p>
 
 <h2>Quotes</h2>
 <p>{{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>

@@ -86,3 +86,18 @@ def test_nvidia_provider_asks_for_the_schema_without_thinking(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(503, text="Overloaded"))
     with pytest.raises(llm.LLMError, match="NVIDIA API 503"):
         llm.choose(INJECTED, FACTS)
+
+
+def test_nvidia_quota_is_retried_then_fails_loudly(monkeypatch):
+    body = {"choices": [{"message": {"content": '{"lines": [], "reading": null}'}}],
+            "usage": {"prompt_tokens": 7, "completion_tokens": 3}}
+    replies = [httpx.Response(429), httpx.Response(200, json=body)]
+    monkeypatch.setenv("ONRECORD_LLM", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "test")
+    monkeypatch.delenv("ONRECORD_LLM_RECORD", raising=False)
+    monkeypatch.setattr(llm, "RETRY_429", (0, 0))
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: replies.pop(0))
+    assert llm.choose(INJECTED, FACTS)["lines"] == []
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(429))
+    with pytest.raises(llm.LLMError, match="NVIDIA API 429"):
+        llm.choose(INJECTED, FACTS)

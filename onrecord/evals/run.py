@@ -89,16 +89,20 @@ def rerun_real(conn) -> dict:
     since = dbm.now()[:10]
     rows = conn.execute("SELECT id, question, answer FROM answer_log WHERE origin = 'live' AND at >= ? AND type NOT IN "
                         "('Q1', 'profile', 'digest', 'person')", (since,)).fetchall()
-    same, differ = 0, []
+    same, differ, errors = 0, [], []
     for r in rows:
         old = json.loads(r["answer"])
-        new = ask(r["question"], conn=conn, channel="eval", language=old["language"], as_of=old["as_of"])
+        try:
+            new = ask(r["question"], conn=conn, channel="eval", language=old["language"], as_of=old["as_of"])
+        except Exception as e:
+            errors.append({"id": r["id"], "error": repr(e)[:200]})
+            continue
         _eval(conn, new)
         if [x["text"] for x in old["lines"]] == [x.text for x in new.lines]:
             same += 1
         else:
             differ.append(r["id"])
-    return {"rerun": len(rows), "same": same, "differ": differ}
+    return {"rerun": len(rows), "same": same, "differ": differ, "errors": errors}
 
 
 def main() -> None:

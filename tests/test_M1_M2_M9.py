@@ -53,7 +53,7 @@ def test_real_questions_rerun_at_their_instant(db, monkeypatch):  # M9
     from onrecord.ask import ask
     a = ask("Why the spike?", conn=db, user="web:1", channel="web", as_of=Q["as_of"])
     assert db.execute("SELECT origin FROM answer_log WHERE id = ?", (a.id,)).fetchone()[0] == "live"
-    assert run.rerun_real(db) == {"rerun": 1, "same": 1, "differ": []}
+    assert run.rerun_real(db) == {"rerun": 1, "same": 1, "differ": [], "errors": []}
 
 
 def test_scoreboard_page(db, monkeypatch):  # M3, O2
@@ -80,3 +80,16 @@ def test_scoreboard_page(db, monkeypatch):  # M3, O2
               "model not trained on this server", "11% within 90 minutes", "12 of 64", "needs a person",
               "median 4.0 s", "46.41 USD a month"):
         assert s in text, s
+
+
+def test_a_failing_rerun_is_counted_not_fatal(db, monkeypatch):  # M9
+    db.execute("INSERT INTO answer_log (at, question, type, answer) VALUES (?, 'q', 'Q2', ?)",
+               (run.dbm.now(), json.dumps({"language": "en", "as_of": Q["as_of"], "lines": []})))
+    db.commit()
+
+    def boom(*a, **kw):
+        raise RuntimeError("429")
+
+    monkeypatch.setattr(run, "ask", boom)
+    out = run.rerun_real(db)
+    assert out["rerun"] == 1 and out["same"] == 0 and "429" in out["errors"][0]["error"]

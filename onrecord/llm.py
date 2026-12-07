@@ -120,16 +120,24 @@ def _anthropic(step, prompt, schema):
     return json.loads(r.content[0].text), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
 
 
+RETRY_429 = (2, 4, 8)  # seconds
+
+
 def _nvidia(step, prompt, schema):
     import httpx
 
     live = step in LIVE_STEPS
-    r = httpx.post(NVIDIA_URL, timeout=30 if live else 600, headers={
-        "Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}, json={
-        "model": model(step), "max_tokens": 1024 if live else 16384, "temperature": 0,
-        "chat_template_kwargs": {"enable_thinking": False}, "reasoning_effort": "low",  # thinking eats the budget
-        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-        "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema, "strict": True}}})
+    for wait in (*RETRY_429, None):  # the free tier answers 429 above its per-minute quota: wait, then fail loudly
+        r = httpx.post(NVIDIA_URL, timeout=30 if live else 600, headers={
+            "Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}, json={
+            "model": model(step), "max_tokens": 1024 if live else 16384, "temperature": 0,
+            "chat_template_kwargs": {"enable_thinking": False}, "reasoning_effort": "low",  # thinking eats the budget
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+            "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema,
+                                                                        "strict": True}}})
+        if r.status_code != 429 or wait is None:
+            break
+        time.sleep(wait)
     if r.status_code != 200:
         raise LLMError(f"NVIDIA API {r.status_code}: {r.text[:300]}")
     d = r.json()

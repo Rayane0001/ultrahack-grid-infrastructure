@@ -12,20 +12,31 @@ Private repo: the Elia files in `materials/` are Restricted Distribution. Never 
 
 ## Run
 
+Needs Python 3.12+, [uv](https://docs.astral.sh/uv/) and `pdftotext` (poppler-utils).
+
 ```
 uv sync --all-groups
-uv run pytest -q                                  # offline, under a minute
-ONRECORD_LLM=claude-cli uv run onrecord ask "Why was the imbalance price so high on 9 November 2026?"
-QR_SECRET=demo uv run onrecord serve              # then open http://localhost:8000/?k=demo
+uv run pytest -q                 # offline, under a minute
+cp .env.example .env             # fill ONRECORD_LLM and its key; QR_SECRET for the web page
+uv run onrecord init             # data/onrecord.db: every source backfilled, ledger loaded, facts precomputed
+uv run onrecord serve            # http://localhost:8000/?k=<QR_SECRET>
+uv run onrecord worker           # keeps collecting; alerts, digests, nightly evaluation and backup
+uv run onrecord ask "Why was the imbalance price so high on 9 November 2026?"
 ```
 
-The real database is `data/onrecord.db` (not in git): `uv run onrecord collect [source]` fills it.
+`init` reads CREG and ACER decisions with the model: copy `data/extract/` from a running install to skip that (cached
+extractions are reused). `onrecord collect <source>` reruns one source; `onrecord eval` runs the question set;
+`onrecord replay 2026-11-09` prints a day as it was public. MCP clients: command `uv run --directory <repo> onrecord mcp`
+(stdio; tools `ask`, `party_brief`, `event`, `positions`, `file_status`).
 
 ## Deployment
 
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com (open it once with `/?k=<QR_SECRET from .env>`), health at `/health`.
 - One Azure VM (Azure for Students, spending limit on: credit only, never a card charge; about 6 USD of credit until 11 Dec), resource group `onrecord-rg`, Poland Central, Standard_B2als_v2.
 - `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
+- **Fallback (O5), the morning of the pitch:** `scp onrecord@onrecord-c1.polandcentral.cloudapp.azure.com:app/data/backup/onrecord-$(date -u +%F).db data/onrecord.db`
+  (the 02:00 backup), then `uv run onrecord serve --host 0.0.0.0` on the laptop, phones on the laptop's hotspot at
+  `http://<laptop IP>:8000/?k=<QR_SECRET>`. Not rehearsed yet.
 - **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`. Shutting the VM down from inside keeps the compute billed; "deallocate" stops compute but the disk and public IP still bill; only deleting the group stops all of it. Check with `az resource list -g onrecord-rg` (it must fail: group not found).
 
 ## Tasks

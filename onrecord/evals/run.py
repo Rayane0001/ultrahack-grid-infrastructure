@@ -13,6 +13,7 @@ from onrecord.render.text import plain
 
 QUESTIONS = Path(__file__).with_name("questions.yaml")
 SOURCED = ("fact", "quote", "prediction", "reading")
+PACE = 3  # seconds between questions: the model API's per-minute quota is shared with live questions
 
 
 def questions() -> list[dict]:
@@ -45,25 +46,26 @@ def run(conn, only: list[str] | None = None) -> dict:
         if only and q["id"] not in only:
             continue
         user = f"eval:{q['id']}:{stamp}"
+        time.sleep(PACE)
         t0 = time.monotonic()
         try:
             a = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
                     as_of=q["as_of"])
+            seconds.append(time.monotonic() - t0)
+            _eval(conn, a)
+            if q.get("type") == "Q1":  # novelty: the same question again at the same instant shows nothing new
+                again = ask(q["q"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])
+                _eval(conn, again)
+                novelty.append(sum(1 for x in again.lines if x.kind != "absence"))
         except Exception as e:
             failures.append({"id": q["id"], "q": q["q"], "wrong": [f"error: {e!r}"[:200]]})
             continue
-        seconds.append(time.monotonic() - t0)
-        _eval(conn, a)
         sourced = [x for x in a.lines if x.kind in SOURCED]
         lines += len(sourced)
         traced += sum(1 for x in sourced if x.source and x.source.url and x.source.published
                       and x.source.url not in dead)
         if wrong := check(q, a):
             failures.append({"id": q["id"], "q": q["q"], "wrong": wrong})
-        if q.get("type") == "Q1":  # novelty: the same question again at the same instant shows nothing new
-            again = ask(q["q"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])
-            _eval(conn, again)
-            novelty.append(sum(1 for x in again.lines if x.kind != "absence"))
     rated = conn.execute("SELECT sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
                          ).fetchone()
     measures = {

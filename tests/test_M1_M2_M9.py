@@ -23,6 +23,7 @@ def test_question_set_shape():  # M1
 def test_run_stores_measures_and_failures(db, monkeypatch):  # M2
     rows = fake_handler(monkeypatch, db)
     db.commit()
+    monkeypatch.setattr(run, "PACE", 0)
     monkeypatch.setattr(run, "questions", lambda: [Q | {"expect": ["Unit loss 100 MW"]},
                                                    Q | {"id": "t2", "expect": ["not in any answer"]}])
     fake_llm(monkeypatch, understood(), understood(), choose=[rows[0]["id"]])

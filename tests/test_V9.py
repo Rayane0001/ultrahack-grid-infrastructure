@@ -2,6 +2,7 @@
 import json
 import subprocess
 
+import httpx
 import pytest
 
 from onrecord import llm
@@ -63,3 +64,25 @@ def test_understand_rejects_out_of_schema(tmp_path, monkeypatch):
     record(tmp_path, "understand", prompt, llm.UNDERSTAND_SCHEMA, {"type": "Q9", "language": "en"})
     with pytest.raises(llm.LLMError, match="outside its schema"):
         llm.understand("x", "t")
+
+
+def test_nvidia_provider_asks_for_the_schema_without_thinking(monkeypatch):
+    seen = {}
+
+    def post(url, json, **kw):
+        seen.update(json)
+        body = {"choices": [{"message": {"content": '{"lines": [{"fact_id": "f_a"}], "reading": null}'}}],
+                "usage": {"prompt_tokens": 7, "completion_tokens": 3}}
+        return httpx.Response(200, json=body)
+
+    monkeypatch.setenv("ONRECORD_LLM", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "test")
+    monkeypatch.delenv("ONRECORD_LLM_RECORD", raising=False)
+    monkeypatch.setattr(httpx, "post", post)
+    out = llm.choose(INJECTED, FACTS)
+    assert out["lines"] == [{"fact_id": "f_a"}] and out["_meta"]["input_tokens"] == 7
+    assert seen["response_format"]["json_schema"]["schema"] == llm.choose_schema(["f_a", "f_b"])
+    assert seen["chat_template_kwargs"] == {"enable_thinking": False} and seen["model"] == llm.NVIDIA_MODEL
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(503, text="Overloaded"))
+    with pytest.raises(llm.LLMError, match="NVIDIA API 503"):
+        llm.choose(INJECTED, FACTS)

@@ -1,6 +1,7 @@
 """The only file that knows the model provider. Two calls: understand (question → object) and choose (ids only).
 
-Provider from ONRECORD_LLM: anthropic | claude-cli | replay. Every output is re-validated here, whatever the provider.
+Provider from ONRECORD_LLM: anthropic | nvidia | claude-cli | replay.
+Every output is re-validated here, whatever the provider.
 """
 import hashlib
 import json
@@ -9,6 +10,8 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+
+from onrecord import config  # noqa: F401  (importing it loads .env)
 
 TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "other", "person"]
 LANGS = ["en", "fr", "nl", "de"]
@@ -51,6 +54,10 @@ reading: optional, one sentence of interpretation linking the chosen facts; no d
 appear in the facts; null if nothing useful to add."""
 
 
+NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+
+
 class LLMError(RuntimeError):
     pass
 
@@ -69,15 +76,18 @@ def choose_schema(ids):
 
 def provider():
     name = os.environ.get("ONRECORD_LLM")
-    if name not in ("anthropic", "claude-cli", "replay"):
-        raise LLMError(f"ONRECORD_LLM must be anthropic, claude-cli or replay (got {name!r})")
-    if name == "anthropic" and not os.environ.get("ANTHROPIC_API_KEY"):
-        raise LLMError("ONRECORD_LLM=anthropic needs ANTHROPIC_API_KEY")
+    if name not in ("anthropic", "nvidia", "claude-cli", "replay"):
+        raise LLMError(f"ONRECORD_LLM must be anthropic, nvidia, claude-cli or replay (got {name!r})")
+    for prov, var in (("anthropic", "ANTHROPIC_API_KEY"), ("nvidia", "NVIDIA_API_KEY")):
+        if name == prov and not os.environ.get(var):
+            raise LLMError(f"ONRECORD_LLM={prov} needs {var}")
     return name
 
 
 def model(step):
     default = {"understand": "claude-haiku-5-5", "choose": "claude-sonnet-5-5"}.get(step, "claude-opus-5-5")
+    if os.environ.get("ONRECORD_LLM") == "nvidia" and step in ("understand", "choose"):
+        default = NVIDIA_MODEL
     return os.environ.get(f"ONRECORD_MODEL_{step.upper()}", default)
 
 
@@ -92,6 +102,24 @@ def _anthropic(step, prompt, schema):
         model=model(step), max_tokens=1024, system=SYSTEM, messages=[{"role": "user", "content": prompt}],
         output_config={"format": {"type": "json_schema", "schema": schema}})
     return json.loads(r.content[0].text), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
+
+
+def _nvidia(step, prompt, schema):
+    import httpx
+
+    r = httpx.post(NVIDIA_URL, timeout=30, headers={"Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}, json={
+        "model": model(step), "max_tokens": 1024, "temperature": 0,
+        "chat_template_kwargs": {"enable_thinking": False}, "reasoning_effort": "low",  # thinking eats the budget
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+        "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema, "strict": True}}})
+    if r.status_code != 200:
+        raise LLMError(f"NVIDIA API {r.status_code}: {r.text[:300]}")
+    d = r.json()
+    try:
+        out = json.loads(d["choices"][0]["message"]["content"])
+    except (TypeError, ValueError) as e:
+        raise LLMError(f"NVIDIA API returned no JSON object: {str(d)[:300]}") from e
+    return out, {"input_tokens": d["usage"]["prompt_tokens"], "output_tokens": d["usage"]["completion_tokens"]}
 
 
 def _claude_cli(step, prompt, schema):
@@ -120,7 +148,8 @@ def _replay(step, prompt, schema):
 def call(step, prompt, schema):
     name = provider()
     t = time.monotonic()
-    out, usage = {"anthropic": _anthropic, "claude-cli": _claude_cli, "replay": _replay}[name](step, prompt, schema)
+    out, usage = {"anthropic": _anthropic, "nvidia": _nvidia, "claude-cli": _claude_cli,
+                  "replay": _replay}[name](step, prompt, schema)
     if rec := os.environ.get("ONRECORD_LLM_RECORD"):
         Path(rec).mkdir(parents=True, exist_ok=True)
         (Path(rec) / f"{key(step, prompt, schema)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))

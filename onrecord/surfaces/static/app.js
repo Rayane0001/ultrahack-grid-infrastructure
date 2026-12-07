@@ -51,21 +51,26 @@ document.addEventListener("click", async (e) => {
 const replay = document.querySelector("form.replay");
 if (replay && window.EventSource) {
   const clock = document.querySelector("[data-clock]"), now = document.querySelector("[data-price]");
+  const peak = document.querySelector("[data-peak]");
   const feed = document.querySelector(".feed"), line = document.querySelector(".spark polyline");
   const failed = document.querySelector(".failed");
   let es;
   replay.addEventListener("submit", (e) => {
     e.preventDefault();
     if (es) es.close();
-    feed.innerHTML = ""; failed.hidden = true;
+    feed.innerHTML = ""; peak.textContent = ""; failed.hidden = true;
     const pts = [], button = replay.querySelector("button");
     button.disabled = true;
-    es = new EventSource(replay.dataset.stream + "?day=" + encodeURIComponent(replay.day.value));
+    const pause = new URLSearchParams(location.search).get("pause");
+    es = new EventSource(replay.dataset.stream + "?day=" + encodeURIComponent(replay.day.value) + (pause ? "&pause=" + encodeURIComponent(pause) : ""));
     const end = () => { es.close(); button.disabled = false; };
     es.addEventListener("frame", (ev) => {
       const f = JSON.parse(ev.data);
       clock.textContent = f.time;
-      for (const p of f.prices) { pts.push(p.price); now.textContent = `quarter-hour of ${p.time}: ${p.text}`; }
+      for (const p of f.prices) {
+        if (!pts.length || p.price > Math.max(...pts)) peak.textContent = `Highest so far: ${p.text}, quarter-hour of ${p.time}`;
+        pts.push(p.price); now.textContent = `quarter-hour of ${p.time}: ${p.text}`;
+      }
       const max = Math.max(500, ...pts), min = Math.min(0, ...pts);
       line.setAttribute("points", pts.map((v, i) => `${i * 10},${150 - (140 * (v - min)) / (max - min)}`).join(" "));
       for (const it of f.items) {
@@ -80,4 +85,5 @@ if (replay && window.EventSource) {
     es.addEventListener("end", end);
     es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; failed.textContent = "Replay stopped: connection lost."; failed.hidden = false; end(); };
   });
+  if (new URLSearchParams(location.search).has("play")) replay.requestSubmit();  // a shareable link starts playing
 }

@@ -39,6 +39,26 @@ extractions are reused). `onrecord collect <source>` reruns one source; `onrecor
   `http://<laptop IP>:8000/?k=<QR_SECRET>`. Not rehearsed yet.
 - **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`. Shutting the VM down from inside keeps the compute billed; "deallocate" stops compute but the disk and public IP still bill; only deleting the group stops all of it. Check with `az resource list -g onrecord-rg` (it must fail: group not found).
 
+## What does not work (7 Dec 2026)
+
+Shown as such in the product (scoreboard "What failed") or listed here; never demoed as working.
+- **Model quota:** the free NVIDIA endpoint answers 429 above a few dozen calls a minute. An answer retries for 14 s,
+  then fails and says so; the 7 Dec run of the question set on the VM, sharing the key with other runs, lost 13 of 42
+  questions to it. A paid key (People,
+  not code) removes this; until then, avoid running the question set while the jury asks.
+- **Teams (S2):** not built; waits for the tenant keys.
+- **Predictions on open consultations (P5):** blocked on the consultation texts.
+- **Guessing the points a party will raise:** 12 of 64, no better than without history. Not offered.
+- **Model-graded figures:** stance replay 77 of 125 and the reading test are graded by a model; the human check (M6)
+  is not done. Stances of letters added from other CREG annexes (D3) are model labels; their reading check is not run.
+- **Same question, same answer:** for Q2 to Q6 the model picks 3 of the candidate lines, so a re-run can pick others
+  (3 of 4 identical on 7 Dec, M9). Q1, Q3 and Q5 keep a fixed order.
+- **Spike alerts:** no live alert graded yet, so live precision is not measured; the replay does not replay spike risk.
+- **On-demand collection (D8):** organisations only, one press query (GDELT often refuses or finds nothing), no
+  "collecting, answer later" reply beyond 30 s.
+- **Not done by a person yet:** clean-machine install (O3), fallback rehearsal (O5), mentors' questions (M4), list of
+  November events (M8), 50 lines re-read (V7).
+
 ## Tasks
 
 Pick an unchecked task: put your name after it, commit, push. Check it when its tests pass on `main`. IDs refer to `docs/spec.md`.
@@ -55,30 +75,30 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Command line (S1) and mobile web page: ask with live progress, ratings, note, sources, journal, /health (S4, S5, O6)
 
 ### To build
-- [ ] Q3 regulatory file status, timeline, next step, units touched (Q3) — needs ACER for EU files — Claude
-- [ ] Q4 company brief: registers, press, quotes, assets, absence lines; sources that disagree (Q4, F4) — design in `advancement_specs.md` — Claude
-- [ ] Q5 who supports / opposes, with the code-made tally (Q5) — Claude
-- [ ] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5) — Claude
-- [ ] ACER decisions and consultations collector (D11) — Claude
-- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude
-- [ ] On-demand collection for a missing company or topic (D8) — after Q4 — Claude
-- [ ] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4) — Claude
-- [ ] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2) — Claude
-- [ ] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface — Claude
-- [ ] Predictions on current consultations (P5) — needs the consultation texts (spec §14) — Claude
-- [ ] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
+- [x] Q3 regulatory file status, timeline, next step, units touched (Q3) — needs ACER for EU files — Claude
+- [x] Q4 company brief: registers, press, quotes, assets, absence lines; sources that disagree (Q4, F4) — design in `advancement_specs.md` — Claude
+- [x] Q5 who supports / opposes, with the code-made tally (Q5) — Claude
+- [x] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5) — Claude
+- [x] ACER decisions and consultations collector (D11) — Claude
+- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude (collector done; first run in progress; reading check `strict.py` on the new letters not run)
+- [x] On-demand collection for a missing company (D8; a missing topic is not collected) — Claude
+- [x] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4) — Claude
+- [x] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2) — Claude
+- [x] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface — Claude
+- [ ] Predictions on current consultations (P5) — blocked: needs the consultation texts in `data/manual/` (spec §14) — Claude
+- [x] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
 - [ ] Teams bot (S2) — needs the Teams tenant — Claude (last, when the keys are in `.env`)
-- [ ] MCP server (S6) — after Q5 — Claude
-- [ ] Replay page with honest visibility (S7, E1) — Claude
-- [ ] Evaluation: question set of 36+, daily run, scoreboard page, mentors' questions added, real questions re-verified (M1–M4, M9); journal page already exists (M7) — Claude
-- [ ] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback (O5) — Claude
-- [ ] Write the date in the spec's "Done" column for every requirement whose test passes — Claude
-- [ ] README section "what does not work" — Claude
+- [x] MCP server (S6) — Claude
+- [x] Replay page with honest visibility (S7, E1) — Claude
+- [x] Evaluation: question set of 42, nightly run, scoreboard page, real questions re-run (M1–M3, M9) — Claude. Mentors' questions (M4) are added to `onrecord/evals/questions.yaml` when we have them
+- [x] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback written (O5) — Claude. Still to do by a person: install on a clean machine (O3), rehearse the switch-over (O5)
+- [x] Write the date in the spec's "Done" column for every requirement whose test passes — Claude
+- [x] README section "what does not work" — Claude
 
 ### Data runs (real database)
-- [ ] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude
-- [ ] `onrecord collect energycharts` again (server disconnected) — Claude
-- [ ] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
+- [x] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude
+- [x] `onrecord collect energycharts` again (server disconnected) — Claude
+- [x] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
 
 ### People, not code
 - [ ] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`

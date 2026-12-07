@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched
+from onrecord.collect import ondemand
 from onrecord.collect.elia import PAGE
 from onrecord.facts import parties
 from onrecord.facts.events import api
@@ -27,8 +28,13 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                            (as_of,)).fetchone()[0]
     searched = Searched(["Elia registers (ods179, ods196, ods202)", "consultation letters (CREG annexes)", "press"],
                         year_ago[:10], as_of[:10], letters)
-    if not party:  # absent from the record: ask writes where it looked; on-demand collection may follow (D8)
-        return Candidates([], searched)
+    notice = None
+    if not party and name and as_of >= dbm.now()[:10]:  # D8, only for questions about today: replays stay honest
+        got = ondemand.organisation(conn, name)
+        party, key = got["party"], "ondemand_failed" if got["error"] else "ondemand"
+        notice = t(lang, key, party=name, units=num(got["units"], lang), press=num(got["press"], lang))[0]
+    if not party:  # absent from the record: ask writes where it looked
+        return Candidates([], searched, notice=notice)
     pid, items = party["id"], []
     changes = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND kind = 'change'", (pid, year_ago))
     outages = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND json_extract(payload, '$.template') = "
@@ -49,7 +55,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     items += [assets] if assets else []
     items += disagreements(conn, party, press, as_of, lang)
     extra = [absence(conn, party, u.get("topic"), quotes, year_ago, as_of, lang)]
-    return Candidates([i for i in items if i], searched, extra=[e for e in extra if e])
+    return Candidates([i for i in items if i], searched, extra=[e for e in extra if e], notice=notice)
 
 
 def absence(conn, party, topic, quotes, year_ago, as_of, lang) -> Item | None:

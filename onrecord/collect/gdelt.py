@@ -17,11 +17,12 @@ SPACING = 5.5
 _lock, _last = threading.Lock(), [0.0]
 
 
-def search(query: str, timespan: str = "3months", client: httpx.Client | None = None) -> list[dict]:
+def search(query: str, timespan: str = "3months", client: httpx.Client | None = None,
+           patient: bool = True) -> list[dict]:
     params = {"query": query, "mode": "artlist", "format": "json", "maxrecords": 75, "timespan": timespan,
               "sort": "datedesc"}
     with _lock:  # one query per 5 s, process-wide
-        for wait in (30, 120, None):  # GDELT answers 429 for a while after a burst: back off, then fail loudly
+        for wait in (30, 120, None) if patient else (None,):  # GDELT answers 429 after a burst: back off, fail loudly
             time.sleep(max(0.0, _last[0] + SPACING - time.monotonic()))
             r = (client or httpx).get(API, params=params, headers=UA, timeout=60)
             _last[0] = time.monotonic()

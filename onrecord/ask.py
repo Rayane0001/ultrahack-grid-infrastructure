@@ -99,7 +99,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         rejected.append({"fact_ids": [], "text": reading, "reasons": reasons})
         reading = None
 
-    notice = None
+    notice = cands.notice
     if not items and u["type"] == "other":  # F7
         notice = t(lang, "not_covered")[0]
         if subject := u.get("party") or u.get("topic"):

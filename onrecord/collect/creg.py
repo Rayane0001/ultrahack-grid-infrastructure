@@ -115,7 +115,9 @@ def store(conn, item: dict, authority: str = "CREG") -> int:
 
 
 def collect(conn, name: str, cfg: dict) -> int:
-    done = {r[0] for r in conn.execute("SELECT id FROM doc WHERE source='creg' AND id LIKE '%_decision'")}
+    done = {r[0] for r in conn.execute("SELECT id FROM doc WHERE source='creg' AND id LIKE '%_decision'")} | {
+        f"doc_{r[0].removeprefix('creg_')}_decision" for r in conn.execute(  # stored without a PDF (confidential)
+            "SELECT DISTINCT dossier_id FROM fact WHERE kind = 'step' AND dossier_id LIKE 'creg_%'")}
     row = conn.execute("SELECT last_success FROM source WHERE name = ?", (name,)).fetchone()
     backfilled = bool(row and row[0])  # a backfill that failed midway resumes through every page
     client, todo, page = httpx.Client(headers=UA, timeout=120, follow_redirects=True), [], 0

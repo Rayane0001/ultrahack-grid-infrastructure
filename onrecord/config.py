@@ -8,6 +8,7 @@ FEATURES = {  # feature: env vars it needs
     "mail": ["MAIL_ADDRESS", "MAIL_PASSWORD", "MAIL_IMAP_HOST", "MAIL_SMTP_HOST"],
     "teams": ["CLIENT_ID", "CLIENT_SECRET", "TENANT_ID"],
     "web_link": ["PUBLIC_URL", "QR_SECRET"],
+    "team": ["TEAM_EMAIL", "MAIL_ADDRESS", "MAIL_PASSWORD", "MAIL_SMTP_HOST"],  # late-source notices (O6)
 }
 
 

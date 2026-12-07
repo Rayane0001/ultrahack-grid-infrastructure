@@ -14,6 +14,7 @@ EVERY = {"5min": timedelta(minutes=5), "hourly": timedelta(hours=1), "daily": ti
          "weekly": timedelta(days=7), "manual": None}
 MAX_AGE = {"5min": timedelta(minutes=30), "hourly": timedelta(hours=3), "daily": timedelta(hours=36),
            "weekly": timedelta(days=9), "manual": None}  # beyond this, answers say "not up to date since" (D7)
+RETRY = timedelta(hours=1)
 
 
 @cache
@@ -58,11 +59,16 @@ def run(conn, name: str) -> int:
 def due(conn, now: datetime | None = None) -> list[str]:
     """Sources whose cadence says they should be collected again."""
     now = now or datetime.now(UTC)
-    last = {r["name"]: r["last_success"] for r in conn.execute("SELECT name, last_success FROM source")}
+    rows = {r["name"]: r for r in conn.execute("SELECT name, last_success, last_error_at FROM source")}
     out = []
     for name, c in sources().items():
-        every, t = EVERY[c["cadence"]], last.get(name)
-        if every and compliant(c) and (not t or now - datetime.fromisoformat(t) >= every):
+        every, r = EVERY[c["cadence"]], rows.get(name)
+        ok, err = (r["last_success"], r["last_error_at"]) if r else (None, None)
+        if not every or not compliant(c):
+            continue
+        if err and (not ok or err > ok) and now - datetime.fromisoformat(err) < min(every, RETRY):
+            continue  # failed recently: retry after the cadence, at most an hour later, not every minute
+        if not ok or now - datetime.fromisoformat(ok) >= every:
             out.append(name)
     return out
 

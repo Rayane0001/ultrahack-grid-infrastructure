@@ -5,7 +5,7 @@ First run backfills from history start through the CSV export; later runs fetch 
 import csv
 import gzip
 import io
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -45,6 +45,13 @@ DATASETS = {
                    select="datetime,measured,mostrecentforecast"),
     "ods132": dict(key=["datetime"], time="datetime",
                    select="datetime,afrrbeup,mfrrbesaup,mfrrbedaup,afrrbedown,mfrrbesadown,mfrrbedadown"),
+    # day-ahead forecasts of the near-real-time series, for the spike model's live inputs (P1)
+    "ods002_da": dict(api="ods002", key=["datetime"], time="datetime", where="dayaheadforecast is not null",
+                      select="datetime,dayaheadforecast"),
+    "ods086_da": dict(api="ods086", key=["datetime"], time="datetime", where="dayaheadforecast is not null",
+                      select="datetime,sum(dayaheadforecast) as dayaheadforecast", group_by="datetime"),
+    "ods210_da": dict(api="ods210", key=["datetime"], time="datetime", select="datetime,dayaheadforecast",
+                      where='region="Belgium" and gridconnectiontype="Total" and dayaheadforecast is not null'),
     "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
                    published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
 }
@@ -90,7 +97,7 @@ def fetch(ds: str, where: str | None = None, client: httpx.Client | None = None)
     if "group_by" in cfg:
         params["group_by"] = cfg["group_by"]
     c = client or httpx.Client(headers=UA, timeout=300)
-    r = c.get(f"{API}/{ds}/exports/csv", params=params)
+    r = c.get(f"{API}/{cfg.get('api', ds)}/exports/csv", params=params)
     r.raise_for_status()
     return list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig")), delimiter=";"))
 
@@ -99,8 +106,9 @@ def store(conn, ds: str, rows: list[dict], live: bool) -> int:
     """Insert rows once (D1). Live rows become visible when first seen; backfilled ones by §5.4 rules."""
     name, cols, now = table(conn, ds), columns(ds), dbm.now()
     before = conn.total_changes
+    verb = "REPLACE" if "api" in DATASETS[ds] else "IGNORE"  # forecasts days ahead are revised: keep the latest
     conn.executemany(
-        f"INSERT OR IGNORE INTO {name} ({', '.join(cols)}, first_seen, visible_from) "
+        f"INSERT OR {verb} INTO {name} ({', '.join(cols)}, first_seen, visible_from) "
         f"VALUES ({', '.join('?' * (len(cols) + 2))})",
         [[_value(c, r.get(c)) for c in cols] + [now, now if live else history_visible(ds, r)] for r in rows])
     conn.commit()
@@ -122,7 +130,9 @@ def collect(conn, name: str, cfg: dict) -> int:
     ds = cfg.get("dataset", name)
     tbl, tcol = table(conn, ds), DATASETS[ds]["time"]
     if not conn.execute(f"SELECT 1 FROM {tbl} LIMIT 1").fetchone():
-        return store(conn, ds, fetch(ds, f'{tcol}>="{HISTORY_START}"' if tcol else None), live=False)
+        start = HISTORY_START if "api" not in DATASETS[ds] else (datetime.now(UTC) - timedelta(days=3)).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")  # live inputs: no history needed
+        return store(conn, ds, fetch(ds, f'{tcol}>="{start}"' if tcol else None), live=False)
     if tcol is None:
         return store(conn, ds, fetch(ds), live=True)
     last = conn.execute(f"SELECT max({tcol}) FROM {tbl}").fetchone()[0]

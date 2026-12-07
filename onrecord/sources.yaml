@@ -139,6 +139,35 @@ ods210:
   cadence: 5min
   terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
   terms_checked: 2026-12-02
+ods002_da:
+  collector: elia
+  kind: dataset
+  title: "Total load: day-ahead forecast (spike model input)"
+  url: https://opendata.elia.be/explore/dataset/ods002/
+  languages: [en]
+  cadence: hourly
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods086_da:
+  collector: elia
+  kind: dataset
+  title: "Wind power: day-ahead forecast (spike model input)"
+  url: https://opendata.elia.be/explore/dataset/ods086/
+  languages: [en]
+  cadence: hourly
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
+
+ods210_da:
+  collector: elia
+  kind: dataset
+  title: "Solar PV: day-ahead forecast (spike model input)"
+  url: https://opendata.elia.be/explore/dataset/ods210/
+  languages: [en]
+  cadence: hourly
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-02
 creg:
   collector: creg
   kind: regulator

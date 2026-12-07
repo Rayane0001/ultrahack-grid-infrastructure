@@ -1,0 +1,87 @@
+"""Q1: "What happened this week that matters for my product?" New since the user's last update, rare for the
+profile, each item with the rule that selected it; registers before press (R6); silence logged with its reason."""
+from collections import Counter
+from datetime import datetime, timedelta
+
+from onrecord import db as dbm
+from onrecord.answer import Line, Searched
+from onrecord.profiles import why_any
+from onrecord.questions import Candidates, Item, item
+from onrecord.questions.q2 import event
+from onrecord.render import day, mw, num, t, when, word
+
+ORDER = {"change": 0, "step": 1, "event": 2, "outage": 3, "news": 4}  # registers before press (R6)
+KINDS = "kind IN ('change', 'step', 'news') OR json_extract(payload, '$.template') IN ('event', 'outage')"
+SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202", "news": None}
+
+
+def since(conn, user: str | None, u: dict, as_of: str) -> str:
+    """The user's last update; with no history, the last 7 days (U4) or the period asked."""
+    row = user and conn.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()
+    week = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (row and row["last_update"]) or u.get("period_from") or week
+
+
+def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    lang, user = u["language"], u.get("user")
+    start = since(conn, user, u, as_of)
+    facts = dbm.visible(conn, as_of, f"visible_from > ? AND ({KINDS}) AND id NOT IN (SELECT fact_id FROM seen WHERE "
+                        "user_id = ?) AND NOT (kind = 'news' AND id NOT IN (SELECT lead_fact_id FROM story))",
+                        (start, user or ""))  # one story counts once: only its lead (earliest) item is shown
+    searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
+                        start[:10], as_of[:10], len(facts))
+    items, silent = [], Counter()
+    for f in facts:
+        if f["kind"] == "news":
+            f["party_type"] = _party_type(conn, f["party_id"])
+        reason = why_any(profile, f, lang)
+        if not reason:
+            silent[_kind(f)] += 1
+            continue
+        if it := line(conn, f, lang):
+            it.line.why = reason[0]
+            items.append(it)
+    if silent:  # U5: silence is logged with its reason
+        dbm.log(conn, "silent", f"kept silent: {sum(silent.values())} items below the rarity threshold for profile "
+                f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
+    items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], i.facts[0]["visible_from"]))
+    if not items:
+        dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
+        text, allowed = t(lang, "nothing_new", since=when(start, lang))
+        return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, [])])
+    return Candidates(items, searched)
+
+
+def _kind(f: dict) -> str:
+    return f["payload"].get("template") if f["kind"] == "measure" else f["kind"]
+
+
+def _party_type(conn, pid):
+    row = pid and conn.execute("SELECT type FROM party WHERE id = ?", (pid,)).fetchone()
+    return row and row["type"]
+
+
+def line(conn, f: dict, lang: str) -> Item | None:
+    p, kind = f["payload"], _kind(f)
+    if kind == "event":
+        return event(f, lang)
+    if kind == "outage":
+        text, allowed = t(lang, "q2_outage", unit=p["unit"], time=when(p["start"], lang), mw=mw(p["lost_mw"], lang),
+                          notice=when(p["notice"], lang))
+    elif kind == "change":
+        values = {"name": p["name"], "day": day(p["day"], lang)}
+        if "mw" in p:
+            values |= {"mw": mw(p["mw"], lang), "fuel": p.get("fuel", "")}
+        if "old_mw" in p:
+            values["old_mw"] = mw(p["old_mw"], lang)
+        text, allowed = t(lang, f"q1_{p['change']}", **values)
+    elif kind == "step":
+        title = conn.execute("SELECT title FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
+        text, allowed = t(lang, "q1_step", dossier=title["title"] if title else f["dossier_id"],
+                          step=word(lang, f"step_{p['step']}"), day=day(p["date"], lang))
+    else:  # news: the outlet's own headline, verbatim
+        repeats = conn.execute("SELECT repeats FROM story WHERE lead_fact_id = ?", (f["id"],)).fetchone()
+        extra, more = t(lang, "q1_repeats", n=num(repeats[0], lang)) if repeats and repeats[0] else ("", [])
+        text, allowed = t(lang, "q1_news", outlet=p["outlet"], title=p["title"], repeats=extra)
+        allowed += more
+    return item(f, text, allowed, source_name=SOURCES.get(kind))

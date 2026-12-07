@@ -14,7 +14,8 @@ def test_ask_prints_answer_and_json(monkeypatch, capsys, tmp_path):
     fake_llm(monkeypatch, understood(), understood())
     assert cli.main(["ask", "What happened on 9 November?", "--as-of", AS_OF]) == 0
     out = capsys.readouterr().out
-    assert out.startswith("1. FACT") and "Receipt:" in out and "[Elia Open Data ods202" in out
+    assert out.startswith("What is your product?") and "\n1. FACT" in out
+    assert "Receipt:" in out and "[Elia Open Data ods202" in out
     cli.main(["ask", "What happened on 9 November?", "--as-of", AS_OF, "--json", "--user", "cli:other"])
     d = json.loads(capsys.readouterr().out)
     assert d["type"] == "Q2" and [line["fact_ids"][0] for line in d["lines"]] == [r["id"] for r in rows]

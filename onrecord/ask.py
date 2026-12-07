@@ -6,12 +6,13 @@ import time
 from datetime import datetime
 
 from onrecord import db as dbm
-from onrecord import llm
+from onrecord import llm, profiles
 from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item
 from onrecord.render import day, num, t
+from onrecord.tags import profiles as tag_profiles
 from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
 
 MAX_QUESTION = 500
@@ -38,7 +39,10 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     question = " ".join(question.split())
     if not question or len(question) > MAX_QUESTION:
         raise ValueError(f"question must be 1 to {MAX_QUESTION} characters")
+    first = bool(user) and not conn.execute("SELECT 1 FROM user WHERE id = ?", (user,)).fetchone()
     urow = _user(conn, user, channel)
+    if urow and (chosen := _profile_command(conn, question, urow, language)):  # U7
+        return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
     if prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
@@ -57,7 +61,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "person")[0])
 
-    cands = handler(u["type"])(conn, u, as_of, profile)
+    cands = handler(u["type"])(conn, {**u, "user": user}, as_of, profile)
     step("search")
 
     reading, items = None, cands.items
@@ -73,7 +77,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
 
     names = names + [i.line.text for i in items]
     extra = cands.extra + ([cands.reading] if cands.reading else [])
-    if not items:
+    if not items and not any(i.line.kind == "absence" for i in extra):  # a handler's own absence line wins
         extra.append(_absence(cands.searched, lang))
     kept = []
     for it in chosen + extra:
@@ -92,9 +96,36 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         notice = t(lang, "not_covered")[0]
         if subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
+    if urow and not profile:  # U7: unfiltered, and said so; first contact asks for the product
+        hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
+        notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))
     brief_available = not brief and len(items) > len(chosen)
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
                    notice=notice, reading=reading, brief_available=brief_available)
+
+
+def mark_seen(conn, user: str, as_of: str, fact_ids) -> None:
+    conn.execute("UPDATE user SET last_update = ? WHERE id = ?", (as_of, user))
+    conn.executemany("INSERT OR IGNORE INTO seen (user_id, fact_id) VALUES (?, ?)", [(user, f) for f in fact_ids])
+    conn.commit()
+
+
+def _profile_command(conn, question, urow, language) -> Answer | None:
+    """'profile mFRR' (or a bare product name while none is set) sets the user's profile."""
+    lang = language or urow["language"] or "en"
+    try:
+        key = profiles.command(question, bool(urow["profile"]))
+    except ValueError:
+        key, notice = None, t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
+    else:
+        if not key:
+            return None
+        conn.execute("UPDATE user SET profile = ? WHERE id = ?", (key, urow["id"]))
+        conn.commit()
+        notice = t(lang, "profile_set", label=tag_profiles()[key]["label"])[0]
+    dbm.log(conn, "said", f"profile command on {urow['channel']}: {key or 'unknown profile'}")
+    return Answer(type="profile", language=lang, as_of=dbm.now(), lines=[],
+                  searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)
 
 
 def _user(conn, user, channel):
@@ -155,7 +186,9 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
     for r in rejected:
         dbm.log(conn, "rejected", r["text"][:200], reasons=r["reasons"])
     if urow:
-        conn.execute("UPDATE user SET last_question = ? WHERE id = ?",
-                     (json.dumps({"question": question, "understood": u}), urow["id"]))
+        conn.execute("UPDATE user SET last_question = ?, language = ? WHERE id = ?",
+                     (json.dumps({"question": question, "understood": u}), lang, urow["id"]))
+        if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
+            mark_seen(conn, urow["id"], as_of, [fid for i in kept for fid in i.line.fact_ids])
     dbm.log(conn, "said", f"{u['type']} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
     return answer

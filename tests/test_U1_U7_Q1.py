@@ -1,0 +1,133 @@
+"""Profiles (U1-U7) and Q1 "what happened this week that matters for my product?"."""
+import pytest
+import yaml
+
+from onrecord import ask as askm
+from onrecord import db as dbm
+from onrecord import tags
+from onrecord.questions import q1
+from tests.fakes import AS_OF, fake_handler, fake_llm, understood
+
+Q1 = "What happened this week that matters for my product?"
+DAY = "2026-11-10T08:00:00Z"
+
+
+def add(db, kind, key, payload, text, dataset=None, party=None, published=DAY):
+    return dbm.add_fact(db, kind=kind, key=key, payload=payload, source_title="test", url=f"https://x/{key}",
+                        published=published, visible_from=published, party_id=party, tags=tags.tag(text, dataset),
+                        search=text)
+
+
+@pytest.fixture
+def week(db):
+    """One item per kind, each rare for some profiles only; plus one small unit no profile flags."""
+    db.execute("INSERT INTO party (id, name, type) VALUES ('voltra', 'Voltra', 'BSP')")
+    ids = {
+        "outage": add(db, "measure", "o1", {"template": "outage", "unit": "DOEL 4", "lost_mw": 400,
+                                            "start": DAY, "notice": DAY}, "forced outage", "ods202"),
+        "unit": add(db, "change", "u1", {"template": "change", "change": "new_unit", "name": "Harelbeke BESS",
+                                         "mw": 60, "fuel": "Storage", "day": DAY}, "new unit", "ods179"),
+        "small": add(db, "change", "u2", {"template": "change", "change": "new_unit", "name": "Tiny BESS",
+                                          "mw": 5, "fuel": "Storage", "day": DAY}, "new unit", "ods179"),
+        "brp": add(db, "change", "b1", {"template": "change", "change": "new_brp", "name": "Voltra Energy BV",
+                                        "day": DAY}, "new brp", "ods196"),
+    }
+    for n, outlet in enumerate(["De Tijd", "L'Echo"]):  # one story, two outlets: the earliest leads
+        ids[f"news{n}"] = add(db, "news", f"n{n}", {"template": "news", "outlet": outlet,
+                                                    "title": "Voltra wins mFRR contract"}, "Voltra wins mFRR contract",
+                              party="voltra", published=f"2026-11-1{n}T09:00:00Z")
+    db.execute("INSERT INTO story (id, lead_fact_id, first_published, repeats) VALUES ('s1', ?, ?, 1)",
+               (ids["news0"], "2026-11-10T09:00:00Z"))
+    db.commit()
+    return ids
+
+
+def shown(db, profile, user=None):
+    return q1.search(db, {"language": "en", "user": user}, AS_OF, profile)
+
+
+def test_four_profiles_load_and_filter_differently(week, db):  # U2
+    got = {p: {i.key for i in shown(db, p).items} for p in tags.profiles()}
+    assert len(got) == 4 and len(set(map(frozenset, got.values()))) == 4
+    assert got["storage"] == {week["outage"], week["unit"]}
+    assert week["small"] not in set().union(*got.values())
+
+
+def test_adding_a_profile_is_editing_the_file(week, db, tmp_path, monkeypatch):  # U1
+    data = yaml.safe_load(tags.PROFILES_FILE.read_text())
+    data["solar"] = {"label": "Solar", "topics": ["solar", "zonne"], "datasets": ["ods179"], "party_kinds": [],
+                     "rare": {"new_unit_mw": 50}}
+    (tmp_path / "profiles.yaml").write_text(yaml.safe_dump(data))
+    monkeypatch.setattr(tags, "PROFILES_FILE", tmp_path / "profiles.yaml")
+    tags.profiles.cache_clear()
+    try:
+        db.execute("UPDATE fact SET tags = ?", (tags.tag("", "ods179") and '["solar"]',))  # retag as a rebuild would
+        assert [i.key for i in shown(db, "solar").items] == [week["unit"]]
+        assert "Solar profile: new unit of 50 MW or more" in shown(db, "solar").items[0].line.why
+    finally:
+        tags.profiles.cache_clear()
+
+
+def test_same_question_two_profiles(week, db, monkeypatch):  # U3, U6, R6
+    fake_llm(monkeypatch, understood("Q1"), understood("Q1"))
+    a = askm.ask(Q1, conn=db, profile="storage", as_of=AS_OF)
+    b = askm.ask(Q1, conn=db, profile="imbalance", as_of=AS_OF)
+    assert [ln.fact_ids[0] for ln in a.lines] == [week["unit"], week["outage"]]  # registers first (R6)
+    assert [ln.fact_ids[0] for ln in b.lines] == [week["brp"], week["outage"]]
+    assert a.lines[0].why == "Storage and new entrants profile: new unit of 25 MW or more"
+    assert a.lines[1].why != b.lines[1].why and "Imbalance (BRP) profile" in b.lines[1].why
+
+
+def test_changing_profile_changes_or_removes_reason(week, db):  # U6
+    why = {p: {i.key: i.line.why for i in shown(db, p).items} for p in ("storage", "clients", "reserves")}
+    assert why["storage"][week["unit"]] != why["clients"][week["unit"]]
+    assert week["outage"] in why["reserves"] and week["outage"] not in why["clients"]
+
+
+def test_story_across_outlets_once(week, db):  # Q1, R6
+    lines = [i.line.text for i in shown(db, "reserves").items]
+    assert lines[-1] == 'De Tijd: "Voltra wins mFRR contract" (also carried by 1 other outlets)'
+    assert sum("Voltra wins" in x for x in lines) == 1
+
+
+def test_q1_twice_same_user(week, db, monkeypatch):  # U4
+    fake_llm(monkeypatch, understood("Q1"), understood("Q1"), understood("Q2"))
+    user = "web:cookie-1"
+    db.execute("INSERT INTO user (id, channel, profile) VALUES (?, 'web', 'storage')", (user,))
+    first = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
+    assert len(first.lines) == 2
+    row = dict(db.execute("SELECT * FROM user WHERE id = ?", (user,)).fetchone())
+    assert set(row) == {"id", "channel", "profile", "language", "last_update", "cadence", "conversation",
+                        "last_question"}
+    assert row["last_update"] == AS_OF and row["profile"] == "storage"
+    assert {r[0] for r in db.execute("SELECT fact_id FROM seen")} == {week["unit"], week["outage"]}
+    second = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
+    assert [ln.kind for ln in second.lines] == ["absence"] and second.lines[0].text.startswith("Nothing new since")
+    fake_handler(monkeypatch, db, 1)
+    askm.ask("What happened on 9 November?", conn=db, user=user, channel="web", as_of="2026-11-13T12:00:00Z")
+    assert db.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()[0] == AS_OF  # Q2: unchanged
+
+
+def test_quiet_day_is_logged(db):  # U5
+    add(db, "change", "u2", {"template": "change", "change": "new_unit", "name": "Tiny BESS", "mw": 5,
+                             "fuel": "Storage", "day": DAY}, "new unit", "ods179")
+    c = shown(db, "storage")
+    assert not c.items and c.extra[0].line.text.startswith("Nothing new since")
+    log = [r[0] for r in db.execute("SELECT text FROM journal WHERE kind = 'silent' ORDER BY id")]
+    assert log[0].startswith("kept silent: 1 items below the rarity threshold for profile storage")
+    assert log[1].startswith("nothing notable since")
+
+
+@pytest.mark.parametrize("channel", ["cli", "web", "teams", "email"])
+def test_first_contact(db, monkeypatch, channel):  # U7
+    fake_handler(monkeypatch, db, 1)
+    fake_llm(monkeypatch, understood(), understood(), understood())
+    user = f"{channel}:new"
+    a = askm.ask("What happened on 9 November?", conn=db, user=user, channel=channel, as_of=AS_OF)
+    assert a.notice.startswith("What is your product?") and "unfiltered" in a.notice and a.lines
+    again = askm.ask("And on 10 November?", conn=db, user=user, channel=channel, as_of=AS_OF)
+    assert not again.notice.startswith("What is your product?") and "unfiltered" in again.notice
+    set_ = askm.ask("profile mFRR", conn=db, user=user, channel=channel, as_of=AS_OF)
+    assert set_.notice.startswith("Profile set: aFRR/mFRR reserves (BSP)")
+    assert db.execute("SELECT profile FROM user WHERE id = ?", (user,)).fetchone()[0] == "reserves"
+    assert askm.ask("What happened on 9 November?", conn=db, user=user, channel=channel, as_of=AS_OF).notice is None

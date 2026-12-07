@@ -120,6 +120,17 @@ h3 { font-size: .95rem; font-weight: 800; margin: 1.2rem 0 .3rem; }
 .fails { padding-left: 1.1rem; font-size: .9rem; }
 .fails li { margin: .35rem 0; }
 .fails small { display: block; color: var(--red); }
+input[type="date"] { flex: 1; min-width: 0; font: inherit; border: 2px solid var(--ink); border-radius: 4px; padding: .45rem .6rem; }
+.clock { margin: 1rem 0 .25rem; font-variant-numeric: tabular-nums; }
+.clock b { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; margin-right: .5rem; }
+.spark { width: 100%; height: 7rem; background: #fff; border: 1px solid var(--rule); }
+.spark polyline { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.feed { list-style: none; padding: 0; margin: 1rem 0; font-size: .92rem; }
+.feed li { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.feed time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.feed li.alert { background: var(--yellow-soft); }
+.feed li.alert span::first-line { font-weight: 700; }
+.feed a { font-size: .82rem; margin-left: .25rem; }
 .credit { font-size: .78rem; color: var(--muted); padding: 1rem var(--space); border-top: 1px solid var(--rule); }
 
 @media (max-width: 34rem) {

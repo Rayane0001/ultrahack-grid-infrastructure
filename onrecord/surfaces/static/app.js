@@ -46,3 +46,38 @@ document.addEventListener("click", async (e) => {
     "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) })]);
   a.textContent = "Copied, with sources";
 });
+
+// Replay: frames arrive one instant at a time; nothing later is sent before its time.
+const replay = document.querySelector("form.replay");
+if (replay && window.EventSource) {
+  const clock = document.querySelector("[data-clock]"), now = document.querySelector("[data-price]");
+  const feed = document.querySelector(".feed"), line = document.querySelector(".spark polyline");
+  const failed = document.querySelector(".failed");
+  let es;
+  replay.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (es) es.close();
+    feed.innerHTML = ""; failed.hidden = true;
+    const pts = [], button = replay.querySelector("button");
+    button.disabled = true;
+    es = new EventSource(replay.dataset.stream + "?day=" + encodeURIComponent(replay.day.value));
+    const end = () => { es.close(); button.disabled = false; };
+    es.addEventListener("frame", (ev) => {
+      const f = JSON.parse(ev.data);
+      clock.textContent = f.time;
+      for (const p of f.prices) { pts.push(p.price); now.textContent = `quarter-hour of ${p.time}: ${p.text}`; }
+      const max = Math.max(500, ...pts), min = Math.min(0, ...pts);
+      line.setAttribute("points", pts.map((v, i) => `${i * 10},${150 - (140 * (v - min)) / (max - min)}`).join(" "));
+      for (const it of f.items) {
+        const li = document.createElement("li");
+        li.className = it.alert ? "alert" : it.kind;
+        const t = document.createElement("time"); t.textContent = it.time;
+        const s = document.createElement("span"); s.textContent = (it.alert ? "Alert: " : "") + it.text + " ";
+        if (it.url) { const a = document.createElement("a"); a.href = it.url; a.textContent = it.source; s.append(a); }
+        li.append(t, s); feed.prepend(li);
+      }
+    });
+    es.addEventListener("end", end);
+    es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; failed.textContent = "Replay stopped: connection lost."; failed.hidden = false; end(); };
+  });
+}

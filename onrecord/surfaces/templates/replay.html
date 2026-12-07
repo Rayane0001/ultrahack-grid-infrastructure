@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set nav = 'replay' %}{% block title %}Replay · On Record{% endblock %}
+{% block main %}
+<h1>Replay</h1>
+<p class="hint">A past day played forward. At each instant the server reads only what was public by then, so the screen never knows what comes next.</p>
+<form class="replay" data-stream="/replay/stream">
+  <label for="day">Day (Belgian time)</label>
+  <div class="field">
+    <input id="day" name="day" type="date" value="{{ day }}" min="{{ first }}" max="{{ last }}" required>
+    <button type="submit">Play</button>
+  </div>
+</form>
+<p class="failed" role="alert" hidden></p>
+<div class="clock" aria-live="off"><b data-clock>--:--</b> <span data-price></span></div>
+<svg class="spark" viewBox="0 0 960 160" preserveAspectRatio="none" role="img" aria-label="Imbalance price so far"><polyline points="" /></svg>
+<ol class="feed" aria-live="polite"></ol>
+<details><summary>How publication times are approximated</summary><p class="hint">{{ note }}</p></details>
+{% endblock %}

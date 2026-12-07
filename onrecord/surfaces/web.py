@@ -200,6 +200,42 @@ def scoreboard(request: Request, uid: Visitor, c: Conn):
     return page(request, "scoreboard.html", d=data(c))
 
 
+@app.get("/replay", response_class=HTMLResponse)
+def replay_page(request: Request, uid: Visitor, day: str = "2026-11-09"):
+    from onrecord.questions import HISTORY_START
+    from onrecord.replay import APPROXIMATION
+
+    return page(request, "replay.html", day=day, first=HISTORY_START, last=dbm.now()[:10], note=APPROXIMATION)
+
+
+@app.get("/replay/stream")
+async def replay_stream(uid: Visitor, day: str, pause: float = 0.35):
+    """S7: the day played forward; each frame is read at its own instant, on the server (E1)."""
+    from onrecord.questions import HISTORY_START
+    from onrecord.replay import frames
+
+    try:
+        valid = HISTORY_START <= datetime.fromisoformat(day).date().isoformat() <= dbm.now()[:10]
+    except ValueError:
+        valid = False
+    if not valid:
+        raise HTTPException(422, f"Day must be a date from {HISTORY_START} to today")
+    pause = min(max(pause, 0.0), 2.0)
+
+    async def stream():
+        c = dbm.connect()
+        try:
+            it = frames(c, day)
+            while (f := await run_in_threadpool(next, it, None)) is not None:
+                yield f"event: frame\ndata: {json.dumps(f, ensure_ascii=False)}\n\n"
+                await asyncio.sleep(pause * (4 if f["items"] else 1))
+            yield "event: end\ndata: {}\n\n"
+        finally:
+            c.close()
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+
+
 @app.get("/health")
 def health(c: Conn):
     """O6: age of each source, last job, last evaluation, features not configured. Public: no data inside."""

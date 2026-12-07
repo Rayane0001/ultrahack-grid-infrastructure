@@ -1,0 +1,106 @@
+"""Q3: "Where does this regulatory change stand, what would it mean for us, and what is the next step?" The dated
+timeline of the file (CREG or ACER), the next step as written in a source or "not found", who said what, and the
+quantified effect when Elia published a simulation (ods212 against ods134)."""
+import re
+from collections import Counter
+
+from onrecord import db as dbm
+from onrecord.answer import Line, Searched
+from onrecord.facts.dossiers import timeline
+from onrecord.facts.events import api
+from onrecord.questions import HISTORY_START, Candidates, Item, item, match, quote_item
+from onrecord.questions.q5 import STANCES, opening
+from onrecord.render import day, eur, num, t, word
+
+FORMULA = re.compile(r"imbalance price|prix de d[ée]s[ée]quilibre|onbalansprijs|Ausgleichsenergiepreis|"
+                     r"tarif de d[ée]s[ée]quilibre|imbalance (?:tariff|formula)", re.I)
+NAMED = re.compile(r"(?<!\w)\(?B\)?\s?(\d{4})\b|ACER\D{0,15}(\d{1,2})[-/](20\d\d)", re.I)
+
+
+def dossier(conn, text: str, as_of: str) -> str | None:
+    """A decision named in the question (B3047, ACER 13-2026), else the file whose steps and quotes rank best."""
+    if m := NAMED.search(text):
+        did = f"creg_B{m.group(1)}" if m.group(1) else f"acer_{int(m.group(2)):02d}-{m.group(3)}"
+        return did if conn.execute("SELECT 1 FROM dossier WHERE id = ?", (did,)).fetchone() else None
+    score = Counter()
+    for i, f in enumerate(match(conn, text, as_of, "f.kind IN ('step', 'quote') AND f.dossier_id IS NOT NULL")):
+        score[f["dossier_id"]] += 1 / (1 + i)
+    return score.most_common(1)[0][0] if score else None
+
+
+def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    lang, text = u["language"], " ".join(filter(None, [u.get("topic"), u.get("question")]))
+    files = conn.execute("SELECT count(*) FROM dossier").fetchone()[0]
+    searched = Searched(["CREG decisions", "ACER decisions", "consultation letters"], HISTORY_START, as_of[:10], files)
+    items, extra = [], []
+    formula = bool(FORMULA.search(text))
+    did = dossier(conn, text, as_of) if not formula or NAMED.search(text) else None
+    if formula and not did:  # Elia's open consultation on the formula has no regulator file in the record yet
+        line, allowed = t(lang, "q3_no_file", n=num(files, lang))
+        extra.append(Item(Line(kind="absence", text=line), allowed, []))
+    if did:
+        d = conn.execute("SELECT * FROM dossier WHERE id = ?", (did,)).fetchone()
+        steps = timeline(conn, did, as_of)
+        if steps:
+            items.append(timeline_item(d, steps, lang))
+        nxt = [f for f in steps if f["payload"]["step"] == "next_step"]
+        if nxt:
+            f = nxt[-1]
+            line, allowed = t(lang, "q3_next", source=f["source_title"], quote=" ".join(f["payload"]["quote"].split()),
+                              day=day(f["payload"]["date"], lang))
+            items.append(item(f, line, allowed, source_name=d["authority"].lower()))
+        else:
+            line, allowed = t(lang, "q3_no_next", n=num(len(steps), lang), file=d["title"])
+            extra.append(Item(Line(kind="absence", text=line), allowed, []))
+        quotes = dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,))  # who said what on the file
+        by_party: dict[str, list] = {}
+        for f in quotes:
+            by_party.setdefault(f["payload"]["party"], []).append(f)
+        firsts = sorted((opening(conn, fs) for fs in by_party.values()),
+                        key=lambda f: (STANCES.index(f["payload"]["stance"]), f["payload"]["party"]))
+        items += [quote_item(f, lang) for f in firsts]
+    if formula and (fx := effect(conn, as_of, lang)):
+        items.insert(0, fx)
+    return Candidates(items, searched, extra=extra)
+
+
+def timeline_item(d, steps: list[dict], lang: str) -> Item:
+    acer = d["authority"] == "ACER"
+    def name(step):
+        return word(lang, "step_tso_report" if acer and step == "elia_report" else f"step_{step}")
+
+    parts = [f"{name(f['payload']['step'])} {day(f['payload']['date'], lang)}" for f in steps
+             if f["payload"]["step"] != "next_step"]
+    text, allowed = t(lang, "q3_timeline", file=d["title"], steps="; ".join(parts))
+    decision = next((f for f in steps if f["payload"]["step"] == "decision"), steps[0])
+    return item(decision, text, allowed, facts=[decision, *(f for f in steps if f is not decision)],
+                source_name=d["authority"].lower())
+
+
+def effect(conn, as_of: str, lang: str) -> Item | None:
+    """Elia's simulation of the proposed imbalance price formula against the actual prices, same quarter-hours."""
+    rows = conn.execute("SELECT s.datetime, s.imbalanceprice AS sim, a.imbalanceprice AS act, a.systemimbalance AS si,"
+                        " s.visible_from, s.first_seen FROM elia_ods212 s JOIN elia_ods134 a USING (datetime) WHERE "
+                        "s.visible_from <= ? AND a.visible_from <= ? AND s.imbalanceprice IS NOT NULL AND "
+                        "a.imbalanceprice IS NOT NULL AND a.systemimbalance IS NOT NULL ORDER BY s.datetime",
+                        (as_of, as_of)).fetchall() if conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'elia_ods212'").fetchone() else []
+    short, long_ = [r for r in rows if r["si"] < 0], [r for r in rows if r["si"] > 0]
+    if not short or not long_:
+        return None
+
+    def mean(rs, k):
+        return sum(r[k] for r in rs) / len(rs)
+
+    gap_a, gap_s = mean(short, "act") - mean(long_, "act"), mean(short, "sim") - mean(long_, "sim")
+    text, allowed = t(lang, "q3_effect", n=num(len(rows), lang), start=day(rows[0]["datetime"], lang),
+                      end=day(rows[-1]["datetime"], lang), short_a=eur(mean(short, "act"), lang),
+                      short_s=eur(mean(short, "sim"), lang), long_a=eur(mean(long_, "act"), lang),
+                      long_s=eur(mean(long_, "sim"), lang), gap_a=eur(gap_a, lang), gap_s=eur(gap_s, lang),
+                      pct=num(100 * (gap_s - gap_a) / gap_a, lang, signed=True))
+    f = {"id": "ods212:effect", "kind": "measure", "source_title": "Elia Open Data ods212 (simulation) and ods134",
+         "url": "https://opendata.elia.be/explore/dataset/ods212/", "published": rows[0]["visible_from"],
+         "first_seen": rows[0]["first_seen"],
+         "query": api("ods212", f'datetime>="{rows[0]["datetime"]}" and datetime<="{rows[-1]["datetime"]}"',
+                      "datetime,imbalanceprice,systemimbalance")}
+    return item(f, text, allowed, source_name="ods212")

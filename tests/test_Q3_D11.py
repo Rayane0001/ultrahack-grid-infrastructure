@@ -1,0 +1,78 @@
+"""Q3: the dated timeline of a file, its next step as written or "not found", who said what, the simulated effect.
+Expected dates were read by hand in each decision's text (7 ledger files, one ACER file, D11)."""
+import json
+from pathlib import Path
+
+import pytest
+from fakes import fake_llm, understood
+
+from onrecord.ask import ask
+from onrecord.collect import elia
+from onrecord.facts import positions
+
+AS_OF = "2026-12-07T00:00:00Z"
+HAND_READ = {  # file: (opened, closed, report, proposal, decision, next step or None)
+    "creg_B2748": ("2023-08-18", "2023-09-15", "2023-10-02", "2023-10-02", "2024-02-22", None),
+    "creg_B2755": ("2023-07-28", "2023-08-30", "2023-10-20", "2023-10-20", "2024-02-29", "2024-07-24"),
+    "creg_B2992": ("2024-12-19", "2025-01-30", "2025-04-07", "2025-04-07", "2025-04-10", "2026-02-28"),
+    "creg_B3018": ("2025-01-31", "2025-03-03", "2025-04-01", "2025-04-02", "2025-06-27", None),
+    "creg_B3023": ("2025-03-06", "2025-04-07", "2025-04-18", "2025-04-22", "2025-06-27", None),
+    "creg_B3047": ("2025-06-05", "2025-06-26", "2025-07-07", "2025-07-07", "2025-07-17", "2025-12-31"),
+    "creg_B3143": ("2025-09-03", "2025-10-03", "2025-12-04", "2025-12-04", "2026-02-05", "2026-11-30"),
+    "acer_13-2026": ("2025-07-02", "2025-09-02", None, "2025-12-18", "2026-09-22", None),
+}
+STEPS = ["consultation_opened", "consultation_closed", "elia_report", "proposal_to_creg", "decision", "next_step"]
+
+
+@pytest.fixture
+def files(db):
+    data = json.loads((Path(__file__).parent / "fixtures/q3_files.json").read_text())
+    for d in data["dossiers"]:
+        db.execute(f"INSERT INTO dossier ({', '.join(d)}) VALUES ({', '.join('?' * len(d))})", list(d.values()))
+    for f in data["facts"]:
+        db.execute(f"INSERT INTO fact ({', '.join(f)}) VALUES ({', '.join('?' * len(f))})", list(f.values()))
+    positions.load(db)
+    return db
+
+
+def q3(db, monkeypatch, question, topic=None):
+    fake_llm(monkeypatch, understood("Q3", topic=topic), choose=[])
+    return ask(question, conn=db, as_of=AS_OF, brief=True)
+
+
+@pytest.mark.parametrize("did", HAND_READ)
+def test_timeline_dates_equal_hand_read_values(files, did):
+    from onrecord.facts.dossiers import timeline
+
+    got = {}
+    for f in timeline(files, did, AS_OF):
+        got[f["payload"]["step"]] = max(got.get(f["payload"]["step"], ""), f["payload"]["date"])
+    assert tuple(got.get(s) for s in STEPS) == HAND_READ[did]
+
+
+def test_named_file_answer(files, monkeypatch):
+    a = q3(files, monkeypatch, "Where does decision B3047 stand, and what is the next step?")
+    assert a.lines[0].text.startswith("Balancing rules (2025): consultation opened 5 June 2025; consultation closed "
+                                      "26 June 2025; Elia's consultation report 7 July 2025")
+    assert a.lines[1].text.startswith('Next step, as written in CREG decision (B)3047: "')
+    assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "Yuso"}
+    assert a.receipt.lines_rejected == 0
+
+
+def test_acer_file_and_no_next_step(files, monkeypatch):
+    a = q3(files, monkeypatch, "Where does ACER decision 13-2026 on the mFRR platform stand?")
+    assert "TSOs' consultation report" not in a.lines[0].text and "consultation opened 2 July 2025" in a.lines[0].text
+    assert a.lines[-1].kind == "absence" and a.lines[-1].text.startswith("Next step: not found in the 4 dated steps")
+
+
+def test_formula_effect_from_the_simulation(files, elia_db_path, monkeypatch):
+    import shutil
+
+    from onrecord import db as dbm
+
+    conn = dbm.connect(shutil.copy(elia_db_path, Path(elia_db_path).parent / "q3.db"))
+    a = q3(conn, monkeypatch, "Where does the new imbalance price formula stand, and what would it mean for us?")
+    assert a.lines[0].text.startswith("Elia's simulation of the proposed imbalance price formula")
+    assert a.lines[0].source.title == "Elia Open Data ods212 (simulation) and ods134"
+    assert a.lines[-1].text.startswith("No CREG or ACER decision on the proposed formula found")
+    assert elia  # the simulation is a collected Elia dataset like any other

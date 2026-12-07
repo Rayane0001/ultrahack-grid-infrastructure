@@ -178,6 +178,16 @@ creg:
   terms: "robots.txt (checked 2 Dec 2026) allows publication pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents."
   terms_checked: 2026-12-02
 
+acer:
+  collector: acer
+  kind: regulator
+  title: "ACER individual decisions on electricity markets and balancing (EU files)"
+  url: https://www.acer.europa.eu/documents/official-documents/individual-decisions
+  languages: [en]
+  cadence: daily
+  terms: "robots.txt (checked 7 Dec 2026) allows the documents pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents; one request at a time with a pause."
+  terms_checked: 2026-12-07
+
 energycharts:
   collector: energycharts
   kind: dataset

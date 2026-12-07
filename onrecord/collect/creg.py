@@ -15,6 +15,7 @@ import httpx
 from onrecord import db as dbm
 from onrecord import llm, verify
 from onrecord.collect.elia import UA
+from onrecord.facts import positions
 from onrecord.facts.positions import add_doc
 from onrecord.tags import tag
 
@@ -87,12 +88,13 @@ def extract(item: dict) -> dict:
     return {**item, "steps": found}
 
 
-def store(conn, item: dict) -> int:
+def store(conn, item: dict, authority: str = "CREG") -> int:
     """Dossier, decision step, decision text, and the extracted steps that pass V1 and hold their date."""
-    dec, did = item["decision"], f"creg_{item['decision']}"
-    title, tags = f"CREG decision ({dec[0]}){dec[1:]}", tag(item["title"])
+    dec, did = item["decision"], f"{authority.lower()}_{item['decision']}"
+    title = f"CREG decision ({dec[0]}){dec[1:]}" if authority == "CREG" else f"{authority} decision {dec}"
+    tags = tag(item["title"])
     conn.execute("INSERT OR IGNORE INTO dossier (id, title, products, decision, authority, url) VALUES (?,?,?,?,?,?)",
-                 (did, item["title"], json.dumps(tags), dec, "CREG", item["url"]))
+                 (did, item["title"], json.dumps(tags), dec, authority, item["url"]))
     src = {"source_title": title, "url": item["url"], "published": item["date"], "visible_from": item["date"]}
     dbm.add_fact(conn, kind="step", key=(did, "decision", item["date"][:10]), dossier_id=did, tags=tags,
                  payload={"step": "decision", "date": item["date"][:10], "title": item["title"]},
@@ -100,7 +102,7 @@ def store(conn, item: dict) -> int:
     if not item["text"]:
         dbm.log(conn, "error", f"{dec}: no decision PDF on its page", url=item["url"])
         return 1
-    doc_id = add_doc(conn, f"doc_{dec}_decision", "creg", item["url"], title, item["date"], item["text"])
+    doc_id = add_doc(conn, f"doc_{dec}_decision", authority.lower(), item["url"], title, item["date"], item["text"])
     n = 1
     for s in item["steps"]:
         if not (s["date"] and verify.quote_found(s["quote"], item["text"]) and s["date"][:4] in s["quote"]):
@@ -123,6 +125,9 @@ def collect(conn, name: str, cfg: dict) -> int:
         if min(i["date"][:10] for i in items) < SINCE or (backfilled and not todo and page > 0):
             break
         page += 1
+    todo += [{"decision": d, "url": positions.CREG.format(d.lower()), "date": date, "title": label}
+             for d, (label, date, *_) in positions.DECISIONS.items()
+             if f"doc_{d}_decision" not in done and d not in {i["decision"] for i in todo}]
     downloaded = [download(i, client) for i in todo]
     with ThreadPoolExecutor(4) as ex:  # the offline extraction is the slow part
         return sum(store(conn, i) for i in ex.map(extract, downloaded))

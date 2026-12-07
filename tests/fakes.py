@@ -15,8 +15,8 @@ def understood(qtype="Q2", party=None, topic=None, follow_up=False, language="en
             "language": language, "follow_up": follow_up}
 
 
-def fake_llm(monkeypatch, *answers, choose=None):
-    """answers: successive understand outputs; choose: fact-id list the model returns (unvalidated)."""
+def fake_llm(monkeypatch, *answers, choose=None, predict=None):
+    """answers: successive understand outputs; choose: fact-id list the model returns (unvalidated); predict: stance."""
     calls = {"understand": list(answers), "choose": 0, "prompts": []}
 
     def call(step, prompt, schema):
@@ -24,6 +24,8 @@ def fake_llm(monkeypatch, *answers, choose=None):
         meta = {"provider": "fake", "model": step, "seconds": 0, "input_tokens": 10, "output_tokens": 5}
         if step == "understand":
             return calls["understand"].pop(0), meta
+        if step == "predict":
+            return {"stance": predict}, meta
         calls["choose"] += 1
         return {"lines": [{"fact_id": i} for i in choose], "reading": None}, meta
 

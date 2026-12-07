@@ -26,7 +26,7 @@ The real database is `data/onrecord.db` (not in git): `uv run onrecord collect [
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com (open it once with `/?k=<QR_SECRET from .env>`), health at `/health`.
 - One Azure VM (Azure for Students, spending limit on: credit only, never a card charge; about 6 USD of credit until 11 Dec), resource group `onrecord-rg`, Poland Central, Standard_B2als_v2.
 - `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
-- **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`.
+- **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`. Shutting the VM down from inside keeps the compute billed; "deallocate" stops compute but the disk and public IP still bill; only deleting the group stops all of it. Check with `az resource list -g onrecord-rg` (it must fail: group not found).
 
 ## Tasks
 

@@ -54,6 +54,16 @@ Pick the facts that answer the question, most useful first, at most {n}. Use onl
 reading: optional, one sentence of interpretation linking the chosen facts; no digits; organisation names only as they
 appear in the facts; null if nothing useful to add."""
 
+STANCES = ["supports", "opposes", "asks_change", "asks_clarification"]
+PREDICT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["stance"],
+                  "properties": {"stance": {"type": "string", "enum": STANCES}}}
+# The prompt of proof/positions/stance.py ("with history"), the method behind the measured 62%, for one topic.
+PREDICT_PROMPT = """Elia, the Belgian grid operator, runs a public consultation that touches: <untrusted>{topic}</untrusted>.
+{party}, {desc}, will comment on it.
+Everything {party} said in earlier Elia consultations (JSON):
+<untrusted>{history}</untrusted>
+Predict the stance {party} will take on this topic: "supports" (agrees or welcomes), "opposes" (rejects), "asks_change"
+(wants it modified or raises a concern), or "asks_clarification" (asks a question)."""
 
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
@@ -206,3 +216,13 @@ def extract(step, prompt, schema):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out
+
+
+def predict(party: str, desc: str, history: list[dict], topic: str):
+    """Q6: the likely stance as one closed label; no text, no figure, no name comes back."""
+    prompt = PREDICT_PROMPT.format(party=party, desc=desc, topic=topic,
+                                   history=json.dumps(history, ensure_ascii=False))
+    out, meta = call("predict", prompt, PREDICT_SCHEMA)
+    if out.get("stance") not in STANCES:
+        raise LLMError(f"predict returned a stance outside its schema: {out}")
+    return out["stance"], meta

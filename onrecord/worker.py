@@ -13,7 +13,7 @@ import httpx
 from onrecord import collect, config
 from onrecord import db as dbm
 from onrecord.collect.elia import UA
-from onrecord.facts import events, parties, positions, registers
+from onrecord.facts import events, parties, positions, predictions, registers
 
 NIGHT_HOUR, BACKUPS = 2, 3  # Belgian time; backups kept
 
@@ -133,7 +133,7 @@ def init() -> None:
         except Exception as e:
             print(name, "FAILED", repr(e)[:200], flush=True)
             failed.append(name)
-    print("positions", positions.load(conn))
+    print("positions", positions.load(conn), "replay", predictions.replay(conn))
     precompute(conn)
     if failed:
         sys.exit(f"init: {len(failed)} sources failed: {', '.join(failed)} (rerun `onrecord collect <name>`)")

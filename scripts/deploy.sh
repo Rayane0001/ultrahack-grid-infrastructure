@@ -16,13 +16,16 @@ if [ "${1:-}" = "--data" ]; then
 fi
 ssh "onrecord@$HOST" 'set -e
   command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-  cd app && ~/.local/bin/uv sync --frozen
+  cd app
+  teams=$(grep -qE "^CLIENT_ID=." .env && echo yes || true)
+  ~/.local/bin/uv sync --frozen ${teams:+--extra teams}
   if ! command -v caddy >/dev/null || ! command -v pdftotext >/dev/null; then
     sudo apt-get update -q && sudo apt-get install -yq caddy poppler-utils sqlite3; fi
   host=$(grep -E "^PUBLIC_URL=" .env | cut -d/ -f3)
-  printf "%s {\n  reverse_proxy 127.0.0.1:8000 {\n    flush_interval -1\n  }\n}\n" "$host" | sudo tee /etc/caddy/Caddyfile >/dev/null
-  sudo cp deploy/onrecord-web.service deploy/onrecord-worker.service /etc/systemd/system/
+  printf "%s {\n  handle /api/messages* {\n    reverse_proxy 127.0.0.1:3978\n  }\n  handle {\n    reverse_proxy 127.0.0.1:8000 {\n      flush_interval -1\n    }\n  }\n}\n" "$host" | sudo tee /etc/caddy/Caddyfile >/dev/null
+  services="onrecord-web onrecord-worker${teams:+ onrecord-teams}"
+  for s in $services; do sudo cp deploy/$s.service /etc/systemd/system/; done
   sudo systemctl daemon-reload
-  sudo systemctl enable -q --now onrecord-web onrecord-worker caddy
-  sudo systemctl restart onrecord-web onrecord-worker caddy
-  systemctl is-active onrecord-web onrecord-worker caddy'
+  sudo systemctl enable -q --now $services caddy
+  sudo systemctl restart $services caddy
+  systemctl is-active $services caddy'

@@ -1,4 +1,4 @@
-"""onrecord init | collect [source] | worker | serve | ask "question" | eval | replay <date> | mcp"""
+"""onrecord init | collect [source] | worker | serve | ask "question" | eval | replay <date> | mcp | teams"""
 import argparse
 import json
 import sys
@@ -25,6 +25,7 @@ def main(argv=None) -> int:
     r = sub.add_parser("replay", help="replay a day with only what was public at each instant (E1)")
     r.add_argument("date")
     sub.add_parser("mcp", help="MCP server on stdio (S6)")
+    sub.add_parser("teams", help="Teams bot on port 3978, behind /api/messages (S2)")
     args = p.parse_args(argv)
 
     if args.cmd == "ask":
@@ -50,7 +51,7 @@ def main(argv=None) -> int:
         replay(args.date)
     else:
         module = {"init": "onrecord.worker", "worker": "onrecord.worker", "eval": "onrecord.evals.run",
-                  "mcp": "onrecord.surfaces.mcp"}[args.cmd]
+                  "mcp": "onrecord.surfaces.mcp", "teams": "onrecord.surfaces.teams"}[args.cmd]
         getattr(__import__(module, fromlist=["_"]), "init" if args.cmd == "init" else "main")()
     return 0
 

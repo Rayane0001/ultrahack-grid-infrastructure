@@ -1,0 +1,13 @@
+[Unit]
+Description=On Record worker: collection, precompute, alerts, nightly jobs (O1, O6)
+After=network-online.target
+
+[Service]
+User=onrecord
+WorkingDirectory=/home/onrecord/app
+ExecStart=/home/onrecord/.local/bin/uv run --frozen onrecord worker
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

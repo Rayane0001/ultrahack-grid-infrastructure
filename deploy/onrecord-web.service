@@ -1,0 +1,12 @@
+[Unit]
+Description=On Record web page (S4)
+After=network-online.target
+
+[Service]
+User=onrecord
+WorkingDirectory=/home/onrecord/app
+ExecStart=/home/onrecord/.local/bin/uv run --frozen onrecord serve --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

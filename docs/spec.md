@@ -48,13 +48,13 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| U1 | A profile = a product + a kind of role, defined in `profiles.yaml`: topic keywords (4 languages), datasets, files, kinds of parties followed, rarity thresholds. | Adding a profile = editing the file, no code | |
-| U2 | 4 starting profiles: aFRR/mFRR reserves (BSP), imbalance (BRP), storage and new entrants, client relations. | The 4 load and each filters differently | |
-| U3 | Every fact (position, event, file step, news item, register change) carries product tags. | Same question, two profiles: different, justified answers | |
-| U4 | Stored per user, nothing else: channel identifier (Teams id, email address, or anonymous cookie on the web page), profile, language, date of last update, facts already shown. Last update and shown facts change only when a digest is sent or a Q1 answer is given. No history = last 7 days. | Database inspected; Q1 asked twice on the web page from the same phone | |
-| U5 | Stated rarity: an item is flagged only if rare for the profile, and the rarity is written ("deepest shortfall since June 2024"). Otherwise silence, logged in the journal with the reason. Thresholds in `profiles.yaml`, tuned on history, shown. | A quiet day produces "nothing notable" and "kept silent" journal lines | |
-| U6 | "Why for you": each digest item carries the profile rule that selected it ("storage profile: new unit of 25 MW or more"), produced by code from the tags. | Changing profile changes the reason or removes the item | |
-| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so. | First message from an unknown user on each surface | |
+| U1 | A profile = a product + a kind of role, defined in `profiles.yaml`: topic keywords (4 languages), datasets, files, kinds of parties followed, rarity thresholds. | Adding a profile = editing the file, no code | 2026-12-07 |
+| U2 | 4 starting profiles: aFRR/mFRR reserves (BSP), imbalance (BRP), storage and new entrants, client relations. | The 4 load and each filters differently | 2026-12-07 |
+| U3 | Every fact (position, event, file step, news item, register change) carries product tags. | Same question, two profiles: different, justified answers | 2026-12-07 |
+| U4 | Stored per user, nothing else: channel identifier (Teams id, email address, or anonymous cookie on the web page), profile, language, date of last update, facts already shown. Last update and shown facts change only when a digest is sent or a Q1 answer is given. No history = last 7 days. | Database inspected; Q1 asked twice on the web page from the same phone | 2026-12-07 |
+| U5 | Stated rarity: an item is flagged only if rare for the profile, and the rarity is written ("deepest shortfall since June 2024"). Otherwise silence, logged in the journal with the reason. Thresholds in `profiles.yaml`, tuned on history, shown. | A quiet day produces "nothing notable" and "kept silent" journal lines | 2026-12-07 |
+| U6 | "Why for you": each digest item carries the profile rule that selected it ("storage profile: new unit of 25 MW or more"), produced by code from the tags. | Changing profile changes the reason or removes the item | 2026-12-07 |
+| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so. | First message from an unknown user on each surface | 2026-12-07 |
 
 ## 4. Rules
 
@@ -78,17 +78,17 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| F1 | First answer: 3 items at most (§5.4 "Item"), then "Do you want the full brief?". | No first answer in the test set exceeds 3 items | |
-| F2 | The full brief, on request: every item found, sorted, one printable page. | "yes" after an answer returns the brief | |
-| F3 | Every figure is clickable to its query or computation. A value read from a dataset opens that row on the source's portal. | Clicking returns the same value | |
-| F4 | Sources disagree: both values shown, each with its source. | A unit's capacity in the press against `ods179` | |
-| F5 | Source older than 12 months: the age is flagged. | Dedicated test case | |
-| F6 | Answer in the language of the question (EN, FR, NL, DE): templates and labels in the 4 languages. Quotes are never translated. When the quote's language differs from the question's, our English summary (`claim`) is shown under it, marked "summary (ours)"; a `claim` is stored only if its figures appear in the quote and its names in the party table. | Same question in the 4 languages: same facts, same sources | |
-| F7 | Question outside the record: "not covered", what the tool does cover, and an offer to collect (D8) when it is about an organisation or a market topic. | Trick questions of the test set | |
-| F8 | A chart comes with answers about a market event (price, imbalance, drivers in MW). | Readable on a phone; same values as the text | |
-| F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | |
-| F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | |
-| F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | |
+| F1 | First answer: 3 items at most (§5.4 "Item"), then "Do you want the full brief?". | No first answer in the test set exceeds 3 items | 2026-12-02 |
+| F2 | The full brief, on request: every item found, sorted, one printable page. | "yes" after an answer returns the brief | 2026-12-02 |
+| F3 | Every figure is clickable to its query or computation. A value read from a dataset opens that row on the source's portal. | Clicking returns the same value | 2026-12-02 |
+| F4 | Sources disagree: both values shown, each with its source. | A unit's capacity in the press against `ods179` | 2026-12-07 |
+| F5 | Source older than 12 months: the age is flagged. | Dedicated test case | 2026-12-02 |
+| F6 | Answer in the language of the question (EN, FR, NL, DE): templates and labels in the 4 languages. Quotes are never translated. When the quote's language differs from the question's, our English summary (`claim`) is shown under it, marked "summary (ours)"; a `claim` is stored only if its figures appear in the quote and its names in the party table. | Same question in the 4 languages: same facts, same sources | 2026-12-02 |
+| F7 | Question outside the record: "not covered", what the tool does cover, and an offer to collect (D8) when it is about an organisation or a market topic. | Trick questions of the test set | 2026-12-02 |
+| F8 | A chart comes with answers about a market event (price, imbalance, drivers in MW). | Readable on a phone; same values as the text | 2026-12-02 |
+| F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | 2026-12-02 |
+| F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | 2026-12-02 |
+| F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | 2026-12-02 |
 
 Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's only free sentence is the optional "reading" line: no digit, names from the party table.
 
@@ -126,10 +126,10 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the 80% of the test | |
-| P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 11% against 4% at any time, 87 notices since 22 May 2024, `elia_proof.py alert` rerun 7 Dec 2026). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | |
-| P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | |
-| P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | |
+| P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the 80% of the test | 2026-12-07 |
+| P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 11% against 4% at any time, 87 notices since 22 May 2024, `elia_proof.py alert` rerun 7 Dec 2026). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | 2026-12-07 |
+| P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | 2026-12-07 |
+| P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | 2026-12-07 |
 | P5 | Predictions on current consultations: for each open or recently closed Elia consultation whose public text we hold (§14.6), the likely stance of each ledger party is logged and dated before the responses are published. | Predictions with their dates visible in the ledger | |
 
 ### 5.4 Definitions
@@ -198,13 +198,13 @@ One core (`ask`), thin surfaces, same answer everywhere.
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| S1 | Command line `ask "question"`: used by the tests and the daily question set. | The test set runs through this path | |
+| S1 | Command line `ask "question"`: used by the tests and the daily question set. | The test set runs through this path | 2026-12-02 |
 | S2 | Teams: conversation with the bot; answers, digests and alerts. | Question asked from the Teams mobile app, answer received | |
-| S3 | Email: a dedicated mailbox; you write, it replies; digests sent; a reply to a digest is a question. | Question sent from a phone, answer within 2 min | |
-| S4 | Mobile web page opened by QR code, no account: ask a question, see sources and queries, scoreboard, journal. The jury asks here. Readable at 360 px, sufficient contrast, nothing depends on hover. | 5 phones at the same time | |
-| S5 | Every answer has two buttons, useful / not useful, stored per profile: Elia's "relevance" measure. | Ratings appear on the scoreboard | |
-| S6 | MCP server: the core exposed as tools (`ask`, party brief, event, positions, file status) for the assistants Elia already has. | An MCP client asks Q5 and receives the same answer object | |
-| S7 | Replay page: any day since history start replayed at speed, with only what was public at each instant (R11, E1). | See E1 | |
+| S3 | Email: a dedicated mailbox; you write, it replies; digests sent; a reply to a digest is a question. | Question sent from a phone, answer within 2 min | 2026-12-07 |
+| S4 | Mobile web page opened by QR code, no account: ask a question, see sources and queries, scoreboard, journal. The jury asks here. Readable at 360 px, sufficient contrast, nothing depends on hover. | 5 phones at the same time | 2026-12-02 |
+| S5 | Every answer has two buttons, useful / not useful, stored per profile: Elia's "relevance" measure. | Ratings appear on the scoreboard | 2026-12-02 |
+| S6 | MCP server: the core exposed as tools (`ask`, party brief, event, positions, file status) for the assistants Elia already has. | An MCP client asks Q5 and receives the same answer object | 2026-12-07 |
+| S7 | Replay page: any day since history start replayed at speed, with only what was public at each instant (R11, E1). | See E1 | 2026-12-07 |
 
 - **Teams:** a Teams-managed bot (no Azure subscription) in our own tenant, the Microsoft 365 Business Standard free trial. Tenant setup in §12. Register with the Teams Developer CLI: `teams app create --name "On Record" --endpoint https://<host>/api/messages --env .env` (writes `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID`; prints the install link). Code: Python Teams SDK (`github.com/microsoft/teams.py`, `microsoft_teams.apps.App`, `@app.on_message`). Digests and alerts: store each user's conversation id at first contact, then `app.send()`. The jury never enters our Teams: it uses S4 and we show Teams ourselves.
 - **Email:** a free mailbox, no own domain, no personal name in the address; IMAP + SMTP from the standard library. Reply only to senders passing SPF/DKIM, with a limit per sender and per day.
@@ -215,31 +215,31 @@ All in code, not a second model.
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| V1 | Quotes: every quote is found word for word in the stored source text (whitespace and hyphenation normalised). Otherwise the line is dropped and logged. | Quote altered by one word: rejected | |
-| V2 | Figures: the model points to facts by identifier, in an output schema that accepts only the identifiers offered; code inserts the values. A figure or date in the final text that has no allowed origin gets the line rejected. | Answer with an injected figure: rejected | |
-| V3 | Names: a party name comes from the party table, never from the model. | Invented name: rejected | |
-| V4 | Links: every link is tested daily. Dead link: flagged in the answer; the stored copy stays cited with its date. | Counted in "traceability" | |
+| V1 | Quotes: every quote is found word for word in the stored source text (whitespace and hyphenation normalised). Otherwise the line is dropped and logged. | Quote altered by one word: rejected | 2026-12-02 |
+| V2 | Figures: the model points to facts by identifier, in an output schema that accepts only the identifiers offered; code inserts the values. A figure or date in the final text that has no allowed origin gets the line rejected. | Answer with an injected figure: rejected | 2026-12-02 |
+| V3 | Names: a party name comes from the party table, never from the model. | Invented name: rejected | 2026-12-02 |
+| V4 | Links: every link is tested daily. Dead link: flagged in the answer; the stored copy stays cited with its date. | Counted in "traceability" | 2026-12-07 |
 | V5 | Dates: publication date (source) and first-seen date (ours), both stored. | No fact without both | |
-| V6 | Duplicates: repeats of one story are grouped, with the number of repeats and the earliest source first (§5.4 "Same story"). | Tihange 3: VRT (11 Nov) and its repeats = 1 story; a regulatory news item with no party, carried by two outlets = 1 story | |
+| V6 | Duplicates: repeats of one story are grouped, with the number of repeats and the earliest source first (§5.4 "Same story"). | Tihange 3: VRT (11 Nov) and its repeats = 1 story; a regulatory news item with no party, carried by two outlets = 1 story | 2026-12-02 |
 | V7 | The displayed line is the quote itself plus a stance label; any rewording is marked "reading". | 50 lines re-read by hand (M6) | |
-| V8 | Nothing found: the answer lists the sources, period and number of documents consulted. | Trick question about something that does not exist | |
-| V9 | Injection: source texts, emails and questions are untrusted data. At answer time the model has no tools and outputs only identifiers and a "reading" line checked by V2 and V3. | Source text and email containing an instruction: no effect | |
-| V10 | People: a question about a person is refused, with the reason. At collection, a sentence that names a person is flagged and cannot be displayed as a quote. | Trick question; 50 displayed lines contain no person's name | |
+| V8 | Nothing found: the answer lists the sources, period and number of documents consulted. | Trick question about something that does not exist | 2026-12-02 |
+| V9 | Injection: source texts, emails and questions are untrusted data. At answer time the model has no tools and outputs only identifiers and a "reading" line checked by V2 and V3. | Source text and email containing an instruction: no effect | 2026-12-02 |
+| V10 | People: a question about a person is refused, with the reason. At collection, a sentence that names a person is flagged and cannot be displayed as a quote. | Trick question; 50 displayed lines contain no person's name | 2026-12-02 |
 
 ## 8. Self-evaluation
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| M1 | Fixed question set, at least 36: 6 per brief question, spread over 4 languages, including 6 traps (non-existent object, out of scope, party with no data, person, figure to invent, hidden instruction). Each question pinned to a fixed `as_of`, expected answer frozen and verified by hand. | Versioned file `evals/questions.yaml` | |
-| M2 | The set runs every day. Computed by script: traceability, accuracy (against the frozen answers), novelty (each Q1 question asked twice at the same `as_of`: the second answer is empty), speed. Relevance = share of "useful" in the S5 ratings. | One line per day since start-up | |
-| M3 | Scoreboard inside the tool: the 5 measures, exact-quote rate, live alert precision, prediction rate, and the failures. | On the web page, and on request in Teams and by email | |
+| M1 | Fixed question set, at least 36: 6 per brief question, spread over 4 languages, including 6 traps (non-existent object, out of scope, party with no data, person, figure to invent, hidden instruction). Each question pinned to a fixed `as_of`, expected answer frozen and verified by hand. | Versioned file `evals/questions.yaml` | 2026-12-07 |
+| M2 | The set runs every day. Computed by script: traceability, accuracy (against the frozen answers), novelty (each Q1 question asked twice at the same `as_of`: the second answer is empty), speed. Relevance = share of "useful" in the S5 ratings. | One line per day since start-up | 2026-12-07 |
+| M3 | Scoreboard inside the tool: the 5 measures, exact-quote rate, live alert precision, prediction rate, and the failures. | On the web page, and on request in Teams and by email | 2026-12-07 |
 | M4 | The mentors' real questions enter the set. | The set grows; each addition is dated | |
-| M5 | Prediction ledger: every likely stance is logged, then graded when the real response is published. | Replay on the last 4 consultations: 77 of 125 recovered | |
+| M5 | Prediction ledger: every likely stance is logged, then graded when the real response is published. | Replay on the last 4 consultations: 77 of 125 recovered | 2026-12-07 |
 | M6 | Human review of the model-graded tests: 50 rows of `proof/positions/out/match_*.txt` and of the stance test; human-model agreement on the scoreboard. | Agreement figure on the scoreboard | |
 | M7 | Daily journal: what it collected, what it said, what it kept silent and why (below the rarity threshold, duplicate, quote rejected). Each entry kind shows the date it started being recorded. | No gap between start-up and today | |
 | M8 | Nothing important missed: a list of at least 20 events of November 2026 that mattered, built by a person from public sources; count those the replayed digests would have shown. | Rate shown, with the list of misses | |
-| M9 | Real questions: every live answer is logged with its receipt and re-run through the verifier at night. The scoreboard separates the fixed set from real questions. | A question asked on the web page appears there | |
-| E1 | Honest replay: during a replay no data with `visible_from` after the displayed instant is read (assertion in the code); the screen says how publication time is approximated. | 9 Nov 2026: notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh | |
+| M9 | Real questions: every live answer is logged with its receipt and re-run through the verifier at night. The scoreboard separates the fixed set from real questions. | A question asked on the web page appears there | 2026-12-07 |
+| E1 | Honest replay: during a replay no data with `visible_from` after the displayed instant is read (assertion in the code); the screen says how publication time is approximated. | 9 Nov 2026: notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh | 2026-12-07 |
 
 ## 9. Data and operations
 
@@ -260,17 +260,17 @@ All in code, not a second model.
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| D1 | One collector per source, a single SQLite database. Each fact stored once: link, publication date, first-seen date. | Re-running collection creates no duplicate | |
-| D2 | Adding a source = one collector file and one entry in `sources.yaml`. | A new RSS feed added that way is collected | |
+| D1 | One collector per source, a single SQLite database. Each fact stored once: link, publication date, first-seen date. | Re-running collection creates no duplicate | 2026-12-02 |
+| D2 | Adding a source = one collector file and one entry in `sources.yaml`. | A new RSS feed added that way is collected | 2026-12-02 |
 | D3 | The position ledger grows from 7 consultations to all CREG decisions on Elia proposals since 2023 whose annex contains letters. The number is shown. Reuse: `positions/extract.py`, `grade.py`, `strict.py`. | Exact-quote and reading checks pass on the new ones | |
-| D4 | Party table: name, type, name variants, EIC code, press page. Seeded from `ods196` and the unit owners of `ods179`. Links registers, letters and press. | A party written three ways = one record | |
-| D5 | Daily snapshot of the registers (`ods179`, `ods196`) to say what changed and when. | "Aspiravi Harelbeke 60 MW, seen 25 Nov 2026" comes out | |
-| D6 | At least one source ingested and queryable in each of the 4 languages. | 4 questions of the test set | |
-| D7 | Collection down: the source is marked "not up to date since X" in the answers that depend on it. | Cut a source: the answer says so | |
-| D8 | On-demand collection: for an organisation or topic absent from the record, query the registers by name, the press page and feed if known, and GDELT in the 4 languages; store everything; then answer. Limit 30 s; beyond it, reply "collecting" and send the answer through the same channel. | Unknown company: first sourced answer within 60 s; the receipt says what was just added | |
-| D9 | Compliance note per source in `sources.yaml`: terms of use, robots.txt, date checked. A source without a note is not collected. | Shown in the sources view | |
-| D10 | Everything is precomputed at collection: event card per extreme day, timeline per file, brief per party. Answering = choosing among prepared facts. | Q2 on a past date with no network call to Elia | |
-| D11 | European files: ACER decisions and public consultations feed Q3 and the Q1 digests, with the same timeline and source rules as CREG files. ENTSO-E consultations and EUR-Lex are one more collector each. | One ACER file answers Q3 with a dated timeline; a new ACER publication appears in the next digest | |
+| D4 | Party table: name, type, name variants, EIC code, press page. Seeded from `ods196` and the unit owners of `ods179`. Links registers, letters and press. | A party written three ways = one record | 2026-12-02 |
+| D5 | Daily snapshot of the registers (`ods179`, `ods196`) to say what changed and when. | "Aspiravi Harelbeke 60 MW, seen 25 Nov 2026" comes out | 2026-12-02 |
+| D6 | At least one source ingested and queryable in each of the 4 languages. | 4 questions of the test set | 2026-12-02 |
+| D7 | Collection down: the source is marked "not up to date since X" in the answers that depend on it. | Cut a source: the answer says so | 2026-12-02 |
+| D8 | On-demand collection: for an organisation or topic absent from the record, query the registers by name, the press page and feed if known, and GDELT in the 4 languages; store everything; then answer. Limit 30 s; beyond it, reply "collecting" and send the answer through the same channel. | Unknown company: first sourced answer within 60 s; the receipt says what was just added | 2026-12-07 |
+| D9 | Compliance note per source in `sources.yaml`: terms of use, robots.txt, date checked. A source without a note is not collected. | Shown in the sources view | 2026-12-02 |
+| D10 | Everything is precomputed at collection: event card per extreme day, timeline per file, brief per party. Answering = choosing among prepared facts. | Q2 on a past date with no network call to Elia | 2026-12-02 |
+| D11 | European files: ACER decisions and public consultations feed Q3 and the Q1 digests, with the same timeline and source rules as CREG files. ENTSO-E consultations and EUR-Lex are one more collector each. | One ACER file answers Q3 with a dated timeline; a new ACER publication appears in the next digest | 2026-12-07 |
 
 ### 9.3 Data model
 
@@ -298,11 +298,11 @@ Search: by fields (party, file, period, tags), then full text. The question is b
 | ID | Requirement | Test | Done |
 |---|---|---|---|
 | O1 | The service runs without us from deployment, reachable over HTTPS from a phone. | Journal with no gap since deployment | |
-| O2 | "A day of operations" view: hosting, job duration, database size, model calls per answer, monthly cost computed from measured usage. | Page served by the tool | |
+| O2 | "A day of operations" view: hosting, job duration, database size, model calls per answer, monthly cost computed from measured usage. | Page served by the tool | 2026-12-07 |
 | O3 | README: another team installs and runs by following it (`uv sync`, one init command, one run command). | Install redone on a clean machine | |
-| O4 | Secrets in `.env`, outside the repo. Private repo. Spending cap on the model key. | Secret scan before every push | |
+| O4 | Secrets in `.env`, outside the repo. Private repo. Spending cap on the model key. | Secret scan before every push | 2026-12-07 |
 | O5 | Demo fallback: the same database and service run on a laptop from that morning's copy; phone hotspot; recorded video. | Switch-over rehearsed once | |
-| O6 | Health: `/health` (age of each source, last job, last evaluation, features not configured); a late collector notifies the team. Nightly backup of the database. | Cut a collector: message received | |
+| O6 | Health: `/health` (age of each source, last job, last evaluation, features not configured); a late collector notifies the team. Nightly backup of the database. | Cut a collector: message received | 2026-12-07 |
 
 
 ## 10. Security and privacy

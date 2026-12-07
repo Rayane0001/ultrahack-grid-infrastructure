@@ -27,9 +27,10 @@ def handler(qtype: str):
 
 def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cli", profile: str | None = None,
         language: str | None = None, as_of: str | None = None, brief: bool = False, progress=None,
-        qtype: str | None = None) -> Answer:
+        qtype: str | None = None, given: dict | None = None) -> Answer:
     """user: channel identifier (Teams id, email, cookie). progress(step, line=None) feeds the live page.
-    qtype: the question type is known (a digest is Q1): no model call to understand it."""
+    qtype: the question type is known (a digest is Q1, an MCP tool): no model call to understand it; given: its
+    party, topic or period."""
     t0, timings, meta, rejected = time.monotonic(), {}, [], []
 
     def step(name, line=None):
@@ -53,7 +54,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         question, u, brief = prev["question"], prev["understood"], True
     elif qtype:
         u = {"type": qtype, "party": None, "topic": None, "period_from": None, "period_to": None,
-             "language": language or (urow and urow["language"]) or "en", "follow_up": False}
+             "language": language or (urow and urow["language"]) or "en", "follow_up": False, **(given or {})}
     else:
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))

@@ -31,8 +31,8 @@ def replay(conn) -> dict:
         pid = parties.find(conn, p)["id"]
         for i, (topic, stance) in enumerate(zip(topics, actual, strict=True)):
             ok = predicted.get(i) == stance
-            conn.execute("INSERT OR IGNORE INTO prediction (id, party_id, topic, dossier_id, stance, supporting, made_at,"
-                         " outcome, graded_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            conn.execute("INSERT OR IGNORE INTO prediction (id, party_id, topic, dossier_id, stance, supporting, "
+                         "made_at, outcome, graded_at) VALUES (?,?,?,?,?,?,?,?,?)",
                          (f"replay_{d}_{p}_{i}", pid, topic, f"creg_{d}", predicted.get(i) or "none", "[]", MEASURED,
                           "right" if ok else "wrong", MEASURED))
             right, total = right + ok, total + 1

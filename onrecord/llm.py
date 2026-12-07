@@ -58,8 +58,8 @@ STANCES = ["supports", "opposes", "asks_change", "asks_clarification"]
 PREDICT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["stance"],
                   "properties": {"stance": {"type": "string", "enum": STANCES}}}
 # The prompt of proof/positions/stance.py ("with history"), the method behind the measured 62%, for one topic.
-PREDICT_PROMPT = """Elia, the Belgian grid operator, runs a public consultation that touches: <untrusted>{topic}</untrusted>.
-{party}, {desc}, will comment on it.
+PREDICT_PROMPT = """Elia, the Belgian grid operator, runs a public consultation that touches:
+<untrusted>{topic}</untrusted>. {party}, {desc}, will comment on it.
 Everything {party} said in earlier Elia consultations (JSON):
 <untrusted>{history}</untrusted>
 Predict the stance {party} will take on this topic: "supports" (agrees or welcomes), "opposes" (rejects), "asks_change"

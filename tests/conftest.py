@@ -7,6 +7,10 @@ from onrecord import db as dbm
 def offline_env(monkeypatch, tmp_path):
     monkeypatch.setenv("ONRECORD_DB", str(tmp_path / "test.db"))
     monkeypatch.setenv("ONRECORD_LLM", "replay")
+    from onrecord import config
+
+    for var in {v for vs in config.FEATURES.values() for v in vs} - {"ONRECORD_LLM"}:  # .env secrets: never in tests
+        monkeypatch.delenv(var, raising=False)
 
 
 @pytest.fixture

@@ -16,6 +16,8 @@ from onrecord import db as dbm
 PROOF = Path(__file__).parents[2] / "proof"
 MODEL = Path("data/spike_model.pkl")
 OUTAGE_MW, SAME_UNIT, LIVE = 300, timedelta(hours=6), timedelta(hours=1)
+# `python3 proof/elia_proof.py alert`, run 7 Dec 2026: top-1% price within 90 min after a notice, against any 90 min
+OUTAGE_RATE = {"after": 11, "any": 4, "notices": 87, "since": "2024-05-22", "measured": "2026-12-07"}
 KEYS = [f"{s}_{c}" for s in ("imb", "wind", "load", "solar") for c in ("m", "f", "d")]
 
 

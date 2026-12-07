@@ -11,12 +11,13 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item
-from onrecord.render import day, num, t
+from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
 from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
 
 MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
+DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+(daily|weekly|off|stop)\s*$", re.I)
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 
 
@@ -25,8 +26,10 @@ def handler(qtype: str):
 
 
 def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cli", profile: str | None = None,
-        language: str | None = None, as_of: str | None = None, brief: bool = False, progress=None) -> Answer:
-    """user: channel identifier (Teams id, email, cookie). progress(step, line=None) feeds the live page."""
+        language: str | None = None, as_of: str | None = None, brief: bool = False, progress=None,
+        qtype: str | None = None) -> Answer:
+    """user: channel identifier (Teams id, email, cookie). progress(step, line=None) feeds the live page.
+    qtype: the question type is known (a digest is Q1): no model call to understand it."""
     t0, timings, meta, rejected = time.monotonic(), {}, [], []
 
     def step(name, line=None):
@@ -41,12 +44,16 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         raise ValueError(f"question must be 1 to {MAX_QUESTION} characters")
     first = bool(user) and not conn.execute("SELECT 1 FROM user WHERE id = ?", (user,)).fetchone()
     urow = _user(conn, user, channel)
-    if urow and (chosen := _profile_command(conn, question, urow, language)):  # U7
+    if urow and (chosen := _profile_command(conn, question, urow, language) or _digest_command(conn, question, urow,
+                                                                                               language)):  # U7, P3
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
     if prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
         question, u, brief = prev["question"], prev["understood"], True
+    elif qtype:
+        u = {"type": qtype, "party": None, "topic": None, "period_from": None, "period_to": None,
+             "language": language or (urow and urow["language"]) or "en", "follow_up": False}
     else:
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))
@@ -61,7 +68,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "person")[0])
 
-    cands = handler(u["type"])(conn, {**u, "user": user}, as_of, profile)
+    cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
     step("search")
 
     reading, items = None, cands.items
@@ -125,6 +132,21 @@ def _profile_command(conn, question, urow, language) -> Answer | None:
         notice = t(lang, "profile_set", label=tag_profiles()[key]["label"])[0]
     dbm.log(conn, "said", f"profile command on {urow['channel']}: {key or 'unknown profile'}")
     return Answer(type="profile", language=lang, as_of=dbm.now(), lines=[],
+                  searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)
+
+
+def _digest_command(conn, question, urow, language) -> Answer | None:
+    """'digest daily', 'digest weekly', 'digest off' (P3): the digest is Q1 sent unprompted on this channel."""
+    m = DIGEST.match(question)
+    if not m:
+        return None
+    lang = language or urow["language"] or "en"
+    cadence = {"off": None, "stop": None}.get(m.group(1).lower(), m.group(1).lower())
+    conn.execute("UPDATE user SET cadence = ? WHERE id = ?", (cadence, urow["id"]))
+    conn.commit()
+    dbm.log(conn, "said", f"digest command on {urow['channel']}: {cadence or 'off'}")
+    notice = t(lang, "digest_set", cadence=word(lang, f"cadence_{cadence or 'off'}"))[0]
+    return Answer(type="digest", language=lang, as_of=dbm.now(), lines=[],
                   searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)
 
 

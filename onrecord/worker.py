@@ -40,10 +40,26 @@ def cycle(conn, now: datetime | None = None) -> dict:
     if len(failed) < len(names):
         precompute(conn)
     late(conn, now)
+    surfaces(conn)
     if names:
         dbm.log(conn, "job", f"cycle: {len(names) - len(failed)} sources collected, {len(failed)} failed",
                 collected=[n for n in names if n not in failed], failed=failed)
     return {"collected": [n for n in names if n not in failed], "failed": failed}
+
+
+def surfaces(conn) -> None:
+    """Mail in, digests and alerts out (S3, P1-P4); each step fails alone, loudly in the journal."""
+    from onrecord.surfaces import digest, mail
+
+    steps = [("digests", digest.send_digests), ("alerts", digest.push_alerts)]
+    if not config.missing().get("mail"):
+        steps.insert(0, ("mail", mail.poll))
+    for name, step in steps:
+        try:
+            step(conn)
+        except Exception as e:
+            conn.rollback()
+            dbm.log(conn, "error", f"{name} failed: {e!r}"[:300])
 
 
 def late(conn, now: datetime | None = None) -> list[str]:

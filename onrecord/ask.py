@@ -72,7 +72,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     step("search")
 
     reading, items = None, cands.items
-    chosen = items if brief or len(items) <= MAX_ITEMS else None
+    chosen = items if brief or len(items) <= MAX_ITEMS else items[:MAX_ITEMS] if cands.ordered else None
     if chosen is None:
         out = llm.choose(question, [{"id": i.key, "text": i.line.text} for i in items])
         meta.append(out.pop("_meta"))

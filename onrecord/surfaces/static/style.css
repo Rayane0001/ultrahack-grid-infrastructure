@@ -114,12 +114,19 @@ p.reading { padding: .8rem .1rem; margin: 0; border-bottom: 1px solid var(--rule
 .journal time { color: var(--muted); }
 .journal .rejected b, .journal .error b { color: var(--red); }
 .journal .silent b { color: var(--muted); }
+h2 { font-size: 1.15rem; font-weight: 800; margin: 2rem 0 .4rem; border-top: 3px solid var(--ink); padding-top: .5rem; }
+h3 { font-size: .95rem; font-weight: 800; margin: 1.2rem 0 .3rem; }
+.table th[scope="row"] { background: none; width: 8.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.fails { padding-left: 1.1rem; font-size: .9rem; }
+.fails li { margin: .35rem 0; }
+.fails small { display: block; color: var(--red); }
 .credit { font-size: .78rem; color: var(--muted); padding: 1rem var(--space); border-top: 1px solid var(--rule); }
 
 @media (max-width: 34rem) {
   .table thead { display: none; }
   .table tr { display: block; border-bottom: 1px solid var(--rule); padding: .4rem 0; }
   .table td { display: block; border: 0; padding: .1rem .2rem; }
+  .table th[scope="row"] { display: block; width: auto; border: 0; padding: .1rem .2rem; }
   .table td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .8rem; }
   .journal li { grid-template-columns: 1fr; gap: 0; }
   .field { flex-direction: column; }

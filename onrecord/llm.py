@@ -35,13 +35,17 @@ UNDERSTAND_SCHEMA = {
 }
 UNDERSTAND_PROMPT = """Classify the question for a tool answering from Elia Open Data, CREG decisions, consultation
 letters and press.
-Types: Q1 what happened recently that matters for my product; Q2 a price spike or negative price: what happened, has it
+Types: Q1 an open "what happened recently that matters for my product" (a question about one named fact, figure or
+auction is not Q1); Q2 a price spike or negative price: what happened, has it
 happened before; Q3 where a regulatory change stands and what comes next; Q4 what to know about a company before meeting
 it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; person: the
 question is about a named individual person; other: anything else.
-party: the organisation named, exactly as written, or null. topic: the subject in English, a few words, or null.
+party: the organisation named, exactly as written, or null.
+topic: the subject in English, a few words, or null if the question names no
+specific subject ("what should I know about X?" has none).
 period_from/period_to: the period asked, as ISO 8601 UTC instants, reading everyday dates ("Tuesday evening") in
-Belgian time relative to now = {as_of}; null if none. language: the language of the question (en, fr, nl, de).
+Belgian time relative to now = {as_of}; "this week" or "lately" means the 7 days before now; null if none.
+language: the language of the question (en, fr, nl, de).
 follow_up: true if the question only makes sense with the previous one (e.g. "and for Febeliec?").
 Previous question: <untrusted>{previous}</untrusted>
 Question: <untrusted>{question}</untrusted>"""

@@ -31,7 +31,7 @@ def precompute(conn) -> None:
 
 
 def cycle(conn, now: datetime | None = None) -> dict:
-    names, failed = collect.due(conn, now), []
+    names, failed, t0 = collect.due(conn, now), [], time.monotonic()
     for name in names:
         try:
             collect.run(conn, name)
@@ -43,7 +43,8 @@ def cycle(conn, now: datetime | None = None) -> dict:
     surfaces(conn)
     if names:
         dbm.log(conn, "job", f"cycle: {len(names) - len(failed)} sources collected, {len(failed)} failed",
-                collected=[n for n in names if n not in failed], failed=failed)
+                collected=[n for n in names if n not in failed], failed=failed,
+                seconds=round(time.monotonic() - t0, 1))
     return {"collected": [n for n in names if n not in failed], "failed": failed}
 
 
@@ -122,8 +123,10 @@ def backup(conn, folder: str = "data/backup") -> Path:
 
 def nightly(conn) -> None:
     for name, job in (("links", links), ("eval", _eval), ("backup", backup)):
+        t0 = time.monotonic()
         try:
             job(conn)
+            dbm.log(conn, "job", f"nightly {name} done", job=name, seconds=round(time.monotonic() - t0, 1))
         except Exception as e:
             dbm.log(conn, "error", f"nightly {name} failed: {e!r}"[:300])
             notify(f"On Record: nightly {name} failed", traceback.format_exc())

@@ -131,3 +131,11 @@ def test_first_contact(db, monkeypatch, channel):  # U7
     assert set_.notice.startswith("Profile set: aFRR/mFRR reserves (BSP)")
     assert db.execute("SELECT profile FROM user WHERE id = ?", (user,)).fetchone()[0] == "reserves"
     assert askm.ask("What happened on 9 November?", conn=db, user=user, channel=channel, as_of=AS_OF).notice is None
+
+
+def test_largest_first_within_a_kind(week, db):  # the 3 shown are the biggest, not the oldest
+    big = add(db, "measure", "o2", {"template": "outage", "unit": "TIHANGE 3", "lost_mw": 1030, "start": DAY,
+                                    "notice": DAY}, "forced outage", "ods202", published="2026-11-09T17:56:00Z")
+    db.commit()
+    keys = [i.key for i in shown(db, "storage").items]
+    assert keys.index(big) < keys.index(week["outage"])

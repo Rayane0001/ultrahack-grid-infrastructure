@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% set nav = 'scoreboard' %}{% block title %}Scoreboard · On Record{% endblock %}
+{% macro pct(a, b) %}{{ (100 * a / b) | round | int }}% ({{ a }} of {{ b }}){% endmacro %}
+{% block main %}
+{% set r = d.runs[0] if d.runs else None %}
+<h1>Scoreboard</h1>
+<p class="hint">Measured by the tool on itself. Fixed question set and real questions are counted apart. Figures marked "graded by a model" were not checked by a person.</p>
+
+<h2>Fixed question set{% if r %} · {{ r.at[:10] }}{% endif %}</h2>
+{% if r %}
+<table class="table"><tbody>
+<tr><th scope="row">Accuracy</th><td>{{ r.wrong }} wrong of {{ r.questions }} questions (expected answers frozen by hand)</td></tr>
+<tr><th scope="row">Traceability</th><td>{{ pct(r.traceability.traced, r.traceability.lines or 1) }} of sourced lines have a live link and a date</td></tr>
+<tr><th scope="row">Novelty</th><td>{{ r.novelty.repeated_items }} items shown again when a "what's new" question is asked twice ({{ r.novelty.q1_asked_twice }} questions)</td></tr>
+<tr><th scope="row">Speed</th><td>median {{ r.speed.median }} s, p95 {{ r.speed.p95 }} s</td></tr>
+<tr><th scope="row">Relevance</th><td>{% if r.relevance.rated %}{{ pct(r.relevance.useful, r.relevance.rated) }} of rated answers "useful"{% else %}no answer rated yet{% endif %}</td></tr>
+</tbody></table>
+{% if r.failures %}<h3>Wrong on the set</h3><ul class="fails">{% for f in r.failures %}<li><b>{{ f.id }}</b> {{ f.q }}<small>{{ f.wrong | join('; ') }}</small></li>{% endfor %}</ul>{% endif %}
+<h3>One line per run</h3>
+<table class="table"><thead><tr><th scope="col">Day</th><th scope="col">Wrong</th><th scope="col">Traced</th><th scope="col">Median</th></tr></thead><tbody>
+{% for x in d.runs %}<tr><td>{{ x.at[:16] | replace('T', ' ') }}</td><td data-label="Wrong">{{ x.wrong }} / {{ x.questions }}</td><td data-label="Traced">{{ x.traceability.traced }} / {{ x.traceability.lines }}</td><td data-label="Median">{{ x.speed.median }} s</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="failed">The question set has not run yet on this server.</p>{% endif %}
+
+<h2>Real questions</h2>
+<p>{{ d.real.answers }} answers to real questions; {% if d.real.rated %}{{ pct(d.real.useful, d.real.rated) }} rated "useful"{% else %}none rated yet{% endif %}.
+{% if r and r.real %} Re-run at their own instant: {{ r.real.same }} of {{ r.real.rerun }} gave the same lines{% if r.real.differ %} (differ: answers {{ r.real.differ | join(', ') }}){% endif %}.{% endif %}</p>
+
+<h2>Quotes</h2>
+<p>{{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>
+
+<h2>Alerts</h2>
+{% set s, o = d.alerts.spike, d.alerts.outage %}
+<p><b>Spike risk:</b> live {% if s.graded %}{{ pct(s.right, s.graded) }} right{% else %}no alert graded yet{% endif %}{% if s.since %} since {{ s.since[:10] }}, {{ s.sent }} sent{% endif %}.
+{% if s.test %}On the {{ s.test.test_from }} to {{ s.test.test_to }} test: {{ (100 * s.test.precision) | round | int }}% of {{ s.test.alerts }} alerts right.{% else %}<span class="flag">model not trained on this server</span>{% endif %}</p>
+<p><b>Forced outage of 300 MW or more:</b> live {% if o.graded %}{{ pct(o.right, o.graded) }} followed by a top-1% price within 90 minutes{% else %}no alert graded yet{% endif %}{% if o.since %} since {{ o.since[:10] }}{% endif %}.
+Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.after }}% within 90 minutes, against {{ o.test.any }}% at any time.</p>
+
+<h2>Predicted reactions</h2>
+{% set p = d.predictions %}
+<p>Replay on the last 4 consultations: {% if p.replay.graded %}{{ pct(p.replay.right, p.replay.graded) }} stances right{% else %}<span class="flag">replay not loaded on this server</span>{% endif %} (baseline "same as usual": {{ d.rate.baseline }} of {{ d.rate.total }}). <span class="flag">graded by a model</span></p>
+<p>Live: {{ p.live.logged }} logged, {{ p.live.graded }} graded so far{% if p.live.graded %}, {{ p.live.right }} right{% endif %}.</p>
+
+<h2>What failed</h2>
+<ul class="fails">
+<li><b>Specific points a party will raise:</b> {{ d.rate.points_right }} of {{ d.rate.points_total }} guessed. Not offered as a feature.</li>
+<li><b>Human check of model grading (M6):</b> not done yet; needs a person.</li>
+{% if r and r.wrong %}<li><b>Question set:</b> {{ r.wrong }} wrong, listed above.</li>{% endif %}
+</ul>
+
+<h2 id="operations">A day of operations</h2>
+{% set op = d.operations %}
+<table class="table"><tbody>
+<tr><th scope="row">Hosting</th><td>{{ op.hosting.vm }}, {{ op.hosting.disk }}, static IP: {{ op.hosting_month }} {{ op.hosting.currency }} a month at list price<small>Azure Retail Prices API, read {{ op.hosting.read }}</small></td></tr>
+<tr><th scope="row">Collection cycle</th><td>{% if op.cycle_median is not none %}median {{ op.cycle_median }} s over the last {{ op.cycles }} cycles{% else %}not measured yet{% endif %}</td></tr>
+<tr><th scope="row">Night jobs</th><td>{% for k, v in op.nightly.items() %}{{ k }} {{ v }} s{% if not loop.last %} · {% endif %}{% else %}not run yet{% endfor %}</td></tr>
+<tr><th scope="row">Database</th><td>{{ op.db_mb }} MB</td></tr>
+<tr><th scope="row">Model</th><td>{{ op.model }}: {{ op.calls_per_answer }} calls and {{ op.tokens_per_answer }} tokens per answer ({{ op.answers }} real answers{% if op.answers_per_day %}, {{ op.answers_per_day }} a day{% endif %})</td></tr>
+</tbody></table>
+{% endblock %}

@@ -30,6 +30,7 @@ class Candidates:
     extra: list[Item] = field(default_factory=list)  # tally and absence lines added by code outside the limit
     chart: dict | None = None
     reading: Item | None = None  # a code-made reading line (e.g. neighbouring prices), never from the model
+    ordered: bool = False  # items already in the order rules require (R6, timeline first): first answer = first 3
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,

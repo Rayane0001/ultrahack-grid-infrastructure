@@ -44,16 +44,21 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     if silent:  # U5: silence is logged with its reason
         dbm.log(conn, "silent", f"kept silent: {sum(silent.values())} items below the rarity threshold for profile "
                 f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
-    items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], i.facts[0]["visible_from"]))
+    items.sort(key=lambda i: i.facts[0]["visible_from"], reverse=True)  # newest first, then largest first per kind
+    items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
     if not items:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "nothing_new", since=when(start, lang))
         return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, [])])
-    return Candidates(items, searched)
+    return Candidates(items, searched, ordered=True)
 
 
 def _kind(f: dict) -> str:
     return f["payload"].get("template") if f["kind"] == "measure" else f["kind"]
+
+
+def _size(p: dict) -> float:
+    return p.get("imbalance") or p.get("lost_mw") or p.get("mw") or 0
 
 
 def _party_type(conn, pid):

@@ -45,3 +45,10 @@ def test_unknown_topic_says_where_it_looked(db, monkeypatch):
     positions.load(db)
     a = q5(db, monkeypatch, "hydrogen pipelines")
     assert [line.kind for line in a.lines] == ["absence"] and "21 documents searched" in a.lines[0].text
+
+
+def test_unknown_named_party_says_where_it_looked(db, monkeypatch):
+    positions.load(db)
+    fake_llm(monkeypatch, understood("Q5", party="Zorglub Energy", topic="FRR activation strategy"), choose=[])
+    a = ask("What did Zorglub Energy say about the FRR activation strategy?", conn=db, as_of=AS_OF)
+    assert [line.kind for line in a.lines] == ["absence"]

@@ -193,6 +193,13 @@ def journal(request: Request, uid: Visitor, c: Conn):
     return page(request, "journal.html", since=since, rows=rows)
 
 
+@app.get("/scoreboard", response_class=HTMLResponse)
+def scoreboard(request: Request, uid: Visitor, c: Conn):
+    from onrecord.evals.scoreboard import data
+
+    return page(request, "scoreboard.html", d=data(c))
+
+
 @app.get("/health")
 def health(c: Conn):
     """O6: age of each source, last job, last evaluation, features not configured. Public: no data inside."""

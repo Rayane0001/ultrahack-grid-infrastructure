@@ -4,6 +4,7 @@ import re
 from collections import Counter
 
 from onrecord.answer import Line, Searched, Source
+from onrecord.facts import parties
 from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item
 from onrecord.render import t, word
 from onrecord.verify import norm
@@ -39,14 +40,15 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                            (as_of,)).fetchone()[0]
     searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
     did, quotes = dossier(conn, u.get("topic") or "", as_of)
-    if not quotes:
+    if not quotes or (u.get("party") and not parties.find(conn, u["party"])):  # a named party we have no record of
         return Candidates([], searched)
     by_party: dict[str, list[dict]] = {}
     for f in quotes:
         by_party.setdefault(f["payload"]["party"], []).append(f)
     firsts = sorted((opening(conn, fs) for fs in by_party.values()),
                     key=lambda f: (STANCES.index(f["payload"]["stance"]), f["payload"]["party"]))
-    return Candidates([quote_item(f, lang) for f in firsts], searched, extra=[tally(conn, did, quotes, as_of, lang)])
+    return Candidates([quote_item(f, lang) for f in firsts], searched, extra=[tally(conn, did, quotes, as_of, lang)],
+                      ordered=True)
 
 
 def tally(conn, did: str, quotes: list[dict], as_of: str, lang: str) -> Item:

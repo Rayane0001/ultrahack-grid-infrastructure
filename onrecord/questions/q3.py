@@ -61,7 +61,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         items += [quote_item(f, lang) for f in firsts]
     if formula and (fx := effect(conn, as_of, lang)):
         items.insert(0, fx)
-    return Candidates(items, searched, extra=extra)
+    return Candidates(items, searched, extra=extra, ordered=True)
 
 
 def timeline_item(d, steps: list[dict], lang: str) -> Item:

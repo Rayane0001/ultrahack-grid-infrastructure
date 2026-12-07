@@ -1,0 +1,73 @@
+"""Scoreboard (M3, M9, P1, P2, M5) and a day of operations (O2): every figure read from the database or a measured
+constant with its source, nothing typed by hand on the page."""
+import json
+import os
+import pickle
+import statistics
+
+from onrecord import db as dbm
+from onrecord.facts import alerts, predictions
+from onrecord.facts.positions import PROOF
+
+# Azure Retail Prices API (prices.azure.com), Poland Central, pay-as-you-go, read 7 Dec 2026
+HOSTING = {"vm": "Standard_B2als_v2", "vm_hour": 0.0432, "disk": "Premium SSD P6 (64 GB)", "disk_month": 11.227,
+           "ip_hour": 0.005, "currency": "USD", "read": "2026-12-07",
+           "source": "https://prices.azure.com/api/retail/prices"}
+HOURS_PER_MONTH = 730
+
+
+def _runs(conn, n=30):
+    return [{"at": r["at"], **json.loads(r["measures"]), "failures": json.loads(r["failures"])}
+            for r in conn.execute("SELECT * FROM eval_run ORDER BY id DESC LIMIT ?", (n,))]
+
+
+def _alerts(conn) -> dict:
+    out = {}
+    for kind in ("spike", "outage"):
+        r = conn.execute("SELECT count(*), sum(outcome = 'right'), sum(outcome IS NOT NULL), min(at) FROM alert "
+                         "WHERE kind = ?", (kind,)).fetchone()
+        out[kind] = {"sent": r[0], "right": r[1] or 0, "graded": r[2] or 0, "since": r[3]}
+    m = pickle.loads(alerts.MODEL.read_bytes()) if alerts.MODEL.exists() else None
+    out["spike"]["test"] = m and {k: m[k] for k in ("precision", "alerts", "test_from", "test_to")}
+    out["outage"]["test"] = alerts.OUTAGE_RATE
+    return out
+
+
+def _operations(conn) -> dict:
+    live = conn.execute("SELECT tokens, timings FROM answer_log WHERE origin = 'live'").fetchall()
+    calls = [len(json.loads(r["timings"]).get("models", [])) for r in live]
+    days = conn.execute("SELECT julianday(max(at)) - julianday(min(at)) FROM answer_log WHERE origin = 'live'"
+                        ).fetchone()[0]
+    cycles = [json.loads(r[0]).get("seconds") for r in conn.execute(
+        "SELECT data FROM journal WHERE kind = 'job' AND text LIKE 'cycle:%' ORDER BY id DESC LIMIT 500")]
+    cycles = [s for s in cycles if s is not None]
+    nightly = {}
+    for r in conn.execute("SELECT data FROM journal WHERE kind = 'job' AND text LIKE 'nightly %' ORDER BY id"):
+        d = json.loads(r[0])
+        nightly[d["job"]] = d["seconds"]
+    h = HOSTING
+    monthly = round(HOURS_PER_MONTH * (h["vm_hour"] + h["ip_hour"]) + h["disk_month"], 2)
+    path = conn.execute("PRAGMA database_list").fetchone()["file"]
+    return {
+        "hosting": h, "hosting_month": monthly,
+        "answers": len(live), "answers_per_day": round(len(live) / days, 1) if days and days >= 1 else None,
+        "calls_per_answer": round(statistics.mean(calls), 1) if calls else None,
+        "tokens_per_answer": round(statistics.mean(r["tokens"] or 0 for r in live)) if live else None,
+        "cycle_median": statistics.median(cycles) if cycles else None, "cycles": len(cycles), "nightly": nightly,
+        "db_mb": round(os.path.getsize(path) / 1e6, 1) if path else None,
+        "model": os.environ.get("ONRECORD_LLM"),
+    }
+
+
+def data(conn) -> dict:
+    ledger = len(json.loads((PROOF / "ledger.json").read_text()))
+    quotes = conn.execute("SELECT count(*) FROM fact WHERE kind = 'quote' AND json_extract(payload, '$.consultation') "
+                          "IS NOT NULL").fetchone()[0]
+    live = conn.execute("SELECT count(*), sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
+                        ).fetchone()
+    return {
+        "now": dbm.now(), "runs": _runs(conn), "quotes": {"exact": quotes, "ledger": ledger},
+        "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
+        "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
+        "operations": _operations(conn),
+    }

@@ -32,9 +32,9 @@
 
 <h2>Alerts</h2>
 {% set s, o = d.alerts.spike, d.alerts.outage %}
-<p><b>Spike risk:</b> live {% if s.graded %}{{ pct(s.right, s.graded) }} right{% else %}no alert graded yet{% endif %}{% if s.since %} since {{ s.since[:10] }}, {{ s.sent }} sent{% endif %}.
+<p><b>Spike risk:</b> Live: {% if s.graded %}{{ pct(s.right, s.graded) }} right{% else %}no alert graded yet{% endif %}{% if s.since %} since {{ s.since[:10] }}, {{ s.sent }} sent{% endif %}. 
 {% if s.test %}On the {{ s.test.test_from }} to {{ s.test.test_to }} test: {{ (100 * s.test.precision) | round | int }}% of {{ s.test.alerts }} alerts right.{% else %}<span class="flag">model not trained on this server</span>{% endif %}</p>
-<p><b>Forced outage of 300 MW or more:</b> live {% if o.graded %}{{ pct(o.right, o.graded) }} followed by a top-1% price within 90 minutes{% else %}no alert graded yet{% endif %}{% if o.since %} since {{ o.since[:10] }}{% endif %}.
+<p><b>Forced outage of 300 MW or more:</b> Live: {% if o.graded %}{{ pct(o.right, o.graded) }} followed by a top-1% price within 90 minutes{% else %}no alert graded yet{% endif %}{% if o.since %} since {{ o.since[:10] }}{% endif %}.
 Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.after }}% within 90 minutes, against {{ o.test.any }}% at any time.</p>
 
 <h2>Predicted reactions</h2>

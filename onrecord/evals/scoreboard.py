@@ -62,11 +62,16 @@ def _operations(conn) -> dict:
 def data(conn) -> dict:
     ledger = len(json.loads((PROOF / "ledger.json").read_text()))
     quotes = conn.execute("SELECT count(*) FROM fact WHERE kind = 'quote' AND json_extract(payload, '$.consultation') "
-                          "IS NOT NULL").fetchone()[0]
+                          "IS NOT NULL AND json_extract(payload, '$.origin') IS NULL").fetchone()[0]
+    annex = conn.execute("SELECT count(DISTINCT json_extract(data, '$.decision')), sum(json_extract(data, "
+                         "'$.letters')), sum(json_extract(data, '$.quotes')), sum(json_extract(data, '$.extracted')) "
+                         "FROM journal WHERE kind = 'collect' AND text LIKE 'annexes of %'").fetchone()
     live = conn.execute("SELECT count(*), sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
                         ).fetchone()
     return {
-        "now": dbm.now(), "runs": _runs(conn), "quotes": {"exact": quotes, "ledger": ledger},
+        "now": dbm.now(), "runs": _runs(conn),
+        "quotes": {"exact": quotes, "ledger": ledger, "annex": {"decisions": annex[0], "letters": annex[1] or 0,
+                                                                "kept": annex[2] or 0, "extracted": annex[3] or 0}},
         "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
         "operations": _operations(conn),

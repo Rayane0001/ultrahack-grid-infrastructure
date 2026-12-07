@@ -13,7 +13,7 @@ from onrecord.render.text import plain
 
 QUESTIONS = Path(__file__).with_name("questions.yaml")
 SOURCED = ("fact", "quote", "prediction", "reading")
-PACE = 3  # seconds between questions: the model API's per-minute quota is shared with live questions
+PACE = 6  # seconds between questions: the model API's per-minute quota is shared with live questions
 
 
 def questions() -> list[dict]:

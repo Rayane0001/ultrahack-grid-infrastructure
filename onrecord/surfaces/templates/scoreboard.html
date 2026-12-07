@@ -26,7 +26,9 @@
 {% if r and r.real %} Re-run at their own instant: {{ r.real.same }} of {{ r.real.rerun }} gave the same lines{% if r.real.differ %} (differ: answers {{ r.real.differ | join(', ') }}){% endif %}{% if r.real.errors %}; {{ r.real.errors | length }} failed to run{% endif %}.{% endif %}</p>
 
 <h2>Quotes</h2>
-<p>{{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>
+{% set ax = d.quotes.annex %}
+<p>Measured ledger (7 consultations): {{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>
+<p>Extended to the annexes of {{ ax.decisions }} other CREG decisions: {{ ax.letters }} letters, {% if ax.extracted %}{{ pct(ax.kept, ax.extracted) }} of extracted quotes kept (word for word, under the organisation's own name){% else %}no quote extracted yet{% endif %}. <span class="flag">stances labelled by a model</span></p>
 
 <h2>Alerts</h2>
 {% set s, o = d.alerts.spike, d.alerts.outage %}

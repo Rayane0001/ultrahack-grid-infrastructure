@@ -37,30 +37,30 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Command line (S1) and mobile web page: ask with live progress, ratings, note, sources, journal, /health (S4, S5, O6)
 
 ### To build
-- [ ] Q3 regulatory file status, timeline, next step, units touched (Q3) — needs ACER for EU files
-- [ ] Q4 company brief: registers, press, quotes, assets, absence lines; sources that disagree (Q4, F4) — design in `advancement_specs.md`
-- [ ] Q5 who supports / opposes, with the code-made tally (Q5)
-- [ ] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5)
-- [ ] ACER decisions and consultations collector (D11)
-- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3)
-- [ ] On-demand collection for a missing company or topic (D8) — after Q4
-- [ ] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4)
-- [ ] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2)
-- [ ] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface
-- [ ] Predictions on current consultations (P5) — needs the consultation texts (spec §14)
-- [ ] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox
-- [ ] Teams bot (S2) — needs the Teams tenant
-- [ ] MCP server (S6) — after Q5
-- [ ] Replay page with honest visibility (S7, E1)
-- [ ] Evaluation: question set of 36+, daily run, scoreboard page, mentors' questions added, real questions re-verified (M1–M4, M9); journal page already exists (M7)
-- [ ] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback (O5)
-- [ ] Write the date in the spec's "Done" column for every requirement whose test passes
-- [ ] README section "what does not work"
+- [ ] Q3 regulatory file status, timeline, next step, units touched (Q3) — needs ACER for EU files — Claude
+- [ ] Q4 company brief: registers, press, quotes, assets, absence lines; sources that disagree (Q4, F4) — design in `advancement_specs.md` — Claude
+- [ ] Q5 who supports / opposes, with the code-made tally (Q5) — Claude
+- [ ] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5) — Claude
+- [ ] ACER decisions and consultations collector (D11) — Claude
+- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude
+- [ ] On-demand collection for a missing company or topic (D8) — after Q4 — Claude
+- [ ] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4) — Claude
+- [ ] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2) — Claude
+- [ ] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface — Claude
+- [ ] Predictions on current consultations (P5) — needs the consultation texts (spec §14) — Claude
+- [ ] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
+- [ ] Teams bot (S2) — needs the Teams tenant — Claude (last, when the keys are in `.env`)
+- [ ] MCP server (S6) — after Q5 — Claude
+- [ ] Replay page with honest visibility (S7, E1) — Claude
+- [ ] Evaluation: question set of 36+, daily run, scoreboard page, mentors' questions added, real questions re-verified (M1–M4, M9); journal page already exists (M7) — Claude
+- [ ] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback (O5) — Claude
+- [ ] Write the date in the spec's "Done" column for every requirement whose test passes — Claude
+- [ ] README section "what does not work" — Claude
 
 ### Data runs (real database)
-- [ ] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached)
-- [ ] `onrecord collect energycharts` again (server disconnected)
-- [ ] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited)
+- [ ] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude
+- [ ] `onrecord collect energycharts` again (server disconnected) — Claude
+- [ ] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
 
 ### People, not code
 - [ ] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`

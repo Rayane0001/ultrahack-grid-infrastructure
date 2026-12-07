@@ -19,7 +19,7 @@ from onrecord.collect.elia import UA
 from onrecord.facts import parties, positions
 from onrecord.tags import language, tag
 
-MAX_ZIP, MAX_TEXT = 60_000_000, 120_000  # bytes; characters sent to the model
+MAX_ZIP, MAX_TEXT, MIN_WORDS = 60_000_000, 120_000, 6  # bytes; characters sent to the model; a quote says something
 SORT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["kind", "organisations"], "properties": {
     "kind": {"enum": ["response_letters", "consultation_report", "proposal", "other"]},
     "organisations": {"type": "array", "items": {"type": "string"}}}}
@@ -97,11 +97,12 @@ def store(conn, dossier: dict, name: str, text: str, stats: dict) -> None:
                           POSITIONS_SCHEMA)["positions"]
         stats["extracted"] += len(out)
         for p in out:
-            if not verify.quote_found(p["quote"], text) or verify.names_person(p["quote"], names) or (
+            if len(p["quote"].split()) < MIN_WORDS or not verify.quote_found(p["quote"], text) or \
+                    verify.names_person(p["quote"], names) or (
                     len(orgs) > 1 and not own_section(text, p["quote"], org, [o for o in orgs if o != org])):
                 stats["rejected"] += 1
-                dbm.log(conn, "rejected", f"annex quote of {org} on {p['topic']} not displayable (V1/V10/section)",
-                        decision=dec, doc=name)
+                dbm.log(conn, "rejected", f"annex quote of {org} on {p['topic']} not displayable (short, V1, V10 "
+                        "or section)", decision=dec, doc=name)
                 continue
             claim = p["claim"] if positions.claim_ok(p["claim"], p["quote"], names) else None
             dbm.add_fact(conn, kind="quote", key=("annex", dec, party["id"], p["quote"]), party_id=party["id"],

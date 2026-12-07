@@ -120,14 +120,15 @@ def _anthropic(step, prompt, schema):
     return json.loads(r.content[0].text), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
 
 
-RETRY_429 = (2, 4, 8)  # seconds
+RETRY_429, RETRY_429_BATCH = (2, 4, 8), (15, 30, 60, 120)  # seconds: an answer waits little, an extraction more
 
 
 def _nvidia(step, prompt, schema):
     import httpx
 
     live = step in LIVE_STEPS
-    for wait in (*RETRY_429, None):  # the free tier answers 429 above its per-minute quota: wait, then fail loudly
+    # the free tier answers 429 above its per-minute quota: wait, then fail loudly
+    for wait in (*(RETRY_429 if live else RETRY_429_BATCH), None):
         r = httpx.post(NVIDIA_URL, timeout=30 if live else 600, headers={
             "Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}, json={
             "model": model(step), "max_tokens": 1024 if live else 16384, "temperature": 0,

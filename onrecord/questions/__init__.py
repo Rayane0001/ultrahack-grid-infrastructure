@@ -1,7 +1,14 @@
 """What every question handler returns: prepared items, each a displayable line with the values code inserted."""
+import re
 from dataclasses import dataclass, field
 
 from onrecord.answer import Line, Searched, Source
+from onrecord.db import fact_dict
+from onrecord.render import t, word
+
+HISTORY_START = "2024-05-22"
+STOP = set("the and for with from that this what who how why are was were will would about into over its their "
+           "new proposal change changes de la le les des du et en het een van voor und der die das".split())
 
 
 @dataclass
@@ -33,3 +40,21 @@ def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_n
                  first_seen=fact["first_seen"])
     return Item(Line(kind=kind, text=text, fact_ids=[f["id"] for f in facts], source=src, query=fact.get("query"),
                      **line), allowed, facts, source_name)
+
+
+def match(conn, text: str, as_of: str, where: str = "1", params=(), limit: int = 200) -> list[dict]:
+    """Facts visible at as_of whose search text holds any term of `text`, best match first (FTS5 rank)."""
+    terms = [w for w in re.findall(r"\w{3,}", text or "") if w.lower() not in STOP]
+    if not terms:
+        return []
+    rows = conn.execute(f"SELECT f.* FROM fact_fts JOIN fact f ON f.rowid = fact_fts.rowid WHERE fact_fts MATCH ? "
+                        f"AND f.visible_from <= ? AND ({where}) ORDER BY rank LIMIT ?",
+                        (" OR ".join(f'"{w}"' for w in terms), as_of, *params, limit)).fetchall()
+    return [fact_dict(r) for r in rows]
+
+
+def quote_item(f: dict, lang: str) -> Item:
+    """A party's position: the exact quote with its stance word; our English claim under it in another language (F6)."""
+    p = f["payload"]
+    text, allowed = t(lang, "quote_line", party=p["party"], stance=word(lang, f"st_{p['stance']}"), quote=p["quote"])
+    return item(f, text, allowed, kind="quote", summary=p["claim"] if p.get("language") != lang else None)

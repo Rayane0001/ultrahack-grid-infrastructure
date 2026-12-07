@@ -129,3 +129,24 @@ step_proposal_to_creg: {en: proposal submitted to the regulator, fr: proposition
 step_decision: {en: regulator's decision, fr: décision du régulateur, nl: beslissing van de regulator, de: Entscheidung des Regulierers}
 step_entry_into_force: {en: entry into force, fr: entrée en vigueur, nl: inwerkingtreding, de: Inkrafttreten}
 step_next_step: {en: next step, fr: prochaine étape, nl: volgende stap, de: nächster Schritt}
+# Positions (Q4, Q5, Q6)
+quote_line: {en: "{party}, {stance}: \"{quote}\"", fr: "{party}, {stance} : « {quote} »", nl: "{party}, {stance}: \"{quote}\"", de: "{party}, {stance}: \"{quote}\""}
+st_supports: {en: supports, fr: soutient, nl: steunt, de: unterstützt}
+st_opposes: {en: opposes, fr: s'oppose, nl: verzet zich, de: lehnt ab}
+st_asks_change: {en: asks for a change, fr: demande une modification, nl: vraagt een wijziging, de: verlangt eine Änderung}
+st_asks_clarification: {en: asks for clarification, fr: demande une clarification, nl: vraagt verduidelijking, de: bittet um Klärung}
+st_other: {en: comments, fr: commente, nl: geeft commentaar, de: kommentiert}
+none_found: {en: none found, fr: aucun trouvé, nl: geen gevonden, de: keiner gefunden}
+q5_tally:
+  en: "On {file}: opposes: {opposes}. No response found from: {silent}."
+  fr: "Sur {file} : s'opposent : {opposes}. Aucune réponse trouvée de : {silent}."
+  nl: "Over {file}: verzetten zich: {opposes}. Geen antwoord gevonden van: {silent}."
+  de: "Zu {file}: lehnen ab: {opposes}. Keine Antwort gefunden von: {silent}."
+# Q4: company brief
+q4_brp: {en: "{party} is listed as a balance responsible party in Elia's register (seen {day}).", fr: "{party} figure au registre des responsables d'équilibre d'Elia (vu le {day}).", nl: "{party} staat als evenwichtsverantwoordelijke in Elia's register (gezien op {day}).", de: "{party} ist im Elia-Register der Bilanzkreisverantwortlichen gelistet (gesehen am {day})."}
+q4_assets: {en: "{party}: {n} units, {total} in Elia's unit register on {day}; largest: {units}{more}.", fr: "{party} : {n} unités, {total} au registre d'Elia le {day} ; les plus grandes : {units}{more}.", nl: "{party}: {n} eenheden, {total} in Elia's register op {day}; grootste: {units}{more}.", de: "{party}: {n} Anlagen, {total} im Elia-Register am {day}; größte: {units}{more}."}
+q4_more: {en: " and {n} more", fr: " et {n} autres", nl: " en {n} andere", de: " und {n} weitere"}
+q4_no_topic: {en: "No statement by {party} on {topic} found in its letters to {n} consultations.", fr: "Aucune déclaration de {party} sur {topic} dans ses lettres à {n} consultations.", nl: "Geen verklaring van {party} over {topic} gevonden in zijn brieven aan {n} consultaties.", de: "Keine Aussage von {party} zu {topic} in seinen Stellungnahmen zu {n} Konsultationen gefunden."}
+q4_no_letter: {en: "No response by {party} found in {n} consultations.", fr: "Aucune réponse de {party} trouvée dans {n} consultations.", nl: "Geen antwoord van {party} gevonden in {n} consultaties.", de: "Keine Antwort von {party} in {n} Konsultationen gefunden."}
+q4_no_statement: {en: "No public statement by {party} in the last {months} months; its latest letter was published {day}.", fr: "Aucune déclaration publique de {party} ces {months} derniers mois ; sa dernière lettre a été publiée le {day}.", nl: "Geen publieke verklaring van {party} in de laatste {months} maanden; zijn laatste brief verscheen op {day}.", de: "Keine öffentliche Aussage von {party} in den letzten {months} Monaten; seine letzte Stellungnahme erschien am {day}."}
+q4_disagree: {en: "Sources differ on {unit}: {outlet} says {stated}, Elia's unit register {register}.", fr: "Les sources divergent sur {unit} : {outlet} indique {stated}, le registre d'Elia {register}.", nl: "Bronnen verschillen over {unit}: {outlet} meldt {stated}, Elia's register {register}.", de: "Quellen widersprechen sich zu {unit}: {outlet} nennt {stated}, das Elia-Register {register}."}

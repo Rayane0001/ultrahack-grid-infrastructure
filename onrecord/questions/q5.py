@@ -1,0 +1,65 @@
+"""Q5: "Who supports this proposal, who opposes it, and why?" Per party, its first stance-taking quote on the file in
+its letter, word for word; the tally (who opposes, who did not respond) is made by code, outside the 3 items."""
+import re
+from collections import Counter
+
+from onrecord.answer import Line, Searched, Source
+from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item
+from onrecord.render import t, word
+from onrecord.verify import norm
+
+STANCES = ["supports", "opposes", "asks_change", "asks_clarification", "other"]
+TAKES_STANCE = {"supports", "opposes", "asks_change"}
+
+
+def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
+    """The file a topic refers to: named decision (B3047), else the file whose quotes rank best; its matching quotes."""
+    hits = match(conn, topic, as_of, "f.kind = 'quote'")
+    if m := re.search(r"(?<!\w)\(?B\)?\s?(\d{4})\b", topic or "", re.I):
+        did = f"creg_B{m.group(1)}"
+    else:
+        score = Counter()
+        for i, f in enumerate(hits):
+            score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
+        did = score.most_common(1)[0][0] if score else None
+    return did, [f for f in hits if f["dossier_id"] == did]
+
+
+def opening(conn, quotes: list[dict]) -> dict:
+    """The party's first quote that takes a stance, by position in its letter (letters open with their position)."""
+    def key(f):
+        text = conn.execute("SELECT text FROM doc WHERE id = ?", (f["payload"]["doc_id"],)).fetchone()[0]
+        return f["payload"]["stance"] not in TAKES_STANCE, norm(text).find(norm(f["payload"]["quote"]))
+    return min(quotes, key=key)
+
+
+def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    lang = u["language"]
+    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response letter%' AND published <= ?",
+                           (as_of,)).fetchone()[0]
+    searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
+    did, quotes = dossier(conn, u.get("topic") or "", as_of)
+    if not quotes:
+        return Candidates([], searched)
+    by_party: dict[str, list[dict]] = {}
+    for f in quotes:
+        by_party.setdefault(f["payload"]["party"], []).append(f)
+    firsts = sorted((opening(conn, fs) for fs in by_party.values()),
+                    key=lambda f: (STANCES.index(f["payload"]["stance"]), f["payload"]["party"]))
+    return Candidates([quote_item(f, lang) for f in firsts], searched, extra=[tally(conn, did, quotes, as_of, lang)])
+
+
+def tally(conn, did: str, quotes: list[dict], as_of: str, lang: str) -> Item:
+    """Who opposes on this topic ("none found" otherwise); ledger parties with no letter on this file."""
+    opposes = sorted({f["payload"]["party"] for f in quotes if f["payload"]["stance"] == "opposes"})
+    rows = conn.execute("SELECT DISTINCT json_extract(payload, '$.party') AS party, dossier_id FROM fact "
+                        "WHERE kind = 'quote' AND visible_from <= ?", (as_of,)).fetchall()
+    silent = sorted({r["party"] for r in rows} - {r["party"] for r in rows if r["dossier_id"] == did})
+    d = conn.execute("SELECT title, decision, url FROM dossier WHERE id = ?", (did,)).fetchone()
+    none = word(lang, "none_found")
+    text, allowed = t(lang, "q5_tally", file=d["title"], opposes=", ".join(opposes) or none,
+                      silent=", ".join(silent) or none)
+    first = quotes[0]
+    src = Source(f"CREG decision ({d['decision'][0]}){d['decision'][1:]}", d["url"], first["published"],
+                 first["first_seen"])
+    return Item(Line(kind="tally", text=text, fact_ids=[f["id"] for f in quotes], source=src), allowed, [])

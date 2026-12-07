@@ -1,0 +1,47 @@
+"""Q5: per party its stance and exact quote on the file, with a code-made tally (spec §5.5 example)."""
+import json
+from pathlib import Path
+
+from fakes import fake_llm, understood
+
+from onrecord.ask import ask
+from onrecord.facts import positions
+
+AS_OF = "2026-11-12T12:00:00Z"
+
+
+def q5(db, monkeypatch, topic, lang="en"):
+    fake_llm(monkeypatch, understood("Q5", topic=topic, language=lang), choose=[])
+    return ask("Who supports the new FRR activation strategy, who opposes it, and why?", conn=db, as_of=AS_OF)
+
+
+def test_worked_example_identical(db, monkeypatch):
+    positions.load(db)
+    a = q5(db, monkeypatch, "FRR activation strategy")
+    expected = json.loads((Path(__file__).parent / "fixtures/q5_example.json").read_text())
+    assert [line.text for line in a.lines[:3]] == [line["text"] for line in expected["lines"]]
+    assert all(line.kind == "quote" and "CREG decision (B)3047" in line.source.title for line in a.lines[:3])
+    assert a.lines[0].source.url == "https://www.creg.be/fr/publications/decision-b3047"
+    tally = a.lines[3]
+    assert tally.kind == "tally" and "opposes: none found" in tally.text
+    assert "No response found from: ABOUSCO, BOP, Centrica, Fluvius." in tally.text
+    assert a.receipt.quotes_verified == 3 and a.receipt.lines_rejected == 0
+
+
+def test_named_decision_and_opposition(db, monkeypatch):
+    positions.load(db)
+    a = q5(db, monkeypatch, "decision B3018 outage planning")
+    assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "BOP"}
+    assert "opposes: BOP" in a.lines[-1].text
+
+
+def test_summary_under_quote_in_another_language(db, monkeypatch):
+    positions.load(db)
+    a = q5(db, monkeypatch, "FRR activation strategy", lang="fr")
+    assert a.lines[0].text.startswith("FEBEG, soutient : « In general") and a.lines[0].summary
+
+
+def test_unknown_topic_says_where_it_looked(db, monkeypatch):
+    positions.load(db)
+    a = q5(db, monkeypatch, "hydrogen pipelines")
+    assert [line.kind for line in a.lines] == ["absence"] and "21 documents searched" in a.lines[0].text

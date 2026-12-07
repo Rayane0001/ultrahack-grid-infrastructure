@@ -27,8 +27,14 @@ def published(t: datetime) -> str:
 
 
 def fetch(zone: str, start: date, end: date, client: httpx.Client) -> list[tuple[str, str, float]]:
-    for wait in (5, 20, 60, None):  # the API rate-limits hard: back off, then fail loudly
-        r = client.get(API, params={"bzn": ZONES[zone], "start": start.isoformat(), "end": end.isoformat()})
+    for wait in (5, 20, 60, None):  # the API rate-limits hard and drops connections: back off, then fail loudly
+        try:
+            r = client.get(API, params={"bzn": ZONES[zone], "start": start.isoformat(), "end": end.isoformat()})
+        except httpx.TransportError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+            continue
         if r.status_code != 429 or wait is None:
             break
         time.sleep(int(r.headers.get("retry-after", wait)))
@@ -55,7 +61,8 @@ def collect(conn, name: str, cfg: dict) -> int:
     with httpx.Client(headers=UA, timeout=120) as client:
         while start <= end:  # one month per call keeps responses small
             stop = min(start + timedelta(days=30), end)
-            n += store(conn, [r for z in ZONES for r in fetch(z, start, stop, client)], live=last is not None)
+            live = last is not None and start >= date.today() - timedelta(days=2)  # a resumed backfill is history
+            n += store(conn, [r for z in ZONES for r in fetch(z, start, stop, client)], live=live)
             start = stop + timedelta(days=1)
     return n
 

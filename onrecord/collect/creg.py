@@ -114,11 +114,13 @@ def store(conn, item: dict) -> int:
 
 def collect(conn, name: str, cfg: dict) -> int:
     done = {r[0] for r in conn.execute("SELECT id FROM doc WHERE source='creg' AND id LIKE '%_decision'")}
+    row = conn.execute("SELECT last_success FROM source WHERE name = ?", (name,)).fetchone()
+    backfilled = bool(row and row[0])  # a backfill that failed midway resumes through every page
     client, todo, page = httpx.Client(headers=UA, timeout=120, follow_redirects=True), [], 0
     while items := listing(page, client):
         todo += [i for i in items if i["date"][:10] >= SINCE and "Elia" in i["title"] and MARKET.search(i["title"])
                  and f"doc_{i['decision']}_decision" not in done]
-        if min(i["date"][:10] for i in items) < SINCE or (done and not todo and page > 0):
+        if min(i["date"][:10] for i in items) < SINCE or (backfilled and not todo and page > 0):
             break
         page += 1
     downloaded = [download(i, client) for i in todo]

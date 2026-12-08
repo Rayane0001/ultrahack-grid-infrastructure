@@ -43,10 +43,12 @@ extractions are reused). `onrecord collect <source>` reruns one source; `onrecor
 
 Shown as such in the product (scoreboard "What failed") or listed here; never demoed as working.
 - **Model quota:** the free NVIDIA endpoint answers 429 above a few dozen calls a minute. An answer retries for 14 s,
-  then fails and says so; the 7 Dec run of the question set on the VM, sharing the key with other runs, lost 13 of 42
-  questions to it. A paid key (People,
-  not code) removes this; until then, avoid running the question set while the jury asks.
-- **Teams (S2):** bot registered and running on the VM (8 Dec); no real Teams message received yet.
+  then says "ask again in a minute"; the 7 Dec run of the question set on the VM, sharing the key with other runs,
+  lost 13 of 42 questions to it. A paid key (People, not code) removes this; until then, avoid running the question set while the jury asks. The laptop's `.env` holds
+  the same key: on 8 Dec an `eval --dev` run on the laptop blocked the VM's answers for over 10 minutes.
+- **Teams (S2):** works only inside our Microsoft 365 trial tenant (Teams → Apps → Built for your org → On Record);
+  the jury's phones use the web page. Checked end to end by script on 8 Dec (welcome on install, answer, push to the
+  chat); the thumbs and the inline chart have not yet been seen in the Teams client by a person.
 - **CREG from the VM:** creg.be answers 403 to the VM's Azure address on its decision listing (8 Dec); not worked
   around. New CREG decisions are collected from the laptop and copied to the VM; `/sources` shows `creg` late.
 - **Predictions on open consultations (P5):** blocked on the consultation texts.
@@ -89,7 +91,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface — Claude
 - [ ] Predictions on current consultations (P5) — blocked: needs the consultation texts in `data/manual/` (spec §14) — Claude
 - [x] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
-- [ ] Teams bot (S2) — needs the Teams tenant — Claude (last, when the keys are in `.env`)
+- [x] Teams bot (S2) — Claude
 - [x] MCP server (S6) — Claude
 - [x] Replay page with honest visibility (S7, E1) — Claude
 - [x] Evaluation: question set of 42, nightly run, scoreboard page, real questions re-run (M1–M3, M9) — Claude. Mentors' questions (M4) are added to `onrecord/evals/questions.yaml` when we have them
@@ -103,7 +105,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
 
 ### People, not code
-- [ ] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`
+- [x] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`
 - [ ] Model API key with a 50 EUR cap, in `.env`
 - [ ] Free mailbox for S3, credentials in `.env`
 - [ ] ENTSO-E token (waiting)

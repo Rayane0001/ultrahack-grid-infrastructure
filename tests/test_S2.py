@@ -54,6 +54,7 @@ def test_chart_in_the_card_and_long_answers_split(db, monkeypatch):
     client = TestClient(web.app)  # Teams fetches the image with no cookie: the signed link alone opens it
     assert client.get(url.removeprefix("https://onrecord.example")).content[:4] == b"\x89PNG"
     assert client.get(f"/chart/{a.id}/{'0' * 32}.png").status_code == 403
+    assert client.head(url.removeprefix("https://onrecord.example")).status_code == 200
     monkeypatch.setattr(card, "MAX_BYTES", 300)
     ms = teams.messages(a)
     assert len(ms) > 1 and url in card_text(ms[-1]) and url not in card_text(ms[0])

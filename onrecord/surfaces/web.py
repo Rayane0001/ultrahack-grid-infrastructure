@@ -182,7 +182,7 @@ def chart_url(answer_id: int) -> str:
     return f"{os.environ['PUBLIC_URL']}/chart/{answer_id}/{sig[:32]}.png"
 
 
-@app.get("/chart/{answer_id}/{sig}.png")
+@app.api_route("/chart/{answer_id}/{sig}.png", methods=["GET", "HEAD"])  # Teams checks with HEAD first
 def signed_chart(answer_id: int, sig: str, c: Conn):
     if not hmac.compare_digest(chart_url(answer_id).rsplit("/", 1)[1], f"{sig}.png"):
         raise HTTPException(403, "Unknown chart link")

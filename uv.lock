@@ -1005,6 +1005,7 @@ teams = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "microsoft-teams-apps" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1029,6 +1030,7 @@ provides-extras = ["teams"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "microsoft-teams-apps" },
     { name = "pytest" },
     { name = "ruff" },
 ]

@@ -25,7 +25,7 @@ teams = ["microsoft-teams-apps"]
 onrecord = "onrecord.cli:main"
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "microsoft-teams-apps"]  # the Teams tests (S2) build real SDK messages
 
 [build-system]
 requires = ["hatchling"]

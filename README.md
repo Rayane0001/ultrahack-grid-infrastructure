@@ -84,7 +84,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Q5 who supports / opposes, with the code-made tally (Q5) — Claude
 - [x] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5) — Claude
 - [x] ACER decisions and consultations collector (D11) — Claude
-- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude (collector done; first run in progress; reading check `strict.py` on the new letters not run)
+- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude (collector done; run finished 7 Dec: 88 decisions read, 153 quotes kept; reading check `strict.py` on the new letters not run)
 - [x] On-demand collection for a missing company (D8; a missing topic is not collected) — Claude
 - [x] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4) — Claude
 - [x] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2) — Claude
@@ -107,8 +107,8 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 ### People, not code
 - [x] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`
 - [ ] Model API key with a 50 EUR cap, in `.env`
-- [ ] Free mailbox for S3, credentials in `.env`
-- [ ] ENTSO-E token (waiting)
+- [x] Free mailbox for S3, credentials in `.env`
+- [ ] ENTSO-E: token in `.env` and working (8 Dec: same day-ahead values as energy-charts, and a public page per day to link). Not collected yet: its terms page (transparencyplatform.zendesk.com/hc/en-us/articles/40921911218961) refuses scripts, so a person must read the re-use terms first
 - [ ] Human review of 50 model-graded rows (M6)
 - [ ] List of 20+ November 2026 events that mattered (M8)
 - [ ] elia.be consultation texts from the mentors, or downloaded by hand into `data/manual/`

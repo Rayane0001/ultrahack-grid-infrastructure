@@ -176,6 +176,21 @@ def chart(answer_id: int, fmt: str, uid: Visitor, c: Conn):
                     headers={"Content-Disposition": f'attachment; filename="on-record-{answer_id}.csv"'})
 
 
+def chart_url(answer_id: int) -> str:
+    """The chart of one answer, for Teams: it fetches a card's image without the visitor's cookie (S2)."""
+    sig = hmac.new(os.environ["QR_SECRET"].encode(), f"chart:{answer_id}".encode(), hashlib.sha256).hexdigest()
+    return f"{os.environ['PUBLIC_URL']}/chart/{answer_id}/{sig[:32]}.png"
+
+
+@app.get("/chart/{answer_id}/{sig}.png")
+def signed_chart(answer_id: int, sig: str, c: Conn):
+    if not hmac.compare_digest(chart_url(answer_id).rsplit("/", 1)[1], f"{sig}.png"):
+        raise HTTPException(403, "Unknown chart link")
+    if not (spec := logged(c, answer_id).chart):
+        raise HTTPException(404, "No chart")
+    return Response(png(spec), media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/note/{answer_id}", response_class=HTMLResponse)
 def note_page(request: Request, answer_id: int, uid: Visitor, c: Conn):
     return page(request, "note.html", note=note(logged(c, answer_id)))

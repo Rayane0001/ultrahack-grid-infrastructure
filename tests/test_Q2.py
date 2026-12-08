@@ -49,6 +49,10 @@ def test_tihange_3_through_ask(q2db, monkeypatch):
     assert prec.count("different cause") == 5
     assert a.lines[3].kind == "reading" and "BE 426.70 EUR/MWh" in a.lines[3].text
     assert max(v["price"] for v in a.chart["data"]["values"]) == 1234.34
+    drivers = a.chart["vconcat"][2]["data"]["values"]  # F8: the bars carry the event line's own figures
+    assert [(d["driver"], d["mw"]) for d in drivers] == [("forced outages", -1030), ("wind", 93), ("solar", 0),
+                                                          ("load", -52), ("not explained", -451)]
+    assert "TIHANGE 3 -1,030 MW" in str(a.chart["vconcat"][0])  # the trip drawn where it happened
     assert a.receipt.lines_rejected == 0
 
 

@@ -1,10 +1,11 @@
-"""S2: a Teams message gets the same answer as the web page, as Markdown with its links, a chart when there is one and
-Teams' thumbs feeding the ratings; the conversation is the only thing stored; push fails loudly without keys. The
-Teams service itself is checked end to end by hand (README), not offline."""
+"""S2: a Teams message gets the same answer as the web page, as an Adaptive Card with its links, a chart when there
+is one and Teams' thumbs feeding the ratings; the conversation is the only thing stored; push fails loudly without
+keys. The Teams service itself is checked end to end by hand (README), not offline."""
 import json
 
 import pytest
 from fakes import fake_handler, fake_llm, understood
+from fastapi.testclient import TestClient
 
 from onrecord.surfaces import teams
 
@@ -16,10 +17,16 @@ def answered(db, monkeypatch):
     return teams.reply("What tripped last night?", "19:abc", "https://smba.example/emea/")
 
 
-def test_reply_is_the_answer_in_markdown(db, monkeypatch):
+def card_text(m) -> str:
+    return json.dumps([a.content for a in m.attachments], ensure_ascii=False)
+
+
+def test_reply_is_the_answer_as_a_card(db, monkeypatch):
     a = answered(db, monkeypatch)
     [m] = teams.messages(a)
-    assert "**FACT** Unit loss 100 MW" in m.text and "](https://x/0)" in m.text and "<sub>" not in m.text
+    assert m.attachments[0].content_type == "application/vnd.microsoft.card.adaptive"
+    body = card_text(m)
+    assert '"FACT"' in body and "Unit loss 100 MW" in body and "](https://x/0)" in body and "Receipt" in body
     assert m.channel_data.feedback_loop.type == "default"  # thumbs up/down under the answer
     row = db.execute("SELECT channel, conversation FROM user WHERE id = 'teams:19:abc'").fetchone()
     assert row["channel"] == "teams" and json.loads(row["conversation"]) == {"service_url": "https://smba.example/emea/"}
@@ -32,14 +39,25 @@ def test_thumbs_become_ratings(db, monkeypatch):
     assert db.execute("SELECT rating FROM answer_log WHERE id = ?", (a.id,)).fetchone()[0] == "useful"
 
 
-def test_chart_inline_and_long_answers_split(db, monkeypatch):
+def test_chart_in_the_card_and_long_answers_split(db, monkeypatch):
+    from onrecord.render import card
+    from onrecord.surfaces import web
+
+    monkeypatch.setenv("QR_SECRET", "s3cret")
+    monkeypatch.setenv("PUBLIC_URL", "https://onrecord.example")
     a = answered(db, monkeypatch)
-    a.chart = {"mark": "point", "data": {"values": [{"x": 1}]}, "encoding": {"x": {"field": "x"}}}
-    assert teams.messages(a)[-1].attachments[0].content_url.startswith("data:image/png;base64,")
-    monkeypatch.setattr(teams, "MAX_CHARS", 120)
+    a.chart = {"title": "Price", "data": {"values": [{"x": 1}]}, "mark": "point", "encoding": {"x": {"field": "x"}}}
+    db.execute("UPDATE answer_log SET answer = ? WHERE id = ?", (json.dumps(a.to_dict()), a.id))
+    db.commit()
+    url = teams.chart_url(a.id)
+    assert url.startswith(f"https://onrecord.example/chart/{a.id}/") and url in card_text(teams.messages(a)[-1])
+    client = TestClient(web.app)  # Teams fetches the image with no cookie: the signed link alone opens it
+    assert client.get(url.removeprefix("https://onrecord.example")).content[:4] == b"\x89PNG"
+    assert client.get(f"/chart/{a.id}/{'0' * 32}.png").status_code == 403
+    monkeypatch.setattr(card, "MAX_BYTES", 300)
     ms = teams.messages(a)
-    assert len(ms) > 1 and all(len(m.text) <= 400 for m in ms) and ms[-1].attachments and not ms[0].attachments
-    assert "Unit loss 100 MW" in "".join(m.text for m in ms)
+    assert len(ms) > 1 and url in card_text(ms[-1]) and url not in card_text(ms[0])
+    assert "Unit loss 100 MW" in "".join(card_text(m) for m in ms)
 
 
 def test_failure_is_said_and_journaled(db, monkeypatch):

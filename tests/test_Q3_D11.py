@@ -57,6 +57,9 @@ def test_named_file_answer(files, monkeypatch):
     assert a.lines[1].text.startswith('Next step, as written in CREG decision (B)3047: "')
     assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "Yuso"}
     assert a.receipt.lines_rejected == 0
+    rows = a.chart["data"]["values"]  # the timeline drawn: same dates as the line, the next step hollow
+    assert [r["date"] for r in rows] == list(HAND_READ["creg_B3047"])
+    assert [r["next"] for r in rows][-2:] == [False, True]
 
 
 def test_acer_file_and_no_next_step(files, monkeypatch):

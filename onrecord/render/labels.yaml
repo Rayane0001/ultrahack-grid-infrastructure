@@ -5,6 +5,7 @@ reading: {en: "READING (ours)", fr: "LECTURE (la nôtre)", nl: "LEZING (de onze)
 prediction: {en: PREDICTION, fr: PRÉDICTION, nl: VOORSPELLING, de: PROGNOSE}
 absence: {en: NOT FOUND, fr: NON TROUVÉ, nl: NIET GEVONDEN, de: NICHT GEFUNDEN}
 tally: {en: TALLY, fr: DÉCOMPTE, nl: TELLING, de: ÜBERSICHT}
+brief_button: {en: Full brief, fr: Note complète, nl: Volledige nota, de: Vollständiges Briefing}
 brief_offer:
   en: "Do you want the full brief?"
   fr: "Voulez-vous la note complète ?"
@@ -107,6 +108,8 @@ q2_dayahead:
   nl: "Day-aheadprijzen voor dat kwartier: {prices}."
   de: "Day-Ahead-Preise für diese Viertelstunde: {prices}."
 q2_chart: {en: "Imbalance price and system imbalance, {day}", fr: "Prix de déséquilibre et déséquilibre du système, {day}", nl: "Onbalansprijs en systeemonbalans, {day}", de: "Ausgleichsenergiepreis und Systemungleichgewicht, {day}"}
+q2_drivers_chart: {en: "What made the {direction} at {t} (MW against forecast)", fr: "Ce qui a fait le {direction} à {t} (MW par rapport à la prévision)", nl: "Wat het {direction} om {t} veroorzaakte (MW tegenover de prognose)", de: "Was die {direction} um {t} verursachte (MW gegenüber der Prognose)"}
+unexplained: {en: not explained, fr: non expliqué, nl: niet verklaard, de: nicht erklärt}
 # Profiles and Q1
 profile_set: {en: "Profile set: {label}. Change it any time by writing \"profile\" and your product.", fr: "Profil choisi : {label}. Changez-le à tout moment en écrivant « profil » et votre produit.", nl: "Profiel ingesteld: {label}. Wijzig het altijd door \"profiel\" en uw product te schrijven.", de: "Profil gesetzt: {label}. Ändern Sie es jederzeit mit \"Profil\" und Ihrem Produkt."}
 why_price: {en: "{profile} profile: price in the top or bottom {pct}% since {start}", fr: "profil {profile} : prix dans les {pct} % extrêmes depuis le {start}", nl: "profiel {profile}: prijs bij de extreemste {pct}% sinds {start}", de: "Profil {profile}: Preis unter den extremsten {pct} % seit {start}"}
@@ -162,6 +165,7 @@ q6_none: {en: "No prior position found: {party} said nothing on {topic} in its l
 # Q3: file status
 step_tso_report: {en: TSOs' consultation report, fr: rapport de consultation des GRT, nl: consultatieverslag van de TSO's, de: Konsultationsbericht der ÜNB}
 q3_timeline: {en: "{file}: {steps}.", fr: "{file} : {steps}.", nl: "{file}: {steps}.", de: "{file}: {steps}."}
+q3_chart: {en: Where the file stands, fr: Où en est le dossier, nl: Waar het dossier staat, de: Stand des Verfahrens}
 q3_next: {en: "Next step, as written in {source}: \"{quote}\" ({day}).", fr: "Prochaine étape, selon {source} : « {quote} » ({day}).", nl: "Volgende stap, volgens {source}: \"{quote}\" ({day}).", de: "Nächster Schritt laut {source}: \"{quote}\" ({day})."}
 q3_no_next: {en: "Next step: not found in the {n} dated steps of {file}.", fr: "Prochaine étape : non trouvée dans les {n} étapes datées de {file}.", nl: "Volgende stap: niet gevonden in de {n} gedateerde stappen van {file}.", de: "Nächster Schritt: nicht gefunden in den {n} datierten Schritten von {file}."}
 q3_effect:

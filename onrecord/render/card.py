@@ -1,0 +1,67 @@
+"""The answer as a Teams Adaptive Card (S2): the web page's layout. The date first, the line's kind as a word, its text,
+then its source and query one tap away; the chart inside the card; the receipt last. Same answer object, same words."""
+import json
+
+from onrecord.answer import Answer, Line
+from onrecord.render import day, word
+from onrecord.render.text import notes, receipt
+
+COLOR = {"fact": "Accent", "tally": "Accent", "quote": "Good", "reading": "Warning", "prediction": "Warning",
+         "absence": "Attention"}
+MAX_BYTES = 20_000  # Teams refuses a message over about 28 KB; long briefs go out as several cards
+
+
+def text(value: str, **style) -> dict:
+    return {"type": "TextBlock", "text": value, "wrap": True, **style}
+
+
+def row(line: Line, lang: str) -> dict:
+    s = line.source
+    stamp = []
+    if s:
+        d, month, year = day(s.published, lang).split()
+        stamp = [text(f"{d} {month[:3]}", weight="Bolder", wrap=False), text(year, isSubtle=True, size="Small",
+                                                                              spacing="None", wrap=False)]
+    links = [f"[{s.title}]({s.url})"] if s else []
+    if line.query and line.query != (s and s.url):
+        links.append(f"[{word(lang, 'query')}]({line.query})")
+    what = [text(word(lang, line.kind), weight="Bolder", size="Small", color=COLOR[line.kind]), text(line.text,
+                                                                                                    spacing="Small")]
+    if line.summary:
+        what.append(text(f"_{word(lang, 'summary_ours')}: {line.summary}_", isSubtle=True, spacing="Small"))
+    what += [text(n, size="Small", color="Warning", spacing="Small") for n in notes(line, lang)]
+    if links:
+        what.append(text(" · ".join(links), size="Small", isSubtle=True, spacing="Small"))
+    return {"type": "Container", "separator": True, "spacing": "Medium", "items": [{
+        "type": "ColumnSet", "columns": [{"type": "Column", "width": "52px", "items": stamp},
+                                         {"type": "Column", "width": "stretch", "items": what}]}]}
+
+
+def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
+    """One card, or several for a long brief, each under Teams' size limit; the end (chart, receipt) on the last."""
+    lang = a.language
+    head = [text(f"_{a.notice}_", isSubtle=True)] if a.notice else []
+    end = []
+    if a.reading:
+        end.append({"type": "Container", "style": "emphasis", "spacing": "Medium", "items": [
+            text(word(lang, "reading"), weight="Bolder", size="Small", color="Warning"), text(a.reading)]})
+    if chart_url:
+        title = a.chart.get("title") or ""
+        alt = title.get("text") if isinstance(title, dict) else title
+        end.append({"type": "Image", "url": chart_url, "altText": alt,
+                    "spacing": "Medium", "msteams": {"allowExpand": True},
+                    "selectAction": {"type": "Action.OpenUrl", "url": chart_url}})
+    end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
+    bodies = [head]
+    for line in a.lines:
+        r = row(line, lang)
+        if bodies[-1] and len(json.dumps(bodies[-1] + [r])) > MAX_BYTES:
+            bodies.append([])
+        bodies[-1].append(r)
+    bodies[-1] += end
+    out = [{"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json", "version": "1.5",
+            "msteams": {"width": "Full"}, "body": b} for b in bodies]
+    if a.brief_available:
+        out[-1]["actions"] = [{"type": "Action.Submit", "title": word(lang, "brief_button"),
+                               "data": {"msteams": {"type": "imBack", "value": "yes"}}}]
+    return out

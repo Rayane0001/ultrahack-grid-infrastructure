@@ -1,9 +1,8 @@
-"""Teams bot (S2): a question in a chat gets the same answer object as on the web page, as Markdown with its links and,
-for a price event, its chart; Teams' thumbs up/down feed the ratings (S5); digests and alerts are pushed to the same
+"""Teams bot (S2): a question in a chat gets the same answer object as on the web page, as an Adaptive Card with its
+links and chart; Teams' thumbs up/down feed the ratings (S5); digests and alerts are pushed to the same
 conversation (P3, P4). Its own process (`onrecord teams`, port 3978), behind Caddy at /api/messages. Credentials:
 CLIENT_ID, CLIENT_SECRET, TENANT_ID in .env (read by the SDK)."""
 import asyncio
-import base64
 import json
 
 from starlette.concurrency import run_in_threadpool
@@ -13,12 +12,12 @@ from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
 from onrecord.render import LANGS, t
-from onrecord.render.text import markdown
+from onrecord.render.card import cards
+from onrecord.surfaces.web import chart_url
 from onrecord.tags import profiles
 
 PORT = 3978
 FAILED = "The answer failed; the error is in the journal."
-MAX_CHARS = 20_000  # Teams refuses messages over about 28 KB; links make the HTML longer than the Markdown
 TYPING_EVERY = 3  # seconds: Teams hides the indicator after a few seconds
 tasks: set[asyncio.Task] = set()  # answers run after the HTTP reply (Teams gives a request 15 s); kept from the GC
 
@@ -42,30 +41,15 @@ def reply(question: str, conversation: str, service_url: str | None) -> Answer |
         conn.close()
 
 
-def parts(a: Answer) -> list[str]:
-    """The answer as Teams Markdown, split at line boundaries when too long for one message."""
-    text = markdown(a).replace("<sub>", "_").replace("</sub>", "_")
-    out = [""]
-    for block in text.split("\n\n"):
-        if out[-1] and len(out[-1]) + len(block) > MAX_CHARS:
-            out.append("")
-        out[-1] += ("\n\n" if out[-1] else "") + block
-    return out
-
-
 def messages(a: Answer | str) -> list:
-    """Teams activities for one answer: text, the chart inline on the last part, thumbs feedback on the last part."""
+    """Teams activities for one answer: Adaptive Cards (the chart inside), thumbs feedback on the last one."""
     from microsoft_teams.api import Attachment, MessageActivityInput
 
     if isinstance(a, str):
         return [MessageActivityInput(text=a)]
-    out = [MessageActivityInput(text=p) for p in parts(a)]
-    if a.chart:
-        from onrecord.render.chart import png
-
-        out[-1].add_attachments(Attachment(content_type="image/png", name="chart.png",
-                                           content_url="data:image/png;base64," + base64.b64encode(png(a.chart))
-                                           .decode()))
+    out = [MessageActivityInput().add_attachments(Attachment(content_type="application/vnd.microsoft.card.adaptive",
+                                                             content=c))
+           for c in cards(a, chart_url(a.id) if a.chart and a.id else None)]
     if a.id:
         out[-1].add_feedback()
     return out

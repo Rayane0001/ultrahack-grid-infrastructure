@@ -2,6 +2,7 @@
 timeline of the file (CREG or ACER), the next step as written in a source or "not found", who said what, and the
 quantified effect when Elia published a simulation (ods212 against ods134)."""
 import re
+import textwrap
 from collections import Counter
 
 from onrecord import db as dbm
@@ -11,6 +12,7 @@ from onrecord.facts.events import api
 from onrecord.questions import HISTORY_START, Candidates, Item, item, match, quote_item
 from onrecord.questions.q5 import STANCES, opening
 from onrecord.render import day, eur, num, t, word
+from onrecord.render.chart import timeline_chart
 
 FORMULA = re.compile(r"imbalance price|prix de d[ée]s[ée]quilibre|onbalansprijs|Ausgleichsenergiepreis|"
                      r"tarif de d[ée]s[ée]quilibre|imbalance (?:tariff|formula)", re.I)
@@ -32,7 +34,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang, text = u["language"], " ".join(filter(None, [u.get("topic"), u.get("question")]))
     files = conn.execute("SELECT count(*) FROM dossier").fetchone()[0]
     searched = Searched(["CREG decisions", "ACER decisions", "consultation letters"], HISTORY_START, as_of[:10], files)
-    items, extra = [], []
+    items, extra, chart = [], [], None
     formula = bool(FORMULA.search(text))
     did = dossier(conn, text, as_of) if not formula or NAMED.search(text) else None
     if formula and not did:  # Elia's open consultation on the formula has no regulator file in the record yet
@@ -43,6 +45,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         steps = timeline(conn, did, as_of)
         if steps:
             items.append(timeline_item(d, steps, lang))
+            chart = timeline_chart([{"step": step_name(d, f["payload"]["step"], lang), "date": f["payload"]["date"],
+                                     "next": f["payload"]["step"] == "next_step"} for f in steps], lang,
+                                   word(lang, "q3_chart"), textwrap.wrap(d["title"], 56))
         nxt = [f for f in steps if f["payload"]["step"] == "next_step"]
         if nxt:
             f = nxt[-1]
@@ -61,15 +66,15 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         items += [quote_item(f, lang) for f in firsts]
     if formula and (fx := effect(conn, as_of, lang)):
         items.insert(0, fx)
-    return Candidates(items, searched, extra=extra, ordered=True)
+    return Candidates(items, searched, extra=extra, ordered=True, chart=chart)
+
+
+def step_name(d, step: str, lang: str) -> str:
+    return word(lang, "step_tso_report" if d["authority"] == "ACER" and step == "elia_report" else f"step_{step}")
 
 
 def timeline_item(d, steps: list[dict], lang: str) -> Item:
-    acer = d["authority"] == "ACER"
-    def name(step):
-        return word(lang, "step_tso_report" if acer and step == "elia_report" else f"step_{step}")
-
-    parts = [f"{name(f['payload']['step'])} {day(f['payload']['date'], lang)}" for f in steps
+    parts = [f"{step_name(d, f['payload']['step'], lang)} {day(f['payload']['date'], lang)}" for f in steps
              if f["payload"]["step"] != "next_step"]
     text, allowed = t(lang, "q3_timeline", file=d["title"], steps="; ".join(parts))
     decision = next((f for f in steps if f["payload"]["step"] == "decision"), steps[0])

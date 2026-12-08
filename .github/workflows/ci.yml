@@ -14,6 +14,6 @@ jobs:
       - run: uv run pytest -q
       - name: 500-line limit
         run: |
-          for f in $(git ls-files '*.py' '*.md' '*.html' '*.css' '*.js'); do
+          for f in $(git ls-files '*.py' '*.md' '*.html' '*.css' '*.js' ':!.agents'); do
             echo "{\"tool_input\": {\"file_path\": \"$f\"}}" | python3 .claude/hooks/max_lines.py || exit 1
           done

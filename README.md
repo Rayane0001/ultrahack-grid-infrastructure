@@ -3,12 +3,15 @@
 Private repo: the Elia files in `materials/` are Restricted Distribution. Never make it public.
 
 - `AGENTS.md`: rules for everyone changing this repo.
+- `context.md`: the event, its agenda and prize, what is still unknown.
 - `HANDOFF.md`: state, measured results, code map.
 - `docs/spec.md`: the specifications to build from.
 - `docs/c1-brief.md`: the challenge brief. `docs/elia-context.md`: domain glossary. `docs/open-data-sources.md`: public data sources. `docs/competitors-c1.md`: competing entries.
 - `brainstorm/submission-draft.md`, `brainstorm/on-record.pdf`: what was submitted.
 - `proof/`: scripts that reproduce the measured results.
 - `docs/pitch-notes.md`: pitch preparation, for the team.
+- `CREDITS.md`: external assets and libraries, with their licences.
+- `.agents/skills/`: shared agent skills (research, adversarial review, idea work).
 
 ## Run
 

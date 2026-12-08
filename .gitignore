@@ -38,3 +38,7 @@ tmp/
 
 # Runtime data
 data/
+
+# Relay's local agent config stays local; the shared skills are tracked
+.agents/*
+!.agents/skills/

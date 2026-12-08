@@ -4,7 +4,7 @@ v2.0. Private. Editable by any agent. Never reuse an ID. Write the date in "Done
 
 ## 0. Reading guide
 
-- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `HANDOFF.md`. Rules: `AGENTS.md`.
+- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `context.md`. Rules: `AGENTS.md`.
 - Everything here is in scope. Build in the order of §12. At code freeze, a requirement whose test fails is removed from the demo and listed under "what does not work". Nothing half-done on screen.
 - `proof/` holds working scripts and the results measured on 29 Nov. Reuse the logic, never edit the files. "Reuse:" names the script.
 - One test per requirement in `tests/`, named after its ID.

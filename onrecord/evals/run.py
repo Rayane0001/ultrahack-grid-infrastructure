@@ -8,12 +8,27 @@ from pathlib import Path
 import yaml
 
 from onrecord import db as dbm
-from onrecord.ask import ask
+from onrecord.ask import ask as ask_once
+from onrecord.llm import LLMBusy
 from onrecord.render.text import plain
 
 QUESTIONS = Path(__file__).with_name("questions.yaml")
 SOURCED = ("fact", "quote", "prediction", "reading")
 PACE = 6  # seconds between questions: the model API's per-minute quota is shared with live questions
+
+WAIT_BUSY = (60, 120)  # seconds
+
+
+def ask(*args, **kw):
+    """Over quota, the run waits and asks the question again instead of counting it lost: it measures answers, and
+    nobody is waiting for this one."""
+    for wait in (*WAIT_BUSY, None):
+        try:
+            return ask_once(*args, **kw)
+        except LLMBusy:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def questions() -> list[dict]:
@@ -47,11 +62,10 @@ def run(conn, only: list[str] | None = None) -> dict:
             continue
         user = f"eval:{q['id']}:{stamp}"
         time.sleep(PACE)
-        t0 = time.monotonic()
         try:
             a = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
                     as_of=q["as_of"])
-            seconds.append(time.monotonic() - t0)
+            seconds.append(a.receipt.seconds)  # the answer's own time, without any wait for quota
             _eval(conn, a)
             if q.get("type") == "Q1":  # novelty: the same question again at the same instant shows nothing new
                 again = ask(q["q"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])

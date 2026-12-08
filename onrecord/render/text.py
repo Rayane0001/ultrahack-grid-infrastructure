@@ -1,5 +1,6 @@
 """One answer object, rendered for each surface: plain text (CLI, email), Markdown (Teams), HTML (web, email)."""
 import html
+import re
 from datetime import datetime
 
 from onrecord.answer import Answer, Line
@@ -66,13 +67,16 @@ def markdown(a: Answer) -> str:
     return "\n\n".join([*out, f"<sub>{receipt(a)}</sub>"])
 
 
+FIGURE = re.compile(rf"(?:{NUMBER.pattern})(?::\d+)*")  # a time (18:54) is one figure, one link
+
+
 def linked(line: Line) -> str:
     """F3: every figure of a code-written line links to its query or computation."""
     text = html.escape(line.text, quote=False)  # element text: an escaped apostrophe (&#x27;) would be linked as "27"
     if not line.query or line.kind == "quote":
         return text
     q = html.escape(line.query, quote=True)
-    return NUMBER.sub(lambda m: f'<a class="fig" href="{q}">{m.group()}</a>', text)
+    return FIGURE.sub(lambda m: f'<a class="fig" href="{q}">{m.group()}</a>', text)
 
 
 def stamp(line: Line, lang: str) -> str:

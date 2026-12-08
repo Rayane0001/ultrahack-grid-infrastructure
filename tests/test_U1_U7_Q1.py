@@ -108,6 +108,18 @@ def test_q1_twice_same_user(week, db, monkeypatch):  # U4
     assert db.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()[0] == AS_OF  # Q2: unchanged
 
 
+def test_a_period_asked_beats_the_last_update(week, db):  # "most interesting of 2026", asked right after a Q1
+    user = "teams:19:abc"
+    db.execute("INSERT INTO user (id, channel, last_update) VALUES (?, 'teams', ?)", (user, AS_OF))
+    assert not q1.search(db, {"language": "en", "user": user}, AS_OF, None).items
+    year = q1.search(db, {"language": "en", "user": user, "period_from": "2026-01-01T00:00:00Z"}, AS_OF, None)
+    assert len(year.items) == 4 and year.searched.start == "2026-01-01"
+    week = q1.search(db, {"language": "en", "user": user, "period_from": "2026-11-05T12:00:00Z"}, AS_OF, None)
+    assert not week.items  # "this week" asked again: still only what is new since the last update
+    kinds = [q1._kind(i.facts[0]) for i in year.items]  # a long period: one of each kind first, R6 order kept
+    assert kinds[:3] == ["change", "outage", "news"] and year.items[0].facts[0]["payload"]["mw"] == 60
+
+
 def test_quiet_day_is_logged(db):  # U5
     add(db, "change", "u2", {"template": "change", "change": "new_unit", "name": "Tiny BESS", "mw": 5,
                              "fuel": "Storage", "day": DAY}, "new unit", "ods179")
@@ -121,12 +133,14 @@ def test_quiet_day_is_logged(db):  # U5
 @pytest.mark.parametrize("channel", ["cli", "web", "teams", "email"])
 def test_first_contact(db, monkeypatch, channel):  # U7
     fake_handler(monkeypatch, db, 1)
-    fake_llm(monkeypatch, understood(), understood(), understood())
+    fake_llm(monkeypatch, understood(), understood(), understood("Q1"), understood())
     user = f"{channel}:new"
     a = askm.ask("What happened on 9 November?", conn=db, user=user, channel=channel, as_of=AS_OF)
     assert a.notice.startswith("What is your product?") and "unfiltered" in a.notice and a.lines
     again = askm.ask("And on 10 November?", conn=db, user=user, channel=channel, as_of=AS_OF)
-    assert not again.notice.startswith("What is your product?") and "unfiltered" in again.notice
+    assert again.notice is None  # a price event is the same for every product: nothing to say about the profile
+    new = askm.ask(Q1, conn=db, user=user, channel=channel, as_of=AS_OF)
+    assert not new.notice.startswith("What is your product?") and "unfiltered" in new.notice
     set_ = askm.ask("profile mFRR", conn=db, user=user, channel=channel, as_of=AS_OF)
     assert set_.notice.startswith("Profile set: aFRR/mFRR reserves (BSP)")
     assert db.execute("SELECT profile FROM user WHERE id = ?", (user,)).fetchone()[0] == "reserves"

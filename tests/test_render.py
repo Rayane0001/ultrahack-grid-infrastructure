@@ -27,6 +27,8 @@ def test_F3_figures_link_to_their_query():
 def test_F3_apostrophe_is_not_linked_as_a_figure():
     line = Line(kind="fact", text="14 units in Elia's register", query="https://opendata.elia.be/q")
     assert text.linked(line) == '<a class="fig" href="https://opendata.elia.be/q">14</a> units in Elia\'s register'
+    line.text = "stopped at 18:54"
+    assert text.linked(line) == 'stopped at <a class="fig" href="https://opendata.elia.be/q">18:54</a>'
 
 
 def test_F5_old_source_flagged():

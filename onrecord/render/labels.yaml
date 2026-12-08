@@ -92,10 +92,10 @@ q2_event:
   nl: "Het {direction} bereikte {si} om {t} en de prijs {price} om {pt}: het diepste {direction} sinds {since}. Gedwongen uitval {outages}; wind {wind}, verbruik {load}, zon {solar} tegenover de prognose; {unexplained} niet verklaard. Hoofdoorzaak: {main}."
   de: "Die {direction} erreichte {si} um {t} und der Preis {price} um {pt}: die tiefste {direction} seit {since}. Ungeplante Ausfälle {outages}; Wind {wind}, Last {load}, Solar {solar} gegenüber der Prognose; {unexplained} nicht erklärt. Haupttreiber: {main}."
 q2_not_covered:
-  en: "Not covered: the price reached {price} at {pt}, but the largest imbalance within two hours was {si} at {t}, too small to explain it. That price came from the activated bids, which we do not analyse."
-  fr: "Hors analyse : le prix a atteint {price} à {pt}, mais le plus grand déséquilibre dans les deux heures était de {si} à {t}, trop faible pour l'expliquer. Ce prix vient des offres activées, que nous n'analysons pas."
-  nl: "Niet gedekt: de prijs bereikte {price} om {pt}, maar de grootste onbalans binnen twee uur was {si} om {t}, te klein om dat te verklaren. Die prijs kwam uit de geactiveerde biedingen, die we niet analyseren."
-  de: "Nicht abgedeckt: der Preis erreichte {price} um {pt}, aber die größte Abweichung innerhalb von zwei Stunden war {si} um {t}, zu klein als Erklärung. Dieser Preis stammt aus den aktivierten Geboten, die wir nicht analysieren."
+  en: "The price reached {price} at {pt}, but the largest imbalance within two hours was {si} at {t}, too small to explain it. That price came from the activated bids, which we do not analyse."
+  fr: "Le prix a atteint {price} à {pt}, mais le plus grand déséquilibre dans les deux heures était de {si} à {t}, trop faible pour l'expliquer. Ce prix vient des offres activées, que nous n'analysons pas."
+  nl: "De prijs bereikte {price} om {pt}, maar de grootste onbalans binnen twee uur was {si} om {t}, te klein om dat te verklaren. Die prijs kwam uit de geactiveerde biedingen, die we niet analyseren."
+  de: "Der Preis erreichte {price} um {pt}, aber die größte Abweichung innerhalb von zwei Stunden war {si} um {t}, zu klein als Erklärung. Dieser Preis stammt aus den aktivierten Geboten, die wir nicht analysieren."
 q2_precedents:
   en: "Earlier days beyond {threshold} ({direction}): {days}."
   fr: "Jours antérieurs au-delà de {threshold} ({direction}) : {days}."

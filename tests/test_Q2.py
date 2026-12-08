@@ -60,7 +60,7 @@ def test_negative_price_and_not_covered(q2db, monkeypatch):
     a = q2(q2db, monkeypatch, "2026-04-06T08:00:00Z", "2026-04-06T16:00:00Z", "fr")
     assert "-15\u202f000,00 EUR/MWh" in a.lines[0].text and "Facteur principal : solaire" in a.lines[0].text
     b = q2(q2db, monkeypatch, "2026-08-15T06:00:00Z", "2026-08-15T14:00:00Z")
-    assert b.lines[0].text.startswith("Not covered: the price reached 3,121.62 EUR/MWh")
+    assert b.lines[0].text.startswith("The price reached 3,121.62 EUR/MWh") and "we do not analyse" in b.lines[0].text
 
 
 def test_figures_identical_to_queries(q2db, monkeypatch):

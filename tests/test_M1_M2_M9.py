@@ -55,6 +55,13 @@ def test_real_questions_rerun_at_their_instant(db, monkeypatch):  # M9
     a = ask("Why the spike?", conn=db, user="web:1", channel="web", as_of=Q["as_of"])
     assert db.execute("SELECT origin FROM answer_log WHERE id = ?", (a.id,)).fetchone()[0] == "live"
     assert run.rerun_real(db) == {"rerun": 1, "same": 1, "differ": [], "errors": []}
+    fake_llm(monkeypatch, understood(), understood(), choose=[rows[0]["id"]])
+    db.execute("UPDATE answer_log SET at = '2026-12-07T20:00:00Z'")  # asked yesterday evening, run tonight
+    db.commit()
+    monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-08T01:00:00Z")
+    assert run.rerun_real(db)["rerun"] == 1
+    monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-09T01:00:00Z")
+    assert run.rerun_real(db)["rerun"] == 0
 
 
 def test_scoreboard_page(db, monkeypatch):  # M3, O2

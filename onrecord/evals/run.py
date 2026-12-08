@@ -86,11 +86,11 @@ def run(conn, only: list[str] | None = None) -> dict:
 
 
 def rerun_real(conn) -> dict:
-    """M9: each real question of today asked again at its own instant; the same lines must come back.
+    """M9: each real question of the last 24 hours asked again at its own instant; the same lines must come back.
     Q1 and commands depend on the user's state and are skipped."""
-    since = dbm.now()[:10]
-    rows = conn.execute("SELECT id, question, answer FROM answer_log WHERE origin = 'live' AND at >= ? AND type NOT IN "
-                        "('Q1', 'profile', 'digest', 'person')", (since,)).fetchall()
+    rows = conn.execute("SELECT id, question, answer FROM answer_log WHERE origin = 'live' AND type NOT IN "
+                        "('Q1', 'profile', 'digest', 'person') AND at >= strftime('%Y-%m-%dT%H:%M:%SZ', ?, '-1 day')",
+                        (dbm.now(),)).fetchall()  # the run is at night: "today" would hold almost nothing
     same, differ, errors = 0, [], []
     for r in rows:
         old = json.loads(r["answer"])

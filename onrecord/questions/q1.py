@@ -16,8 +16,9 @@ SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202"
 
 
 def since(conn, user: str | None, u: dict, as_of: str) -> str:
-    """The user's last update; with no history, the last 7 days (U4) or the period asked."""
-    row = user and conn.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()
+    """The user's last update; with no history, or for a product named in the question, the last 7 days (U4) or the
+    period asked (what was already shown stays out through `seen`)."""
+    row = user and not u.get("named") and conn.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()
     week = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return (row and row["last_update"]) or u.get("period_from") or week
 

@@ -13,6 +13,7 @@ from onrecord.facts import parties
 from onrecord.questions import Candidates, Item
 from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
+from onrecord.tags import tag
 from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
 
 MAX_QUESTION = 500
@@ -69,6 +70,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "person")[0])
 
+    named = tag(question) if u["type"] == "Q1" and not profile else []
+    if len(named) == 1:  # "what matters for mFRR?": the question names the product, for this answer only
+        profile, u = named[0], {**u, "named": True}
     cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
     step("search")
 
@@ -104,7 +108,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         notice = t(lang, "not_covered")[0]
         if subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
-    if urow and not profile:  # U7: unfiltered, and said so; first contact asks for the product
+    if len(named) == 1:
+        notice = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
+    elif urow and not profile:  # U7: unfiltered, and said so; first contact asks for the product
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
         notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))
     brief_available = not brief and len(items) > len(chosen)
@@ -112,8 +118,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
                    notice=notice, reading=reading, brief_available=brief_available)
 
 
-def mark_seen(conn, user: str, as_of: str, fact_ids) -> None:
-    conn.execute("UPDATE user SET last_update = ? WHERE id = ?", (as_of, user))
+def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
+    conn.execute("UPDATE user SET last_update = coalesce(?, last_update) WHERE id = ?", (as_of, user))
     conn.executemany("INSERT OR IGNORE INTO seen (user_id, fact_id) VALUES (?, ?)", [(user, f) for f in fact_ids])
     conn.commit()
 
@@ -212,6 +218,7 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
         conn.execute("UPDATE user SET last_question = ?, language = ? WHERE id = ?",
                      (json.dumps({"question": question, "understood": u}), lang, urow["id"]))
         if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
-            mark_seen(conn, urow["id"], as_of, [fid for i in kept for fid in i.line.fact_ids])
+            # one product named in the question: the other products' news stays new, so the instant does not move
+            mark_seen(conn, urow["id"], None if u.get("named") else as_of, [f for i in kept for f in i.line.fact_ids])
     dbm.log(conn, "said", f"{u['type']} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
     return answer

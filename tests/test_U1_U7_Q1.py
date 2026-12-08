@@ -139,3 +139,17 @@ def test_largest_first_within_a_kind(week, db):  # the 3 shown are the biggest, 
     db.commit()
     keys = [i.key for i in shown(db, "storage").items]
     assert keys.index(big) < keys.index(week["outage"])
+
+
+def test_product_named_in_the_question_filters_that_answer_only(db, week, monkeypatch):  # U7
+    fake_llm(monkeypatch, understood("Q1"), understood("Q1"), understood("Q1"), choose=[])
+    storage = "What happened this week that matters for storage?"
+    a = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
+    assert a.notice == ('Product read from your question: Storage and new entrants. Reply "profile" and your '
+                        "product to keep it.")
+    assert a.lines and all(x.why.startswith("Storage and new entrants profile") for x in a.lines)  # no new BRP
+    assert db.execute("SELECT profile FROM user WHERE id = 'web:v'").fetchone()[0] is None
+    again = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
+    assert not {x.text for x in again.lines} & {x.text for x in a.lines}  # shown once
+    rest = askm.ask(Q1, conn=db, user="web:v", channel="web", as_of=AS_OF)  # the other products' news is still new
+    assert "unfiltered" in rest.notice and any("Voltra Energy BV" in x.text for x in rest.lines)

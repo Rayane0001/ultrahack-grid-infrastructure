@@ -46,7 +46,9 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   then fails and says so; the 7 Dec run of the question set on the VM, sharing the key with other runs, lost 13 of 42
   questions to it. A paid key (People,
   not code) removes this; until then, avoid running the question set while the jury asks.
-- **Teams (S2):** not built; waits for the tenant keys.
+- **Teams (S2):** bot registered and running on the VM (8 Dec); no real Teams message received yet.
+- **CREG from the VM:** creg.be answers 403 to the VM's Azure address on its decision listing (8 Dec); not worked
+  around. New CREG decisions are collected from the laptop and copied to the VM; `/sources` shows `creg` late.
 - **Predictions on open consultations (P5):** blocked on the consultation texts.
 - **Guessing the points a party will raise:** 12 of 64, no better than without history. Not offered.
 - **Model-graded figures:** stance replay 77 of 125 and the reading test are graded by a model; the human check (M6)

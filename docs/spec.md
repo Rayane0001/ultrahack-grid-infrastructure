@@ -89,6 +89,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | 2026-12-02 |
 | F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | 2026-12-02 |
 | F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | 2026-12-02 |
+| F12 | "Are you sure?", "where does that figure come from?" after an answer: each line of that answer with how it was made and its check redone now (query re-run, quote searched again in the stored letter); the model wrote none of its figures or names. | A challenge after a Q2, a Q5 and a Q1 answer |  |
 
 Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's only free sentence is the optional "reading" line: no digit, names from the party table.
 

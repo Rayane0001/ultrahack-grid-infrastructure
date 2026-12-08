@@ -62,6 +62,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev:  # F11: one level of memory
             u = {**prev["understood"], **{k: v for k, v in u.items()
                                            if v is not None and not (k == "type" and v == "other")}}
+    if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
+        u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]
     names = parties.names(conn)
     step("understand")
@@ -215,8 +217,10 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
     for r in rejected:
         dbm.log(conn, "rejected", r["text"][:200], reasons=r["reasons"])
     if urow:
-        conn.execute("UPDATE user SET last_question = ?, language = ? WHERE id = ?",
-                     (json.dumps({"question": question, "understood": u}), lang, urow["id"]))
+        if u["type"] != "proof":  # "are you sure?" twice checks the same answer; "yes" still opens its brief
+            conn.execute("UPDATE user SET last_question = ? WHERE id = ?",
+                         (json.dumps({"question": question, "understood": u, "answer": answer.id}), urow["id"]))
+        conn.execute("UPDATE user SET language = ? WHERE id = ?", (lang, urow["id"]))
         if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
             # a product named, or a look back over months: the rest stays new, so the instant does not move
             mark_seen(conn, urow["id"], None if u.get("named") or q1.looking_back(u, as_of) else as_of,

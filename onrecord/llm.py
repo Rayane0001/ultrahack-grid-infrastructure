@@ -13,7 +13,7 @@ from pathlib import Path
 
 from onrecord import config  # noqa: F401  (importing it loads .env)
 
-TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "other", "person"]
+TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "proof", "other", "person"]
 LANGS = ["en", "fr", "nl", "de"]
 MAX_ITEMS = 3
 LIVE_STEPS = ("understand", "choose", "predict")  # answer time: short outputs, short timeouts
@@ -39,7 +39,9 @@ Types: Q1 an open "what happened recently that matters for my product" (a questi
 auction is not Q1); Q2 a price spike or negative price: what happened, has it
 happened before; Q3 where a regulatory change stands and what comes next; Q4 what to know about a company before meeting
 it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; person: the
-question is about a named individual person; other: anything else.
+question is about a named individual person; proof: the question doubts or asks how the previous answer was made or
+checked ("are you sure?", "where does that figure come from?", "is this real?", "how do you know?"); other: anything
+else.
 party: the organisation named, exactly as written, or null.
 topic: the subject in English, a few words, or null if the question names no
 specific subject ("what should I know about X?" has none).

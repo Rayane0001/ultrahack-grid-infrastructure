@@ -210,3 +210,73 @@ teams_welcome:
   fr: "**On Record** répond uniquement à partir de sources publiques datées : Elia Open Data, décisions de la CREG et de l'ACER, lettres de consultation, presse. Chaque ligne porte son lien et sa date de publication ; les chiffres sont recalculés par le code et les citations vérifiées mot pour mot. Quand rien n'est trouvé, il dit où il a cherché.\n\nEssayez :\n- Pourquoi le prix de déséquilibre était-il si élevé le 9 novembre 2026 ?\n- Où en est la décision B3047 et quelle est la prochaine étape ?\n- Je rencontre Yuso jeudi. Que dois-je savoir ?\n- Qui soutient les T&C BRP, et qui s'y oppose ?\n\nIndiquez votre produit pour ne garder que ce qui compte : **profil** et l'un de {profiles}. Un résumé chaque matin : **digest daily**. English, français, Nederlands, Deutsch."
   nl: "**On Record** antwoordt enkel uit publieke, gedateerde bronnen: Elia Open Data, beslissingen van CREG en ACER, consultatiebrieven, de pers. Elke regel draagt zijn bronlink en publicatiedatum; cijfers worden door code herberekend en citaten woord voor woord gecontroleerd. Vindt het niets, dan zegt het waar het zocht.\n\nProbeer:\n- Waarom was de onbalansprijs zo hoog op 9 november 2026?\n- Hoe staat het met beslissing B3047 en wat is de volgende stap?\n- Ik ontmoet Yuso donderdag. Wat moet ik weten?\n- Wie steunt de T&C BRP en wie is ertegen?\n\nGeef uw product op en ik houd enkel bij wat ertoe doet: **profiel** en een van {profiles}. Elke ochtend een samenvatting: **digest daily**. English, français, Nederlands, Deutsch."
   de: "**On Record** antwortet nur aus öffentlichen, datierten Quellen: Elia Open Data, Entscheidungen von CREG und ACER, Konsultationsschreiben, Presse. Jede Zeile trägt ihren Quellenlink und ihr Veröffentlichungsdatum; Zahlen werden per Code nachgerechnet, Zitate Wort für Wort geprüft. Findet es nichts, sagt es, wo es gesucht hat.\n\nVersuchen Sie:\n- Warum war der Ausgleichsenergiepreis am 9. November 2026 so hoch?\n- Wo steht die Entscheidung B3047 und was ist der nächste Schritt?\n- Ich treffe Yuso am Donnerstag. Was sollte ich wissen?\n- Wer unterstützt die T&C BRP und wer ist dagegen?\n\nNennen Sie Ihr Produkt, und ich behalte nur, was dafür zählt: **Profil** und eines von {profiles}. Jeden Morgen eine Zusammenfassung: **digest daily**. English, français, Nederlands, Deutsch."
+proof_head:
+  en: "How the {lines} lines of the answer of {day}, {time} were made, checked again just now. The model only read your question and, when there were more than three, picked which lines to show; every sentence, figure and name was written by code from the record."
+  fr: "Comment les {lines} lignes de la réponse du {day}, {time} ont été faites, vérifiées à nouveau à l'instant. Le modèle a seulement lu votre question et, quand il y en avait plus de trois, choisi les lignes à montrer ; chaque phrase, chiffre et nom a été écrit par le code à partir des sources."
+  nl: "Hoe de {lines} regels van het antwoord van {day}, {time} gemaakt zijn, zonet opnieuw gecontroleerd. Het model las alleen uw vraag en koos, als er meer dan drie waren, welke regels te tonen; elke zin, elk cijfer en elke naam is door code uit de bronnen geschreven."
+  de: "Wie die {lines} Zeilen der Antwort vom {day}, {time} entstanden sind, soeben erneut geprüft. Das Modell hat nur Ihre Frage gelesen und, wenn es mehr als drei gab, die gezeigten Zeilen ausgewählt; jeder Satz, jede Zahl und jeder Name wurde vom Code aus den Quellen geschrieben."
+proof_query:
+  en: "{source} queried again just now. Its reply holds, as is: {values} ({found} of the line's {quantities} quantities); the others are computed by code from it or from the other records behind the line. Open the query under the line."
+  fr: "{source} interrogé à nouveau à l'instant. Sa réponse contient telles quelles : {values} ({found} des {quantities} valeurs de la ligne) ; les autres sont calculées par le code à partir d'elle ou des autres données derrière la ligne. Ouvrez la requête sous la ligne."
+  nl: "{source} zonet opnieuw bevraagd. Het antwoord bevat letterlijk: {values} ({found} van de {quantities} waarden van de regel); de andere berekent code daaruit of uit de andere gegevens achter de regel. Open de query onder de regel."
+  de: "{source} soeben erneut abgefragt. Die Antwort enthält unverändert: {values} ({found} der {quantities} Werte der Zeile); die anderen berechnet der Code daraus oder aus den übrigen Daten hinter der Zeile. Öffnen Sie die Abfrage unter der Zeile."
+proof_query_lost:
+  en: "Its figures were computed by code from {source}, but its query does not answer right now: open it under the line to check yourself."
+  fr: "Ses chiffres ont été calculés par le code à partir de {source}, mais sa requête ne répond pas en ce moment : ouvrez-la sous la ligne pour vérifier vous-même."
+  nl: "De cijfers zijn door code berekend uit {source}, maar de query antwoordt nu niet: open ze onder de regel om zelf te controleren."
+  de: "Ihre Zahlen wurden vom Code aus {source} berechnet, aber die Abfrage antwortet gerade nicht: öffnen Sie sie unter der Zeile, um selbst zu prüfen."
+proof_quote:
+  en: "Searched again just now in our stored copy of the {source} ({day}): found word for word. A quote not found that way is never shown."
+  fr: "Recherchée à nouveau à l'instant dans notre copie de {source} ({day}) : trouvée mot pour mot. Une citation introuvable ainsi n'est jamais affichée."
+  nl: "Zonet opnieuw gezocht in onze kopie van {source} ({day}): woord voor woord gevonden. Een citaat dat zo niet gevonden wordt, tonen we nooit."
+  de: "Soeben erneut in unserer Kopie von {source} ({day}) gesucht: Wort für Wort gefunden. Ein so nicht gefundenes Zitat wird nie gezeigt."
+proof_quote_lost:
+  en: "Searched again just now in our stored copy of the {source} ({day}): NOT found word for word. This line should not have been shown."
+  fr: "Recherchée à nouveau à l'instant dans notre copie de {source} ({day}) : PAS trouvée mot pour mot. Cette ligne n'aurait pas dû être affichée."
+  nl: "Zonet opnieuw gezocht in onze kopie van {source} ({day}): NIET woord voor woord gevonden. Deze regel had niet getoond mogen worden."
+  de: "Soeben erneut in unserer Kopie von {source} ({day}) gesucht: NICHT Wort für Wort gefunden. Diese Zeile hätte nicht gezeigt werden dürfen."
+proof_source:
+  en: "Read by code from {source}, published {day}, stored by us on {seen}; its {figures} figures come from that document. Open the source under the line."
+  fr: "Lu par le code dans {source}, publié le {day}, conservé chez nous le {seen} ; ses {figures} chiffres viennent de ce document. Ouvrez la source sous la ligne."
+  nl: "Door code gelezen uit {source}, gepubliceerd op {day}, door ons bewaard op {seen}; de {figures} cijfers komen uit dat document. Open de bron onder de regel."
+  de: "Vom Code aus {source} gelesen, veröffentlicht am {day}, bei uns gespeichert am {seen}; ihre {figures} Zahlen stammen aus diesem Dokument. Öffnen Sie die Quelle unter der Zeile."
+proof_absence:
+  en: "Nothing found, said as such, with where we looked: there is no fact here to check."
+  fr: "Rien trouvé, dit comme tel, avec où nous avons cherché : il n'y a pas de fait à vérifier ici."
+  nl: "Niets gevonden, zo gezegd, met waar we zochten: hier is geen feit te controleren."
+  de: "Nichts gefunden, so gesagt, mit dem Ort der Suche: hier gibt es keine Tatsache zu prüfen."
+proof_nothing:
+  en: "No earlier answer in this conversation to check."
+  fr: "Pas de réponse précédente à vérifier dans cette conversation."
+  nl: "Geen eerder antwoord in dit gesprek om te controleren."
+  de: "Keine frühere Antwort in diesem Gespräch zu prüfen."
+proof_errors:
+  en: "Last measured on {day}: {wrong} answers wrong of {questions} held-out questions; each failure is listed on the scoreboard."
+  fr: "Dernière mesure le {day} : {wrong} réponses fausses sur {questions} questions tenues à l'écart ; chaque échec est listé sur le scoreboard."
+  nl: "Laatst gemeten op {day}: {wrong} antwoorden fout op {questions} achtergehouden vragen; elke fout staat op het scoreboard."
+  de: "Zuletzt gemessen am {day}: {wrong} Antworten falsch von {questions} zurückgehaltenen Fragen; jeder Fehler steht auf dem Scoreboard."
+proof_ask_first:
+  en: "Ask a question first, then ask \"are you sure?\": each line's check is redone on the spot."
+  fr: "Posez d'abord une question, puis demandez « vous êtes sûr ? » : la vérification de chaque ligne est refaite sur-le-champ."
+  nl: "Stel eerst een vraag en vraag dan \"weet u het zeker?\": de controle van elke regel wordt ter plekke opnieuw gedaan."
+  de: "Stellen Sie zuerst eine Frage und fragen Sie dann „Sind Sie sicher?“: die Prüfung jeder Zeile wird sofort wiederholt."
+proof_reading:
+  en: "The one sentence the model wrote, labelled as our reading, not a fact. Checked before it was shown: no figure, no name outside the record."
+  fr: "La seule phrase écrite par le modèle, présentée comme notre lecture, pas comme un fait. Vérifiée avant affichage : aucun chiffre, aucun nom hors des sources."
+  nl: "De enige zin die het model schreef, getoond als onze lezing, niet als feit. Gecontroleerd vóór weergave: geen cijfer, geen naam buiten de bronnen."
+  de: "Der einzige Satz, den das Modell geschrieben hat, als unsere Lesart gekennzeichnet, nicht als Tatsache. Vor der Anzeige geprüft: keine Zahl, kein Name außerhalb der Quellen."
+proof_source_words:
+  en: "Read by code from {source}, published {day}, stored by us on {seen}. Open the source under the line."
+  fr: "Lu par le code dans {source}, publié le {day}, conservé chez nous le {seen}. Ouvrez la source sous la ligne."
+  nl: "Door code gelezen uit {source}, gepubliceerd op {day}, door ons bewaard op {seen}. Open de bron onder de regel."
+  de: "Vom Code aus {source} gelesen, veröffentlicht am {day}, bei uns gespeichert am {seen}. Öffnen Sie die Quelle unter der Zeile."
+proof_code:
+  en: "Written by code from the record, with no single source to open."
+  fr: "Écrit par le code à partir des sources, sans source unique à ouvrir."
+  nl: "Door code uit de bronnen geschreven, zonder één bron om te openen."
+  de: "Vom Code aus den Quellen geschrieben, ohne einzelne Quelle zum Öffnen."
+proof_method:
+  en: "How every answer is made: a model only reads the question and picks lines; code writes every sentence, figure and name from public records. Each figure links to the query it comes from, each quote is checked word for word against the stored letter, and a line that cannot be verified is dropped and counted in the receipt. Measured errors are on the scoreboard page."
+  fr: "Comment chaque réponse est faite : un modèle lit seulement la question et choisit des lignes ; le code écrit chaque phrase, chiffre et nom à partir de sources publiques. Chaque chiffre renvoie à la requête dont il vient, chaque citation est vérifiée mot pour mot dans la lettre conservée, et une ligne invérifiable est retirée et comptée dans le reçu. Les erreurs mesurées sont sur la page scoreboard."
+  nl: "Hoe elk antwoord gemaakt wordt: een model leest alleen de vraag en kiest regels; code schrijft elke zin, elk cijfer en elke naam uit openbare bronnen. Elk cijfer linkt naar de query waar het vandaan komt, elk citaat wordt woord voor woord gecontroleerd in de bewaarde brief, en een regel die niet te verifiëren is, wordt geschrapt en geteld in het ontvangstbewijs. Gemeten fouten staan op de pagina scoreboard."
+  de: "Wie jede Antwort entsteht: ein Modell liest nur die Frage und wählt Zeilen aus; der Code schreibt jeden Satz, jede Zahl und jeden Namen aus öffentlichen Quellen. Jede Zahl verlinkt auf die Abfrage, aus der sie stammt, jedes Zitat wird Wort für Wort im gespeicherten Brief geprüft, und eine nicht überprüfbare Zeile wird entfernt und im Beleg gezählt. Gemessene Fehler stehen auf der Seite scoreboard."

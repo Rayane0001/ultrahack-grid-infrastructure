@@ -1,4 +1,5 @@
 """F12: "are you sure?" after an answer: each line with how it was made and its check redone now."""
+import httpx
 from fakes import AS_OF, SEARCHED, fake_llm, understood
 
 from onrecord import ask as askm
@@ -32,8 +33,8 @@ def test_are_you_sure_redoes_each_check(db, monkeypatch):
                                                            'balancing"', [], kind="quote")], SEARCHED, ordered=True)
 
     monkeypatch.setattr(askm, "handler", lambda qtype: q2 if qtype == "Q2" else real(qtype))
-    calls = fake_llm(monkeypatch, understood("Q2"), understood("proof"), understood("proof"))
-    monkeypatch.setattr(proof, "rerun", lambda url: [1, -1029.6, 2026.0] if url == QUERY else None)
+    calls = fake_llm(monkeypatch, understood("Q2"), *[understood("proof")] * 3)
+    monkeypatch.setattr(proof, "rerun", lambda url: [1, -1029.6, 2026.0])
     first = askm.ask("Why was the price high on 9 November?", conn=db, user="web:u1", channel="web", as_of=AS_OF)
     sure = askm.ask("Are you sure these are real facts?", conn=db, user="web:u1", channel="web", as_of=AS_OF)
     assert sure.type == "proof" and calls["choose"] == 0 and sure.receipt.lines_rejected == 0
@@ -47,6 +48,14 @@ def test_are_you_sure_redoes_each_check(db, monkeypatch):
     db.commit()
     again = askm.ask("Are you sure?", conn=db, user="web:u1", channel="web", as_of=AS_OF)
     assert "NOT found word for word" in again.lines[1].text  # said, not hidden; same answer checked twice
+
+    def down(url):
+        raise httpx.ConnectTimeout("timed out")
+
+    monkeypatch.setattr(proof, "rerun", down)
+    lost = askm.ask("Are you sure?", conn=db, user="web:u1", channel="web", as_of=AS_OF).lines[0].text
+    assert "does not answer right now" in lost
+    assert "ConnectTimeout" in db.execute("SELECT text FROM journal WHERE kind = 'error'").fetchone()[0]  # why, kept
 
 
 def test_a_figure_is_in_the_reply_at_the_decimals_shown():

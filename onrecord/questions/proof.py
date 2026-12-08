@@ -6,6 +6,7 @@ import re
 
 import httpx
 
+from onrecord import db as dbm
 from onrecord.answer import Answer, Line, Searched, Source
 from onrecord.db import fact_dict
 from onrecord.questions import Candidates, Item
@@ -16,15 +17,11 @@ from onrecord.verify import quote_ok
 TIMEOUT = 10  # seconds per query: the reader waits
 
 
-def rerun(url: str) -> list[float] | None:
-    """Every number in the query's reply now; None when it does not answer."""
-    try:
-        r = httpx.get(url, timeout=TIMEOUT, follow_redirects=True)
-        r.raise_for_status()
-        reply = r.json()
-    except (httpx.HTTPError, ValueError):
-        return None
-    out, todo = [], [reply]
+def rerun(url: str) -> list[float]:
+    """Every number in the query's reply now."""
+    r = httpx.get(url, timeout=TIMEOUT, follow_redirects=True)
+    r.raise_for_status()
+    out, todo = [], [r.json()]
     while todo:
         x = todo.pop()
         if isinstance(x, dict | list):
@@ -66,7 +63,12 @@ def check(conn, line: Line, lang: str) -> Item:
     elif not src and not line.query:
         text, allowed = t(lang, "proof_code")
     elif line.query:
-        numbers, wanted = rerun(line.query), quantities(line, lang)
+        wanted = quantities(line, lang)
+        try:
+            numbers = rerun(line.query)
+        except (httpx.HTTPError, ValueError) as e:  # told to the reader on the line; the journal keeps why
+            numbers = None
+            dbm.log(conn, "error", f"proof: query did not answer: {e!r}"[:300], url=line.query)
         found = [with_unit(f, line.text) for f in wanted if numbers is not None and in_reply(f, numbers, lang)]
         text, allowed = (t(lang, "proof_query", source=src.title if src else "-", values=", ".join(found) or "-",
                            found=num(len(found), lang), quantities=num(len(wanted), lang)) if numbers is not None

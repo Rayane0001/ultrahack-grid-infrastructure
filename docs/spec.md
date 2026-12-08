@@ -85,7 +85,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | F5 | Source older than 12 months: the age is flagged. | Dedicated test case | 2026-12-02 |
 | F6 | Answer in the language of the question (EN, FR, NL, DE): templates and labels in the 4 languages. Quotes are never translated. When the quote's language differs from the question's, our English summary (`claim`) is shown under it, marked "summary (ours)"; a `claim` is stored only if its figures appear in the quote and its names in the party table. | Same question in the 4 languages: same facts, same sources | 2026-12-02 |
 | F7 | Question outside the record: "not covered", what the tool does cover, and an offer to collect (D8) when it is about an organisation or a market topic. | Trick questions of the test set | 2026-12-02 |
-| F8 | A chart comes with answers about a market event (price, imbalance, drivers in MW). | Readable on a phone; same values as the text | 2026-12-02 |
+| F8 | A chart comes with answers about a market event (price, imbalance, drivers in MW) and about a file (its dated steps). | Readable on a phone; same values as the text | 2026-12-02 |
 | F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | 2026-12-02 |
 | F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | 2026-12-02 |
 | F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | 2026-12-02 |

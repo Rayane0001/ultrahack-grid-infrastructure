@@ -69,8 +69,15 @@ Everything {party} said in earlier Elia consultations (JSON):
 Predict the stance {party} will take on this topic: "supports" (agrees or welcomes), "opposes" (rejects), "asks_change"
 (wants it modified or raises a concern), or "asks_clarification" (asks a question)."""
 
-NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+# OpenAI-compatible chat completions: provider -> (url, key variable, default model)
+COMPATIBLE = {"nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY",
+                         "nvidia/nemotron-3-ultra-550b-a55b"),
+              "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY", "gpt-6.1-terra"),
+              "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY",
+                         "gemini-4-hydrogen")}
+
+
+paid = 0  # calls that reached a provider in this process: the evaluation pauses after those only
 
 
 class LLMError(RuntimeError):
@@ -98,18 +105,17 @@ def choose_schema(ids):
 
 def provider():
     name = os.environ.get("ONRECORD_LLM")
-    if name not in ("anthropic", "nvidia", "claude-cli", "replay"):
-        raise LLMError(f"ONRECORD_LLM must be anthropic, nvidia, claude-cli or replay (got {name!r})")
-    for prov, var in (("anthropic", "ANTHROPIC_API_KEY"), ("nvidia", "NVIDIA_API_KEY")):
+    if name not in ("anthropic", "claude-cli", "replay", *COMPATIBLE):
+        raise LLMError(f"ONRECORD_LLM must be anthropic, {', '.join(COMPATIBLE)}, claude-cli or replay (got {name!r})")
+    for prov, var in (("anthropic", "ANTHROPIC_API_KEY"), *((p, c[1]) for p, c in COMPATIBLE.items())):
         if name == prov and not os.environ.get(var):
             raise LLMError(f"ONRECORD_LLM={prov} needs {var}")
     return name
 
 
 def model(step):
-    default = {"understand": "claude-haiku-5-5", "choose": "claude-sonnet-5-5"}.get(step, "claude-opus-5-5")
-    if os.environ.get("ONRECORD_LLM") == "nvidia":
-        default = NVIDIA_MODEL
+    name = os.environ.get("ONRECORD_LLM")
+    default = COMPATIBLE[name][2] if name in COMPATIBLE else "claude-opus-5-5"
     return os.environ.get(f"ONRECORD_MODEL_{step.upper()}", default)
 
 
@@ -120,40 +126,50 @@ def key(step, prompt, schema):
 def _anthropic(step, prompt, schema):
     import anthropic
 
+    # thinking is always on and counts towards max_tokens; a thinking block comes before the JSON text
     r = anthropic.Anthropic().messages.create(
-        model=model(step), max_tokens=1024 if step in LIVE_STEPS else 16384, system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
+        model=model(step), max_tokens=16384, system=SYSTEM, messages=[{"role": "user", "content": prompt}],
         output_config={"format": {"type": "json_schema", "schema": schema}})
-    return json.loads(r.content[0].text), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
+    if r.stop_reason != "end_turn":
+        raise LLMError(f"Anthropic API stopped on {r.stop_reason}: {r.stop_details}")
+    text = next(b.text for b in r.content if b.type == "text")
+    return json.loads(text), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
 
 
 RETRY_429, RETRY_429_BATCH = (2, 4, 8), (15, 30, 60, 120)  # seconds: an answer waits little, an extraction more
 
 
-def _nvidia(step, prompt, schema):
+def _compatible(step, prompt, schema):
     import httpx
 
-    live = step in LIVE_STEPS
+    name, live = provider(), step in LIVE_STEPS
+    url, var, _ = COMPATIBLE[name]
+    body = {"model": model(step),
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+            "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema, "strict": True}}}
+    if name == "nvidia":
+        body |= {"max_tokens": 1024 if live else 16384, "temperature": 0, "reasoning_effort": "low",
+                 "chat_template_kwargs": {"enable_thinking": False}}  # thinking eats the budget
+    else:  # reasoning models: no temperature, and the cap counts reasoning tokens
+        body["max_completion_tokens"] = 16384
+        if effort := os.environ.get("ONRECORD_REASONING_EFFORT"):
+            body["reasoning_effort"] = effort
     # the free tier answers 429 above its per-minute quota: wait, then fail loudly
     for wait in (*(RETRY_429 if live else RETRY_429_BATCH), None):
-        r = httpx.post(NVIDIA_URL, timeout=30 if live else 600, headers={
-            "Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}, json={
-            "model": model(step), "max_tokens": 1024 if live else 16384, "temperature": 0,
-            "chat_template_kwargs": {"enable_thinking": False}, "reasoning_effort": "low",  # thinking eats the budget
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-            "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema,
-                                                                        "strict": True}}})
+        r = httpx.post(url, timeout=30 if live else 600, json=body,
+                       headers={"Authorization": f"Bearer {os.environ[var]}"})
         if r.status_code != 429 or wait is None:
             break
         time.sleep(wait)
     if r.status_code != 200:
-        raise (LLMBusy if r.status_code == 429 else LLMError)(f"NVIDIA API {r.status_code}: {r.text[:300]}")
+        raise (LLMBusy if r.status_code == 429 else LLMError)(f"{name.upper()} API {r.status_code}: {r.text[:300]}")
     d = r.json()
     try:
         out = json.loads(d["choices"][0]["message"]["content"])
     except (TypeError, ValueError) as e:
-        raise LLMError(f"NVIDIA API returned no JSON object: {str(d)[:300]}") from e
-    return out, {"input_tokens": d["usage"]["prompt_tokens"], "output_tokens": d["usage"]["completion_tokens"]}
+        raise LLMError(f"{name.upper()} API returned no JSON object: {str(d)[:300]}") from e
+    u = d["usage"]  # Gemini leaves thinking out of completion_tokens; it is billed as output
+    return out, {"input_tokens": u["prompt_tokens"], "output_tokens": u["total_tokens"] - u["prompt_tokens"]}
 
 
 def _claude_cli(step, prompt, schema):
@@ -182,8 +198,19 @@ def _replay(step, prompt, schema):
 def call(step, prompt, schema):
     name = provider()
     t = time.monotonic()
-    out, usage = {"anthropic": _anthropic, "nvidia": _nvidia, "claude-cli": _claude_cli,
-                  "replay": _replay}[name](step, prompt, schema)
+    # dev loop (`onrecord eval --dev`): the same prompt on the same model is answered from disk, never paid twice
+    cache = os.environ.get("ONRECORD_LLM_CACHE")
+    cached = cache and Path(cache) / f"{key([name, model(step), step], prompt, schema)}.json"
+    if cached and cached.exists():
+        return json.loads(cached.read_text()), {"provider": "cache", "model": model(step), "seconds": 0,
+                                                 "input_tokens": 0, "output_tokens": 0}
+    global paid
+    paid += 1
+    out, usage = ({"anthropic": _anthropic, "claude-cli": _claude_cli, "replay": _replay}
+                  | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)
+    if cached:
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_text(json.dumps(out, ensure_ascii=False))
     if rec := os.environ.get("ONRECORD_LLM_RECORD"):
         Path(rec).mkdir(parents=True, exist_ok=True)
         (Path(rec) / f"{key(step, prompt, schema)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
@@ -232,7 +259,8 @@ def extract(step, prompt, schema):
     path = Path(os.environ.get("ONRECORD_EXTRACT_CACHE", "data/extract")) / f"{key(step, prompt, schema)}.json"
     if path.exists():
         return json.loads(path.read_text())
-    out = {"claude-cli": _claude_cli, "anthropic": _anthropic, "nvidia": _nvidia}[name](step, prompt, schema)[0]
+    out = ({"claude-cli": _claude_cli, "anthropic": _anthropic}
+           | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)[0]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out

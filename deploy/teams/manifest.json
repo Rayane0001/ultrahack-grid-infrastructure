@@ -1,0 +1,82 @@
+{
+ "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+ "manifestVersion": "1.30",
+ "version": "1.1.0",
+ "id": "edfc15ac-291c-4ade-b51c-098970dbf3b3",
+ "name": {
+  "short": "On Record",
+  "full": "On Record: market intelligence on the record"
+ },
+ "developer": {
+  "name": "On Record (Elia hackathon, Challenge 1)",
+  "websiteUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com",
+  "privacyUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com",
+  "termsOfUseUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com"
+ },
+ "description": {
+  "short": "Sourced, dated answers on Belgian balancing, Elia, CREG and market parties",
+  "full": "Ask what happened, why prices spiked, where a regulatory file stands, what a company said, or how it is likely to react. Answers come only from the public, dated record: Elia Open Data, CREG and ACER decisions, consultation letters and the press. The model never writes a figure or a name: code writes them from a query you can open, quotes are checked word for word, and every line carries its source link and publication date. When nothing is found, the answer says where it looked. English, French, Dutch, German. Organisations only, never people."
+ },
+ "icons": {
+  "outline": "outline.png",
+  "color": "color.png"
+ },
+ "accentColor": "#FFD200",
+ "bots": [
+  {
+   "botId": "edfc15ac-291c-4ade-b51c-098970dbf3b3",
+   "scopes": [
+    "personal",
+    "team",
+    "groupChat"
+   ],
+   "isNotificationOnly": false,
+   "supportsCalling": false,
+   "supportsVideo": false,
+   "supportsFiles": false,
+   "commandLists": [
+    {
+     "scopes": [
+      "personal",
+      "groupChat",
+      "team"
+     ],
+     "commands": [
+      {
+       "title": "What's new this week?",
+       "description": "What changed that matters for your product, registers first"
+      },
+      {
+       "title": "Why was the price high on 9 Nov?",
+       "description": "A price event: drivers, precedents, neighbours, chart"
+      },
+      {
+       "title": "Where does B3047 stand?",
+       "description": "A regulatory file: dated timeline and next step"
+      },
+      {
+       "title": "I meet Yuso. What should I know?",
+       "description": "A company: registers, outages, press, its own quotes"
+      },
+      {
+       "title": "Who opposes the T&C BRP?",
+       "description": "Who supports or opposes a proposal, quoted word for word"
+      },
+      {
+       "title": "profile storage",
+       "description": "Your product: reserves, imbalance, storage or clients"
+      },
+      {
+       "title": "digest daily",
+       "description": "What is new for your product, every morning at 07:00"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "validDomains": [
+  "*.botframework.com",
+  "onrecord-c1.polandcentral.cloudapp.azure.com"
+ ]
+}

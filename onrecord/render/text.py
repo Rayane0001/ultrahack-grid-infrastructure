@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 
 from onrecord.answer import Answer, Line
-from onrecord.render import day, local, num, t, word
+from onrecord.render import LANGS, day, local, num, t, word
 from onrecord.verify import NUMBER
 
 
@@ -68,6 +68,9 @@ def markdown(a: Answer) -> str:
 
 
 FIGURE = re.compile(rf"(?:{NUMBER.pattern})(?::\d+)*")  # a time (18:54) is one figure, one link
+MONTHS = "|".join(m for lang in LANGS for m in word(lang, "months"))
+NOT_FIGURE = re.compile(rf"\d{{1,2}}\.? (?:{MONTHS}) \d{{4}}|\b(?:19|20)\d\d\b"  # dates, years
+                        r"|[A-Z]{2,} \d{1,2}\b(?![.,]\d)|[A-Za-z)]\d+")  # unit names (DOEL 4), ids (ods202, B3047)
 
 
 def linked(line: Line) -> str:
@@ -76,7 +79,12 @@ def linked(line: Line) -> str:
     if not line.query or line.kind == "quote":
         return text
     q = html.escape(line.query, quote=True)
-    return FIGURE.sub(lambda m: f'<a class="fig" href="{q}">{m.group()}</a>', text)
+    skip = [m.span() for m in NOT_FIGURE.finditer(text)]
+
+    def link(m):
+        inside = any(a <= m.start() < b for a, b in skip)
+        return m.group() if inside else f'<a class="fig" href="{q}">{m.group()}</a>'
+    return FIGURE.sub(link, text)
 
 
 def stamp(line: Line, lang: str) -> str:

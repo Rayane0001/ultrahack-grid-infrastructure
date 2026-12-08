@@ -1,5 +1,6 @@
 """F3, F5, F8, F10, R5: the same answer object rendered for every surface."""
 import json
+import re
 from pathlib import Path
 
 from onrecord.answer import Answer, Line
@@ -29,6 +30,10 @@ def test_F3_apostrophe_is_not_linked_as_a_figure():
     assert text.linked(line) == '<a class="fig" href="https://opendata.elia.be/q">14</a> units in Elia\'s register'
     line.text = "stopped at 18:54"
     assert text.linked(line) == 'stopped at <a class="fig" href="https://opendata.elia.be/q">18:54</a>'
+    line.text = "TIHANGE 3 stopped at 9 November 2026, 18:54: 1,030 MW (ods202, since 2024)"
+    assert re.findall(r">([^<]+)</a>", text.linked(line)) == ["18:54", "1,030"]  # not dates, years, names, ids
+    line.text = "Day-ahead: BE 426.70 EUR/MWh, NL 436.34 EUR/MWh"
+    assert re.findall(r">([^<]+)</a>", text.linked(line)) == ["426.70", "436.34"]
 
 
 def test_F5_old_source_flagged():

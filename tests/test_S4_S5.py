@@ -46,6 +46,15 @@ def test_stream(client, db, monkeypatch):
     assert "event: step" in body and "event: done" in body and "Unit loss" in body
 
 
+def test_stream_says_when_the_model_is_over_quota(client, db, monkeypatch):
+    def busy(*a):
+        raise web.llm.LLMBusy("NVIDIA API 429")
+    monkeypatch.setattr(web, "run", busy)
+    client.get("/?k=s3cret")
+    body = client.get("/ask/stream", params={"q": "What tripped?"}).text
+    assert "event: failed" in body and "Ask again in a minute" in body
+
+
 def test_rate_limit(client, monkeypatch):
     client.get("/?k=s3cret")
     monkeypatch.setattr(web, "RATE", (0, 60))

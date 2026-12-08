@@ -17,8 +17,11 @@ HOURS_PER_MONTH = 730
 
 
 def _runs(conn, n=30):
-    return [{"at": r["at"], **json.loads(r["measures"]), "failures": json.loads(r["failures"])}
+    runs = [{"at": r["at"], **json.loads(r["measures"]), "failures": json.loads(r["failures"])}
             for r in conn.execute("SELECT * FROM eval_run ORDER BY id DESC LIMIT ?", (n,))]
+    for r in runs:  # no answer at all (model quota, crash) is a failure, but not a wrong fact: counted apart
+        r["unanswered"] = sum(f["wrong"][0].startswith("error:") for f in r["failures"])
+    return runs
 
 
 def _alerts(conn) -> dict:

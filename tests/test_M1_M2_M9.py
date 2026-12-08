@@ -69,7 +69,9 @@ def test_scoreboard_page(db, monkeypatch):  # M3, O2
                 "novelty": {"q1_asked_twice": 6, "repeated_items": 0}, "speed": {"median": 2.3, "p95": 5.7},
                 "relevance": {"useful": 0, "rated": 0}, "real": {"rerun": 2, "same": 2, "differ": []}}
     db.execute("INSERT INTO eval_run (at, measures, failures) VALUES (?,?,?)", ("2026-12-07T02:00:00Z",
-               json.dumps(measures), json.dumps([{"id": "trap-x", "q": "Q?", "wrong": ["missing 'y'"]}])))
+               json.dumps(measures | {"wrong": 2}), json.dumps([
+                   {"id": "trap-x", "q": "Q?", "wrong": ["missing 'y'"]},
+                   {"id": "q-quota", "q": "Q2?", "wrong": ["error: LLMError('NVIDIA API 429')"]}])))
     db.execute("INSERT INTO alert (id, kind, at, outcome) VALUES ('a1', 'spike', '2026-12-07T10:00:00Z', 'right')")
     db.commit()
     monkeypatch.setattr(alerts, "MODEL", alerts.MODEL.with_name("absent.pkl"))
@@ -77,7 +79,8 @@ def test_scoreboard_page(db, monkeypatch):  # M3, O2
     client = TestClient(web.app)
     client.get("/?k=s")
     text = " ".join(client.get("/scoreboard").text.split())
-    for s in ("1 wrong of 42", "100% (97 of 97)", "median 2.3 s", "trap-x", "334 of 340", "100% (1 of 1) right",
+    for s in ("1 wrong, 1 not answered (error, listed below) of 42", "2 failed, listed above",
+              "100% (97 of 97)", "median 2.3 s", "trap-x", "334 of 340", "100% (1 of 1) right",
               "model not trained on this server", "11% within 90 minutes", "12 of 64", "needs a person",
               "median 4.0 s", "46.41 USD a month"):
         assert s in text, s

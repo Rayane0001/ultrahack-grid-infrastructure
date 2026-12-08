@@ -8,7 +8,7 @@ import json
 
 from starlette.concurrency import run_in_threadpool
 
-from onrecord import config
+from onrecord import config, llm
 from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
@@ -37,7 +37,7 @@ def reply(question: str, conversation: str, service_url: str | None) -> Answer |
         return a
     except Exception as e:  # said to the user and journaled, never swallowed
         dbm.log(conn, "error", f"teams answer failed: {e!r}"[:300])
-        return FAILED
+        return llm.BUSY if isinstance(e, llm.LLMBusy) else FAILED
     finally:
         conn.close()
 

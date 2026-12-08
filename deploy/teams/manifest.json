@@ -3,12 +3,13 @@
  "manifestVersion": "1.30",
  "version": "1.1.0",
  "id": "edfc15ac-291c-4ade-b51c-098970dbf3b3",
+ "supportsChannelFeatures": "tier1",
  "name": {
   "short": "On Record",
   "full": "On Record: market intelligence on the record"
  },
  "developer": {
-  "name": "On Record (Elia hackathon, Challenge 1)",
+  "name": "On Record, Elia hackathon C1",
   "websiteUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com",
   "privacyUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com",
   "termsOfUseUrl": "https://onrecord-c1.polandcentral.cloudapp.azure.com"

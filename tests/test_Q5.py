@@ -23,7 +23,7 @@ def test_worked_example_identical(db, monkeypatch):
     assert all(line.kind == "quote" and "CREG decision (B)3047" in line.source.title for line in a.lines[:3])
     assert a.lines[0].source.url == "https://www.creg.be/fr/publications/decision-b3047"
     tally = a.lines[3]
-    assert tally.kind == "tally" and "opposes: none found" in tally.text
+    assert tally.kind == "tally" and "oppose at least one point: none found" in tally.text
     assert "No response found from: ABOUSCO, BOP, Centrica, Fluvius." in tally.text
     assert a.receipt.quotes_verified == 3 and a.receipt.lines_rejected == 0
 
@@ -32,7 +32,7 @@ def test_named_decision_and_opposition(db, monkeypatch):
     positions.load(db)
     a = q5(db, monkeypatch, "decision B3018 outage planning")
     assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "BOP"}
-    assert "opposes: BOP" in a.lines[-1].text
+    assert "oppose at least one point: BOP" in a.lines[-1].text
 
 
 def test_summary_under_quote_in_another_language(db, monkeypatch):
@@ -58,4 +58,4 @@ def test_a_word_of_the_file_title_read_as_party_is_ignored(db, monkeypatch):
     positions.load(db)
     fake_llm(monkeypatch, understood("Q5", party="T&C", topic="outage planning agent"), choose=[])
     a = ask("Qui soutient la proposition de T&C pour l'outage planning agent ?", conn=db, as_of=AS_OF)
-    assert "opposes: BOP" in a.lines[-1].text
+    assert "oppose at least one point: BOP" in a.lines[-1].text

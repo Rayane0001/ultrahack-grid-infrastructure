@@ -99,5 +99,5 @@ def test_nvidia_quota_is_retried_then_fails_loudly(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda url, **kw: replies.pop(0))
     assert llm.choose(INJECTED, FACTS)["lines"] == []
     monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(429))
-    with pytest.raises(llm.LLMError, match="NVIDIA API 429"):
+    with pytest.raises(llm.LLMBusy, match="NVIDIA API 429"):
         llm.choose(INJECTED, FACTS)

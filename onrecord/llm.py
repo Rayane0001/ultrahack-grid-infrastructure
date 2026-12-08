@@ -77,6 +77,13 @@ class LLMError(RuntimeError):
     pass
 
 
+class LLMBusy(LLMError):
+    """The provider still refuses for quota after the retries: the reader is told to ask again, nothing is guessed."""
+
+
+BUSY = "The model is over its quota right now; nothing was guessed. Ask again in a minute."
+
+
 def choose_schema(ids):
     return {
         "type": "object", "additionalProperties": False, "required": ["lines", "reading"],
@@ -140,7 +147,7 @@ def _nvidia(step, prompt, schema):
             break
         time.sleep(wait)
     if r.status_code != 200:
-        raise LLMError(f"NVIDIA API {r.status_code}: {r.text[:300]}")
+        raise (LLMBusy if r.status_code == 429 else LLMError)(f"NVIDIA API {r.status_code}: {r.text[:300]}")
     d = r.json()
     try:
         out = json.loads(d["choices"][0]["message"]["content"])

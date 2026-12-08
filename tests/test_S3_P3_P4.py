@@ -67,7 +67,11 @@ def _subscriber(db, cadence="daily"):
     db.commit()
 
 
-def test_digest_with_new_rule_change_then_silence(db, outbox):
+def test_digest_with_new_rule_change_then_silence(db, outbox, monkeypatch):
+    def send(when):  # the journal is stamped with the instant the digest runs at, as in production
+        monkeypatch.setattr(dbm, "now", lambda: when.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        return digest.send_digests(db, when)
+
     _subscriber(db)
     db.execute("INSERT INTO dossier (id, title, authority) VALUES ('creg_B9999', 'Balancing rules (2026)', 'CREG')")
     dbm.add_fact(db, kind="step", key="s", dossier_id="creg_B9999", tags=["reserves"], source_title="CREG decision "
@@ -75,11 +79,11 @@ def test_digest_with_new_rule_change_then_silence(db, outbox):
                  visible_from="2026-12-07T10:00:00Z", payload={"step": "decision", "date": "2026-12-07"})
     db.commit()
     morning = datetime(2026, 12, 8, 7, 30, tzinfo=UTC)
-    assert digest.send_digests(db, morning) == 1
+    assert send(morning) == 1
     assert "Balancing rules (2026): regulator's decision, 7 December 2026." in outbox[0]["text"]
     assert outbox[0]["subject"] == "On Record digest, 8 December 2026"
-    assert digest.send_digests(db, morning.replace(hour=9)) == 0  # already sent today
-    assert digest.send_digests(db, datetime(2026, 12, 9, 7, 30, tzinfo=UTC)) == 0  # nothing new: silence
+    assert send(morning.replace(hour=9)) == 0  # already sent today
+    assert send(datetime(2026, 12, 9, 7, 30, tzinfo=UTC)) == 0  # nothing new: silence
     assert "kept silent" in db.execute("SELECT text FROM journal WHERE kind = 'digest' ORDER BY id DESC").fetchone()[0]
 
 

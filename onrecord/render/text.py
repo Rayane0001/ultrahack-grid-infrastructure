@@ -68,7 +68,7 @@ def markdown(a: Answer) -> str:
 
 def linked(line: Line) -> str:
     """F3: every figure of a code-written line links to its query or computation."""
-    text = html.escape(line.text)
+    text = html.escape(line.text, quote=False)  # element text: an escaped apostrophe (&#x27;) would be linked as "27"
     if not line.query or line.kind == "quote":
         return text
     q = html.escape(line.query, quote=True)

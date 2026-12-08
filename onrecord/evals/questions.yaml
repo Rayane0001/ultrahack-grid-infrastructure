@@ -26,8 +26,8 @@
 - {id: q4-de-luminus, type: Q4, lang: de, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Ich treffe Luminus am Donnerstag. Was sollte ich wissen?", expect: ["Keine Antwort von Luminus"]}
 - {id: q4-en-engie, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "I meet Engie on Thursday, what should I know?", expect: ["No response by Engie Electrabel found"]}
 - {id: q4-en-febeg, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Brief me on FEBEG before my meeting tomorrow.", expect: ["FEBEG"]}
-- {id: q5-en-frr, type: Q5, lang: en, as_of: "2026-11-12T12:00:00Z", added: 2026-12-07, q: "Who supports the new FRR activation strategy, who opposes it, and why?", expect: ["FEBEG, supports", "Febeliec, supports", "Yuso, asks for a change", "opposes: none found"]}
-- {id: q5-fr-opa, type: Q5, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Qui soutient la proposition de T&C pour l'outage planning agent, et qui s'y oppose ?", expect: ["s'opposent : BOP"]}
+- {id: q5-en-frr, type: Q5, lang: en, as_of: "2026-11-12T12:00:00Z", added: 2026-12-07, q: "Who supports the new FRR activation strategy, who opposes it, and why?", expect: ["FEBEG, supports", "Febeliec, supports", "Yuso, asks for a change", "oppose at least one point: none found"]}
+- {id: q5-fr-opa, type: Q5, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Qui soutient la proposition de T&C pour l'outage planning agent, et qui s'y oppose ?", expect: ["s'opposent à au moins un point : BOP"]}
 - {id: q5-nl-brp, type: Q5, lang: nl, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Wie steunt de T&C BRP en wie is ertegen?", expect: ["FEBEG", "Febeliec"]}
 - {id: q5-de-mfrr, type: Q5, lang: de, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Wer unterstützt die T&C BSP mFRR von 2023 und wer lehnt sie ab?", expect: ["Centrica", "FEBEG"]}
 - {id: q5-en-lfc, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Who supported the 2024 changes to the LFC block operational agreement, and who opposed them?", expect: ["FEBEG"]}

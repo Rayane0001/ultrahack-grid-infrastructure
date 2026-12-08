@@ -24,6 +24,11 @@ def test_F3_figures_link_to_their_query():
     assert '<a class="fig" href="https://opendata.elia.be/explore/dataset/ods202/">1,030</a>' in h
 
 
+def test_F3_apostrophe_is_not_linked_as_a_figure():
+    line = Line(kind="fact", text="14 units in Elia's register", query="https://opendata.elia.be/q")
+    assert text.linked(line) == '<a class="fig" href="https://opendata.elia.be/q">14</a> units in Elia\'s register'
+
+
 def test_F5_old_source_flagged():
     a = answer("q5_example")
     a.lines[0].age_months = 16

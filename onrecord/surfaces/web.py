@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from onrecord import config
+from onrecord import config, llm
 from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
@@ -128,7 +128,8 @@ async def ask_stream(request: Request, q: str, uid: Visitor):
             await events.put(("failed", e.detail))
         except Exception as e:  # shown to the visitor and logged, never swallowed
             dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300])
-            await events.put(("failed", "The answer failed; the error is in the journal."))
+            await events.put(("failed", llm.BUSY if isinstance(e, llm.LLMBusy) else
+                               "The answer failed; the error is in the journal."))
 
     async def stream():
         task = asyncio.create_task(work())

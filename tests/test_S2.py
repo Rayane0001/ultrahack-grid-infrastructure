@@ -49,6 +49,8 @@ def test_failure_is_said_and_journaled(db, monkeypatch):
     assert teams.reply("Why?", "19:abc", None) == teams.FAILED
     assert db.execute("SELECT 1 FROM journal WHERE kind = 'error' AND text LIKE 'teams answer failed%'").fetchone()
     assert teams.messages(teams.FAILED)[0].text == teams.FAILED
+    monkeypatch.setattr(teams, "ask", lambda *a, **k: (_ for _ in ()).throw(teams.llm.LLMBusy("NVIDIA API 429")))
+    assert teams.reply("Why?", "19:abc", None) == teams.llm.BUSY  # quota: ask again, not "failed"
 
 
 def test_welcome_in_the_user_language():

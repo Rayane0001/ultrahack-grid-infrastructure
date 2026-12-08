@@ -29,6 +29,21 @@ extractions are reused). `onrecord collect <source>` reruns one source; `onrecor
 `onrecord replay 2026-11-09` prints a day as it was public. MCP clients: command `uv run --directory <repo> onrecord mcp`
 (stdio; tools `ask`, `party_brief`, `event`, `positions`, `file_status`).
 
+### In a container (Docker or Podman)
+
+```
+cp .env.example .env && mkdir -p data    # .env filled as above
+docker compose build
+docker run --rm --network none onrecord pytest -q --ignore tests/test_O4.py   # test_O4 scans the git repository
+docker compose run --rm web onrecord init                                    # once: fills ./data
+docker compose up -d                     # web page on http://127.0.0.1:8000/?k=<QR_SECRET>, and the worker
+```
+
+The image holds the code and the locked dependencies; `.env`, `data/` and `materials/` stay on the host. Checked on
+8 Dec with Podman: image built from a clean base, 152 tests passed with no network, the web page served an empty
+database. `init`, the worker and the Teams bot were not run in a container. The VM does not use this image: it runs
+the same commands under systemd (`deploy/`).
+
 ## Deployment
 
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com (open it once with `/?k=<QR_SECRET from .env>`), health at `/health`.
@@ -48,7 +63,10 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   the same key: on 8 Dec an `eval --dev` run on the laptop blocked the VM's answers for over 10 minutes.
 - **Teams (S2):** works only inside our Microsoft 365 trial tenant (Teams → Apps → Built for your org → On Record);
   the jury's phones use the web page. Checked end to end by script on 8 Dec (welcome on install, answer, push to the
-  chat); the thumbs and the inline chart have not yet been seen in the Teams client by a person.
+  chat); the thumbs and the inline chart have not yet been seen in the Teams client by a person. Since that check, the
+  running step is shown under the question instead of "typing" (Teams' stream API): on 8 Dec Teams accepted the four
+  status lines and the card as the stream's last message, sent by script to our chat; how it looks has not been seen
+  by a person. If Teams refuses it, the answer still arrives and the journal says "teams status lines failed".
 - **CREG from the VM:** creg.be answers 403 to the VM's Azure address on its decision listing (8 Dec); not worked
   around. New CREG decisions are collected from the laptop and copied to the VM; `/sources` shows `creg` late.
 - **Predictions on open consultations (P5):** blocked on the consultation texts.

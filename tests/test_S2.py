@@ -1,7 +1,11 @@
-"""S2: a Teams message gets the same answer as the web page, as an Adaptive Card with its links, a chart when there
-is one and Teams' thumbs feeding the ratings; the conversation is the only thing stored; push fails loudly without
-keys. The Teams service itself is checked end to end by hand (README), not offline."""
+"""S2: a Teams message gets the same answer as the web page, as an Adaptive Card with its links, a chart when there is
+one and Teams' thumbs feeding the ratings; while it works, the running step is shown; the conversation is the only
+thing stored; push fails loudly without keys. The Teams service itself is checked end to end by hand (README), not
+offline."""
+import asyncio
 import json
+import time
+from types import SimpleNamespace
 
 import pytest
 from fakes import fake_handler, fake_llm, understood
@@ -70,6 +74,58 @@ def test_failure_is_said_and_journaled(db, monkeypatch):
     assert teams.messages(teams.FAILED)[0].text == teams.FAILED
     monkeypatch.setattr(teams, "ask", lambda *a, **k: (_ for _ in ()).throw(teams.llm.LLMBusy("NVIDIA API 429")))
     assert teams.reply("Why?", "19:abc", None) == teams.llm.BUSY  # quota: ask again, not "failed"
+
+
+class Stream:
+    """Stand-in for the SDK's HttpStream: status lines, then one last message."""
+    def __init__(self, refused=False):
+        self.status, self.last, self.refused = [], None, refused
+
+    def update(self, text):
+        self.status.append(text)
+
+    def emit(self, message):
+        self.last = message
+
+    async def close(self):
+        if self.refused:
+            raise RuntimeError("403 ContentStreamNotAllowed")
+        return SimpleNamespace(id="stream-1")
+
+
+def asked(db, monkeypatch, stream):
+    a = answered(db, monkeypatch)
+
+    def reply(text, conversation, service_url, progress):
+        for step in ("understand", "search", "choose", "verify"):
+            progress(step)
+            time.sleep(0.05)
+        return a
+    monkeypatch.setattr(teams, "reply", reply)
+    monkeypatch.setattr(teams, "STATUS_EVERY", 0.01)
+    plain = []
+
+    async def send(m):
+        plain.append(m)
+        return SimpleNamespace(id="plain-1")
+    activity = SimpleNamespace(conversation=SimpleNamespace(id="19:abc"), service_url=None, locale="fr-BE")
+    asyncio.run(teams.answer(SimpleNamespace(activity=activity, send=send), "Why?", stream))
+    return a, plain
+
+
+def test_running_step_is_shown_then_the_card_ends_the_stream(db, monkeypatch):
+    stream = Stream()
+    a, plain = asked(db, monkeypatch, stream)
+    assert stream.status == [teams.word("fr", f"doing_{s}") for s in ("understand", "search", "choose", "verify")]
+    assert "Unit loss 100 MW" in card_text(stream.last) and not plain
+    assert db.execute("SELECT answer_id FROM teams_sent WHERE activity_id = 'stream-1'").fetchone()[0] == a.id
+
+
+def test_answer_still_arrives_when_teams_refuses_the_stream(db, monkeypatch):
+    a, plain = asked(db, monkeypatch, Stream(refused=True))
+    assert "Unit loss 100 MW" in card_text(plain[0])
+    assert db.execute("SELECT answer_id FROM teams_sent WHERE activity_id = 'plain-1'").fetchone()[0] == a.id
+    assert db.execute("SELECT 1 FROM journal WHERE kind = 'error' AND text LIKE 'teams status lines%'").fetchone()
 
 
 def test_welcome_in_the_user_language():

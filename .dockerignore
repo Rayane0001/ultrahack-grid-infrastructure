@@ -1,0 +1,9 @@
+# Allow-list: only what runs and its tests. Secrets, the database and the Elia files never enter the image.
+*
+!onrecord
+!proof
+!tests
+!pyproject.toml
+!uv.lock
+!README.md
+**/__pycache__

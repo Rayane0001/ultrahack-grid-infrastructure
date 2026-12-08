@@ -1,0 +1,17 @@
+# The VM's processes (deploy/*.service) from one image; the database and .env stay on the host.
+# First time: docker compose run --rm web onrecord init
+x-onrecord: &onrecord
+  image: onrecord
+  build: .
+  volumes:
+    - ./data:/app/data:z
+    - ./.env:/app/.env:ro,z
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *onrecord
+    ports: ["8000:8000"]
+  worker:
+    <<: *onrecord
+    command: onrecord worker

@@ -1,7 +1,7 @@
 """Teams bot (S2): a question in a chat gets the same answer object as on the web page, as an Adaptive Card with its
-links and chart; Teams' thumbs up/down feed the ratings (S5); digests and alerts are pushed to the same
-conversation (P3, P4). Its own process (`onrecord teams`, port 3978), behind Caddy at /api/messages. Credentials:
-CLIENT_ID, CLIENT_SECRET, TENANT_ID in .env (read by the SDK)."""
+links and chart, the step now running shown while it works; Teams' thumbs up/down feed the ratings (S5); digests and
+alerts are pushed to the same conversation (P3, P4). Its own process (`onrecord teams`, port 3978), behind Caddy at
+/api/messages. Credentials: CLIENT_ID, CLIENT_SECRET, TENANT_ID in .env (read by the SDK)."""
 import asyncio
 import json
 
@@ -11,25 +11,27 @@ from onrecord import config, llm
 from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
-from onrecord.render import LANGS, t
+from onrecord.render import LANGS, t, word
 from onrecord.render.card import cards
 from onrecord.surfaces.web import chart_url
 from onrecord.tags import profiles
 
 PORT = 3978
 FAILED = "The answer failed; the error is in the journal."
-TYPING_EVERY = 3  # seconds: Teams hides the indicator after a few seconds
+STATUS_EVERY = 1  # seconds: Teams accepts one request a second on a stream
+CLOSE_WAIT = 10  # seconds for Teams to take the answer as the stream's last message, before it goes out plain
+NEXT = {"understand": "search", "search": "choose", "choose": "verify", "verify": "verify"}  # step ended: now running
 tasks: set[asyncio.Task] = set()  # answers run after the HTTP reply (Teams gives a request 15 s); kept from the GC
 
 
-def reply(question: str, conversation: str, service_url: str | None) -> Answer | str:
+def reply(question: str, conversation: str, service_url: str | None, progress=None) -> Answer | str:
     """One question from one Teams conversation (U4: the conversation id is the only thing stored about the user)."""
     question = " ".join(question.split())[:MAX_QUESTION]
     if not question:
         return "Ask a question about Belgian balancing, Elia, CREG or a market party."
     conn = dbm.connect()
     try:
-        a = ask(question, conn=conn, user=f"teams:{conversation}", channel="teams")
+        a = ask(question, conn=conn, user=f"teams:{conversation}", channel="teams", progress=progress)
         conn.execute("UPDATE user SET conversation = ? WHERE id = ?", (json.dumps({"service_url": service_url}),
                                                                          f"teams:{conversation}"))
         conn.commit()
@@ -81,35 +83,60 @@ def sent(activity_id: str, answer_id: int) -> None:
         conn.close()
 
 
-def welcome(locale: str | None) -> str:
+def language(locale: str | None) -> str:
     lang = (locale or "en")[:2].lower()
-    return t(lang if lang in LANGS else "en", "teams_welcome", profiles=", ".join(profiles()))[0]
+    return lang if lang in LANGS else "en"
+
+
+def welcome(locale: str | None) -> str:
+    return t(language(locale), "teams_welcome", profiles=", ".join(profiles()))[0]
+
+
+async def answer(ctx, text: str, stream) -> None:
+    """The step now running is shown under the question (the web page's four steps); the answer ends that stream."""
+    a, doing, shown = ctx.activity, "understand", None
+
+    def progress(step, line=None):  # called from the worker thread
+        nonlocal doing
+        doing = NEXT[step]
+
+    work = asyncio.ensure_future(run_in_threadpool(reply, text, a.conversation.id, a.service_url, progress))
+    while not work.done():
+        if shown != doing:
+            shown = doing
+            stream.update(word(language(a.locale), f"doing_{shown}"))
+        await asyncio.wait({work}, timeout=STATUS_EVERY)
+    result = work.result()
+    first, *rest = messages(result)
+    stream.emit(first)
+    try:
+        out = await asyncio.wait_for(stream.close(), CLOSE_WAIT)
+        if out is None:
+            raise RuntimeError("Teams did not take the answer as the stream's last message")
+    except Exception as e:  # the answer still goes out, as a plain message, and the journal says why
+        conn = dbm.connect()
+        dbm.log(conn, "error", f"teams status lines failed: {e!r}"[:300])
+        conn.close()
+        out = await ctx.send(first)
+    for m in rest:
+        out = await ctx.send(m)
+    if isinstance(result, Answer) and result.id:
+        sent(out.id, result.id)
 
 
 def app():
     if missing := config.missing().get("teams"):
         raise RuntimeError(f"Teams is not configured: {', '.join(missing)} missing in .env")
-    from microsoft_teams.api import MessageActivity, TypingActivityInput
-    from microsoft_teams.apps import ActivityContext, App
+    from microsoft_teams.api import MessageActivity
+    from microsoft_teams.apps import ActivityContext, App, HttpStream
 
     bot = App()
-
-    async def answer(ctx, text: str):
-        a = ctx.activity
-        work = asyncio.ensure_future(run_in_threadpool(reply, text, a.conversation.id, a.service_url))
-        while not work.done():
-            await ctx.send(TypingActivityInput())
-            await asyncio.wait({work}, timeout=TYPING_EVERY)
-        result = work.result()
-        for m in messages(result):
-            out = await ctx.send(m)
-        if isinstance(result, Answer) and result.id:
-            sent(out.id, result.id)
 
     @bot.on_message
     async def on_message(ctx: ActivityContext[MessageActivity]):
         text = ctx.activity.strip_mentions_text().text or ""  # in a group chat the text starts with "@On Record"
-        task = asyncio.create_task(answer(ctx, text))
+        # our own stream: the SDK closes ctx.stream when this handler returns, before the answer exists
+        task = asyncio.create_task(answer(ctx, text, HttpStream(ctx.api, ctx.conversation_ref)))
         tasks.add(task)
         task.add_done_callback(tasks.discard)
 

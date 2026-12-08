@@ -172,6 +172,11 @@ step_tso_report: {en: TSOs' consultation report, fr: rapport de consultation des
 q3_timeline: {en: "{file}: {steps}.", fr: "{file} : {steps}.", nl: "{file}: {steps}.", de: "{file}: {steps}."}
 q3_chart: {en: Where the file stands, fr: Où en est le dossier, nl: Waar het dossier staat, de: Stand des Verfahrens}
 q3_next: {en: "Next step, as written in {source}: \"{quote}\" ({day}).", fr: "Prochaine étape, selon {source} : « {quote} » ({day}).", nl: "Volgende stap, volgens {source}: \"{quote}\" ({day}).", de: "Nächster Schritt laut {source}: \"{quote}\" ({day})."}
+q3_next_passed:
+  en: "That date has passed; no later step is in the record."
+  fr: "Cette date est passée ; aucune étape ultérieure n'est au registre."
+  nl: "Die datum is voorbij; er staat geen latere stap in het register."
+  de: "Dieses Datum ist verstrichen; das Register enthält keinen späteren Schritt."
 q3_no_next: {en: "Next step: not found in the {n} dated steps of {file}.", fr: "Prochaine étape : non trouvée dans les {n} étapes datées de {file}.", nl: "Volgende stap: niet gevonden in de {n} gedateerde stappen van {file}.", de: "Nächster Schritt: nicht gefunden in den {n} datierten Schritten von {file}."}
 q3_effect:
   en: "Elia's simulation of the proposed imbalance price formula, {n} quarter-hours from {start} to {end}: system short {short_a} actual, {short_s} simulated; system long {long_a} actual, {long_s} simulated; gap between short and long {gap_a} actual, {gap_s} simulated ({pct}%)."

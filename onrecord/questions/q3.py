@@ -53,6 +53,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             f = nxt[-1]
             line, allowed = t(lang, "q3_next", source=f["source_title"], quote=" ".join(f["payload"]["quote"].split()),
                               day=day(f["payload"]["date"], lang))
+            if f["payload"]["date"] < as_of[:10] and f["payload"]["date"] == max(s["payload"]["date"] for s in steps):
+                line += " " + t(lang, "q3_next_passed")[0]  # said, not left for the reader to notice
             items.append(item(f, line, allowed, source_name=d["authority"].lower()))
         else:
             line, allowed = t(lang, "q3_no_next", n=num(len(steps), lang), file=d["title"])

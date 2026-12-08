@@ -55,6 +55,7 @@ def test_named_file_answer(files, monkeypatch):
     assert a.lines[0].text.startswith("Balancing rules (2025): consultation opened 5 June 2025; consultation closed "
                                       "26 June 2025; Elia's consultation report 7 July 2025")
     assert a.lines[1].text.startswith('Next step, as written in CREG decision (B)3047: "')
+    assert a.lines[1].text.endswith("(31 December 2025). That date has passed; no later step is in the record.")
     assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "Yuso"}
     assert a.receipt.lines_rejected == 0
     rows = a.chart["data"]["values"]  # the timeline drawn: same dates as the line, the next step hollow

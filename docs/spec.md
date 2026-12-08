@@ -54,7 +54,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | U4 | Stored per user, nothing else: channel identifier (Teams id, email address, or anonymous cookie on the web page), profile, language, date of last update, facts already shown. Last update and shown facts change only when a digest is sent or a Q1 answer is given. No history = last 7 days. | Database inspected; Q1 asked twice on the web page from the same phone | 2026-12-07 |
 | U5 | Stated rarity: an item is flagged only if rare for the profile, and the rarity is written ("deepest shortfall since June 2024"). Otherwise silence, logged in the journal with the reason. Thresholds in `profiles.yaml`, tuned on history, shown. | A quiet day produces "nothing notable" and "kept silent" journal lines | 2026-12-07 |
 | U6 | "Why for you": each digest item carries the profile rule that selected it ("storage profile: new unit of 25 MW or more"), produced by code from the tags. | Changing profile changes the reason or removes the item | 2026-12-07 |
-| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so. | First message from an unknown user on each surface | 2026-12-07 |
+| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so; a "what's new" question that names one product ("what matters for mFRR?") is filtered on it for that answer only, and says so. | First message from an unknown user on each surface | 2026-12-07 |
 
 ## 4. Rules
 

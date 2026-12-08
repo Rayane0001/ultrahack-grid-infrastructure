@@ -52,3 +52,10 @@ def test_unknown_named_party_says_where_it_looked(db, monkeypatch):
     fake_llm(monkeypatch, understood("Q5", party="Zorglub Energy", topic="FRR activation strategy"), choose=[])
     a = ask("What did Zorglub Energy say about the FRR activation strategy?", conn=db, as_of=AS_OF)
     assert [line.kind for line in a.lines] == ["absence"]
+
+
+def test_a_word_of_the_file_title_read_as_party_is_ignored(db, monkeypatch):
+    positions.load(db)
+    fake_llm(monkeypatch, understood("Q5", party="T&C", topic="outage planning agent"), choose=[])
+    a = ask("Qui soutient la proposition de T&C pour l'outage planning agent ?", conn=db, as_of=AS_OF)
+    assert "opposes: BOP" in a.lines[-1].text

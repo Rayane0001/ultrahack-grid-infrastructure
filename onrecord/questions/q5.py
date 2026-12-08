@@ -40,7 +40,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                            (as_of,)).fetchone()[0]
     searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
     did, quotes = dossier(conn, u.get("topic") or "", as_of)
-    if not quotes or (u.get("party") and not parties.find(conn, u["party"])):  # a named party we have no record of
+    named = u.get("party")  # unknown party: nothing to quote; a word of the file title ("T&C") is not a party
+    title = did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()[0]
+    if not quotes or (named and not parties.find(conn, named) and norm(named) not in norm(title)):
         return Candidates([], searched)
     by_party: dict[str, list[dict]] = {}
     for f in quotes:

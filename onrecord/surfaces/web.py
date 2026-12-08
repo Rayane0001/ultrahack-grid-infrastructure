@@ -105,7 +105,11 @@ def run(question: str, uid: str, progress=None) -> Answer:
 
 @app.post("/ask", response_class=HTMLResponse)
 async def ask_form(request: Request, q: Annotated[str, Form(max_length=MAX_QUESTION)], uid: Visitor):
-    a = await run_in_threadpool(run, q, uid)
+    try:
+        a = await run_in_threadpool(run, q, uid)
+    except llm.LLMBusy as e:  # the page without JavaScript: same sentence as the stream, not a bare 500
+        dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300])
+        return page(request, "ask.html", question=q, failed=llm.BUSY)
     return page(request, "ask.html", question=q, answer=a, body=html_lines(a), note=note(a))
 
 

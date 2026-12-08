@@ -53,6 +53,8 @@ def test_stream_says_when_the_model_is_over_quota(client, db, monkeypatch):
     client.get("/?k=s3cret")
     body = client.get("/ask/stream", params={"q": "What tripped?"}).text
     assert "event: failed" in body and "Ask again in a minute" in body
+    form = client.post("/ask", data={"q": "What tripped?"})  # same sentence without JavaScript
+    assert form.status_code == 200 and '<p class="failed" role="alert">The model is over its quota' in form.text
 
 
 def test_rate_limit(client, monkeypatch):

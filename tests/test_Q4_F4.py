@@ -56,3 +56,12 @@ def test_sources_disagree_on_capacity(elia_db, monkeypatch):
     assert differ[0].text == ("Sources differ on Aspiravi Harelbeke BESS: Tijd says 75 MW, Elia's unit register 60 MW.")
     assert differ[0].source.title == "Elia Open Data ods179" and len(differ[0].fact_ids) == 2
     assert news  # the press item sits beside the register line, each with its source
+
+
+def test_the_model_picking_none_still_briefs_on_the_company(elia_db, monkeypatch):  # h-v-en-ringvaart, live 9 Dec
+    positions.load(elia_db)
+    registers.units(elia_db)
+    elia_db.commit()
+    fake_llm(monkeypatch, understood("Q4", party="Luminus"), choose=[])  # not brief: the model picks, and picks none
+    a = ask("I meet the owner of the Ringvaart gas plant on Thursday, brief me", conn=elia_db, as_of=dbm.now())
+    assert a.lines[0].kind == "fact" and "Luminus" in " ".join(x.text for x in a.lines)

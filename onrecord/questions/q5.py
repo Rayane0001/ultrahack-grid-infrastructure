@@ -6,10 +6,13 @@ from collections import Counter
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
 from onrecord.facts import parties
-from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item, titled
+from onrecord.questions import HISTORY_START, STOP, Candidates, Item, match, quote_item, titled
 from onrecord.render import t, word
 from onrecord.verify import norm
 
+MONTHS = set("january february march april may june july august september october november december janvier février "
+             "mars avril mai juin juillet août septembre octobre novembre décembre januari februari maart juni juli "
+             "augustus oktober januar februar märz dezember".split())  # a date in the topic is not its subject
 STANCES = ["supports", "opposes", "asks_change", "asks_clarification", "other"]
 TAKES_STANCE = {"supports", "opposes", "asks_change"}
 
@@ -29,7 +32,16 @@ def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
         for i, f in enumerate(hits):
             score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
         did = score.most_common(1)[0][0] if score else None
+        terms = [w.lower()[:5] for w in re.findall(r"[^\W\d]{3,}", topic or "") if w.lower() not in STOP | MONTHS]
+        said = " ".join([f["search"] for f in hits if f["dossier_id"] == did] + [titles(conn, did)]).lower()
+        if terms and sum(w in said for w in terms) < .75 * len(terms):  # "nuclear" alone is not "the nuclear
+            did = None  # phase-out law" (h-q5-en-nuclear: half its words); "reactive power model contract" is 3 of 4
     return did, [f for f in hits if f["dossier_id"] == did]
+
+
+def titles(conn, did: str | None) -> str:
+    row = did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()
+    return row[0] if row else ""
 
 
 def opening(conn, quotes: list[dict]) -> dict:
@@ -49,7 +61,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         return did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()[0]
     did, quotes = dossier(conn, u.get("topic") or "", as_of)
     named = u.get("party")  # unknown party: nothing to quote; a word of the file title ("T&C") is not a party
-    stranger = named and not parties.find(conn, named)
+    several = [parties.find(conn, x) for x in re.split(r"\s*(?:,|\band\b|\bet\b|\ben\b|\bund\b)\s*", named or "")]
+    stranger = named and not all(several)  # "compare FEBEG and Febeliec": both known (h-x-en-two)
     if stranger and norm(named) not in norm(title(did) or ""):
         did, quotes = dossier(conn, named, as_of)  # the file named in the party slot ("T&C BRP")
     if not quotes or (stranger and norm(named) not in norm(title(did) or "")):
@@ -57,8 +70,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     by_party: dict[str, list[dict]] = {}
     for f in quotes:
         by_party.setdefault(f["payload"]["party"], []).append(f)
-    firsts = sorted((opening(conn, fs) for fs in by_party.values()),
-                    key=lambda f: (STANCES.index(f["payload"]["stance"]), f["payload"]["party"]))
+    asked = {p["id"] for p in several if p}  # the parties named come first
+    firsts = sorted((opening(conn, fs) for fs in by_party.values()), key=lambda f: (
+        f["party_id"] not in asked, STANCES.index(f["payload"]["stance"]), f["payload"]["party"]))
     return Candidates([quote_item(f, lang) for f in firsts], searched, extra=[tally(conn, did, quotes, as_of, lang)],
                       ordered=True)
 

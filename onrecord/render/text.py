@@ -104,7 +104,7 @@ def stamp(line: Line, lang: str) -> str:
 
 
 def html_lines(a: Answer, bare: bool = False) -> str:
-    """bare: the lines alone (a view of /outlook), without the notice, the offer of the brief and the receipt."""
+    """bare: the lines alone (a view of /ahead), without the notice, the offer of the brief and the receipt."""
     lang, out = a.language, [f'<p class="notice">{html.escape(a.notice)}</p>'] if a.notice and not bare else []
     out.append("<ol class=\"lines\">")
     for line in a.lines:

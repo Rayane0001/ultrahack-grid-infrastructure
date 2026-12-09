@@ -1,8 +1,10 @@
 """Routing by code after the model's reading: the model's type alone sent a German question to Belgian price events
 and "latest news on Luminus" to the general feed (F7)."""
 import re
+from datetime import timedelta
 
 from onrecord.facts import parties
+from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts
 from onrecord.questions.q3 import NAMED
 from onrecord.tags import tag
@@ -14,6 +16,10 @@ GENERIC = set("my our me product products market markets news update updates ene
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
               "key main top notable impressive remarkable significant regulation regulatory weekly daily monthly "
               "yearly annual overview summary recap review report".split())
+PRICES = re.compile(r"pric|prix|prij|preis|imbalance|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
+                    r"spike|shortfall|surplus|grid|r[ée]seau", re.I)
+SAID = set("consultation consultations response responses said say says position positions statement statements "
+           "letter letters view views opinion opinions stance stances".split())  # what a party said, no file named
 
 # the weather asked for itself, not a warning or its effect on the grid: only the warnings are in the record
 WEATHER = re.compile(r"\b(?:weather|m[ée]t[ée]o|quel temps|het weer|wetter)\b", re.I)
@@ -26,8 +32,16 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named
+        return {**u, "type": "figure"}  # (the VM's model read "what is critical on the grid right now?" as Q6)
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
         return {**u, "type": "other", "metric": None}
+    if u["type"] == "figure" and u.get("party") and u.get("metric") in ("price_stats", "installed_mw"):
+        return {**u, "type": "other", "metric": None}  # "how much did Yuso make from aFRR?": no company's money here
+    if u["type"] == "Q1" and u.get("period_from") and u.get("period_to") and not u.get("party") \
+            and ts(u["period_to"]) - ts(u["period_from"]) <= timedelta(hours=48) \
+            and ts(u["period_to"]) <= ts(as_of) - timedelta(hours=12) and PRICES.search(u.get("topic") or "prices"):
+        return {**u, "type": "Q2"}  # "what happened to imbalance prices on 7 July 2025?": that day's events
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
             and u.get("metric") not in ("critical_now", "spike_risk", *counts.METRICS):  # about now, or a past figure
         return {**u, "type": "Q2", "metric": None}
@@ -42,9 +56,18 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] == "other" and u.get("topic") and u.get("party") \
             and (p := parties.find(conn, u["party"])) and p["type"] == "regulator":
         return {**u, "type": "Q3"}  # "when did ACER decide on the pricing methodology?": the model said other
-    if u["type"] in ("Q1", "Q4") and u.get("party") and parties.owner_of_unit(u["party"]) \
-            and not parties.find(conn, u["party"]):
-        return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": a plant, not a company to brief on
+    if u["type"] == "Q5" and u.get("party") and parties.find(conn, u["party"]) \
+            and not set(re.findall(r"[^\W\d]+", (u.get("topic") or "").lower())) - STOP - GENERIC - SAID:
+        return {**u, "type": "Q4"}  # "Febeliec, qu'ont-ils dit dans les consultations ?": its positions, no file named
+    unit = u.get("party") or (u["type"] == "Q4" and plant(conn, question, as_of))
+    if u["type"] in ("Q1", "Q4") and unit and not parties.find(conn, unit) and (owner := parties.owner_of_unit(unit)):
+        if u["type"] == "Q4":  # "brief me on the owner of the Ringvaart plant", "the company behind the Harelbeke
+            return {**u, "party": {parties.slug(n): n for n in parties.seed()}[owner]}  # battery": its owner
+        return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": the plant's own facts
+    if u["type"] == "Q4" and u.get("party") and not parties.find(conn, u["party"]) and conn.execute(
+            "SELECT 1 FROM fact WHERE search LIKE ? AND visible_from <= ? LIMIT 1", (f"%{u['party']}%", as_of)
+            ).fetchone():
+        return {**u, "type": "other"}  # "what do we know about Estor-Lux?": no party record, but its unit is there
     if u["type"] == "Q1" and u.get("party"):
         p = parties.find(conn, u["party"])
         if not p or p["type"] not in ("regulator", "TSO"):
@@ -60,3 +83,14 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
 def unfollowed(topic: str | None) -> bool:
     """A subject no profile follows, named by more than generic words (a year is a period)."""
     return bool(topic) and not tag(topic) and bool(set(re.findall(r"[^\W\d]+", topic.lower())) - STOP - GENERIC)
+
+
+def plant(conn, question: str, as_of: str) -> str | None:
+    """A unit of Elia's register named in the question by a capitalised word ("the battery in Harelbeke")."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods179'").fetchone():
+        return None
+    for w in re.findall(r"(?<!^)\b[A-Z][^\W\d]{3,}", question):
+        if row := conn.execute("SELECT technicalunit FROM elia_ods179 WHERE technicalunit LIKE ? AND visible_from <= ? "
+                               "LIMIT 1", (f"%{w}%", as_of)).fetchone():
+            return row[0]
+    return None

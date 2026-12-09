@@ -70,6 +70,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         else:
             line, allowed = t(lang, "q3_no_next", n=num(len(steps), lang), file=d["title"])
             extra.append(Item(Line(kind="absence", text=line), allowed, []))
+        same = [] if NAMED.search(text) else siblings(conn, d, steps, as_of)  # a file named by number is that one
+        extra[:0] = [timeline_item(s, sib, lang) for s in same if (sib := timeline(conn, s["id"], as_of))]
         quotes = dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,))  # who said what on the file
         by_party: dict[str, list] = {}
         for f in quotes:
@@ -80,6 +82,21 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     if formula and (fx := effect(conn, as_of, lang)):
         items.insert(0, fx)
     return Candidates(items, searched, extra=extra, ordered=True, chart=chart)
+
+
+def siblings(conn, d, steps: list[dict], as_of: str, most: int = 3) -> list:
+    """Files decided the same day whose titles differ by a word or two: "which CRM auctions did CREG validate in
+    October?" is about the three of 28 Oct 2026 (2027-28, 2028-29, 2030-31), the model picks one (h-c-fr-crm)."""
+    on = next((f["payload"]["date"] for f in steps if f["payload"]["step"] == "decision"), None)
+    def words(title):
+        return set(re.findall(r"[^\W\d]+", title.lower()))
+    if not on:
+        return []
+    rows = conn.execute("SELECT DISTINCT d.* FROM dossier d JOIN fact f ON f.dossier_id = d.id AND f.kind = 'step' AND "
+                        "json_extract(f.payload, '$.step') = 'decision' AND json_extract(f.payload, '$.date') = ? AND "
+                        "f.visible_from <= ? WHERE d.id != ? ORDER BY d.id", (on, as_of, d["id"])).fetchall()
+    mine = words(d["title"])
+    return [r for r in rows if len(mine & words(r["title"])) >= 0.8 * len(mine | words(r["title"]))][:most]
 
 
 def step_name(d, step: str, lang: str) -> str:

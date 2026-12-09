@@ -75,12 +75,14 @@ def test_every_kind_of_line_gets_a_check(db):
 
 
 def test_nothing_to_check(db, monkeypatch):
-    db.execute("INSERT INTO eval_run (at, measures, failures) VALUES ('2026-12-08T01:03:01Z', ?, '[]')",
-               ('{"questions": 42, "wrong": 12}',))
+    db.executemany("INSERT INTO eval_run (at, measures, failures) VALUES (?, ?, '[]')",
+                   [("2026-11-11T01:03:01Z", '{"questions": 42, "wrong": 12}'),
+                    ("2026-12-08T01:03:01Z", '{"questions": 42, "wrong": 1}')])  # after AS_OF: not known then
     db.commit()
     fake_llm(monkeypatch, understood("proof"))
-    a = askm.ask("Are you sure?", conn=db, user="web:new", channel="web", as_of=AS_OF)
-    assert a.lines[0].kind == "absence" and a.lines[0].text.startswith("Ask a question first")
+    a = askm.ask("How often are you wrong?", conn=db, user="web:new", channel="web", as_of=AS_OF)
+    assert "wrong on 12 of 42 held-out questions" in a.lines[0].text  # the measured figure first, not "ask first"
+    assert a.lines[0].source.url.endswith("/scoreboard")
+    assert a.lines[1].kind == "absence" and a.lines[1].text.startswith("Ask a question first")
     assert "No earlier answer" in a.notice and "word for word" in a.notice  # "are you a ChatGPT wrapper?": the method
-    assert "scoreboard" in a.notice and "12 answers wrong of 42 held-out questions" in a.lines[1].text  # "how often?"
-    assert a.lines[1].source.url.endswith("/scoreboard")
+    assert "scoreboard" in a.notice

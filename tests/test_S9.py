@@ -71,7 +71,7 @@ def test_an_empty_record_shows_no_figure(client, db):
     t = tiles(client.get("/dashboard").text)
     assert all("NOT FOUND" in t[k] for k in ("Imbalance price", "Load", "Wind", "Journal", "Fixed question set"))
     assert client.get("/dashboard/nothing").status_code == 404
-    assert TestClient(web.app).get("/dashboard").status_code == 403  # behind the same gate as the ask page
+    assert TestClient(web.app).get("/dashboard").status_code == 200  # open without the QR link, like the ask page
 
 
 def test_market_view_draws_what_the_record_holds(client, record):

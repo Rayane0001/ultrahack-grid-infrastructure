@@ -138,6 +138,7 @@ why_new_brp: {en: "{profile} profile: new balance responsible party", fr: "profi
 why_named: {en: "{profile} profile: a change on the product you asked about", fr: "profil {profile} : changement sur le produit demandé", nl: "profiel {profile}: wijziging bij het gevraagde product", de: "Profil {profile}: Änderung beim erfragten Produkt"}
 why_step: {en: "{profile} profile: new step of a file on your product", fr: "profil {profile} : nouvelle étape d'un dossier sur votre produit", nl: "profiel {profile}: nieuwe stap in een dossier over uw product", de: "Profil {profile}: neuer Schritt eines Verfahrens zu Ihrem Produkt"}
 why_news: {en: "{profile} profile: story about a party you follow", fr: "profil {profile} : article sur un acteur suivi", nl: "profiel {profile}: bericht over een gevolgde partij", de: "Profil {profile}: Meldung über einen verfolgten Akteur"}
+q1_dated: {en: "{day}: {text}", fr: "{day} : {text}", nl: "{day}: {text}", de: "{day}: {text}"}
 q1_new_unit: {en: "{name}: new unit of {mw} ({fuel}) in Elia's unit register, listed {day}.", fr: "{name} : nouvelle unité de {mw} ({fuel}) au registre d'Elia, listée le {day}.", nl: "{name}: nieuwe eenheid van {mw} ({fuel}) in Elia's register, vermeld op {day}.", de: "{name}: neue Anlage mit {mw} ({fuel}) im Elia-Register, gelistet am {day}."}
 q1_capacity_change: {en: "{name}: capacity changed from {old_mw} to {mw} in Elia's unit register, {day}.", fr: "{name} : capacité passée de {old_mw} à {mw} au registre d'Elia, le {day}.", nl: "{name}: capaciteit gewijzigd van {old_mw} naar {mw} in Elia's register, {day}.", de: "{name}: Leistung von {old_mw} auf {mw} geändert im Elia-Register, {day}."}
 q1_removed_unit: {en: "{name} ({mw}): removed from Elia's unit register, {day}.", fr: "{name} ({mw}) : retiré du registre d'Elia, le {day}.", nl: "{name} ({mw}): verwijderd uit Elia's register, {day}.", de: "{name} ({mw}): aus dem Elia-Register entfernt, {day}."}
@@ -238,10 +239,10 @@ fc_load: {en: "Total load", fr: "Charge totale", nl: "Totale belasting", de: "Ge
 fc_wind: {en: "Wind power", fr: "Production éolienne", nl: "Windproductie", de: "Windstrom"}
 fc_solar: {en: "Solar power", fr: "Production solaire", nl: "Zonne-energie", de: "Solarstrom"}
 figure_spike_risk:
-  en: "Price spike risk for the {minutes} minutes from {quarter}: riskier than {rank}% of the quarter-hours of {test_from} to {test_to}, scored by our model on the public data of that moment; it alerts from {alert_from}%. On that test, which it never saw in training, {precision}% of its alerts were followed by an imbalance price above {threshold}, against {baseline}% for alerting whenever prices were already high in the last hour."
-  fr: "Risque de pic de prix pour les {minutes} minutes à partir de {quarter} : plus risqué que {rank} % des quarts d'heure du {test_from} au {test_to}, selon notre modèle sur les données publiques de ce moment ; il alerte à partir de {alert_from} %. Sur ce test, jamais vu à l'entraînement, {precision} % de ses alertes ont été suivies d'un prix de déséquilibre au-dessus de {threshold}, contre {baseline} % en alertant dès que les prix étaient déjà hauts dans la dernière heure."
-  nl: "Risico op een prijspiek voor de {minutes} minuten vanaf {quarter}: riskanter dan {rank}% van de kwartieren van {test_from} tot {test_to}, gescoord door ons model op de publieke gegevens van dat moment; het alarmeert vanaf {alert_from}%. Op die test, nooit gezien bij de training, werd {precision}% van zijn alerts gevolgd door een onbalansprijs boven {threshold}, tegen {baseline}% bij alarmeren zodra de prijzen het afgelopen uur al hoog waren."
-  de: "Risiko einer Preisspitze für die {minutes} Minuten ab {quarter}: riskanter als {rank} % der Viertelstunden vom {test_from} bis {test_to}, bewertet von unserem Modell auf den öffentlichen Daten dieses Moments; es warnt ab {alert_from} %. In diesem Test, den es beim Training nie sah, folgte auf {precision} % seiner Warnungen ein Ausgleichsenergiepreis über {threshold}, gegenüber {baseline} % beim Warnen, sobald die Preise in der letzten Stunde schon hoch waren."
+  en: "Price spike risk for the {minutes} minutes from {quarter}: riskier than {rank}% of the quarter-hours of {test_from} to {test_to} (alert from {alert_from}%). On that test, unseen in training, {precision}% of its alerts were followed by an imbalance price above {threshold}, against {baseline}% for alerting whenever prices were already high in the last hour."
+  fr: "Risque de pic de prix pour les {minutes} minutes à partir de {quarter} : plus risqué que {rank} % des quarts d'heure du {test_from} au {test_to} (alerte à partir de {alert_from} %). Sur ce test, jamais vu à l'entraînement, {precision} % de ses alertes ont été suivies d'un prix de déséquilibre au-dessus de {threshold}, contre {baseline} % en alertant dès que les prix étaient déjà hauts dans la dernière heure."
+  nl: "Risico op een prijspiek voor de {minutes} minuten vanaf {quarter}: riskanter dan {rank}% van de kwartieren van {test_from} tot {test_to} (alarm vanaf {alert_from}%). Op die test, nooit gezien bij de training, werd {precision}% van zijn alerts gevolgd door een onbalansprijs boven {threshold}, tegen {baseline}% bij alarmeren zodra de prijzen het afgelopen uur al hoog waren."
+  de: "Risiko einer Preisspitze für die {minutes} Minuten ab {quarter}: riskanter als {rank} % der Viertelstunden vom {test_from} bis {test_to} (Warnung ab {alert_from} %). In diesem Test, beim Training nie gesehen, folgte auf {precision} % seiner Warnungen ein Ausgleichsenergiepreis über {threshold}, gegenüber {baseline} % beim Warnen, sobald die Preise in der letzten Stunde schon hoch waren."
 figure_spike_live:
   en: "Live since {since}: {right} of its {graded} graded alerts right ({precision}%)."
   fr: "En direct depuis le {since} : {right} de ses {graded} alertes évaluées justes ({precision} %)."
@@ -323,10 +324,10 @@ proof_nothing:
   nl: "Geen eerder antwoord in dit gesprek om te controleren."
   de: "Keine frühere Antwort in diesem Gespräch zu prüfen."
 proof_errors:
-  en: "Last measured on {day}: {wrong} answers wrong of {questions} held-out questions; each failure is listed on the scoreboard."
-  fr: "Dernière mesure le {day} : {wrong} réponses fausses sur {questions} questions tenues à l'écart ; chaque échec est listé sur le scoreboard."
-  nl: "Laatst gemeten op {day}: {wrong} antwoorden fout op {questions} achtergehouden vragen; elke fout staat op het scoreboard."
-  de: "Zuletzt gemessen am {day}: {wrong} Antworten falsch von {questions} zurückgehaltenen Fragen; jeder Fehler steht auf dem Scoreboard."
+  en: "Last measured on {day}: wrong on {wrong} of {questions} held-out questions; each failure is listed on the scoreboard."
+  fr: "Dernière mesure le {day} : faux sur {wrong} des {questions} questions tenues à l'écart ; chaque échec est listé sur le scoreboard."
+  nl: "Laatst gemeten op {day}: fout op {wrong} van {questions} achtergehouden vragen; elke fout staat op het scoreboard."
+  de: "Zuletzt gemessen am {day}: falsch bei {wrong} von {questions} zurückgehaltenen Fragen; jeder Fehler steht auf dem Scoreboard."
 proof_ask_first:
   en: "Ask a question first, then ask \"are you sure?\": each line's check is redone on the spot."
   fr: "Posez d'abord une question, puis demandez « vous êtes sûr ? » : la vérification de chaque ligne est refaite sur-le-champ."
@@ -461,10 +462,10 @@ count_outages:
   nl: "Gedwongen onbeschikbaarheden gestart van {start} tot {end}: {total}. Meeste per eenheid: {units}. Per eigenaar: {owners}."
   de: "Erzwungene Ausfälle mit Beginn vom {start} bis {end}: {total}. Am meisten je Einheit: {units}. Je Eigentümer: {owners}."
 count_installed:
-  en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}."
-  fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0}."
-  nl: "{fuel} in Elia's eenhedenregister van {date}: {units} eenheden, {mw} in totaal, de grootste {largest} ({largest_mw}); {new} ervan ({new_mw}) stonden niet in het register van {date0}."
-  de: "{fuel} im Anlagenregister von Elia vom {date}: {units} Einheiten, {mw} insgesamt, die größte {largest} ({largest_mw}); {new} davon ({new_mw}) standen nicht im Register vom {date0}."
+  en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}: {names}."
+  fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0} : {names}."
+  nl: "{fuel} in Elia's eenhedenregister van {date}: {units} eenheden, {mw} in totaal, de grootste {largest} ({largest_mw}); {new} ervan ({new_mw}) stonden niet in het register van {date0}: {names}."
+  de: "{fuel} im Anlagenregister von Elia vom {date}: {units} Einheiten, {mw} insgesamt, die größte {largest} ({largest_mw}); {new} davon ({new_mw}) standen nicht im Register vom {date0}: {names}."
 count_none:
   en: "{source} has no row for this from {start} to {end}."
   fr: "{source} n'a aucune ligne pour cela du {start} au {end}."

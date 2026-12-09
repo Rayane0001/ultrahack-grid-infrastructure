@@ -1,4 +1,4 @@
-"""S4 web page behind the QR secret, S5 ratings, O6 health."""
+"""S4 open web page, S5 ratings, O6 health."""
 import pytest
 from fakes import fake_handler, fake_llm, understood
 from fastapi.testclient import TestClient
@@ -13,12 +13,10 @@ def client(monkeypatch):
     return TestClient(web.app)
 
 
-def test_qr_gate(client):
-    assert client.get("/").status_code == 403
-    assert client.get("/?k=wrong").status_code == 403
-    r = client.get("/?k=s3cret", follow_redirects=False)
-    assert r.status_code == 303 and "or_key" in r.cookies
-    assert client.get("/").status_code == 200
+def test_page_is_open_and_old_qr_links_still_work(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "or_uid" in r.cookies
+    assert client.get("/?k=anything", follow_redirects=False).status_code == 303
 
 
 def test_ask_rate_and_pages(client, db, monkeypatch):
@@ -75,3 +73,8 @@ def test_health_public(client, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     h = client.get("/health").json()
     assert {"sources", "last_job", "last_eval", "not_configured"} <= h.keys()
+
+
+def test_search_console_file_public_and_only_ours(client):
+    assert client.get(f"/{web.GSC}").text == f"google-site-verification: {web.GSC}"
+    assert client.get("/google0000000000000000.html").status_code == 404  # nobody else can claim the site

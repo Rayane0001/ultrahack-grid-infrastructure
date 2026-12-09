@@ -104,7 +104,7 @@ p.reading { padding: .8rem .1rem; margin: 0; border-bottom: 1px solid var(--rule
   border-radius: 0 0 4px 4px; }
 .chart { margin: 1rem 0 0; }
 
-/* outlook: the boards of /outlook, and its link on the home page */
+/* outlook: the boards of /ahead, and its link on the home page */
 .view { margin-top: 2rem; }
 .view form { margin-top: .8rem; }
 .view + .hint { margin-top: 2rem; }

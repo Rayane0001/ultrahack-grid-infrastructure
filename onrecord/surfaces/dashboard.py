@@ -104,12 +104,12 @@ def spike_tile(conn, as_of: str) -> dict:
     label, s = "Spike risk, 90 minutes ahead", figure.score(conn, as_of)
     if not (s and alerts.MODEL.exists()):  # never trained here on a page view: said instead
         why = "No score on this server." if alerts.MODEL.exists() else "The spike model is not trained on this server."
-        return tile(label, as_of, kind="prediction", href="/outlook", missing=why)
+        return tile(label, as_of, kind="prediction", href="/ahead", missing=why)
     m = alerts.model()
     over = "" if figure.running(s, as_of) else " Its 90 minutes are over: it says nothing about now."
     return tile(label, as_of, "Alert" if s["risk"] >= m["cutoff"] else "No alert", at=s["at"], kind="prediction",
                 sub=f"Riskier than {figure.rank(m, s['risk'])}% of the test's quarter-hours; an alert starts at "
-                f"{figure.ALERT_FROM}%.{over}", source="Scoreboard (ours)", url="/scoreboard", href="/outlook")
+                f"{figure.ALERT_FROM}%.{over}", source="Scoreboard (ours)", url="/scoreboard", href="/ahead")
 
 
 def market_tiles(conn, as_of: str) -> list[dict]:

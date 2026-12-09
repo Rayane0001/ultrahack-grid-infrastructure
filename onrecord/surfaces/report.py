@@ -1,4 +1,4 @@
-"""Outlook views (Q8 to Q10) as /outlook reads them (S8); never pushed. Each is the answer of the ask box, stored
+"""Outlook views (Q8 to Q10) as /ahead reads them (S8); never pushed. Each is the answer of the ask box, stored
 with its own origin so that it is not counted as a real question.
 
 - now, ahead: asked on request, without a model; one answer a minute per profile, the previous copy deleted.
@@ -57,7 +57,7 @@ def hourly(conn, as_of: str | None = None) -> int:
 
 
 def view(conn, name: str, profile: str | None) -> Answer | None:
-    """What /outlook shows: the worker's report of the last hour (None before the first one); now and the coming
+    """What /ahead shows: the worker's report of the last hour (None before the first one); now and the coming
     hours as asked within the last minute, else asked again."""
     a, as_of = latest(conn, profile, name), dbm.now()
     if name == "hour" or (a and a.as_of > iso(ts(as_of) - FRESH)):

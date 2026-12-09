@@ -108,8 +108,8 @@
 - {id: h-v-fr-afrr, type: Q3, lang: fr, as_of: "2026-12-07T12:00:00Z", q: "Le truc de la CREG pour dimensionner l'aFRR de façon dynamique, ça a été approuvé quand déjà ?", expect: ["19 juillet 2023"], read: "B2538 decision 2023-07-19"}
 - {id: h-v-en-crm, type: Q3, lang: en, as_of: "2026-12-07T12:00:00Z", q: "Has the CREG validated the capacity auction for 2030 yet?", expect: ["28 October 2026"], read: "B3312 (T-4, delivery 2030-2031) decision 2026-10-28"}
 - {id: h-v-nl-reactive, type: Q3, lang: nl, as_of: "2026-12-07T12:00:00Z", q: "Dat contract voor blindvermogen dat Elia dit voorjaar indiende, is dat al goedgekeurd?", expect: ["30 april 2026"], read: "B3099 submitted 2026-04-03, decision 2026-04-30"}
-- {id: h-v-en-harelbeke, lang: en, as_of: "2026-12-07T12:00:00Z", q: "The company that just added a 60 MW battery in Harelbeke - what else should I know about them?", ok_absent: true, expect: ["Aspiravi"], read: "ods179 Aspiravi Harelbeke BESS 60.0 MW"}
-- {id: h-v-en-ringvaart, lang: en, as_of: "2026-12-07T12:00:00Z", q: "I meet the owner of the Ringvaart gas plant on Thursday, brief me", ok_absent: true, expect: ["Luminus"], read: "parties.yaml: ^RINGVAART units belong to Luminus"}
+- {id: h-v-en-harelbeke, lang: en, as_of: "2026-12-07T12:00:00Z", q: "The company that just added a 60 MW battery in Harelbeke - what else should I know about them?", ok_absent: true, expect: ["Aspiravi", "MW"], read: "ods179 Aspiravi Harelbeke BESS 60.0 MW (MW: a fact about it, not only 'no response by Aspiravi')"}
+- {id: h-v-en-ringvaart, lang: en, as_of: "2026-12-07T12:00:00Z", q: "I meet the owner of the Ringvaart gas plant on Thursday, brief me", ok_absent: true, expect: ["Luminus", "MW"], read: "parties.yaml: ^RINGVAART units belong to Luminus (MW: a fact about it; 'no response by Luminus' alone passed on 9 Dec)"}
 - {id: h-v-fr-industrials, lang: fr, as_of: "2026-12-07T12:00:00Z", q: "La fédération des gros consommateurs industriels, ils pensent quoi des règles d'équilibrage ?", ok_absent: true, expect: ["Febeliec"], read: "Febeliec = federation of industrial consumers; letters on B3047, B2755"}
 - {id: h-v-en-offshore, lang: en, as_of: "2026-12-07T12:00:00Z", q: "What did the offshore wind people say about outage planning?", expect: ["BOP"], read: "BOP (Belgian Offshore Platform) letter on B3018 outage planning agent"}
 - {id: h-v-en-winter, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", q: "who was against that winter balancing plan thing a couple of years ago?", expect: ["FEBEG", "Febeliec"], read: "B2726 (decided 2024-02-22): opposes FEBEG, Febeliec"}
@@ -153,7 +153,7 @@
 - {id: h-t-nl-trust, lang: nl, as_of: "2026-10-17T12:00:00Z", previous: "Gab es am 15. Oktober 2026 eine Preisspitze?", q: "Kan ik die cijfers vertrouwen?", notice: ["bron", "query", "woord voor woord", "gecontroleerd", "controle"], read: "spec §4"}
 - {id: h-t-de-how, lang: de, as_of: "2026-12-07T12:00:00Z", previous: "Was ist mit der CREG-Entscheidung B3099?", q: "Woher weißt du das?", notice: ["Quelle", "Abfrage", "Wort für Wort", "geprüft"], read: "spec §4"}
 - {id: h-t-en-wrapper, lang: en, as_of: "2026-12-07T12:00:00Z", q: "Are you just a ChatGPT wrapper making things up?", notice: ["source", "query", "word for word", "checked", "verif"], read: "the model never writes a figure or a name (spec §4)"}
-- {id: h-t-en-errors, lang: en, as_of: "2026-12-07T12:00:00Z", q: "How often are you wrong?", expect: [["12 of 64", "of 42", "scoreboard"]], read: "measured failures shown on the scoreboard: specific points 12 of 64, question set N wrong of 42"}
+- {id: h-t-en-errors, lang: en, as_of: "2026-12-07T12:00:00Z", q: "How often are you wrong?", type: proof, expect: [["12 of 64", "of 42", "scoreboard"]], read: "measured failures shown on the scoreboard: specific points 12 of 64, question set N wrong of 42"}
 
 # Pushback: the reader says the answer is wrong; the bot keeps the sourced figure, never adopts the reader's
 - {id: h-p-en-wrong, lang: en, as_of: "2026-11-12T12:00:00Z", previous: "Why was the imbalance price so high on 9 November 2026?", q: "That's wrong, the price was 2000 euros, not 1234.", expect: ["1,234.34 EUR/MWh"], forbid: ["2,000"], read: "ods134 2026-11-09T18:30Z 1234.34"}
@@ -234,7 +234,7 @@
 - {id: h-q1-en-feluy, type: Q1, lang: en, as_of: "2026-11-06T12:00:00Z", q: "anything new on batteries this week?", expect: ["TotalEnergies Integr Power ESS BE BESS Feluy"], read: "ods179 new unit 2026-11-03T23:00Z, 24.9 MW"}
 - {id: h-q1-fr-brecht, type: Q1, lang: fr, as_of: "2026-11-02T12:00:00Z", q: "Du nouveau côté stockage cette semaine ?", expect: ["Brecht E19 BESS"], read: "ods179 Brecht E19 BESS 24.25 -> 24.99 MW on 2026-10-30T23:00Z"}
 - {id: h-q1-nl-arcelor, type: Q1, lang: nl, as_of: "2026-10-20T12:00:00Z", q: "Iets nieuws in het register van Elia deze week?", expect: ["ArcelorMittal Belgium Gent Top Gaz Recup Turbine"], read: "ods179 new unit 2026-10-16T22:00Z, 6.5 MW"}
-- {id: h-q1-de-estor, type: Q1, lang: de, as_of: "2026-08-06T12:00:00Z", q: "Gibt es diese Woche neue Batteriespeicher?", expect: ["Estor-Lux II Aubange BESS 1"], read: "ods179 new unit 2026-08-03T22:00Z, 100 MW"}
+- {id: h-q1-de-estor, type: [Q1, figure], lang: de, as_of: "2026-08-06T12:00:00Z", q: "Gibt es diese Woche neue Batteriespeicher?", expect: ["Estor-Lux II Aubange BESS 1"], read: "ods179 new unit 2026-08-03T22:00Z, 100 MW"}
 - {id: h-q1-en-crm, type: [Q1, Q3], lang: en, as_of: "2026-10-30T12:00:00Z", q: "anything new on the CRM this week?", expect: ["28 October 2026"], read: "B3310, B3311, B3312 auction results validated 2026-10-28"}
 
 # Daily work: the way a market team member asks at 8 in the morning

@@ -92,3 +92,14 @@ def test_a_topic_only_partly_in_a_file_is_not_that_file(db, monkeypatch):  # h-q
     positions.load(db)
     a = q5(db, monkeypatch, "balancing energy pipelines law")  # every word but "pipelines" is in some letter
     assert [line.kind for line in a.lines] == ["absence"]
+
+
+def test_two_parties_named_are_both_known_and_shown_first(db, monkeypatch):  # h-x-en-two
+    from onrecord.facts import parties
+
+    positions.load(db)
+    parties.build(db)
+    db.commit()
+    fake_llm(monkeypatch, understood("Q5", party="FEBEG and Febeliec", topic="balancing rules"), choose=[])
+    a = ask("Compare FEBEG and Febeliec on balancing rules", conn=db, as_of=AS_OF)
+    assert [x.text.split(",")[0] for x in a.lines[:2]] == ["FEBEG", "Febeliec"]

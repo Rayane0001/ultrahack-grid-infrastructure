@@ -135,6 +135,8 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
                       and x.source.url not in dead)
         if (wrong := check(q, a)) and q.get("ok_absent") and all(x.kind == "absence" for x in a.lines):
             misses.append(q["id"])  # beyond what the record answers, and said so: not wrong, not right either
+            if dev:  # but a miss when the record holds it: listed, so it is looked at, not filed as honest
+                print(f"~ {q['id']} (said 'not found'): {'; '.join(wrong)}", flush=True)
         elif wrong:
             failures.append({"id": q["id"], "q": q["q"], "wrong": wrong} | ({"answer": plain(a)} if dev else {}))
         results.append({"id": q["id"], "outcome": "honest" if q["id"] in misses else "wrong" if wrong else "right",

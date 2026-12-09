@@ -57,9 +57,15 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] == "Q5" and u.get("party") and parties.find(conn, u["party"]) \
             and not set(re.findall(r"[^\W\d]+", (u.get("topic") or "").lower())) - STOP - GENERIC - SAID:
         return {**u, "type": "Q4"}  # "Febeliec, qu'ont-ils dit dans les consultations ?": its positions, no file named
-    if u["type"] in ("Q1", "Q4") and u.get("party") and parties.owner_of_unit(u["party"]) \
-            and not parties.find(conn, u["party"]):
-        return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": a plant, not a company to brief on
+    unit = u.get("party") or (u["type"] == "Q4" and plant(conn, question, as_of))
+    if u["type"] in ("Q1", "Q4") and unit and not parties.find(conn, unit) and (owner := parties.owner_of_unit(unit)):
+        if u["type"] == "Q4":  # "brief me on the owner of the Ringvaart plant", "the company behind the Harelbeke
+            return {**u, "party": {parties.slug(n): n for n in parties.seed()}[owner]}  # battery": its owner
+        return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": the plant's own facts
+    if u["type"] == "Q4" and u.get("party") and not parties.find(conn, u["party"]) and conn.execute(
+            "SELECT 1 FROM fact WHERE search LIKE ? AND visible_from <= ? LIMIT 1", (f"%{u['party']}%", as_of)
+            ).fetchone():
+        return {**u, "type": "other"}  # "what do we know about Estor-Lux?": no party record, but its unit is there
     if u["type"] == "Q1" and u.get("party"):
         p = parties.find(conn, u["party"])
         if not p or p["type"] not in ("regulator", "TSO"):
@@ -75,3 +81,14 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
 def unfollowed(topic: str | None) -> bool:
     """A subject no profile follows, named by more than generic words (a year is a period)."""
     return bool(topic) and not tag(topic) and bool(set(re.findall(r"[^\W\d]+", topic.lower())) - STOP - GENERIC)
+
+
+def plant(conn, question: str, as_of: str) -> str | None:
+    """A unit of Elia's register named in the question by a capitalised word ("the battery in Harelbeke")."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods179'").fetchone():
+        return None
+    for w in re.findall(r"(?<!^)\b[A-Z][^\W\d]{3,}", question):
+        if row := conn.execute("SELECT technicalunit FROM elia_ods179 WHERE technicalunit LIKE ? AND visible_from <= ? "
+                               "LIMIT 1", (f"%{w}%", as_of)).fetchone():
+            return row[0]
+    return None

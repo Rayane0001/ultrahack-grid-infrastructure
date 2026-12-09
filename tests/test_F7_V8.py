@@ -127,3 +127,17 @@ def test_a_past_day_of_prices_is_its_events_and_a_company_s_money_is_not_a_price
     assert route(db, {**understood("Q1"), **hour}, "2025-07-15T12:00:00Z")["type"] == "Q1"
     money = understood("figure", party="Yuso", topic="aFRR revenue", metric="price_stats")
     assert route(db, money, "2026-12-07T12:00:00Z")["type"] == "other"
+
+
+def test_a_plant_named_for_a_brief_is_its_owner_and_an_unknown_name_in_the_record_is_searched(elia_db):
+    from onrecord.facts import registers
+    from onrecord.questions.route import route
+
+    parties.build(elia_db)
+    registers.build(elia_db)
+    as_of = "2026-12-07T12:00:00Z"
+    assert route(elia_db, understood("Q4", party="Ringvaart"), as_of)["party"] == "Luminus"  # h-v-en-ringvaart
+    q = "The company that just added a 60 MW battery in Harelbeke - what else should I know about them?"
+    assert route(elia_db, understood("Q4"), as_of, q)["party"] == "Aspiravi"  # h-v-en-harelbeke
+    assert route(elia_db, understood("Q4", party="Estor-Lux"), as_of)["type"] == "other"  # h-q4-en-estor
+    assert route(elia_db, understood("Q4", party="Zorglub Energy"), as_of)["type"] == "Q4"  # nowhere: where we looked

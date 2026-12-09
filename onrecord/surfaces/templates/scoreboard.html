@@ -31,6 +31,13 @@
 <p><b>Elia experts, per role:</b> {% for e in d.experts %}{{ e.role }}: {{ pct(e.useful, e.n) }} of the lines they rated "useful for my role"{% if not loop.last %}; {% endif %}{% else %}<span class="flag">no line rated by an Elia expert yet (M12)</span>{% endfor %}</p>
 <p><b>5-second test:</b> {% if d.five.n %}the reader stated the key point after seeing an answer for 5 seconds on a phone {{ pct(d.five.passed, d.five.n) }}{% else %}<span class="flag">not run with readers yet (M13)</span>{% endif %}</p>
 
+{# V12 #}
+<h2>No personal data, checked every night</h2>
+{% set v = d.audit %}
+{% if v %}<p>Persons named in {{ v.answers }} production answers since {{ v.since[:10] }}: {{ v.person | length }}{% if v.person %} (answers {{ v.person | join(', ') }}){% endif %}.
+Quotes not found word for word: {{ v.quote | length }}{% if v.quote %} (answers {{ v.quote | join(', ') }}){% endif %}. Answers citing a link found dead: {{ v.dead_link | length }}{% if v.dead_link %} (answers {{ v.dead_link | join(', ') }}){% endif %}.{% if v.unreadable %} Not readable by the audit: answers {{ v.unreadable | join(', ') }}.{% endif %}</p>
+{% else %}<p><span class="flag">the nightly audit of production answers has not run yet on this server (V12)</span></p>{% endif %}
+
 <h2>Quotes</h2>
 {% set ax = d.quotes.annex %}
 <p>Measured ledger (7 consultations): {{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>

@@ -6,6 +6,7 @@ import pickle
 import statistics
 
 from onrecord import db as dbm
+from onrecord.evals import audit
 from onrecord.facts import alerts, predictions, risky_hours
 from onrecord.facts.positions import PROOF
 from onrecord.render import eur, when
@@ -106,6 +107,7 @@ def data(conn) -> dict:
         "backtests": BACKTESTS, "recall": recall and {"at": recall["at"], **json.loads(recall["data"])},
         "complete": complete and {"at": complete["at"], **json.loads(complete["data"])},
         "human": human and {"at": human["at"], **json.loads(human["data"])},
+        "audit": audit.totals(conn),  # V12
         "experts": [dict(r) for r in conn.execute("SELECT role, sum(rating = 'useful') AS useful, count(*) AS n FROM "
                                                   "review GROUP BY role ORDER BY role")],  # M12
         "five": {"passed": five[0], "n": five[1]},

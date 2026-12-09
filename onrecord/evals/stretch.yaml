@@ -43,6 +43,10 @@
 - {id: x-fc-spike-fr, type: figure, lang: fr, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, q: "Y a-t-il un risque de pic de prix dans l'heure qui vient ?", kinds: [prediction, absence], expect: ["pic de prix"]}
 - {id: x-out-critical-en, type: figure, lang: en, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "Is anything critical right now?", kinds: [fact, prediction, absence], expect: [["weather warning", "Weather warnings"]]}
 - {id: x-out-storm-fr, type: figure, lang: fr, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "Y a-t-il une alerte tempête en ce moment ?", kinds: [fact, prediction, absence], expect: [["avertissement météo", "avertissements météo"]]}
+- {id: x-out-ahead-nl, type: figure, lang: nl, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "Wat komt er in de volgende 36 uur?", kinds: [fact, prediction, absence], expect: [["Day-aheadprijs", "Geen day-aheadprijs"]]}
+- {id: x-out-ahead-de, type: figure, lang: de, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "Was kommt in den nächsten 24 Stunden auf das Netz zu?", kinds: [fact, prediction, absence], expect: [["Day-Ahead-Preis"]]}
+- {id: x-out-hour-en, type: Q1, lang: en, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "What changed in the last hour?", forbid: ["since your last update"]}
+- {id: x-out-beyond-en, type: figure, lang: en, as_of: "2026-12-09T17:05:00Z", added: 2026-12-09, q: "What will the day-ahead price be on 20 December 2026?", kinds: [absence], expect: ["This outlook covers the next 36 hours"]}
 # The Teams follow-up buttons (T4): each tap sends its question in the reader's language after the answer it sits under.
 - {id: x-btn-sure-en, type: proof, lang: en, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, previous: "Why was the imbalance price so high on 9 November 2026?", q: "Are you sure?"}
 - {id: x-btn-sure-fr, type: proof, lang: fr, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, previous: "Pourquoi le prix de déséquilibre était-il si élevé le 9 novembre 2026 ?", q: "Vous êtes sûr ?"}

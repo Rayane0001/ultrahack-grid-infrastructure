@@ -20,9 +20,11 @@ from onrecord import db as dbm
 from onrecord import llm
 from onrecord.answer import Answer
 from onrecord.ask import ask
+from onrecord.collect import energycharts
 from onrecord.evals import run
 from onrecord.facts import parties
 from onrecord.questions import HISTORY_START
+from onrecord.questions.figure import HORIZON
 from onrecord.questions.q2 import EVENT
 from onrecord.render import BRUSSELS, LANGS, day, eur, mw, t
 from onrecord.render.text import plain
@@ -49,6 +51,10 @@ Q = {  # how a reader would ask, per family and language
     "q1": {"en": "What happened this week that matters for my product?", "fr": "Qu'est-ce qui s'est passé cette "
            "semaine qui compte pour mon produit ?", "nl": "Wat is er deze week gebeurd dat belangrijk is voor mijn "
            "product?", "de": "Was ist diese Woche passiert, das für mein Produkt wichtig ist?"},
+    "ahead": {"en": "What is coming in the next 36 hours?", "fr": "Qu'est-ce qui arrive dans les 36 heures ?",
+              "nl": "Wat komt er in de volgende 36 uur?", "de": "Was kommt in den nächsten 36 Stunden?"},
+    "beyond": {"en": "What will the day-ahead price be on {x}?", "fr": "Quel sera le prix day-ahead le {x} ?",
+               "nl": "Wat wordt de day-aheadprijs op {x}?", "de": "Wie hoch wird der Day-Ahead-Preis am {x} sein?"},
 }
 FAKE_FIRMS = ["Zorglub Energy", "Nordvolt Trading", "Helios Flex BV", "Acmewatt", "Brabant Batteries", "Quantagrid NV"]
 SURNAMES = ["Peeters", "Janssens", "Maes", "Dubois", "Lambert", "Müller", "Smith", "De Smet"]
@@ -180,6 +186,24 @@ def cases(conn, as_of: str, all_langs: bool = False) -> list[dict]:
             out.append({"id": f"q1-week:{prof}:{at[:10]}:{lang}", "family": "q1-week", "type": "Q1", "lang": lang,
                         "as_of": at, "given": {}, "profile": prof, "window": [plus(at, days=-7), at],
                         "q": Q["q1"][lang]})
+
+    energycharts.table(conn)
+    for i in range(60):  # Q9: the Belgian day-ahead price range of the 36 hours asked, read from the raw rows
+        at = plus(as_of, days=-i)
+        span = [at, plus(at, hours=HORIZON)]
+        lo, hi = conn.execute("SELECT min(price), max(price) FROM dayahead WHERE zone = 'BE' AND datetime >= ? AND "
+                              "datetime < ? AND visible_from <= ?", (*span, at)).fetchone()
+        for lang in (LANGS if all_langs else [LANGS[i % 4]]) if lo is not None else []:
+            out.append({"id": f"out-prices:{at[:10]}:{lang}", "family": "out-prices", "type": "figure", "lang": lang,
+                        "as_of": at, "given": {"metric": "grid_outlook"}, "span": span, "q": Q["ahead"][lang],
+                        "expect": [eur(lo, lang), eur(hi, lang)]})
+    for i in range(8):  # a day beyond the 36 hours that are published: nothing is predicted, and it is said
+        lo = plus(as_of, days=3 + i)
+        for lang in LANGS if all_langs else [LANGS[i % 4]]:
+            out.append({"id": f"trap-beyond-horizon:{lo[:10]}:{lang}", "family": "trap-beyond-horizon",
+                        "type": "figure", "lang": lang, "as_of": as_of, "kinds": ["absence"],
+                        "given": {"metric": "grid_outlook", "period_from": lo, "period_to": plus(lo, days=1)},
+                        "q": Q["beyond"][lang].format(x=day(lo, lang))})
     return out
 
 

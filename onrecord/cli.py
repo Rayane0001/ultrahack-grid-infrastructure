@@ -53,6 +53,9 @@ def main(argv=None) -> int:
     elif args.cmd == "serve":
         import uvicorn
 
+        from onrecord.facts import alerts
+
+        alerts.proof()  # the spike script imports scikit-learn (2 s): at start, not in the first answer that needs it
         uvicorn.run("onrecord.surfaces.web:app", host=args.host, port=args.port)
     elif args.cmd == "replay":
         from onrecord.replay import main as replay

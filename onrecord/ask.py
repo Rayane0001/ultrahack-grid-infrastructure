@@ -20,7 +20,8 @@ from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
 
 MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
-DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+(daily|weekly|off|stop)\s*$", re.I)
+DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+"
+                    r"(daily|weekly|off|stop|now|maintenant|nu|jetzt)\s*$", re.I)
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 
 
@@ -48,8 +49,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         raise ValueError(f"question must be 1 to {MAX_QUESTION} characters")
     first = bool(user) and not conn.execute("SELECT 1 FROM user WHERE id = ?", (user,)).fetchone()
     urow = _user(conn, user, channel)
-    if urow and (chosen := _profile_command(conn, question, urow, language) or _digest_command(conn, question, urow,
-                                                                                               language)):  # U7, P3
+    if urow and (chosen := _profile_command(conn, question, urow, language)
+                 or _digest_command(conn, question, urow, language, as_of)):  # U7, P3
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
@@ -155,11 +156,16 @@ def _profile_command(conn, question, urow, language) -> Answer | None:
                   searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)
 
 
-def _digest_command(conn, question, urow, language) -> Answer | None:
-    """'digest daily', 'digest weekly', 'digest off' (P3): the digest is Q1 sent unprompted on this channel."""
+def _digest_command(conn, question, urow, language, as_of) -> Answer | None:
+    """'digest daily', 'digest weekly', 'digest off' (P3): the digest is Q1 sent unprompted on this channel.
+    'digest now': the digest the 07:00 run would send, as the reply."""
     m = DIGEST.match(question)
     if not m:
         return None
+    if m.group(1).lower() in ("now", "maintenant", "nu", "jetzt"):
+        from onrecord.surfaces import digest
+
+        return digest.run(conn, dict(urow), as_of)
     lang = language or urow["language"] or "en"
     cadence = {"off": None, "stop": None}.get(m.group(1).lower(), m.group(1).lower())
     conn.execute("UPDATE user SET cadence = ? WHERE id = ?", (cadence, urow["id"]))

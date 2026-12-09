@@ -69,17 +69,21 @@ def _subscriber(db, cadence="daily"):
     db.commit()
 
 
-def test_digest_with_new_rule_change_then_silence(db, outbox, monkeypatch):
-    def send(when):  # the journal is stamped with the instant the digest runs at, as in production
-        monkeypatch.setattr(dbm, "now", lambda: when.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        return digest.send_digests(db, when)
-
+def _rule_change(db):
     _subscriber(db)
     db.execute("INSERT INTO dossier (id, title, authority) VALUES ('creg_B9999', 'Balancing rules (2026)', 'CREG')")
     dbm.add_fact(db, kind="step", key="s", dossier_id="creg_B9999", tags=["reserves"], source_title="CREG decision "
                  "(B)9999", url="https://www.creg.be/x", published="2026-12-07T10:00:00Z", first_seen="2026-12-07",
                  visible_from="2026-12-07T10:00:00Z", payload={"step": "decision", "date": "2026-12-07"})
     db.commit()
+
+
+def test_digest_with_new_rule_change_then_silence(db, outbox, monkeypatch):
+    def send(when):  # the journal is stamped with the instant the digest runs at, as in production
+        monkeypatch.setattr(dbm, "now", lambda: when.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        return digest.send_digests(db, when)
+
+    _rule_change(db)
     morning = datetime(2026, 12, 8, 7, 30, tzinfo=UTC)
     assert send(morning) == 1
     assert "Balancing rules (2026): regulator's decision, 7 December 2026." in outbox[0]["text"]
@@ -110,3 +114,19 @@ def test_digest_command(db, monkeypatch):
     a = ask("digest weekly", conn=db, user="mail:analyst@example.org", channel="mail")
     assert a.notice.startswith("Digest: every Monday morning.")
     assert db.execute("SELECT cadence FROM user").fetchone()[0] == "weekly"
+
+
+def test_digest_now(db, monkeypatch):  # the 07:00 digest as the reply: items marked seen, run journaled
+    from fakes import fake_llm
+
+    from onrecord.ask import ask
+
+    fake_llm(monkeypatch)
+    _rule_change(db)
+    user = dict(conn=db, user="mail:analyst@example.org", channel="mail")
+    a = ask("digest now", **user, as_of="2026-12-08T07:30:00Z")
+    assert "Balancing rules (2026): regulator's decision, 7 December 2026." in [x.text for x in a.lines]
+    [line] = ask("Samenvatting nu", **user, as_of="2026-12-08T08:00:00Z").lines
+    assert line.text.startswith("Nothing new since your last update (8 December 2026, 08:30")
+    assert [r[0] for r in db.execute("SELECT text FROM journal WHERE kind = 'digest' ORDER BY id")] == [
+        "digest sent on mail", "digest kept silent: nothing new on mail"]

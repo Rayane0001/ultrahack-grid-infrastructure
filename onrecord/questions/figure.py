@@ -125,9 +125,11 @@ def window(u: dict, as_of: str):
 
 
 def outlook(conn, u: dict, as_of: str, start, end) -> list[Item]:
-    """The window asked: Elia's forecasts, then our spike risk."""
+    """The window asked: Elia's forecasts, then our spike risk, then tomorrow's risky hours (P9) if one is inside."""
+    from onrecord.questions import risky
+
     return [forecast(conn, ds, u["language"], iso(start), iso(end), as_of) for ds in FORECASTS] + [
-        spike_risk(conn, u["language"], as_of)]
+        spike_risk(conn, u["language"], as_of)] + risky.lines(conn, u["language"], as_of, iso(start), iso(end), True)[0]
 
 
 def chart(conn, lang: str, as_of: str, start, end) -> dict | None:

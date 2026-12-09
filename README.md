@@ -93,6 +93,7 @@ measure search, wording and verification; only `--model` measures the understand
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com, health at `/health`.
 - One Azure VM (Azure for Students, spending limit on: credit only, never a card charge; 100 USD credit, 1.69 USD used by 9 Dec, about 1 USD a day), resource group `onrecord-rg`, Poland Central, Standard_B2als_v2.
 - `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
+- Tomorrow's risky hours (P9) need `data/risky_hours.pkl`, trained where the Elia cache is: `uv run python -c "from onrecord.facts import risky_hours; risky_hours.train('data/elia_cache', 'data/prod.db')"`, then `scp data/risky_hours.pkl onrecord@<host>:app/data/`. Without it the journal says "risky hours failed" every cycle.
 - **Fallback (O5), the morning of the pitch:** `scp onrecord@onrecord-c1.polandcentral.cloudapp.azure.com:app/data/backup/onrecord-$(date -u +%F).db data/onrecord.db`
   (the 02:00 backup), then `uv run onrecord serve --host 0.0.0.0` on the laptop, phones on the laptop's hotspot at
   `http://<laptop IP>:8000/?k=<QR_SECRET>`. Rehearsed 8 Dec: the 135 MB backup downloads in under 2 minutes, a

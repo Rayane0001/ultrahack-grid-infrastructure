@@ -14,7 +14,7 @@ import httpx
 from onrecord import collect, config
 from onrecord import db as dbm
 from onrecord.collect.elia import UA
-from onrecord.facts import events, parties, positions, predictions, registers
+from onrecord.facts import events, parties, positions, predictions, registers, risky_hours
 
 NIGHT_HOUR, BACKUPS, KEEP_DAYS = 2, 3, 30  # Belgian time; backups kept; days a question is kept (§10)
 
@@ -29,6 +29,12 @@ def precompute(conn) -> None:
     if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods179'").fetchone():
         registers.build(conn)
     alerts.check(conn)
+    try:  # P9 fails alone, loudly in the journal: the other facts are already built
+        risky_hours.decide(conn)
+        risky_hours.grade(conn)
+    except Exception as e:
+        conn.rollback()
+        dbm.log(conn, "error", f"risky hours failed: {e!r}"[:300])
 
 
 def cycle(conn, now: datetime | None = None) -> dict:

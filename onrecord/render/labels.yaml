@@ -256,6 +256,26 @@ figure_spike_live:
   fr: "En direct depuis le {since} : {right} de ses {graded} alertes évaluées justes ({precision} %)."
   nl: "Live sinds {since}: {right} van zijn {graded} beoordeelde alerts juist ({precision}%)."
   de: "Live seit {since}: {right} seiner {graded} bewerteten Warnungen richtig ({precision} %)."
+risky_hours:
+  en: "Prediction, decided {decided}: the hours of {day} most at risk of an imbalance price at or above {threshold}: {hours} ({tz}). Tested on {test_from} to {test_to}, unseen in training: {precision}% of its {alerts} alerts right, against {baseline}% for the same hour yesterday."
+  fr: "Prédiction, faite le {decided} : les heures du {day} les plus exposées à un prix de déséquilibre d'au moins {threshold} : {hours} ({tz}). Testée du {test_from} au {test_to}, jamais vu à l'entraînement : {precision} % de ses {alerts} alertes justes, contre {baseline} % pour la même heure la veille."
+  nl: "Voorspelling, gemaakt op {decided}: de uren van {day} met het grootste risico op een onbalansprijs van minstens {threshold}: {hours} ({tz}). Getest van {test_from} tot {test_to}, nooit gezien bij de training: {precision}% van zijn {alerts} alerts juist, tegen {baseline}% voor hetzelfde uur de dag ervoor."
+  de: "Prognose, erstellt am {decided}: die Stunden des {day} mit dem höchsten Risiko eines Ausgleichsenergiepreises von mindestens {threshold}: {hours} ({tz}). Getestet vom {test_from} bis {test_to}, beim Training nie gesehen: {precision} % seiner {alerts} Warnungen richtig, gegenüber {baseline} % für dieselbe Stunde am Vortag."
+risky_hours_none:
+  en: "Prediction, decided {decided}: no hour of {day} reaches our alert level for an imbalance price at or above {threshold}; the riskiest is {top} ({tz}). Tested on {test_from} to {test_to}, unseen in training: {precision}% of its {alerts} alerts right, against {baseline}% for the same hour yesterday."
+  fr: "Prédiction, faite le {decided} : aucune heure du {day} n'atteint notre seuil d'alerte pour un prix de déséquilibre d'au moins {threshold} ; la plus risquée est {top} ({tz}). Testée du {test_from} au {test_to}, jamais vu à l'entraînement : {precision} % de ses {alerts} alertes justes, contre {baseline} % pour la même heure la veille."
+  nl: "Voorspelling, gemaakt op {decided}: geen uur van {day} haalt ons alarmniveau voor een onbalansprijs van minstens {threshold}; het riskantste is {top} ({tz}). Getest van {test_from} tot {test_to}, nooit gezien bij de training: {precision}% van zijn {alerts} alerts juist, tegen {baseline}% voor hetzelfde uur de dag ervoor."
+  de: "Prognose, erstellt am {decided}: keine Stunde des {day} erreicht unsere Warnschwelle für einen Ausgleichsenergiepreis von mindestens {threshold}; die riskanteste ist {top} ({tz}). Getestet vom {test_from} bis {test_to}, beim Training nie gesehen: {precision} % seiner {alerts} Warnungen richtig, gegenüber {baseline} % für dieselbe Stunde am Vortag."
+risky_live:
+  en: "Live since {since}: {right} of {graded} flagged hours graded right."
+  fr: "En direct depuis le {since} : {right} des {graded} heures signalées et évaluées justes."
+  nl: "Live sinds {since}: {right} van de {graded} gemelde en beoordeelde uren juist."
+  de: "Live seit {since}: {right} der {graded} gemeldeten und bewerteten Stunden richtig."
+risky_later:
+  en: "Tomorrow's risky hours are not predicted yet: our model decides after {at} Belgian time, once tomorrow's day-ahead prices and Elia's day-ahead forecasts are stored."
+  fr: "Les heures à risque de demain ne sont pas encore prédites : notre modèle décide après {at}, heure belge, une fois stockés les prix day-ahead de demain et les prévisions à un jour d'Elia."
+  nl: "De risico-uren van morgen zijn nog niet voorspeld: ons model beslist na {at} Belgische tijd, zodra de day-aheadprijzen van morgen en de day-ahead-prognoses van Elia zijn opgeslagen."
+  de: "Die Risikostunden von morgen sind noch nicht vorhergesagt: unser Modell entscheidet nach {at} Uhr belgischer Zeit, sobald die Day-Ahead-Preise von morgen und Elias Day-Ahead-Prognosen gespeichert sind."
 figure_outlook_old:
   en: "Warning: this forecast was last collected on {seen}, more than a day ago."
   fr: "Attention : cette prévision a été collectée pour la dernière fois le {seen}, il y a plus d'un jour."

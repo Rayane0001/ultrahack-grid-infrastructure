@@ -62,10 +62,11 @@ def test_published_prices_first_then_the_forecasts_three_lines(db):
 def test_tomorrow_before_and_after_the_auction(db):
     prices(db)
     before = coming(db, BEFORE, "What is coming tomorrow?", **TOMORROW)
-    assert [x.kind for x in before.lines] == ["absence", "absence"] and not before.brief_available
+    assert [x.kind for x in before.lines] == ["absence", "absence", "absence"] and not before.brief_available
     assert before.lines[0].text == ("No day-ahead price is in the record for 10 November 2026, 01:00 (Belgian time) "
                                     f"to 10 November 2026, 22:00 (Belgian time): {NO_PRICE}")
     assert before.lines[1].text.startswith("Total load, Wind power, Solar power: no forecast from Elia collected for")
+    assert before.lines[2].text.startswith("Tomorrow's risky hours are not predicted yet")  # P9
     after = coming(db, AFTER, "What is coming tomorrow?", **TOMORROW)
     assert after.lines[0].kind == "fact" and after.lines[0].text == (
         "Day-ahead price, Belgium, 10 November 2026, 01:00 (Belgian time) to 11 November 2026, 00:00 (Belgian time): "

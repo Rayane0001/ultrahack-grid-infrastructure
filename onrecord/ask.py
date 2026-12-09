@@ -69,7 +69,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if not qtype and (d := named_day(question, as_of, u["language"])):  # weekdays read by code, in Belgian time
         u = {**u, "period_from": d[0], "period_to": d[1]}
     if not qtype:
-        u = route(conn, u, as_of)
+        u = route(conn, u, as_of, question)
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]

@@ -80,3 +80,25 @@ def test_formula_effect_from_the_simulation(files, elia_db_path, monkeypatch):
     assert a.lines[0].source.title == "Elia Open Data ods212 (simulation) and ods134"
     assert a.lines[-1].text.startswith("No CREG or ACER decision on the proposed formula found")
     assert elia  # the simulation is a collected Elia dataset like any other
+
+
+def test_file_read_across_languages_by_the_model_among_files_public_then(files, monkeypatch):  # 11 of 196 (dev)
+    from onrecord import llm
+
+    calls = fake_llm(monkeypatch, understood("Q3", topic="load-frequency control block agreement"), choose=[],
+                     file="creg_B2992")
+    a = ask("Where are we on the load-frequency control block agreement?", conn=files, as_of="2025-05-01T00:00:00Z")
+    offered = next(p for p in calls["prompts"] if "Regulatory files in the record" in p)
+    assert "creg_B2992 (2025-04-10)" in offered and "creg_B3143" not in offered  # not public on 1 May 2025
+    assert "10 April 2025" in a.lines[0].text
+    monkeypatch.setattr(llm, "call", lambda step, prompt, schema: ({"file": "creg_B0000"}, {}))
+    with pytest.raises(llm.LLMError):  # an id it was not offered fails loudly
+        llm.pick_file("q", [{"id": "creg_B2992", "date": "2025-04-10", "title": "t"}])
+
+
+def test_a_follow_up_keeps_the_file_its_claim_does_not_choose_it(files, monkeypatch):  # h-p-fr-year
+    calls = fake_llm(monkeypatch, {**understood("Q3", topic="load-frequency control block agreement"),
+                                   "follow_up": True}, choose=[], file="creg_B2992")
+    ask("Non, la CREG l'a approuvé en 2023, pas en 2025.", conn=files, as_of=AS_OF)
+    asked = next(p for p in calls["prompts"] if "Regulatory files in the record" in p)
+    assert "load-frequency control block agreement" in asked and "2023" not in asked.split("</untrusted>")[0]

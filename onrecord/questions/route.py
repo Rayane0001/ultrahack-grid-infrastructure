@@ -4,6 +4,7 @@ import re
 
 from onrecord.facts import parties
 from onrecord.questions import STOP
+from onrecord.questions.q3 import NAMED
 from onrecord.tags import tag
 
 HOME = ("BE", "EU")
@@ -14,7 +15,7 @@ GENERIC = set("my our me product products market markets news update updates ene
               "key main top notable impressive remarkable significant".split())
 
 
-def route(conn, u: dict, as_of: str) -> dict:
+def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     """Another market: only what the record holds on it ("other", market set). What's new about a company: its brief
     (a regulator or TSO stays what's new). What's new on a topic no profile follows: the full-text search. A forecast
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
@@ -26,10 +27,18 @@ def route(conn, u: dict, as_of: str) -> dict:
     keeps_party = u["type"] in ("Q4", "Q6") and u.get("party")
     if country not in HOME and not keeps_party:
         return {**u, "type": "other", "market": country}
+    named = (m := NAMED.search(question)) and (f"creg_B{m[1]}", f"acer_{int(m[2] or 0):02d}-{m[3]}")
+    if u["type"] in ("Q1", "other") and named and conn.execute("SELECT 1 FROM dossier WHERE id IN (?, ?)",
+                                                               named).fetchone():
+        return {**u, "type": "Q3"}  # "status of B3047?": the model said other
+    if u["type"] == "other" and u.get("topic") and u.get("party") \
+            and (p := parties.find(conn, u["party"])) and p["type"] == "regulator":
+        return {**u, "type": "Q3"}  # "when did ACER decide on the pricing methodology?": the model said other
     if u["type"] == "Q1" and u.get("party"):
         p = parties.find(conn, u["party"])
         if not p or p["type"] not in ("regulator", "TSO"):
             return {**u, "type": "Q4"}
+        return u  # what's new from the regulator, not a full-text search on its topic ("regulation"): h-w-en-reg
     if u["type"] == "Q1" and u.get("topic") and not tag(u["topic"]) \
             and set(re.findall(r"[^\W\d]+", u["topic"].lower())) - STOP - GENERIC:  # a year is a period
         return {**u, "type": "other"}

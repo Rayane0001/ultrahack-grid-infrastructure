@@ -16,8 +16,9 @@ def understood(qtype="Q2", party=None, topic=None, follow_up=False, language="en
             "language": language, "follow_up": follow_up, "country": country, "metric": metric, "fuel": fuel}
 
 
-def fake_llm(monkeypatch, *answers, choose=None, predict=None):
-    """answers: successive understand outputs; choose: fact-id list the model returns (unvalidated); predict: stance."""
+def fake_llm(monkeypatch, *answers, choose=None, predict=None, file=None):
+    """answers: successive understand outputs; choose: fact-id list the model returns (unvalidated); predict: stance;
+    file: the regulatory file id it picks (Q3)."""
     calls = {"understand": list(answers), "choose": 0, "prompts": []}
 
     def call(step, prompt, schema):
@@ -27,6 +28,8 @@ def fake_llm(monkeypatch, *answers, choose=None, predict=None):
             return calls["understand"].pop(0), meta
         if step == "predict":
             return {"stance": predict}, meta
+        if step == "file":
+            return {"file": file}, meta
         calls["choose"] += 1
         return {"lines": [{"fact_id": i} for i in choose], "reading": None}, meta
 

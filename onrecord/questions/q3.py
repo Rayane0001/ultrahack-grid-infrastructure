@@ -3,19 +3,22 @@ timeline of the file (CREG or ACER), the next step as written in a source or "no
 quantified effect when Elia published a simulation (ods212 against ods134)."""
 import re
 import textwrap
-from collections import Counter
 
 from onrecord import db as dbm
+from onrecord import llm
 from onrecord.answer import Line, Searched
 from onrecord.facts.dossiers import timeline
 from onrecord.facts.events import api
-from onrecord.questions import HISTORY_START, Candidates, Item, item, match, quote_item, titled
+from onrecord.questions import HISTORY_START, Candidates, Item, item, quote_item, titled
 from onrecord.questions.q5 import STANCES, opening
 from onrecord.render import day, eur, num, t, word
 from onrecord.render.chart import timeline_chart
 
 FORMULA = re.compile(r"imbalance price|prix de d[ée]s[ée]quilibre|onbalansprijs|Ausgleichsenergiepreis|"
                      r"tarif de d[ée]s[ée]quilibre|imbalance (?:tariff|formula)", re.I)
+BOILERPLATE = re.compile(r"^Décision (?:relative|portant sur)(?: à)?(?: la)?(?: demande d’approbation d(?:e|’une))?"
+                         r"(?: la)? proposition(?: révisée)?(?: de la SA| d’| de)? ?Elia Transmission Belgium"
+                         r"(?: SA| S\.A\.)?|^ACER Decision No ", re.I)  # shorter list for the model, same meaning
 NAMED = re.compile(r"(?<!\w)\(?B\)?\s?(\d{4})\b|ACER\D{0,15}(\d{1,2})[-/](20\d\d)", re.I)
 
 
@@ -27,10 +30,13 @@ def dossier(conn, text: str, as_of: str, topic: str | None = None) -> str | None
         return did if conn.execute("SELECT 1 FROM dossier WHERE id = ?", (did,)).fetchone() else None
     if did := titled(conn, topic, as_of):
         return did
-    score = Counter()
-    for i, f in enumerate(match(conn, text, as_of, "f.kind IN ('step', 'quote') AND f.dossier_id IS NOT NULL")):
-        score[f["dossier_id"]] += 1 / (1 + i)
-    return score.most_common(1)[0][0] if score else None
+    # French titles, questions in any language: full-text ranking picked the files with the most quotes (dev run,
+    # 11 of 196 wrong); the model reads the titles, code keeps only an offered id
+    files = [{"id": r[0], "date": r[1], "title": BOILERPLATE.sub("", r[2])} for r in conn.execute(
+        "SELECT d.id, max(json_extract(f.payload, '$.date')) last, d.title FROM dossier d JOIN fact f ON "
+        "f.dossier_id = d.id AND f.kind = 'step' AND f.visible_from <= ? AND json_extract(f.payload, '$.date') <= ? "
+        "GROUP BY d.id ORDER BY last DESC", (as_of, as_of[:10]))]  # a step announced for later is not its date
+    return llm.pick_file(text, files)[0] if files else None
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
@@ -39,7 +45,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     searched = Searched(["CREG decisions", "ACER decisions", "consultation letters"], HISTORY_START, as_of[:10], files)
     items, extra, chart = [], [], None
     formula = bool(FORMULA.search(text))
-    did = dossier(conn, text, as_of, u.get("topic")) if not formula or NAMED.search(text) else None
+    about = u.get("topic") if u.get("follow_up") and u.get("topic") and not NAMED.search(text) else text
+    did = dossier(conn, about, as_of, u.get("topic")) if not formula or NAMED.search(text) else None  # a follow-up
+    # ("no, CREG approved it in 2024") is about the file discussed: the user's claim does not choose the file
     if formula and not did:  # Elia's open consultation on the formula has no regulator file in the record yet
         line, allowed = t(lang, "q3_no_file", n=num(files, lang))
         extra.append(Item(Line(kind="absence", text=line), allowed, []))

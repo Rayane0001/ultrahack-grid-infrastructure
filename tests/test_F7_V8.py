@@ -44,8 +44,9 @@ def test_whats_new_about_a_company_is_its_brief(db, monkeypatch):
 def test_whats_new_from_the_regulator_stays_whats_new(db, monkeypatch):
     parties.build(db)
     db.commit()
-    fake_llm(monkeypatch, understood("Q1", party="CREG"), choose=[])
+    fake_llm(monkeypatch, understood("Q1", party="CREG"), understood("Q1", party="CREG", topic="regulation"), choose=[])
     assert ask("Anything new from CREG this week?", conn=db, as_of=AS_OF).type == "Q1"
+    assert ask("I follow regulation. Anything from CREG in the last week?", conn=db, as_of=AS_OF).type == "Q1"
 
 
 def test_whats_new_on_a_topic_outside_the_profiles_is_searched(db, monkeypatch):
@@ -79,3 +80,15 @@ def test_a_spike_risk_asked_now_stays_the_spike_risk(db, monkeypatch):  # the Te
     now = "2026-12-09T15:35:00Z"  # the model gives the instant asked as the period, as NVIDIA did on 9 Dec 2026
     fake_llm(monkeypatch, {**understood("figure", metric="spike_risk"), "period_from": now, "period_to": now})
     assert ask("Is there a spike risk now?", conn=db, as_of=now).type == "figure"
+
+
+def test_a_named_decision_or_a_topic_put_to_a_regulator_is_its_file(db, monkeypatch):  # x-q3-short, acer-pricing
+    parties.build(db)
+    db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES ('creg_B3047', "
+               "'Balancing rules (2025)', '[]', 'B3047', 'CREG', 'u')")
+    db.commit()
+    fake_llm(monkeypatch, understood("other", topic="B3047"), understood("other", party="ACER",
+             topic="methodology for pricing balancing energy"), understood("other", topic="B9999"), choose=[])
+    assert ask("status of B3047?", conn=db, as_of=AS_OF).type == "Q3"
+    assert ask("When did ACER decide on the pricing methodology?", conn=db, as_of=AS_OF).type == "Q3"
+    assert ask("status of B9999?", conn=db, as_of=AS_OF).type == "other"  # not in the record: no file to show

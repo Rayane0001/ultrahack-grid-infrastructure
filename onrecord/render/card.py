@@ -32,9 +32,10 @@ def row(line: Line, lang: str) -> dict:
     what += [text(n, size="Small", color="Warning", spacing="Small") for n in notes(line, lang)]
     if links:
         what.append(text(" · ".join(links), size="Small", isSubtle=True, spacing="Small"))
-    return {"type": "Container", "separator": True, "spacing": "Medium", "items": [{
-        "type": "ColumnSet", "columns": [{"type": "Column", "width": "52px", "items": stamp},
-                                         {"type": "Column", "width": "stretch", "items": what}]}]}
+    columns = [{"type": "Column", "width": "52px", "items": stamp},
+               {"type": "Column", "width": "stretch", "items": what}]
+    items = [{"type": "ColumnSet", "columns": columns}] if stamp else what  # Teams refuses a card with an empty column
+    return {"type": "Container", "separator": True, "spacing": "Medium", "items": items}
 
 
 def cards(a: Answer, chart_url: str | None = None) -> list[dict]:

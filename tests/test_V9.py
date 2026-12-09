@@ -72,7 +72,7 @@ def test_nvidia_provider_asks_for_the_schema_without_thinking(monkeypatch):
     def post(url, json, **kw):
         seen.update(json)
         body = {"choices": [{"message": {"content": '{"lines": [{"fact_id": "f_a"}], "reading": null}'}}],
-                "usage": {"prompt_tokens": 7, "completion_tokens": 3}}
+                "usage": {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}}
         return httpx.Response(200, json=body)
 
     monkeypatch.setenv("ONRECORD_LLM", "nvidia")
@@ -82,7 +82,7 @@ def test_nvidia_provider_asks_for_the_schema_without_thinking(monkeypatch):
     out = llm.choose(INJECTED, FACTS)
     assert out["lines"] == [{"fact_id": "f_a"}] and out["_meta"]["input_tokens"] == 7
     assert seen["response_format"]["json_schema"]["schema"] == llm.choose_schema(["f_a", "f_b"])
-    assert seen["chat_template_kwargs"] == {"enable_thinking": False} and seen["model"] == llm.NVIDIA_MODEL
+    assert seen["chat_template_kwargs"] == {"enable_thinking": False} and seen["model"] == llm.COMPATIBLE["nvidia"][2]
     monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(503, text="Overloaded"))
     with pytest.raises(llm.LLMError, match="NVIDIA API 503"):
         llm.choose(INJECTED, FACTS)
@@ -90,7 +90,7 @@ def test_nvidia_provider_asks_for_the_schema_without_thinking(monkeypatch):
 
 def test_nvidia_quota_is_retried_then_fails_loudly(monkeypatch):
     body = {"choices": [{"message": {"content": '{"lines": [], "reading": null}'}}],
-            "usage": {"prompt_tokens": 7, "completion_tokens": 3}}
+            "usage": {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}}
     replies = [httpx.Response(429), httpx.Response(200, json=body)]
     monkeypatch.setenv("ONRECORD_LLM", "nvidia")
     monkeypatch.setenv("NVIDIA_API_KEY", "test")
@@ -101,3 +101,58 @@ def test_nvidia_quota_is_retried_then_fails_loudly(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda url, **kw: httpx.Response(429))
     with pytest.raises(llm.LLMBusy, match="NVIDIA API 429"):
         llm.choose(INJECTED, FACTS)
+
+
+def test_anthropic_reads_json_after_thinking_block(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    import anthropic
+    reply = NS(stop_reason="end_turn", stop_details=None, usage=NS(input_tokens=5, output_tokens=7),
+               content=[NS(type="thinking", thinking=""), NS(type="text", text='{"type": "Q2"}')])
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: NS(messages=NS(create=lambda **kw: reply)))
+    assert llm._anthropic("understand", "q", {}) == ({"type": "Q2"}, {"input_tokens": 5, "output_tokens": 7})
+    reply.stop_reason = "max_tokens"
+    with pytest.raises(llm.LLMError, match="max_tokens"):
+        llm._anthropic("understand", "q", {})
+
+
+def test_openai_provider_sends_no_sampling_and_a_reasoning_cap(monkeypatch):
+    seen = {}
+
+    def post(url, json, headers, **kw):
+        seen.update(json, url=url, auth=headers["Authorization"])
+        body = {"choices": [{"message": {"content": '{"lines": [], "reading": null}'}}],
+                "usage": {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}}
+        return httpx.Response(200, json=body)
+
+    monkeypatch.setenv("ONRECORD_LLM", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(llm.LLMError, match="needs OPENAI_API_KEY"):
+        llm.choose(INJECTED, FACTS)
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.delenv("ONRECORD_LLM_RECORD", raising=False)
+    monkeypatch.delenv("ONRECORD_MODEL_CHOOSE", raising=False)
+    monkeypatch.setattr(httpx, "post", post)
+    assert llm.choose(INJECTED, FACTS)["lines"] == []
+    assert seen["url"] == "https://api.openai.com/v1/chat/completions" and seen["auth"] == "Bearer test"
+    assert seen["model"] == "gpt-6.1-terra" and seen["max_completion_tokens"] == 16384
+    assert not {"temperature", "max_tokens", "chat_template_kwargs"} & seen.keys()
+
+
+def test_gemini_sends_effort_and_bills_thinking_as_output(monkeypatch):
+    seen = {}
+
+    def post(url, json, **kw):
+        seen.update(json, url=url)
+        body = {"choices": [{"message": {"content": '{"lines": [], "reading": null}'}}],
+                "usage": {"prompt_tokens": 253, "completion_tokens": 22, "total_tokens": 1655}}
+        return httpx.Response(200, json=body)
+
+    for k, v in {"ONRECORD_LLM": "gemini", "GEMINI_API_KEY": "test", "ONRECORD_REASONING_EFFORT": "high"}.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.delenv("ONRECORD_LLM_RECORD", raising=False)
+    monkeypatch.delenv("ONRECORD_MODEL_CHOOSE", raising=False)
+    monkeypatch.setattr(httpx, "post", post)
+    out = llm.choose(INJECTED, FACTS)
+    assert seen["url"].startswith("https://generativelanguage.googleapis.com/") and seen["model"] == "gemini-4-hydrogen"
+    assert seen["reasoning_effort"] == "high" and out["_meta"]["output_tokens"] == 1655 - 253

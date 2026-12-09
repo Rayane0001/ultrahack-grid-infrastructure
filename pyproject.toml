@@ -34,7 +34,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["proof", ".claude"]
+extend-exclude = ["proof", ".claude", ".agents"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

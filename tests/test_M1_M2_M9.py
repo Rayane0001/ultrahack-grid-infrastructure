@@ -2,6 +2,8 @@
 import json
 from collections import Counter
 
+import pytest
+
 from onrecord.evals import run
 from tests.fakes import fake_handler, fake_llm, understood
 
@@ -104,3 +106,20 @@ def test_a_failing_rerun_is_counted_not_fatal(db, monkeypatch):  # M9
     monkeypatch.setattr(run, "ask", boom)
     out = run.rerun_real(db)
     assert out["rerun"] == 1 and out["same"] == 0 and "429" in out["errors"][0]["error"]
+
+
+def test_over_quota_the_run_waits_and_asks_again(db, monkeypatch):  # M2
+    calls = []
+
+    def flaky(question, **kw):
+        calls.append(question)
+        if len(calls) == 1:
+            raise run.LLMBusy("NVIDIA API 429")
+        return "answer"
+
+    monkeypatch.setattr(run, "ask_once", flaky)
+    monkeypatch.setattr(run, "WAIT_BUSY", (0,))
+    assert run.ask("Why?") == "answer" and len(calls) == 2
+    monkeypatch.setattr(run, "ask_once", lambda *a, **k: (_ for _ in ()).throw(run.LLMBusy("429")))
+    with pytest.raises(run.LLMBusy):  # still refused after the waits: the question is listed as not answered
+        run.ask("Why?")

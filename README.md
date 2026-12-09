@@ -3,12 +3,15 @@
 Private repo: the Elia files in `materials/` are Restricted Distribution. Never make it public.
 
 - `AGENTS.md`: rules for everyone changing this repo.
+- `context.md`: the event, its agenda and prize, what is still unknown.
 - `HANDOFF.md`: state, measured results, code map.
 - `docs/spec.md`: the specifications to build from.
 - `docs/c1-brief.md`: the challenge brief. `docs/elia-context.md`: domain glossary. `docs/open-data-sources.md`: public data sources. `docs/competitors-c1.md`: competing entries.
 - `brainstorm/submission-draft.md`, `brainstorm/on-record.pdf`: what was submitted.
 - `proof/`: scripts that reproduce the measured results.
 - `docs/pitch-notes.md`: pitch preparation, for the team.
+- `CREDITS.md`: external assets and libraries, with their licences.
+- `.agents/skills/`: shared agent skills (research, adversarial review, idea work).
 
 ## Run
 
@@ -51,7 +54,9 @@ the same commands under systemd (`deploy/`).
 - `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
 - **Fallback (O5), the morning of the pitch:** `scp onrecord@onrecord-c1.polandcentral.cloudapp.azure.com:app/data/backup/onrecord-$(date -u +%F).db data/onrecord.db`
   (the 02:00 backup), then `uv run onrecord serve --host 0.0.0.0` on the laptop, phones on the laptop's hotspot at
-  `http://<laptop IP>:8000/?k=<QR_SECRET>`. Not rehearsed yet.
+  `http://<laptop IP>:8000/?k=<QR_SECRET>`. Rehearsed 8 Dec: the 135 MB backup downloads in under 2 minutes, a
+  question is answered from a phone-sized browser on the laptop's network; not yet tried from a real phone on the
+  hotspot.
 - **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`. Shutting the VM down from inside keeps the compute billed; "deallocate" stops compute but the disk and public IP still bill; only deleting the group stops all of it. Check with `az resource list -g onrecord-rg` (it must fail: group not found).
 
 ## What does not work (7 Dec 2026)

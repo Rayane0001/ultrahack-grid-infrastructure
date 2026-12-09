@@ -36,6 +36,22 @@ def test_reply_is_the_answer_as_a_card(db, monkeypatch):
     assert row["channel"] == "teams" and json.loads(row["conversation"]) == {"service_url": "https://smba.example/emea/"}
 
 
+def test_a_line_without_source_leaves_no_empty_column():
+    from onrecord.answer import Answer, Line, Receipt, Searched
+    from onrecord.render import card
+
+    a = Answer("Q1", "en", "2026-12-08T16:35:00Z", [Line(kind="absence", text="Nothing new.")],
+               Searched([], "2026-12-01", "2026-12-08", 0), Receipt(), notice="No profile set.")
+
+    def empty(node):  # Teams shows "card unsupported" for the whole card when one container is empty
+        if isinstance(node, dict):
+            return any(k in ("items", "columns", "body") and v == [] or empty(v) for k, v in node.items())
+        return isinstance(node, list) and any(empty(x) for x in node)
+
+    [c] = card.cards(a)
+    assert not empty(c) and "Nothing new." in json.dumps(c)
+
+
 def test_thumbs_become_ratings(db, monkeypatch):
     a = answered(db, monkeypatch)
     teams.sent("msg-1", a.id)

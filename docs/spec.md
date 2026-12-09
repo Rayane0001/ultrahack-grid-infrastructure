@@ -4,7 +4,7 @@ v2.0. Private. Editable by any agent. Never reuse an ID. Write the date in "Done
 
 ## 0. Reading guide
 
-- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `HANDOFF.md`. Rules: `AGENTS.md`.
+- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `context.md`. Rules: `AGENTS.md`.
 - Everything here is in scope. Build in the order of §12. At code freeze, a requirement whose test fails is removed from the demo and listed under "what does not work". Nothing half-done on screen.
 - `proof/` holds working scripts and the results measured on 29 Nov. Reuse the logic, never edit the files. "Reuse:" names the script.
 - One test per requirement in `tests/`, named after its ID.
@@ -54,7 +54,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | U4 | Stored per user, nothing else: channel identifier (Teams id, email address, or anonymous cookie on the web page), profile, language, date of last update, facts already shown. Last update and shown facts change only when a digest is sent or a Q1 answer is given. No history = last 7 days. | Database inspected; Q1 asked twice on the web page from the same phone | 2026-12-07 |
 | U5 | Stated rarity: an item is flagged only if rare for the profile, and the rarity is written ("deepest shortfall since June 2024"). Otherwise silence, logged in the journal with the reason. Thresholds in `profiles.yaml`, tuned on history, shown. | A quiet day produces "nothing notable" and "kept silent" journal lines | 2026-12-07 |
 | U6 | "Why for you": each digest item carries the profile rule that selected it ("storage profile: new unit of 25 MW or more"), produced by code from the tags. | Changing profile changes the reason or removes the item | 2026-12-07 |
-| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the tool answers unfiltered and says so; a "what's new" question that names one product ("what matters for mFRR?") is filtered on it for that answer only, and says so. | First message from an unknown user on each surface | 2026-12-07 |
+| U7 | First contact: one question, "What is your product?". Changed later by writing "profile mFRR". Without a profile the "what's new" answer (Q1, the only one a profile filters) is unfiltered and says so; a "what's new" question that names one product ("what matters for mFRR?") is filtered on it for that answer only, and says so. | First message from an unknown user on each surface | 2026-12-07 |
 
 ## 4. Rules
 
@@ -89,6 +89,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | 2026-12-02 |
 | F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | 2026-12-02 |
 | F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | 2026-12-02 |
+| F12 | "Are you sure?", "where does that figure come from?" after an answer: each line of that answer with how it was made and its check redone now (query re-run, quote searched again in the stored letter); the model wrote none of its figures or names. | A challenge after a Q2, a Q5 and a Q1 answer |  |
 
 Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's only free sentence is the optional "reading" line: no digit, names from the party table.
 

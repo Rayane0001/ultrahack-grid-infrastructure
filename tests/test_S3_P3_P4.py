@@ -53,6 +53,8 @@ def test_reply_only_to_authenticated_senders_within_limits(db, outbox, monkeypat
     robot = message("Out of office")
     robot["Auto-Submitted"] = "auto-replied"
     assert mail.handle(db, robot, answer) == "ignored: automated message"
+    own = message("creg: no success since 7 Dec", sender="bot@example.com")  # TEAM_EMAIL may be the bot's own box
+    assert mail.handle(db, own, answer) == "ignored: no sender or our own message"
     assert outbox == []
     assert mail.handle(db, message("Who opposes the T&C BRP?"), answer) == "answered"
     assert outbox[0]["to"] == "analyst@example.org" and outbox[0]["subject"] == "Re: Question"

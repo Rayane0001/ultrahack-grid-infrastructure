@@ -7,7 +7,7 @@ from onrecord import db as dbm
 from onrecord.answer import Line, Searched
 from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
-from onrecord.questions.q2 import event
+from onrecord.questions.q2 import event, shift
 from onrecord.render import day, mw, num, t, when, word
 
 ORDER = {"change": 0, "step": 1, "event": 2, "outage": 3, "news": 4}  # registers before press (R6)
@@ -15,12 +15,19 @@ KINDS = "kind IN ('change', 'step', 'news') OR json_extract(payload, '$.template
 SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202", "news": None}
 
 
+def looking_back(u: dict, as_of: str) -> bool:
+    """A period of more than a month ("in 2026") is a look back, not "what's new": the last update does not apply."""
+    return bool(u.get("period_from")) and u["period_from"] < shift(as_of, -24 * 31)
+
+
 def since(conn, user: str | None, u: dict, as_of: str) -> str:
-    """The user's last update; with no history, or for a product named in the question, the last 7 days (U4) or the
-    period asked (what was already shown stays out through `seen`)."""
+    """The period asked ("in 2026"); else the user's last update; with no history, or for a product named in the
+    question, the last 7 days (U4). What was already shown stays out through `seen`."""
+    if looking_back(u, as_of):
+        return u["period_from"]
     row = user and not u.get("named") and conn.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()
     week = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return (row and row["last_update"]) or u.get("period_from") or week
+    return (row and row["last_update"]) or week
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
@@ -47,6 +54,12 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                 f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
     items.sort(key=lambda i: i.facts[0]["visible_from"], reverse=True)  # newest first, then largest first per kind
     items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
+    if looking_back(u, as_of):  # the largest of each kind in turn, not three of the same kind
+        count, turn = Counter(), []
+        for i in items:
+            count[_kind(i.facts[0])] += 1
+            turn.append(count[_kind(i.facts[0])])
+        items = [i for _, i in sorted(zip(turn, items, strict=True), key=lambda x: x[0])]  # stable: R6 within a turn
     if not items:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "nothing_new", since=when(start, lang))

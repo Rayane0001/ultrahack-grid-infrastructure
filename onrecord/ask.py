@@ -10,7 +10,7 @@ from onrecord import llm, profiles
 from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
-from onrecord.questions import Candidates, Item
+from onrecord.questions import Candidates, Item, q1
 from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
@@ -62,6 +62,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev:  # F11: one level of memory
             u = {**prev["understood"], **{k: v for k, v in u.items()
                                            if v is not None and not (k == "type" and v == "other")}}
+    if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
+        u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]
     names = parties.names(conn)
     step("understand")
@@ -110,7 +112,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
     if len(named) == 1:
         notice = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
-    elif urow and not profile:  # U7: unfiltered, and said so; first contact asks for the product
+    elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
         notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))
     brief_available = not brief and len(items) > len(chosen)
@@ -215,10 +217,13 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
     for r in rejected:
         dbm.log(conn, "rejected", r["text"][:200], reasons=r["reasons"])
     if urow:
-        conn.execute("UPDATE user SET last_question = ?, language = ? WHERE id = ?",
-                     (json.dumps({"question": question, "understood": u}), lang, urow["id"]))
+        if u["type"] != "proof":  # "are you sure?" twice checks the same answer; "yes" still opens its brief
+            conn.execute("UPDATE user SET last_question = ? WHERE id = ?",
+                         (json.dumps({"question": question, "understood": u, "answer": answer.id}), urow["id"]))
+        conn.execute("UPDATE user SET language = ? WHERE id = ?", (lang, urow["id"]))
         if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
-            # one product named in the question: the other products' news stays new, so the instant does not move
-            mark_seen(conn, urow["id"], None if u.get("named") else as_of, [f for i in kept for f in i.line.fact_ids])
+            # a product named, or a look back over months: the rest stays new, so the instant does not move
+            mark_seen(conn, urow["id"], None if u.get("named") or q1.looking_back(u, as_of) else as_of,
+                      [f for i in kept for f in i.line.fact_ids])
     dbm.log(conn, "said", f"{u['type']} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
     return answer

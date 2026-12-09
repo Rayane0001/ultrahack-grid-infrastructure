@@ -253,8 +253,8 @@ def assets(conn, as_of: str) -> dict:
     drivers = Counter(r[0] or "not explained" for r in conn.execute(
         "SELECT main_driver FROM event WHERE visible_from <= ? AND day >= ?", (as_of, bday(year))))
     changes = [{**json.loads(r["payload"]), "query": r["query"], "published": r["published"]} for r in conn.execute(
-        "SELECT payload, query, published FROM fact WHERE kind = 'change' AND visible_from <= ? ORDER BY published "
-        "DESC LIMIT 10", (as_of,))]
+        "SELECT payload, query, published FROM fact WHERE kind = 'change' AND visible_from <= ? AND "  # a new BRP is
+        "json_extract(payload, '$.mw') IS NOT NULL ORDER BY published DESC LIMIT 10", (as_of,))]  # not a unit
     top = max([r["n"] for r in ranking], default=1)
     return {
         "forced": forced_now(conn, as_of), "planned": [notice(o) for o in planned],

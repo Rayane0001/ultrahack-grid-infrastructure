@@ -107,8 +107,14 @@ def test_assets_and_parties_views(client, db, monkeypatch):
                    "first_seen, visible_from) VALUES (?, 'quote', ?, 'creg_B1', ?, 'letter', 'https://creg.be', "
                    "?, ?, ?)", (f"f{i}", party, json.dumps({"party": party, "stance": stance}),
                                 *[f"{seen}T00:00:00Z"] * 3))
+    for i, change in enumerate([{"change": "new_unit", "unit": "Vilvoorde BESS 2", "mw": 100.0},
+                                {"change": "new_brp", "name": "Some Trader AS"}]):  # seen live: no unit, no power
+        db.execute("INSERT INTO fact (id, kind, payload, query, source_title, url, published, first_seen, "
+                   "visible_from) VALUES (?, 'change', ?, 'https://q', 'ods179', 'https://u', ?, ?, ?)",
+                   (f"c{i}", json.dumps(change), *["2026-11-01T00:00:00Z"] * 3))
     db.commit()
     a = client.get("/dashboard/assets").text
+    assert ">100.0 MW</a>" in a and "new unit" in a and "Some Trader AS" not in a and "new brp" not in a
     assert ">1,234.34</a>" in a and "-1,440 MW" in a and 'value="What happened on 2026-11-09' in a
     assert "No forced outage is running in the notices of the record." in a
     p = client.get("/dashboard/parties").text

@@ -53,6 +53,11 @@ Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.aft
 <ul class="fails">
 <li><b>Specific points a party will raise:</b> {{ d.rate.points_right }} of {{ d.rate.points_total }} guessed. Not offered as a feature.</li>
 <li><b>Human check of model grading (M6):</b> not done yet; needs a person.</li>
+{% set b = d.backtests %}
+<li><b>Day-ahead price of tomorrow, forecast before the auction:</b> mean error {{ b.price.mae }} EUR/MWh, against {{ b.price.baseline }} for the price of the same hour today. Not shown.</li>
+<li><b>Spike risk per hour of tomorrow, without day-ahead prices:</b> {{ b.hourly_no_prices.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly_no_prices.baseline }}% for the same hour yesterday. Not shown.</li>
+<li><b>Spike risk per hour of tomorrow, with day-ahead prices:</b> {{ b.hourly.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly.baseline }}% for the same hour yesterday (test {{ b.test_from }} to {{ b.test_to }}, setting chosen on July to December 2025). Measured only: the product does not compute it, so no line shows it.</li>
+<li><b>Weather as an input of these forecasts:</b> not tested: no weather source whose terms we could check allows it.</li>
 {% if r and r.wrong %}<li><b>Question set:</b> {{ r.wrong }} failed, listed above.</li>{% endif %}
 </ul>
 

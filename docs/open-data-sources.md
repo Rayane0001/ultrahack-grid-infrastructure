@@ -43,3 +43,9 @@ Key verified 2026 dataset IDs:
 - **Languages**: feed titles in English; the national-language texts are in each CAP message, which we do not fetch.
 - **History**: none. The feed lists active warnings only and drops cancelled ones, so there is no "what it did to prices" until our own record is long enough: collected since 9 Dec 2026.
 - **People**: none named.
+
+### Weather as a forecast input: three sources looked at on 9 Dec 2026, none used
+Read by an automated page fetch, not by a person. None has an entry in `onrecord/sources.yaml`, so none is collected, and the backtests of spec P6 ran without weather.
+- **Open-Meteo** (`open-meteo.com`): the free API is for non-commercial use only, under 10,000 calls a day, data under CC BY 4.0. Its pricing page and its terms did not agree on whether the historical API is free, and the licence page came back empty. Not used: the terms do not clearly cover us, and a paid plan is excluded.
+- **RMI open data** (`opendata.meteo.be`): the page returned no content and the disclaimer address answered 404, so no licence was found. Not used.
+- **GDACS** (`gdacs.org`): the feed states "European Union (CC BY 4.0)" with credit to GDACS, and its channel element says "public domain". Its own disclaimer: the alerts are automatic, not reviewed, and should not be used for decisions without other sources. Not built (first in the cut order).

@@ -72,6 +72,14 @@ def _operations(conn) -> dict:
     }
 
 
+# `uv run proof/outlook_backtest.py data/elia_cache`, run 9 Dec 2026 (spec P6): forecasts for the hours of tomorrow,
+# trained to 31 Dec 2025. Hit rates in % of the alerts (the 5% riskiest hours of the test); `hourly` is the setting
+# chosen on July to December 2025, before its test; `price` is a mean absolute error in EUR/MWh.
+BACKTESTS = {"test_from": "2026-01-01", "test_to": "2026-12-07", "alerts": 409,
+             "hourly": {"right": 54, "baseline": 35}, "hourly_no_prices": {"right": 34, "baseline": 35},
+             "price": {"mae": 42.5, "baseline": 32.7}}
+
+
 def data(conn) -> dict:
     ledger = len(json.loads((PROOF / "ledger.json").read_text(encoding="utf-8")))
     quotes = conn.execute("SELECT count(*) FROM fact WHERE kind = 'quote' AND json_extract(payload, '$.consultation') "
@@ -87,5 +95,6 @@ def data(conn) -> dict:
                                                                 "kept": annex[2] or 0, "extracted": annex[3] or 0}},
         "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
+        "backtests": BACKTESTS,
         "operations": _operations(conn),
     }

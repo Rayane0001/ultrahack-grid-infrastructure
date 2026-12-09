@@ -216,15 +216,20 @@ alert_spike_baseline:
   nl: "Alerteren zodra de prijzen het afgelopen uur al hoog waren, met evenveel alerts: {baseline}%."
   de: "Warnen, sobald die Preise in der letzten Stunde schon hoch waren, mit gleich vielen Warnungen: {baseline} %."
 figure_outlook:
-  en: "{what}, Elia's day-ahead forecast from {start} to {end}: {low} to {high}, highest at {peak}."
-  fr: "{what}, prévision day-ahead d'Elia du {start} à {end} : de {low} à {high}, au plus haut à {peak}."
-  nl: "{what}, day-aheadprognose van Elia van {start} tot {end}: {low} tot {high}, het hoogst om {peak}."
-  de: "{what}, Day-Ahead-Prognose von Elia vom {start} bis {end}: {low} bis {high}, am höchsten um {peak}."
+  en: "{what}, Elia's most recent forecast from {start} to {end}: {low} to {high}, highest at {peak}."
+  fr: "{what}, dernière prévision d'Elia du {start} à {end} : de {low} à {high}, au plus haut à {peak}."
+  nl: "{what}, meest recente prognose van Elia van {start} tot {end}: {low} tot {high}, het hoogst om {peak}."
+  de: "{what}, neueste Prognose von Elia vom {start} bis {end}: {low} bis {high}, am höchsten um {peak}."
+figure_outlook_flat:
+  en: "{what}, Elia's most recent forecast from {start} to {end}: {value} throughout."
+  fr: "{what}, dernière prévision d'Elia du {start} à {end} : {value} sur toute la période."
+  nl: "{what}, meest recente prognose van Elia van {start} tot {end}: {value} over de hele periode."
+  de: "{what}, neueste Prognose von Elia vom {start} bis {end}: durchgehend {value}."
 figure_outlook_none:
-  en: "{what}: no day-ahead forecast from Elia collected for {start} to {end}."
-  fr: "{what} : aucune prévision day-ahead d'Elia collectée du {start} à {end}."
-  nl: "{what}: geen day-aheadprognose van Elia verzameld van {start} tot {end}."
-  de: "{what}: keine Day-Ahead-Prognose von Elia erfasst vom {start} bis {end}."
+  en: "{what}: no forecast from Elia collected for {start} to {end}."
+  fr: "{what} : aucune prévision d'Elia collectée du {start} à {end}."
+  nl: "{what}: geen prognose van Elia verzameld van {start} tot {end}."
+  de: "{what}: keine Prognose von Elia erfasst vom {start} bis {end}."
 fc_load: {en: "Total load", fr: "Charge totale", nl: "Totale belasting", de: "Gesamtlast"}
 fc_wind: {en: "Wind power", fr: "Production éolienne", nl: "Windproductie", de: "Windstrom"}
 fc_solar: {en: "Solar power", fr: "Production solaire", nl: "Zonne-energie", de: "Solarstrom"}

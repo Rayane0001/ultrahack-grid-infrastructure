@@ -142,7 +142,7 @@ ods210:
 ods002_da:
   collector: elia
   kind: dataset
-  title: "Total load: day-ahead forecast (spike model input)"
+  title: "Total load: Elia's forecasts (day-ahead and most recent)"
   url: https://opendata.elia.be/explore/dataset/ods002/
   languages: [en]
   cadence: hourly
@@ -152,7 +152,7 @@ ods002_da:
 ods086_da:
   collector: elia
   kind: dataset
-  title: "Wind power: day-ahead forecast (spike model input)"
+  title: "Wind power: Elia's forecasts (day-ahead and most recent)"
   url: https://opendata.elia.be/explore/dataset/ods086/
   languages: [en]
   cadence: hourly
@@ -162,7 +162,7 @@ ods086_da:
 ods210_da:
   collector: elia
   kind: dataset
-  title: "Solar PV: day-ahead forecast (spike model input)"
+  title: "Solar PV: Elia's forecasts (day-ahead and most recent)"
   url: https://opendata.elia.be/explore/dataset/ods210/
   languages: [en]
   cadence: hourly

@@ -39,3 +39,11 @@ def test_D1_forecasts_days_ahead_are_fetched_again(db, monkeypatch):  # the late
     monkeypatch.setattr(elia, "fetch", lambda ds, where=None, client=None: asked.append(where) or [])
     elia.collect(db, "ods086_da", {})
     assert asked[0] <= f'datetime>="{(now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")}"'
+
+
+def test_D1_a_column_added_to_a_dataset_is_added_to_its_table(db, monkeypatch):
+    db.execute("CREATE TABLE elia_ods002_da (datetime TEXT, dayaheadforecast, first_seen TEXT NOT NULL, "
+               "visible_from TEXT NOT NULL, PRIMARY KEY (datetime))")  # as created before 9 Dec 2026
+    elia.store(db, "ods002_da", [{"datetime": "2026-12-09T16:00:00Z", "dayaheadforecast": "1",
+                                  "mostrecentforecast": "2"}], live=True)
+    assert db.execute("SELECT mostrecentforecast FROM elia_ods002_da").fetchone()[0] == 2

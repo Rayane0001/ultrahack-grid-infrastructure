@@ -37,19 +37,21 @@ def spike_risk(conn, lang: str, as_of: str) -> Item:
 
 
 def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item:
-    """One series of Elia's day-ahead forecast over the window, as known at as_of, with the query that returns it."""
+    """One series of Elia's most recent forecast over the window, as known at as_of, with the query that returns it."""
     cfg, what = elia.DATASETS[ds], word(lang, FORECASTS[ds])
     has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (f"elia_{ds}",)).fetchone()
-    rows = has and conn.execute(f"SELECT datetime, dayaheadforecast v, first_seen FROM elia_{ds} WHERE datetime >= ? "
-                                "AND datetime < ? AND first_seen <= ? ORDER BY datetime",
+    rows = has and conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM elia_{ds} WHERE datetime >= ? "
+                                "AND datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL "
+                                "ORDER BY datetime",
                                 (start, end, as_of)).fetchall()
     span = dict(what=what, start=when(start, lang), end=hm(end))
     if not rows:
         text, allowed = t(lang, "figure_outlook_none", **span)
         return Item(Line(kind="absence", text=text), allowed, [], source_name=ds)
-    peak = max(rows, key=lambda r: r["v"])
-    text, allowed = t(lang, "figure_outlook", **span, low=mw(min(r["v"] for r in rows), lang),
-                      high=mw(peak["v"], lang), peak=hm(peak["datetime"]))
+    peak, low = max(rows, key=lambda r: r["v"]), min(r["v"] for r in rows)
+    text, allowed = t(lang, "figure_outlook", **span, low=mw(low, lang), high=mw(peak["v"], lang),
+                      peak=hm(peak["datetime"])) if round(low) != round(peak["v"]) else \
+        t(lang, "figure_outlook_flat", **span, value=mw(low, lang))  # solar at night: "0 MW throughout"
     where = " and ".join([f"datetime >= date'{start}' and datetime < date'{end}'"] + [cfg["where"]] * ("where" in cfg))
     query = api(cfg["api"], where, cfg["select"]) + "&limit=100" + "&group_by=datetime" * ("group_by" in cfg)
     seen = max(r["first_seen"] for r in rows)

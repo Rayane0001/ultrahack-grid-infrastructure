@@ -103,19 +103,21 @@ def test_grid_outlook_for_the_hours_asked(live, monkeypatch):  # Q7 grid_outlook
     now = ts(dbm.now())
     start = now.replace(second=0) + timedelta(minutes=-now.minute % 15)
     quarters = [iso(start + timedelta(minutes=15 * i)) for i in range(12)]  # 3 hours stored, 2 asked
-    elia.store(conn, "ods002_da", [{"datetime": q, "dayaheadforecast": 10000 + 100 * i}
+    elia.store(conn, "ods002_da", [{"datetime": q, "dayaheadforecast": 9000, "mostrecentforecast": 10000 + 100 * i}
+                                   for i, q in enumerate(quarters)], live=True)  # the latest forecast is shown
+    elia.store(conn, "ods086_da", [{"datetime": q, "dayaheadforecast": 1, "mostrecentforecast": 3000 - 50 * i}
                                    for i, q in enumerate(quarters)], live=True)
-    elia.store(conn, "ods086_da", [{"datetime": q, "dayaheadforecast": 3000 - 50 * i}
-                                   for i, q in enumerate(quarters)], live=True)
+    elia.store(conn, "ods210_da", [{"datetime": q, "dayaheadforecast": 0, "mostrecentforecast": 0} for q in quarters],
+               live=True)
     conn.commit()
     fake_llm(monkeypatch, understood("figure", metric="grid_outlook"))
     a = ask("I'm a system operator, can you do a forecast for the upcoming 2 hours on the grid?", conn=conn,
             as_of=dbm.now())
     load, wind, solar, spike = a.lines
-    assert load.text.startswith("Total load, Elia's day-ahead forecast from ")
+    assert load.text.startswith("Total load, Elia's most recent forecast from ")
     assert load.text.endswith(f": 10,000 MW to 10,700 MW, highest at {hm(quarters[7])}.")  # 8 quarter-hours
     assert f"datetime >= date'{quarters[0]}' and datetime < date'{quarters[8]}'" in unquote_plus(load.query)
     assert wind.text.endswith(f": 2,650 MW to 3,000 MW, highest at {hm(quarters[0])}.")
     assert "group_by=datetime" in wind.query
-    assert solar.kind == "absence" and solar.text.startswith("Solar power: no day-ahead forecast")
+    assert solar.text.endswith(": 0 MW throughout.")
     assert spike.text.startswith("Price spike risk for the 90 minutes from ")

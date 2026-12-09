@@ -45,12 +45,14 @@ DATASETS = {
                    select="datetime,measured,mostrecentforecast"),
     "ods132": dict(key=["datetime"], time="datetime",
                    select="datetime,afrrbeup,mfrrbesaup,mfrrbedaup,afrrbedown,mfrrbesadown,mfrrbedadown"),
-    # day-ahead forecasts of the near-real-time series, for the spike model's live inputs (P1)
+    # forecasts of the near-real-time series: day-ahead for the spike model's live inputs (P1), most recent for Q7
     "ods002_da": dict(api="ods002", key=["datetime"], time="datetime", where="dayaheadforecast is not null",
-                      select="datetime,dayaheadforecast"),
+                      select="datetime,dayaheadforecast,mostrecentforecast"),
     "ods086_da": dict(api="ods086", key=["datetime"], time="datetime", where="dayaheadforecast is not null",
-                      select="datetime,sum(dayaheadforecast) as dayaheadforecast", group_by="datetime"),
-    "ods210_da": dict(api="ods210", key=["datetime"], time="datetime", select="datetime,dayaheadforecast",
+                      select="datetime,sum(dayaheadforecast) as dayaheadforecast,sum(mostrecentforecast) as "
+                      "mostrecentforecast", group_by="datetime"),
+    "ods210_da": dict(api="ods210", key=["datetime"], time="datetime",
+                      select="datetime,dayaheadforecast,mostrecentforecast",
                       where='region="Belgium" and gridconnectiontype="Total" and dayaheadforecast is not null'),
     "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
                    published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
@@ -66,6 +68,10 @@ def table(conn, ds: str) -> str:
     cols = ", ".join(f"{c} {'TEXT' if c in ('datetime', 'date', 'lastupdated') else ''}" for c in columns(ds))
     conn.execute(f"CREATE TABLE IF NOT EXISTS {name} ({cols}, first_seen TEXT NOT NULL, visible_from TEXT NOT NULL,"
                  f" PRIMARY KEY ({', '.join(DATASETS[ds]['key'])}))")
+    have = {r[1] for r in conn.execute(f"PRAGMA table_info({name})")}
+    for c in columns(ds):  # a column added to a dataset later: the next collection fills it
+        if c not in have:
+            conn.execute(f"ALTER TABLE {name} ADD COLUMN {c}")
     return name
 
 

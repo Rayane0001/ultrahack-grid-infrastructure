@@ -2,6 +2,11 @@
 {% block main %}
 <h1>Journal</h1>
 <p class="hint">What the tool collected, said, and kept silent, and why. Each kind of entry since the day it started being recorded (UTC).</p>
+{# O7 #}
+{% if run.since %}<p><b>Running since {{ run.since[:16] | replace('T', ' ') }} UTC</b>, {{ run.days | round(1) }} days: {{ run.collected }} collections done, {{ run.failed }} failed, the worker restarted {{ run.restarts }} times.</p>{% else %}<p class="flag">The worker has not started on this database yet.</p>{% endif %}
+<h2>What a person had to do ({{ people | length }})</h2>
+<ol class="journal">{% for p in people %}<li class="human"><time>{{ p.at[:16] | replace('T', ' ') }}</time><b>person</b><span>{{ p.what }}<small> ({{ p.source }})</small></span></li>{% endfor %}</ol>
+<h2>Everything, newest first</h2>
 <ul class="kinds">{% for k in since %}<li><b>{{ k.kind }}</b> {{ k.n }} since {{ k.since[:10] }}</li>{% endfor %}</ul>
 <ol class="journal">
 {% for r in rows %}<li class="{{ r.kind }}"><time>{{ r.at[:16] | replace('T', ' ') }}</time><b>{{ r.kind }}</b><span>{{ r.text }}</span></li>{% endfor %}

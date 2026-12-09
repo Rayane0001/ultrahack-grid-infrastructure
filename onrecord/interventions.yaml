@@ -1,0 +1,9 @@
+# O7: every time a person acted on the running service before `onrecord journal note` existed (10 Dec 2026), with
+# where it is written down. From then on the journal holds them (kind 'human'). Deploys of 8 and 9 Dec that nobody
+# wrote down are missing: this list is a lower bound.
+- {at: "2026-12-07T21:25:00Z", what: "First deploy to the Azure VM, database copied from the laptop (scripts/deploy.sh --data)", evidence: "commit d5ede13; first 'worker started' in the production journal"}
+- {at: "2026-12-08T10:00:00Z", what: "Teams bot registered in the Microsoft 365 trial tenant and started on the VM", evidence: "README, commit 30764de"}
+- {at: "2026-12-08T10:00:00Z", what: "New CREG decisions collected on the laptop and copied to the VM (creg.be answers 403 to the VM)", evidence: "README, commit 30764de"}
+- {at: "2026-12-08T21:00:00Z", what: "Laptop fallback rehearsed from the nightly backup", evidence: "README, commit eed697a"}
+- {at: "2026-12-09T00:15:00Z", what: "Deploy", evidence: "plan.md log, 9 Dec 01:15"}
+- {at: "2026-12-09T17:45:00Z", what: "VM .env edited by hand: answers moved to Nemotron 3.5 Super VL after Nemotron 3 Ultra stopped answering", evidence: "plan.md log, 9 Dec 18:45"}

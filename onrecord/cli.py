@@ -1,4 +1,5 @@
-"""onrecord init | collect [source] | worker | serve | ask "question" | eval | replay <date> | mcp | teams"""
+"""onrecord init | collect [source] | worker | serve | ask "question" | eval | journal note "<what>" | replay <date> |
+mcp | teams"""
 import argparse
 import json
 import sys
@@ -39,6 +40,9 @@ def main(argv=None) -> int:
                    "stretch set")
     e.add_argument("--complete", action="store_true", help="M11: last 30 days of price events, outages of 300 MW or "
                    "more and decisions, found in the replayed digests")
+    j = sub.add_parser("journal", help="O7: log what a person did to the running service")
+    j.add_argument("action", choices=["note"])
+    j.add_argument("text")
     r = sub.add_parser("replay", help="replay a day with only what was public at each instant (E1)")
     r.add_argument("date")
     sub.add_parser("mcp", help="MCP server on stdio (S6)")
@@ -65,6 +69,10 @@ def main(argv=None) -> int:
 
         alerts.proof()  # the spike script imports scikit-learn (2 s): at start, not in the first answer that needs it
         uvicorn.run("onrecord.surfaces.web:app", host=args.host, port=args.port)
+    elif args.cmd == "journal":
+        from onrecord import db, interventions
+
+        interventions.note(db.connect(), args.text)
     elif args.cmd == "replay":
         from onrecord.replay import main as replay
 

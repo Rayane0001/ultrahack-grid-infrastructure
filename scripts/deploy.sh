@@ -28,4 +28,5 @@ ssh "onrecord@$HOST" 'set -e
   sudo systemctl daemon-reload
   sudo systemctl enable -q --now $services caddy
   sudo systemctl restart $services caddy
-  systemctl is-active $services caddy'
+  systemctl is-active $services caddy
+  ~/.local/bin/uv run onrecord journal note "deploy from a laptop: code'"${1:+ and database}"'"'

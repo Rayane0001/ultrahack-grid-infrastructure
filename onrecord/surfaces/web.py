@@ -260,7 +260,10 @@ def sources_view(request: Request, uid: Visitor, c: Conn):
 def journal(request: Request, uid: Visitor, c: Conn):
     since = c.execute("SELECT kind, min(at) AS since, count(*) AS n FROM journal GROUP BY kind ORDER BY kind")
     rows = c.execute("SELECT at, kind, text FROM journal ORDER BY id DESC LIMIT 200").fetchall()
-    return page(request, "journal.html", since=since, rows=rows)
+    from onrecord import interventions
+
+    return page(request, "journal.html", since=since, rows=rows, run=interventions.summary(c),
+                people=interventions.listed(c))
 
 
 @app.get("/scoreboard", response_class=HTMLResponse)

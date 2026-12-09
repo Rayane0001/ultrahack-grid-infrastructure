@@ -135,9 +135,9 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 - Answer: Elia's forecasts of load, wind and solar (Q7) over the period; the day-ahead prices already published for Belgium and its neighbours, as facts; the spike risk per hour only if its backtest holds (P6). Three lines at most, Belgian prices first, the neighbours' in the brief. It is the answer of a forecast asked over 12 hours or more (the hours written in the question, else the period the model read), capped at 36 hours; a period that starts beyond 36 hours gets the absence line.
 - Test: after the auction's publication tomorrow's prices are facts with their source; before it the line says they are not published yet; "will prices spike next Tuesday?" gets the absence line (`tests/test_Q9.py`).
 
-**Q10. "What changed in the last hour?"** Done: ☐
-- Answer: what is new and rare for the profile since the previous hourly report (prices, imbalance, outages, warnings, press): Q1 over one hour, with the report's own list of what it showed, so an item is new once. Nothing: "nothing new since HH:MM", with the sources checked. A report to read or ask for, never a push.
-- Test: two reports in a row never share an item; an empty hour gives the "nothing new since" line.
+**Q10. "What changed in the last hour?"** Done: 2026-12-09
+- Answer: what is new and rare for the profile since the previous hourly report (prices, imbalance, outages, warnings, press): Q1 over one hour, with the report's own list of what it showed, so an item is new once. Nothing: "nothing new since HH:MM", with the sources checked. A report to read or ask for, never a push: the worker writes it once an hour for each profile and for none, in the four languages (`surfaces/report.py`), kept two days. Asked in the ask box, a period that starts within the last 24 hours is answered as such and does not move the user's last update.
+- Test: two reports in a row never share an item; an empty hour gives the "nothing new since" line (`tests/test_Q10.py`).
 
 **Q11. "What did the market do after news like this?"** Done: ☐
 - Answer: for a recent press story of kind K (the closed list of §5.4), the number of past stories of that kind followed by a market event (D10) within N days, against the share of all days followed by one. n is shown; under 10 precedents: "too few precedents". Labelled "precedent", never "forecast": no price is predicted from a headline.
@@ -153,7 +153,7 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 | P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | 2026-12-07 |
 | P5 | Predictions on current consultations: for each open or recently closed Elia consultation whose public text we hold (§14.6), the likely stance of each ledger party is logged and dated before the responses are published. | Predictions with their dates visible in the ledger | |
 | P6 | A forecast is shown only if its backtest beats its best naive baseline. Method: the target stated exactly; trained to 31 Dec 2025, tested from 1 Jan 2026; the alert budget fixed before the test; baselines persistence ("same hour yesterday"), the hour-of-day rate of the training period, and random. Tried at the day-ahead horizon: the spike risk per hour of tomorrow, the day-ahead price before its publication, and the same models with weather added. A forecast line is a "prediction" with its target, its inputs and their age, its hit rate, the best baseline and the test period; a loser is listed under the scoreboard's "What failed" and produces no line. New script in `proof/`. | `uv run proof/outlook_backtest.py` prints the table of `HANDOFF.md`; a model that loses produces no line | |
-| P7 | The 07:00 digest gains the day's outlook lines (Q9), each prediction with its track record. | A subscriber's digest holds the outlook lines under what is new | |
+| P7 | The 07:00 digest gains the day's outlook lines (Q9), each prediction with its track record. | A subscriber's digest holds the outlook lines under what is new; a morning with nothing new still sends nothing (`tests/test_P7.py`) | 2026-12-09 |
 
 ### 5.4 Definitions
 

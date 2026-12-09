@@ -452,3 +452,10 @@ rmi_opendata:
   url: https://opendata.meteo.be/
   why: terms
   reason: "No licence found: the page returned no content and its disclaimer address answered 404 (9 Dec 2026)."
+# D14: not collected, terms (read 9 Dec 2026)
+ec_have_your_say:
+  collected: false
+  title: "European Commission 'Have your say': organisations' feedback on EU initiatives"
+  url: https://ec.europa.eu/info/law/better-regulation/have-your-say_en
+  why: terms
+  reason: "The Commission's legal notice (commission.europa.eu/legal-notice_en) licenses only content the EU owns (CC BY 4.0) and says content not owned by the EU may need its rightholders' permission: the feedback is written by its submitters. The portal offers no documented access for scripts, only its own internal API. Spec D14."

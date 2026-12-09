@@ -39,7 +39,9 @@ def test_page_lists_the_responses():
     c = consultation()
     assert (c["id"], c["status"], c["opened"], c["closed"], c["files"]) == (
         "PC_2024_E_04", "Closed", "2024-05-27", "2024-06-19", [ZIP])
-    assert ar.organisation("Energy Traders Europe_Annex.pdf") == "Energy Traders Europe"
+    assert [ar.organisation(n) for n in ("Energy Traders Europe_Annex.pdf", "ENTSO-E response.pdf",
+                                         "Responses/PC-2025-E-03-Energy-Traders-Europe.pdf")] == [
+        "Energy Traders Europe", "ENTSO-E", "Energy Traders Europe"]
 
 
 def test_only_own_verbatim_quotes_reach_q4_and_q5(elia_db, monkeypatch):

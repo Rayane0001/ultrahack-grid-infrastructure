@@ -44,10 +44,12 @@ def page(text: str, url: str) -> dict:
 
 
 def organisation(path: str) -> str:
-    """'Energy Traders Europe_Annex.pdf' → 'Energy Traders Europe'; 'PC-2025-E-03-Eurelectric.pdf' → 'Eurelectric'."""
+    """'Energy Traders Europe_Annex.pdf' → 'Energy Traders Europe'; 'PC-2025-E-03-Energy-Traders-Europe.pdf' and
+    'ENTSO-E response.pdf' → 'Energy Traders Europe' and 'ENTSO-E'."""
     stem = re.sub(r"\.pdf$", "", unquote(path.rsplit("/", 1)[-1]), flags=re.I)
     stem = re.sub(r"^(?:ACER[-_])?PC[-_]\d{4}[-_]E[-_]\d+[-_ ]*", "", stem, flags=re.I)
-    return re.sub(r"[-_ ]*annex\w*$", "", stem, flags=re.I).replace("_", " ").strip()
+    stem = re.sub(r"[-_ ]*(?:annex|response)\w*$", "", stem, flags=re.I).replace("_", " ").strip()
+    return stem.replace("-", " ") if stem.count("-") > 1 and " " not in stem else stem  # hyphens as spaces, not ENTSO-E
 
 
 def responses(c: dict, client) -> list[dict]:

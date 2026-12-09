@@ -127,6 +127,22 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 - Answer, written by code: Elia's most recent forecast of load, wind and solar over the hours asked (6 if none), each line with the Elia query that returns it, or "no forecast collected" per series; then the latest live spike-risk score (P1), ranked against its 2026 test, with the test's hit rate and baseline. The model only picks the type and metric (`grid_outlook`, `spike_risk`); counts and rankings from market data come with their own handlers, not before.
 - Test: `test_grid_outlook_for_the_hours_asked`, `test_spike_risk_on_request` (P1_P2).
 
+**Q8. "Any storm warning?" / "Is anything critical right now?"** Done: ☐
+- Answer, written by code, three lines at most: weather warnings in force for Belgium and its neighbours at the level the reader's profile follows (D13), each with the national service's own title, its time of issue and its validity; forced outages of 300 MW or more (`ods202`) still running, with the measured rate of P2; the latest spike alert (P1) with its hit rate and baseline. Each line names the profile rule that selected it (U6) and the age of what it read. Nothing in force: "nothing active", with what was checked and when. A warning has no measured effect on prices until we hold its history: its line says "no history yet: collected since <date>".
+- Test: a recorded orange warning comes out with its title word for word; a feed read more than 10 minutes ago gives "not up to date since", never a warning; a quiet instant gives the "nothing active, checked at" line.
+
+**Q9. "What is coming in the next 24 to 36 hours?"** Done: ☐
+- Answer: Elia's forecasts of load, wind and solar (Q7) over the period; the day-ahead prices already published for Belgium and its neighbours, as facts; the spike risk per hour only if its backtest holds (P6). Beyond the horizon of what is published: the absence line.
+- Test: after the auction's publication tomorrow's prices are facts with their source; before it the line says they are not published yet; "will prices spike next Tuesday?" gets the absence line.
+
+**Q10. "What changed in the last hour?"** Done: ☐
+- Answer: what is new and rare for the profile since the previous hourly report (prices, imbalance, outages, warnings, press): Q1 over one hour, with the report's own list of what it showed, so an item is new once. Nothing: "nothing new since HH:MM", with the sources checked. A report to read or ask for, never a push.
+- Test: two reports in a row never share an item; an empty hour gives the "nothing new since" line.
+
+**Q11. "What did the market do after news like this?"** Done: ☐
+- Answer: for a recent press story of kind K (the closed list of §5.4), the number of past stories of that kind followed by a market event (D10) within N days, against the share of all days followed by one. n is shown; under 10 precedents: "too few precedents". Labelled "precedent", never "forecast": no price is predicted from a headline.
+- Test: the counts equal the SQL over `story` and `event`; a kind with 9 past stories says "too few precedents".
+
 ### 5.3 What the tool says without being asked
 
 | ID | Requirement | Test | Done |
@@ -136,6 +152,8 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 | P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | 2026-12-07 |
 | P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | 2026-12-07 |
 | P5 | Predictions on current consultations: for each open or recently closed Elia consultation whose public text we hold (§14.6), the likely stance of each ledger party is logged and dated before the responses are published. | Predictions with their dates visible in the ledger | |
+| P6 | A forecast is shown only if its backtest beats its best naive baseline. Method: the target stated exactly; trained to 31 Dec 2025, tested from 1 Jan 2026; the alert budget fixed before the test; baselines persistence ("same hour yesterday"), the hour-of-day rate of the training period, and random. Tried at the day-ahead horizon: the spike risk per hour of tomorrow, the day-ahead price before its publication, and the same models with weather added. A forecast line is a "prediction" with its target, its inputs and their age, its hit rate, the best baseline and the test period; a loser is listed under the scoreboard's "What failed" and produces no line. New script in `proof/`. | `uv run proof/outlook_backtest.py` prints the table of `HANDOFF.md`; a model that loses produces no line | |
+| P7 | The 07:00 digest gains the day's outlook lines (Q9), each prediction with its track record. | A subscriber's digest holds the outlook lines under what is new | |
 
 ### 5.4 Definitions
 
@@ -210,6 +228,7 @@ One core (`ask`), thin surfaces, same answer everywhere.
 | S5 | Every answer has two buttons, useful / not useful, stored per profile: Elia's "relevance" measure. | Ratings appear on the scoreboard | 2026-12-02 |
 | S6 | MCP server: the core exposed as tools (`ask`, party brief, event, positions, file status) for the assistants Elia already has. | An MCP client asks Q5 and receives the same answer object | 2026-12-07 |
 | S7 | Replay page: any day since history start replayed at speed, with only what was public at each instant (R11, E1). | See E1 | 2026-12-07 |
+| S8 | `/outlook`: one page listing the views Q8 to Q11, three lines each then "more", precomputed, linked from the home page (no tab). Each view is first an answer of the ask box, in the same answer object. | At 360 px each view shows three lines at most; served in under 2 s on the VM | |
 
 - **Teams:** a Teams-managed bot (no Azure subscription) in our own tenant, the Microsoft 365 Business Standard free trial. Tenant setup in §12. Register with the Teams Developer CLI: `teams app create --name "On Record" --endpoint https://<host>/api/messages --env .env` (writes `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID`; prints the install link). Code: Python Teams SDK (`github.com/microsoft/teams.py`, `microsoft_teams.apps.App`, `@app.on_message`). Digests and alerts: store each user's conversation id at first contact, then `app.send()`. The jury never enters our Teams: it uses S4 and we show Teams ourselves.
 - **Email:** a free mailbox, no own domain, no personal name in the address; IMAP + SMTP from the standard library. Reply only to senders passing SPF/DKIM, with a limit per sender and per day.
@@ -244,6 +263,7 @@ All in code, not a second model.
 | M7 | Daily journal: what it collected, what it said, what it kept silent and why (below the rarity threshold, duplicate, quote rejected). Each entry kind shows the date it started being recorded. | No gap between start-up and today | |
 | M8 | Nothing important missed: a list of at least 20 events of November 2026 that mattered, built by a person from public sources; count those the replayed digests would have shown. | Rate shown, with the list of misses | |
 | M9 | Real questions: every live answer is logged with its receipt and re-run through the verifier at night. The scoreboard separates the fixed set from real questions. | A question asked on the web page appears there | 2026-12-07 |
+| M10 | Outlook questions (Q8 to Q11) are their own kind of question on the scoreboard: 6 in the stretch set (EN, FR, NL, DE, one trap beyond any horizon), expected values read from the raw rows, and a bulk family wherever SQL gives the expected value. | The same question in the 4 languages gives the same facts | |
 | E1 | Honest replay: during a replay no data with `visible_from` after the displayed instant is read (assertion in the code); the screen says how publication time is approximated. | 9 Nov 2026: notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh | 2026-12-07 |
 
 ## 9. Data and operations
@@ -259,6 +279,7 @@ All in code, not a second model.
 | RSS feeds and press pages of parties, TSOs (incl. 50Hertz, German), regulators, open-access outlets | Title, outlet, link, date in EN, NL, FR, DE. No text behind paywalls | Daily | Main press source. Each site's robots.txt and terms recorded per D9 before collection |
 | GDELT, no key | Press search across outlets, for parties without a feed and for D8 | One query per 5 s at most | Rate-limits hard and may return nothing: never the only source of an answer; failures are silent to the user and logged |
 | ACER (D11); then ENTSO-E consultations, EUR-Lex | Decisions, consultations, published responses, legal texts | Daily | Same D9 check |
+| Meteoalarm (EUMETNET) Atom feeds, no key: Belgium, the Netherlands, France, Germany, Luxembourg (D13) | Weather warnings of the national services: level, type, area, time of issue, validity | 5 min | Terms read 9 Dec: equivalent to CC BY 4.0, plus the service's name, the time of issue, a link to meteoalarm.org and their disclaimer shown; text unchanged; shown as current only from a reading less than 10 minutes old. Active warnings only: no history but ours |
 | elia.be current consultations | Proposal texts for P5 | By hand | §14.6 |
 
 ### 9.2 Data requirements
@@ -276,6 +297,7 @@ All in code, not a second model.
 | D9 | Compliance note per source in `sources.yaml`: terms of use, robots.txt, date checked. A source without a note is not collected. | Shown in the sources view | 2026-12-02 |
 | D10 | Everything is precomputed at collection: event card per extreme day, timeline per file, brief per party. Answering = choosing among prepared facts. | Q2 on a past date with no network call to Elia | 2026-12-02 |
 | D11 | European files: ACER decisions and public consultations feed Q3 and the Q1 digests, with the same timeline and source rules as CREG files. ENTSO-E consultations and EUR-Lex are one more collector each. | One ACER file answers Q3 with a dated timeline; a new ACER publication appears in the next digest | 2026-12-07 |
+| D13 | Weather warnings: one `sources.yaml` entry per country (Meteoalarm feed of the national service). Every warning above green is stored once per area with its level, type, the feed's own title, time of issue, validity and `first_seen`; `last_seen` is the last reading that still listed it, and every reading is recorded, also an empty one. Current only from a reading less than 10 minutes old; otherwise "not up to date since". | The five recorded feeds load once; a warning gone from the feed keeps its row; a stale reading shows nothing as current | 2026-12-09 |
 
 ### 9.3 Data model
 

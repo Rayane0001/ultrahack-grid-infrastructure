@@ -20,7 +20,9 @@ from onrecord.facts.positions import add_doc
 from onrecord.tags import tag
 
 BASE = "https://www.creg.be"
-LISTING = BASE + "/fr/publications?f%5B0%5D=type%3A300&page={}"  # type 300 = Décision
+# type 300 = Décision. CREG's firewall refuses a listing with "&page=" from our server (403 since 7 Dec 2026) and
+# serves the first page without it: a daily run reads that page alone; deeper pages only for the first backfill
+LISTING = BASE + "/fr/publications?f%5B0%5D=type%3A300"
 SINCE = "2023-01-01"
 PAUSE = 3  # seconds between requests
 MARKET = re.compile(r"modalités|conditions|T&C|règles|équilibrage|LFC|réserve|mFRR|aFRR|FRR|BSP|BRP|déséquilibre|"
@@ -54,7 +56,7 @@ def get(client, url: str, tries: int = 5):
 
 
 def listing(page: int, client) -> list[dict]:
-    r = get(client, LISTING.format(page))
+    r = get(client, LISTING + (f"&page={page}" if page else ""))
     out = []
     for block in r.text.split("<article")[1:]:
         m = re.search(r'href="(/fr/publications/decision-(b\d+))".*?<h3>(.*?)</h3>', block, re.S)
@@ -120,12 +122,13 @@ def collect(conn, name: str, cfg: dict) -> int:
         f"doc_{r[0].removeprefix('creg_')}_decision" for r in conn.execute(  # stored without a PDF (confidential)
             "SELECT DISTINCT dossier_id FROM fact WHERE kind = 'step' AND dossier_id LIKE 'creg_%'")}
     row = conn.execute("SELECT last_success FROM source WHERE name = ?", (name,)).fetchone()
-    backfilled = bool(row and row[0])  # a backfill that failed midway resumes through every page
+    last = row and row[0]  # None: first backfill, or one that failed midway, resumes through every page
     client, todo, page = httpx.Client(headers=UA, timeout=120, follow_redirects=True), [], 0
     while items := listing(page, client):
-        todo += [i for i in items if i["date"][:10] >= SINCE and "Elia" in i["title"] and MARKET.search(i["title"])
-                 and f"doc_{i['decision']}_decision" not in done]
-        if min(i["date"][:10] for i in items) < SINCE or (backfilled and not todo and page > 0):
+        new = [i for i in items if f"doc_{i['decision']}_decision" not in done]  # newest first
+        todo += [i for i in new if i["date"][:10] >= SINCE and "Elia" in i["title"] and MARKET.search(i["title"])]
+        oldest = min(i["date"][:10] for i in items)
+        if oldest < SINCE or (last and (len(new) < len(items) or oldest <= last[:10])):  # reached what was seen
             break
         page += 1
     todo += [{"decision": d, "url": positions.CREG.format(d.lower()), "date": date, "title": label}

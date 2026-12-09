@@ -43,22 +43,30 @@ def due(conn, now: datetime) -> list[dict]:
     return out
 
 
-def send_digests(conn, now: datetime | None = None) -> int:
+def run(conn, u: dict, as_of: str, send=None):
+    """One user's digest, journaled: send(answer) when there is news (the 07:00 run); `digest now` replies with it."""
     from onrecord.ask import ask
 
+    a = ask("What happened that matters for my product?", conn=conn, user=u["id"], channel=u["channel"],
+            qtype="Q1", brief=True, as_of=as_of)
+    news = [x for x in a.lines if x.kind != "absence"]
+    if news:  # P7: the day's outlook (Q9) under what is new
+        ahead = ask(OUTLOOK, conn=conn, channel="digest", qtype="figure", given={"metric": "grid_outlook"},
+                    language=a.language, as_of=as_of)
+        a.lines += [x for x in ahead.lines if x.kind != "absence"]
+    if news and send:
+        send(a)
+    dbm.log(conn, "digest", f"digest {'sent' if news else 'kept silent: nothing new'} on {u['channel']}",
+            user=u["id"], lines=len(news))
+    return a
+
+
+def send_digests(conn, now: datetime | None = None) -> int:
     now, sent = now or datetime.now(UTC), 0
     for u in due(conn, now):
-        a = ask("What happened that matters for my product?", conn=conn, user=u["id"], channel=u["channel"],
-                qtype="Q1", brief=True, as_of=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        news = [x for x in a.lines if x.kind != "absence"]
-        if news:
-            ahead = ask(OUTLOOK, conn=conn, channel="digest", qtype="figure", given={"metric": "grid_outlook"},
-                        language=a.language, as_of=a.as_of)
-            a.lines += [x for x in ahead.lines if x.kind != "absence"]
-            deliver(conn, u, t(a.language, "digest_subject", day=day(now.isoformat(), a.language))[0], answer=a)
-            sent += 1
-        dbm.log(conn, "digest", f"digest {'sent' if news else 'kept silent: nothing new'} on {u['channel']}",
-                user=u["id"], lines=len(news))
+        a = run(conn, u, now.strftime("%Y-%m-%dT%H:%M:%SZ"), lambda a, u=u: deliver(
+            conn, u, t(a.language, "digest_subject", day=day(now.isoformat(), a.language))[0], answer=a))
+        sent += any(x.kind != "absence" for x in a.lines)
     return sent
 
 

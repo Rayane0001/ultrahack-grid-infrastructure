@@ -5,8 +5,10 @@ from datetime import datetime, timedelta
 
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched
+from onrecord.collect.meteoalarm import DISCLAIMER
 from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
+from onrecord.questions.outlook import warnings
 from onrecord.questions.q2 import event, shift
 from onrecord.render import day, mw, num, t, when, word
 
@@ -20,10 +22,16 @@ def looking_back(u: dict, as_of: str) -> bool:
     return bool(u.get("period_from")) and u["period_from"] < shift(as_of, -24 * 31)
 
 
+def recent(u: dict, as_of: str) -> bool:
+    """A period that starts within the last 24 hours ("the last hour", the hourly report, Q10) is asked as such:
+    the answer covers it alone and the user's last update does not move."""
+    return bool(u.get("period_from")) and shift(as_of, -24) <= u["period_from"] < as_of
+
+
 def since(conn, user: str | None, u: dict, as_of: str) -> str:
     """The period asked ("in 2026"); else the user's last update; with no history, or for a product named in the
     question, the last 7 days (U4). What was already shown stays out through `seen`."""
-    if looking_back(u, as_of):
+    if looking_back(u, as_of) or recent(u, as_of):
         return u["period_from"]
     row = user and not u.get("named") and conn.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()
     week = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -60,11 +68,14 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             count[_kind(i.facts[0])] += 1
             turn.append(count[_kind(i.facts[0])])
         items = [i for _, i in sorted(zip(turn, items, strict=True), key=lambda x: x[0])]  # stable: R6 within a turn
-    if not items:
+    hour = recent(u, as_of)  # Q10: warnings issued since then come first; they are not facts of the record
+    new = warnings(conn, lang, as_of, profile, since=start)[0] if hour else []
+    if not new + items:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
-        text, allowed = t(lang, "nothing_new", since=when(start, lang))
+        text, allowed = t(lang, "q10_nothing", since=when(start, lang), sources=word(lang, "q10_sources")) if hour \
+            else t(lang, "nothing_new", since=when(start, lang))
         return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, [])])
-    return Candidates(items, searched, ordered=True)
+    return Candidates(new + items, searched, ordered=True, notice=DISCLAIMER if new else None)
 
 
 def _kind(f: dict) -> str:

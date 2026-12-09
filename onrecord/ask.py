@@ -236,7 +236,8 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
         conn.execute("UPDATE user SET language = ? WHERE id = ?", (lang, urow["id"]))
         if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
             # a product named, or a look back over months: the rest stays new, so the instant does not move
-            mark_seen(conn, urow["id"], None if u.get("named") or q1.looking_back(u, as_of) else as_of,
+            mark_seen(conn, urow["id"],
+                      None if u.get("named") or q1.looking_back(u, as_of) or q1.recent(u, as_of) else as_of,
                       [f for i in kept for f in i.line.fact_ids])
     dbm.log(conn, "said", f"{u['type']} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
     return answer

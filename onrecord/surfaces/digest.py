@@ -9,6 +9,7 @@ from onrecord import db as dbm
 from onrecord.render import day, mw, num, t, when
 
 HOUR = 7  # Belgian time
+OUTLOOK = "What is coming in the next 36 hours?"  # P7: the day view of Q9, under what is new
 EVERY = {"daily": timedelta(hours=20), "weekly": timedelta(days=6)}  # margins so a late cycle still sends
 
 
@@ -51,6 +52,9 @@ def send_digests(conn, now: datetime | None = None) -> int:
                 qtype="Q1", brief=True, as_of=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
         news = [x for x in a.lines if x.kind != "absence"]
         if news:
+            ahead = ask(OUTLOOK, conn=conn, channel="digest", qtype="figure", given={"metric": "grid_outlook"},
+                        language=a.language, as_of=a.as_of)
+            a.lines += [x for x in ahead.lines if x.kind != "absence"]
             deliver(conn, u, t(a.language, "digest_subject", day=day(now.isoformat(), a.language))[0], answer=a)
             sent += 1
         dbm.log(conn, "digest", f"digest {'sent' if news else 'kept silent: nothing new'} on {u['channel']}",

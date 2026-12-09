@@ -415,3 +415,6 @@ figure_beyond:
   fr: "Ces perspectives couvrent les {hours} prochaines heures, jusqu'au {limit} : les prix day-ahead ne sont pas publiés au-delà, et nous ne prédisons rien au-delà de ce qui est publié."
   nl: "Deze vooruitblik beslaat de komende {hours} uur, tot {limit}: verder zijn de day-aheadprijzen niet gepubliceerd, en wij voorspellen niets voorbij wat gepubliceerd is."
   de: "Dieser Ausblick umfasst die nächsten {hours} Stunden, bis {limit}: weiter sind die Day-Ahead-Preise nicht veröffentlicht, und wir sagen nichts über das Veröffentlichte hinaus voraus."
+# Hourly report (Q10)
+q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
+q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}

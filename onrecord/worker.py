@@ -15,7 +15,7 @@ from onrecord import collect, config
 from onrecord import db as dbm
 from onrecord.collect.elia import UA
 from onrecord.evals import audit, complete
-from onrecord.facts import events, parties, positions, predictions, registers, risky_hours
+from onrecord.facts import events, open_consultation, parties, positions, predictions, registers, risky_hours
 
 NIGHT_HOUR, BACKUPS, KEEP_DAYS = 2, 3, 30  # Belgian time; backups kept; days a question is kept (§10)
 
@@ -30,6 +30,8 @@ def precompute(conn) -> None:
     if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods179'").fetchone():
         registers.build(conn)
     alerts.check(conn)
+    open_consultation.load(conn)  # P8: the committed predictions, graded once the responses are published
+    open_consultation.grade(conn)
     try:  # P9 fails alone, loudly in the journal: the other facts are already built
         risky_hours.decide(conn)
         risky_hours.grade(conn)

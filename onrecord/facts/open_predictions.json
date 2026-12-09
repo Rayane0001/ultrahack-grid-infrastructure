@@ -1,0 +1,2201 @@
+{
+ "consultation": {
+  "id": "PC_2026_E_10",
+  "dossier": "acer_PC_2026_E_10",
+  "closes": "2026-12-17",
+  "title": "PC_2026_E_10: Public consultation on ACER's preliminary model for assessing electricity flexibility needs in the EU",
+  "url": "https://www.acer.europa.eu/public-consultation/pc2026e10-public-consultation-acers-preliminary-model-assessing-electricity-flexibility-needs-eu"
+ },
+ "made_at": "2026-12-09T22:07:01Z",
+ "predictions": [
+  {
+   "party": "ABOUSCO",
+   "party_id": "p_abousco",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_3783a74f0fca",
+     "quote": "Le calendrier proposé devrait inclure une période de test ou de transition pour évaluer les impacts pratiques des modifications avant leur adoption définitive.",
+     "source": "ABOUSCO response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "ABOUSCO",
+   "party_id": "p_abousco",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_035bad58486e",
+     "quote": "je recommande une évaluation explicite de l’impact économique des modifications proposées. Cette analyse devrait inclure les répercussions potentielles sur les fournisseurs, les opérateurs et les consommateurs finaux",
+     "source": "ABOUSCO response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    },
+    {
+     "fact": "f_a40645e79b94",
+     "quote": "il serait pertinent d’inclure une évaluation de leur compatibilité avec l’intégration croissante des énergies renouvelables, qui constitue une priorité européenne.",
+     "source": "ABOUSCO response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "ABOUSCO",
+   "party_id": "p_abousco",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1e85a86449df",
+     "quote": "il serait utile de préciser davantage comment les modifications proposées contribuent à la coopération interrégionale et au renforcement du marché intégré de l’électricité",
+     "source": "ABOUSCO response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "BDEW",
+   "party_id": "p_bdew",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_cabacbf526f1",
+     "quote": "In the market model suggested by the study, market clearing and transparent price formation as it is, will disappear.",
+     "source": "BDEW response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_fa1308fb4bfd",
+     "quote": "It is of paramount importance that a co-optimised process must not lead to a reduction in variety of energy products and bidding flexibility offered for the SDAC.",
+     "source": "BDEW response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "BDEW",
+   "party_id": "p_bdew",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_0546cf440c82",
+     "quote": "This is a no-regret measure not only in the context of the technological evolution of the electricity system, but also for the optimal dispatch",
+     "source": "BDEW response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_15bb5ae81ea8",
+     "quote": "Therefore, it is necessary to be able to place separate bids for the mentioned markets. The bid design must include simultaneous bidding in both markets.",
+     "source": "BDEW response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "BDEW",
+   "party_id": "p_bdew",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_839108cd7731",
+     "quote": "Another example is the underlying generation mix in the different countries, where Germany still has nuclear capacity, and no battery-capacity is considered.",
+     "source": "BDEW response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_fa1308fb4bfd",
+     "quote": "It is of paramount importance that a co-optimised process must not lead to a reduction in variety of energy products and bidding flexibility offered for the SDAC.",
+     "source": "BDEW response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "BOP",
+   "party_id": "p_bop",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d0a9fffcfc02",
+     "quote": "The communication requirements are currently not clear. We understand that the new protocol is not yet fully defined and is still open for changes.",
+     "source": "BOP response letter, annex of CREG decision (B)3099",
+     "url": "https://www.creg.be/fr/publications/decision-b3099",
+     "published": "2026-04-30"
+    },
+    {
+     "fact": "f_fc36a7b8f27a",
+     "quote": "The proposed availability message will require new and costly implementations at the offshore wind farm side. The required implementation costs are to be fully remunerated in a one-time settlement and sufficient flexibility in implementation time is to be provided.",
+     "source": "BOP response letter, annex of CREG decision (B)3099",
+     "url": "https://www.creg.be/fr/publications/decision-b3099",
+     "published": "2026-04-30"
+    }
+   ]
+  },
+  {
+   "party": "BOP",
+   "party_id": "p_bop",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_78574dec2cbc",
+     "quote": "the ‘variability’ of the curtailment setpoints or number of ‘curtailment cycles’ (towards or below Pmin) needs to be kept at an absolute minimum.",
+     "source": "BOP response letter, annex of CREG decision (B)3023",
+     "url": "https://www.creg.be/fr/publications/decision-b3023",
+     "published": "2025-06-27"
+    },
+    {
+     "fact": "f_fc36a7b8f27a",
+     "quote": "The proposed availability message will require new and costly implementations at the offshore wind farm side. The required implementation costs are to be fully remunerated in a one-time settlement and sufficient flexibility in implementation time is to be provided.",
+     "source": "BOP response letter, annex of CREG decision (B)3099",
+     "url": "https://www.creg.be/fr/publications/decision-b3099",
+     "published": "2026-04-30"
+    }
+   ]
+  },
+  {
+   "party": "BOP",
+   "party_id": "p_bop",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_fc36a7b8f27a",
+     "quote": "The proposed availability message will require new and costly implementations at the offshore wind farm side. The required implementation costs are to be fully remunerated in a one-time settlement and sufficient flexibility in implementation time is to be provided.",
+     "source": "BOP response letter, annex of CREG decision (B)3099",
+     "url": "https://www.creg.be/fr/publications/decision-b3099",
+     "published": "2026-04-30"
+    },
+    {
+     "fact": "f_78574dec2cbc",
+     "quote": "the ‘variability’ of the curtailment setpoints or number of ‘curtailment cycles’ (towards or below Pmin) needs to be kept at an absolute minimum.",
+     "source": "BOP response letter, annex of CREG decision (B)3023",
+     "url": "https://www.creg.be/fr/publications/decision-b3023",
+     "published": "2025-06-27"
+    }
+   ]
+  },
+  {
+   "party": "BSTOR SA/NV",
+   "party_id": "p_bstor",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_dea59479f5e7",
+     "quote": "BSTOR welcomes Elia providing insight in the future (a)FRR needs for giving the right investment signal, but believes that the projections may be too optimistic",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    },
+    {
+     "fact": "f_ae3e8ffac26f",
+     "quote": "BSTOR, supports the methodology and the principle of dynamic dimensioning of the aFRR needs",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    }
+   ]
+  },
+  {
+   "party": "BSTOR SA/NV",
+   "party_id": "p_bstor",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_dea59479f5e7",
+     "quote": "BSTOR welcomes Elia providing insight in the future (a)FRR needs for giving the right investment signal, but believes that the projections may be too optimistic",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    },
+    {
+     "fact": "f_ae3e8ffac26f",
+     "quote": "BSTOR, supports the methodology and the principle of dynamic dimensioning of the aFRR needs",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    }
+   ]
+  },
+  {
+   "party": "BSTOR SA/NV",
+   "party_id": "p_bstor",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_dea59479f5e7",
+     "quote": "BSTOR welcomes Elia providing insight in the future (a)FRR needs for giving the right investment signal, but believes that the projections may be too optimistic",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    },
+    {
+     "fact": "f_ae3e8ffac26f",
+     "quote": "BSTOR, supports the methodology and the principle of dynamic dimensioning of the aFRR needs",
+     "source": "BSTOR SA/NV response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    }
+   ]
+  },
+  {
+   "party": "CEZ",
+   "party_id": "p_cez",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_caf1cd505c0c",
+     "quote": "TSOs and NEMOs must develop a solution to include multilateral linking of bids between all products and market time units (MTUs) so that a true co-optimisation can be performed.",
+     "source": "CEZ response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_bd19fc807003",
+     "quote": "We see little to no benefits in co-optimisation.",
+     "source": "CEZ response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CEZ",
+   "party_id": "p_cez",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_8112dfe1a2d0",
+     "quote": "Therefore, it is necessary to distinguish bids for the different markets. Furthermore, in the bid design it must be included so that market participants can communicate their bids in both markets simultaneously.",
+     "source": "CEZ response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_bd19fc807003",
+     "quote": "We see little to no benefits in co-optimisation.",
+     "source": "CEZ response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CEZ",
+   "party_id": "p_cez",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_bd19fc807003",
+     "quote": "We see little to no benefits in co-optimisation.",
+     "source": "CEZ response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_e69e3db7dbed",
+     "quote": "As explained in the response to the previous question, portfolio-based bidding has\n    numerous advantages and we strongly oppose any regression in this regard.",
+     "source": "CEZ response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CNMC",
+   "party_id": "p_cnmc",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_869c4cd5f106",
+     "quote": "cooptimization is a more overarching concept, affecting the balancing reserve market of all bidding zones, that deserves calm and more in depth analysis.",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_0580cc79fc27",
+     "quote": "it seems premature to hurry up in a cooptimization design to be implemented through the 'back door' (as one of the options for efficient bilateral agreements between TSOs to exchange/share capacity balancing)",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CNMC",
+   "party_id": "p_cnmc",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_94d37ebb7eb2",
+     "quote": "It is still a bit unclear for us if the value to be considered for balancing capacity bids, should be a plain opportunity cost in DA market ( day-ahead energy price - DA energy bid price)",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_0580cc79fc27",
+     "quote": "it seems premature to hurry up in a cooptimization design to be implemented through the 'back door' (as one of the options for efficient bilateral agreements between TSOs to exchange/share capacity balancing)",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CNMC",
+   "party_id": "p_cnmc",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_a830ff75df56",
+     "quote": "We see the value of investigating future developments with regards EUPHEMIA looking for more efficient DA and balancing reserve dispatch, like cooptimization or new products for storage, etc",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_869c4cd5f106",
+     "quote": "cooptimization is a more overarching concept, affecting the balancing reserve market of all bidding zones, that deserves calm and more in depth analysis.",
+     "source": "CNMC response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CRE",
+   "party_id": "p_cre",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_a54161d5039a",
+     "quote": "We should hence keep at this stage of the process, all options open for investigations and postpone decisions on the precise design to be implemented when a large consensus will have emerged",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_434d30eea6a4",
+     "quote": "the model was not calibrated against real word data. Only with a proper calibration or comparison, we can determine with confidence that the model is a fair representation of the reality",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CRE",
+   "party_id": "p_cre",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_551d6a9f83af",
+     "quote": "they are considered as purely non dispatchable. However, in France for example, they can adapt to real-time conditions, and they are even providing aFRR and RR reserves. This hypothesis might vastly overestimate",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_a39cc117099e",
+     "quote": "The impact on forward markets and FTR: indeed, the interconnection capacity available for energy exchanges will be reduced on average and could be more volatile.",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "CRE",
+   "party_id": "p_cre",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_94a1044e0bba",
+     "quote": "No batteries or demand response are included in the model’s mix. Those technologies are however developing at fast pace, and they have no minimum functioning constraints",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_09ed3a7e7e7e",
+     "quote": "The mix used in the model is today’s mix with no evolution, even though things are moving at fast pace (batteries deployment, etc). Moreover, co-optimisation implementation is not expected before 2030.",
+     "source": "CRE response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Centrica",
+   "party_id": "p_centrica",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_2db28009f875",
+     "quote": "Additionally, further analysis is needed on nuclear plant flexibility. Lastly, closed-source\n    data limits peer review and transparency.",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_13c4e4bfbc45",
+     "quote": "Lastly, closed-source data limits peer review and transparency.",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Centrica",
+   "party_id": "p_centrica",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_b56ece4f3140",
+     "quote": "Maintain the quality of day-ahead, intraday and balancing price signals.\n        4) Prevent exclusion of specific market participants and technologies due to reduced product diversity and\n        inadequate linking options.",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_0f67b834910e",
+     "quote": "Until the end of 2025, the primary focus should be on the integrated day-ahead and\nintraday market coupling roadmap, identified as a priority by the Market Stakeholder Committee",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Centrica",
+   "party_id": "p_centrica",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_016993514587",
+     "quote": "It focuses mainly on large thermal plants, sidelining the importance of demand response, energy storage and renewables in balancing reserves.",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_07f240d2521b",
+     "quote": "Your central dispatch approach misses the benefits of self-balancing and self-dispatching. It focuses mainly\n    on large thermal plants, sidelining the importance of demand response, energy storage and renewables",
+     "source": "Centrica response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "DK district heating",
+   "party_id": "p_dk_district_heating",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_3aa1ef04692e",
+     "quote": "LTTRs are remunerated based on which day-ahead market was most liquid (the coupled or the decoupled).",
+     "source": "DK district heating response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-DK-district-heating.pdf",
+     "published": "2025-05-26"
+    },
+    {
+     "fact": "f_540350e5d211",
+     "quote": "the transmission rights from DK1 to Germany only paid out a fraction of the difference between the day-ahead price in DK1 and the day-ahead price used in the liquid German future traded on EEX.",
+     "source": "DK district heating response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-DK-district-heating.pdf",
+     "published": "2025-05-26"
+    }
+   ]
+  },
+  {
+   "party": "DK district heating",
+   "party_id": "p_dk_district_heating",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_c9a73bd60684",
+     "quote": "This is not an acceptable risk, when choosing whether to use hedging products. At least one of them have not hedged their power generation at all since this event.",
+     "source": "DK district heating response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-DK-district-heating.pdf",
+     "published": "2025-05-26"
+    }
+   ]
+  },
+  {
+   "party": "EDF",
+   "party_id": "p_edf",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1bf5bbf070d5",
+     "quote": "The list provided by NEMOs seems sensible, but EDF is not currently in a position to assess whether or not it is comprehensive enough.",
+     "source": "EDF response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_0a21c3e7a3bb",
+     "quote": "EDF recalls its strong opposition to any reduction in the variety of the energy products and bidding flexibility offered for the SDAC meant to accommodate the algorithmic complexity of co-optimisation",
+     "source": "EDF response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EDF",
+   "party_id": "p_edf",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_588d66e40b7c",
+     "quote": "EDF can therefore only favour the first option, the only one discussed so far, to keep offering separate bids.",
+     "source": "EDF response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_9c86604e716c",
+     "quote": "products linking day-ahead and balancing capacity bids are essential for the study to be credible.",
+     "source": "EDF response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EDF",
+   "party_id": "p_edf",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1d017559c146",
+     "quote": "However, in the future, balancing capacity will be provided to a large part by renewables, demand response and storage with different operational costs which limits the validity of the study outcome.",
+     "source": "EDF response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_529f85306581",
+     "quote": "The process should seek to ensure representatives of all types of assets (nuclear, gas, hydro, storage, demand response), of portfolios composition (mix of the previous assets) and also of new assets such as LER.",
+     "source": "EDF response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "ENTSO-E",
+   "party_id": "p_entso-e",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_95af6830058d",
+     "quote": "All TSOs would like to further keep discussions open with ACER taking into consideration current and future Applications of the market-based methodology and the expected development of cross-border exchange of balancing capacity in the future.",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_08",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC_2024_E_08/PC_2024_E_08_Responses.zip",
+     "published": "2025-01-30"
+    },
+    {
+     "fact": "f_9c74741c47bf",
+     "quote": "the study is also limited to this issue and lacks an assessment of whether a market design can be practically implemented within the defined by ACER timelines",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "ENTSO-E",
+   "party_id": "p_entso-e",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_140f35c69bbe",
+     "quote": "the study does not seem to take into account specificity of certain markets, such as the central dispatch model or markets which carry out the procurement of balancing capacity after the Single Day Ahead Coupling",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_a58b0e6bf60a",
+     "quote": "Failure of the algorithm does not only result in a failure to clear the cross-border balancing capacity markets, but in the whole day-ahead market, with severe economic consequences",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "ENTSO-E",
+   "party_id": "p_entso-e",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_07b126da79ad",
+     "quote": "Omitting these resources increases uncertainty about the validity of the study for the future power system.",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_4a0e9ba178f6",
+     "quote": "TSOs doubt whether bids without an explicit price for balancing capacity are appropriate for storage and DR resources, that could potentially provide BC.",
+     "source": "ENTSO-E response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EON Energy Markets",
+   "party_id": "p_eon_energy_markets",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_c6b966bec27f",
+     "quote": "The essence of co-optimization lies in coupling the different markets. However, this does not necessarily mean that a single bid would be appropriate for every market participant.",
+     "source": "EON Energy Markets response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_f4885b3bccfe",
+     "quote": "We welcome the co-optimization as it introduces new opportunities for many market participants and in general makes wholesale markets more efficient, which can potentially decrease the cost of electricity for consumers.",
+     "source": "EON Energy Markets response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Edison",
+   "party_id": "p_edison",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_e902f8ccc398",
+     "quote": "the implementation process, including the R&D activities, should be\n     adjustable in order to take into account the unforeseeable evolution of the operating conditions.",
+     "source": "Edison response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Edison",
+   "party_id": "p_edison",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_5c10c78bc43e",
+     "quote": "it seems that this solution could complexify market participations under co-optimisation\n     since it could entail significant changes in the day-ahead market operations",
+     "source": "Edison response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_bfea710cf005",
+     "quote": "great attention should be dedicated to the definition of the linking of\n     products between BC and DA markets which should allow to adequately reflect technical capabilities and\n     constraints of the assets involved.",
+     "source": "Edison response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Edison",
+   "party_id": "p_edison",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_e902f8ccc398",
+     "quote": "the implementation process, including the R&D activities, should be\n     adjustable in order to take into account the unforeseeable evolution of the operating conditions.",
+     "source": "Edison response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EirGrid plc & SONI",
+   "party_id": "p_eirgrid_&_soni",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_493df6d9cc33",
+     "quote": "The welfare study conducted by ACER does not detail these potential costs, therefore making it difficult to assess the feasibility and potential impact of implementing co-optimisation into the SEM.",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_b0d3b43147ed",
+     "quote": "Co-optimisation would need to align different regulations and objectives between multiple jurisdictions. In SEM, this would be Ireland and France (by energisation of the Celtic).",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EirGrid plc & SONI",
+   "party_id": "p_eirgrid_&_soni",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_e24cc784f235",
+     "quote": "This has the potential to result in a disconnect between the DAM prices and all the other energy markets that follow it.",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_98906f2e27f6",
+     "quote": "R&D efforts can explore alternative sequencing of balancing capacity and the day-ahead energy market (DAM), avoiding the resource and cost-intensive process of changing the single day-ahead coupling (SDAC) algorithm.",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EirGrid plc & SONI",
+   "party_id": "p_eirgrid_&_soni",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_ca436f47aa04",
+     "quote": "Consequently, there would be no welfare loss associated with the start-up costs or minimum generation constraint even if the necessary BC were procured before the DAM.",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_87ad7cb91f4c",
+     "quote": "Even if they only provide volumes for BC, these technologies will remain price takers. Moreover, the inherent characteristics of some of these technologies may prevent them from offering any volume within the day-ahead time frame.",
+     "source": "EirGrid plc & SONI response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EnBW Energie Baden-Württemberg",
+   "party_id": "p_enbw_energie_baden-wurttemberg",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1c4f23594ed9",
+     "quote": "It is most important that a co-optimised process must not lead to a reduction in the variety of energy products and bidding flexibility offered for the SDAC.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_c575c1c516e5",
+     "quote": "The study results are dependant on various specific model assumptions and are not applicable to real world markets. We are clear that these results cannot be taken as basis for implementation decisions.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EnBW Energie Baden-Württemberg",
+   "party_id": "p_enbw_energie_baden-wurttemberg",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_7c569b727991",
+     "quote": "This should include an analysis of the benefits of the reservation of capacity for balancing and the impact of co-optimisation on the DA- and ID markets.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_1c4f23594ed9",
+     "quote": "It is most important that a co-optimised process must not lead to a reduction in the variety of energy products and bidding flexibility offered for the SDAC.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "EnBW Energie Baden-Württemberg",
+   "party_id": "p_enbw_energie_baden-wurttemberg",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1c4f23594ed9",
+     "quote": "It is most important that a co-optimised process must not lead to a reduction in the variety of energy products and bidding flexibility offered for the SDAC.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_a41130c8d80c",
+     "quote": "The underlying data is already outdated (e.g. assumptions on nuclear in Germany), putting into question the applicability of the quantified results to a future electricity system.",
+     "source": "EnBW Energie Baden-Württemberg response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Eneco Energy Trade",
+   "party_id": "p_eneco_energy_trade",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d4059c0cadf3",
+     "quote": "The reduced cross border capacity for ID trading also lead to less liquidity and therefore cost for market participants",
+     "source": "Eneco Energy Trade response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_f332dd0fb73a",
+     "quote": "however the balancing markets are daily or 4h blocks. Clear examples are needed how this should work.",
+     "source": "Eneco Energy Trade response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Energinet",
+   "party_id": "p_energinet",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_90b804d7b1b2",
+     "quote": "include Nordic and all other TSOs in a discussion on the best possible road-ahead for the HCZCA methodology.",
+     "source": "Energinet response to ACER consultation PC_2024_E_08",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC_2024_E_08/PC_2024_E_08_Responses.zip",
+     "published": "2025-01-30"
+    }
+   ]
+  },
+  {
+   "party": "Energinet",
+   "party_id": "p_energinet",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_c65b09375384",
+     "quote": "we believe in the economic benefits of common capacity markets and are committed to collaborate with TSOs and regulators",
+     "source": "Energinet response to ACER consultation PC_2024_E_08",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC_2024_E_08/PC_2024_E_08_Responses.zip",
+     "published": "2025-01-30"
+    },
+    {
+     "fact": "f_a8dd9d94c985",
+     "quote": "The two markets are, from a Nordic understanding, non-comparable since the Baltic region will be applying very high allocation limits used exclusively for sharing",
+     "source": "Energinet response to ACER consultation PC_2024_E_08",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC_2024_E_08/PC_2024_E_08_Responses.zip",
+     "published": "2025-01-30"
+    }
+   ]
+  },
+  {
+   "party": "Energy Traders Europe",
+   "party_id": "p_energy_traders_europe",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_b3dee2c729e9",
+     "quote": "Linking all products with intertemporal links between all market time units (MTUs) needs to be facilitated by the new products.",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_fd6f28dbc76d",
+     "quote": "The structure of the products must ensure the same flexibility as of today. The no-step back principle is essential for market participants.",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Energy Traders Europe",
+   "party_id": "p_energy_traders_europe",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_fbcbf52c6352",
+     "quote": "it must be ensured there is not step back in\nday-ahead bidding formats, and that the complexity that entails co-optimisation would not\nbe detrimental for any future need.",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_f8826ed6fb3e",
+     "quote": "joint clearing of day-ahead market and balancing capacity procurement will result in an increase of",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Energy Traders Europe",
+   "party_id": "p_energy_traders_europe",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_686f191dba73",
+     "quote": "Co-optimisation, as proposed, appears to limit the flexibility of certain generation assets (i.e. storage,",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_5ab814037e66",
+     "quote": "No reserve provisioning by renewables units, batteries or\n    demand side response is considered in the study.",
+     "source": "Energy Traders Europe response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Engie Electrabel",
+   "party_id": "p_engie_electrabel",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d65d15e5f5e5",
+     "quote": "It is needed to assess the potential to increase the number of complex orders in the current methodology, and the opportunities for creating new market products that better capture the technical capabilities of resources",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_09c7a3801afe",
+     "quote": "As a first exploration of market participants needs and requirements, a one-year period should be sufficient.",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Engie Electrabel",
+   "party_id": "p_engie_electrabel",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_e52e1cb9dadd",
+     "quote": "How will XZC value be assessed in case of unilateral linking between BCMs and DAM?",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_ac97b51c1f98",
+     "quote": "The main benefits of the co-optimisation process would be that there is no longer a need to rely on market\n      forecasts to make an optimal bidding strategy between balancing capacity and the day-ahead market.",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Engie Electrabel",
+   "party_id": "p_engie_electrabel",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_09c7a3801afe",
+     "quote": "As a first exploration of market participants needs and requirements, a one-year period should be sufficient.",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_12e39b208efd",
+     "quote": "an extremely important element of the bidding structure – but separate from any specific design –\n    is the need for a sufficient number of bids per portfolio or asset.",
+     "source": "Engie Electrabel response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Eurelectric",
+   "party_id": "p_eurelectric",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_89c7830a8295",
+     "quote": "a more detailed methodology for the forecasting approach should be prepared and consulted on an all TSO level, preferably as part of the HCZCAM, and not to leave it fully open per BCP.",
+     "source": "Eurelectric response to ACER consultation PC_2024_E_08",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC_2024_E_08/PC_2024_E_08_Responses.zip",
+     "published": "2025-01-30"
+    },
+    {
+     "fact": "f_14006fa72676",
+     "quote": "we believe that the potential existence of different national legislation determining local reference prices in case of full decoupling is a source of uncertainty and may lead to market fragmentation.",
+     "source": "Eurelectric response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-Eurelectric.pdf",
+     "published": "2025-05-26"
+    }
+   ]
+  },
+  {
+   "party": "Eurelectric",
+   "party_id": "p_eurelectric",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_6ff029dccba7",
+     "quote": "Eurelectric considers that the finding regarding the contribution of intraday adjustments should provide insight that the current market evolution towards making the short-term markets more responsive",
+     "source": "Eurelectric response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_ffa94a378e80",
+     "quote": "Eurelectric underlines that the co-existence of different market time units for long term and day-ahead markets represents an additional complexity for market participants.",
+     "source": "Eurelectric response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-Eurelectric.pdf",
+     "published": "2025-05-26"
+    }
+   ]
+  },
+  {
+   "party": "Eurelectric",
+   "party_id": "p_eurelectric",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_6ff029dccba7",
+     "quote": "Eurelectric considers that the finding regarding the contribution of intraday adjustments should provide insight that the current market evolution towards making the short-term markets more responsive",
+     "source": "Eurelectric response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_c7615f6c58df",
+     "quote": "would welcome further clarification that negative spreads will not be counted towards the average remuneration (something that is not clearly reflected in the formula on page 4 of the explanatory document",
+     "source": "Eurelectric response to ACER consultation PC_2025_E_03",
+     "url": "https://www.acer.europa.eu/sites/default/files/documents/Official_documents/Public_consultations/PC-2025-E-03/Responses/PC-2025-E-03-Eurelectric.pdf",
+     "published": "2025-05-26"
+    }
+   ]
+  },
+  {
+   "party": "Europex",
+   "party_id": "p_europex",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_5fc39c5c6143",
+     "quote": "it seems to imply a preference for the unit-bidding model – an assumption which is not compliant with Regulation (EU) 943/2019.",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_093ed0484c55",
+     "quote": "Market coupling partners, for instance, would lose flexibility to offer different products in the various markets. For smaller market participants as integrated products might become too complex.",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Europex",
+   "party_id": "p_europex",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_940f8743ea29",
+     "quote": "When these markets are applied in combination, this both in theory and in practice has the effect to marginalise the need for balancing reservation",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_72b5d0254e9d",
+     "quote": "The Intraday market is becoming more important to facilitate balancing of intermittent generation closer to delivery, which is difficult to achieve 12-36 hours ahead in time when the SDAC market closes.",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Europex",
+   "party_id": "p_europex",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_72b5d0254e9d",
+     "quote": "The Intraday market is becoming more important to facilitate balancing of intermittent generation closer to delivery, which is difficult to achieve 12-36 hours ahead in time when the SDAC market closes.",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_093ed0484c55",
+     "quote": "Market coupling partners, for instance, would lose flexibility to offer different products in the various markets. For smaller market participants as integrated products might become too complex.",
+     "source": "Europex response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "FEBEG",
+   "party_id": "p_febeg",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_187acc45fc0c",
+     "quote": "Is 30 min a relevant duration considering that flexibility from T&C Scheduling Agent (as indicated in Art 7.2 (c)) is slow-starting/ slow-stopping",
+     "source": "FEBEG response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    },
+    {
+     "fact": "f_a12041f287e1",
+     "quote": "What is the situation on the local transmission grid as a regulated remuneration of technical flexibility is also considered?",
+     "source": "FEBEG response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "FEBEG",
+   "party_id": "p_febeg",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_187acc45fc0c",
+     "quote": "Is 30 min a relevant duration considering that flexibility from T&C Scheduling Agent (as indicated in Art 7.2 (c)) is slow-starting/ slow-stopping",
+     "source": "FEBEG response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    },
+    {
+     "fact": "f_2cdec9fcebaf",
+     "quote": "Elia may still use Redispatching in the situation where a test would happen to be in conflict with high or medium CRI.",
+     "source": "FEBEG response letter, annex of CREG decision (B)3018",
+     "url": "https://www.creg.be/fr/publications/decision-b3018",
+     "published": "2025-06-27"
+    }
+   ]
+  },
+  {
+   "party": "FEBEG",
+   "party_id": "p_febeg",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_43e68f36fa1b",
+     "quote": "FEBEG is strongly supporting the proposal to foresee the possibility to make a perimeter correction in the context of flexible connection provided it is combined with a grid user contribution based on the day-ahead market price.",
+     "source": "FEBEG response letter, annex of CREG decision (B)3143",
+     "url": "https://www.creg.be/fr/publications/decision-b3143",
+     "published": "2026-02-05"
+    },
+    {
+     "fact": "f_6c80be6f3bbc",
+     "quote": "our support for a BRP correction cannot be used as an implicit approval of the market design on flexible connection (GU contribution) and following updates of connection contracts.",
+     "source": "FEBEG response letter, annex of CREG decision (B)3143",
+     "url": "https://www.creg.be/fr/publications/decision-b3143",
+     "published": "2026-02-05"
+    }
+   ]
+  },
+  {
+   "party": "Febeliec",
+   "party_id": "p_febeliec",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_c6322631796f",
+     "quote": "the new approach, to ensure that a good balance is maintained between more flexibility for BRPs regarding",
+     "source": "Febeliec response letter, annex of CREG decision (B)3143",
+     "url": "https://www.creg.be/fr/publications/decision-b3143",
+     "published": "2026-02-05"
+    },
+    {
+     "fact": "f_22a3800e9570",
+     "quote": "on article 7.3 on demand but also wonders whether all flexibility should always be compensated by Elia, as this might",
+     "source": "Febeliec response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "Febeliec",
+   "party_id": "p_febeliec",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_f426c081ba8a",
+     "quote": "reiterates its request for a local balancing product, that allows better participation of all flexibility, such as the existing mFRR Flex product",
+     "source": "Febeliec response letter, annex of CREG decision (B)2538",
+     "url": "https://www.creg.be/fr/publications/decision-b2538",
+     "published": "2023-07-19"
+    },
+    {
+     "fact": "f_05d85071dfd1",
+     "quote": "Considering the conditional transfer of obligations, Febeliec supports the provision of such framework as it would clearly enable unlocking the participation of more flexibility",
+     "source": "Febeliec response letter, annex of CREG decision (B)2755",
+     "url": "https://www.creg.be/fr/publications/decision-b2755",
+     "published": "2024-02-29"
+    }
+   ]
+  },
+  {
+   "party": "Febeliec",
+   "party_id": "p_febeliec",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_435993515c21",
+     "quote": "are not necessarily straightforward or even feasible for demand, such as a.o. the proposed change request process",
+     "source": "Febeliec response letter, annex of CREG decision (B)3018",
+     "url": "https://www.creg.be/fr/publications/decision-b3018",
+     "published": "2025-06-27"
+    },
+    {
+     "fact": "f_318c5928f58b",
+     "quote": "modules and demand units are mentioned and storage is completely omitted, which seems at the least very strange.",
+     "source": "Febeliec response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "Fluvius",
+   "party_id": "p_fluvius",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_56d8ac45b70c",
+     "quote": "Fluvius meent echter dat ook injectie bij energieopslag eerst kan worden beperkt, gezien de verwachte beperkte impact op eventuele achterliggende processen.",
+     "source": "Fluvius response letter, annex of CREG decision (B)2992",
+     "url": "https://www.creg.be/fr/publications/decision-b2992",
+     "published": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "party": "Green Power Denmark",
+   "party_id": "p_green_power_denmark",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d28d68a4826b",
+     "quote": "Green Power Denmark agrees to further assess the bid design without\n     an explicit price for balancing capacity in the upcoming R&D activities to be carried out by NEMOs and TSOs",
+     "source": "Green Power Denmark response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_d2b7c76aefe2",
+     "quote": "the model used the Co-optimisation benefits study assumes perfect foresight and with the\n    increase in RES in the production mix prognose errors are to be expected",
+     "source": "Green Power Denmark response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Green Power Denmark",
+   "party_id": "p_green_power_denmark",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_5cb3796dcec8",
+     "quote": "this reduces the chances for the market participants to perform self-\n    balancing prior to the activation of ancillary services.",
+     "source": "Green Power Denmark response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_897705ede3e7",
+     "quote": "Upholding the 70% or above cross-zonal capacity\n    allocated to Day ahead and intraday must at least be ensured.",
+     "source": "Green Power Denmark response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "IFIEC Europe",
+   "party_id": "p_ifiec_europe",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_f019b0326cd3",
+     "quote": "IFIEC Europe moreover does not see how co-\n    optimization could work in practice, taking into account the above premise, as it would entail guesstimates\n    from TSOs",
+     "source": "IFIEC Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "IFIEC Europe",
+   "party_id": "p_ifiec_europe",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_f019b0326cd3",
+     "quote": "IFIEC Europe moreover does not see how co-\n    optimization could work in practice, taking into account the above premise, as it would entail guesstimates\n    from TSOs",
+     "source": "IFIEC Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_f1e97415d651",
+     "quote": "insists that all available cross-border capacity is given as soon as possible to the markets, in\n    order to allow for efficient hedging for market actors",
+     "source": "IFIEC Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "IFIEC Europe",
+   "party_id": "p_ifiec_europe",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_f019b0326cd3",
+     "quote": "IFIEC Europe moreover does not see how co-\n    optimization could work in practice, taking into account the above premise, as it would entail guesstimates\n    from TSOs",
+     "source": "IFIEC Europe response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Illwerke",
+   "party_id": "p_illwerke",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_9bc218fe60ec",
+     "quote": "Optimal bidding requires, on the one hand, knowledge of the expected revenues on all linked auctions and downstream markets (capacity and energy) and, on the other hand, the characteristics of the individual assets to be marketed.",
+     "source": "Illwerke response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Illwerke",
+   "party_id": "p_illwerke",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_9bc218fe60ec",
+     "quote": "Optimal bidding requires, on the one hand, knowledge of the expected revenues on all linked auctions and downstream markets (capacity and energy) and, on the other hand, the characteristics of the individual assets to be marketed.",
+     "source": "Illwerke response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_fd5ef31906f3",
+     "quote": "But, in our opinion, the result of a co-optimized auction at 12:00 pm is likewise only a forecast for what will happen 12 to 36 hours later",
+     "source": "Illwerke response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Illwerke",
+   "party_id": "p_illwerke",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d86a4381ca77",
+     "quote": "E.g. in the SDAC there are still no smart Blocks implemented that enable a real optimization of flexible assets like storages.",
+     "source": "Illwerke response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_9bc218fe60ec",
+     "quote": "Optimal bidding requires, on the one hand, knowledge of the expected revenues on all linked auctions and downstream markets (capacity and energy) and, on the other hand, the characteristics of the individual assets to be marketed.",
+     "source": "Illwerke response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Jamtkraft",
+   "party_id": "p_jamtkraft",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_02597253b267",
+     "quote": "Allowing linked flexibility bids would unlock more flexibility and reduce the need for precise spot forecasts when participating with flexibility.",
+     "source": "Jamtkraft response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Jamtkraft",
+   "party_id": "p_jamtkraft",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_02597253b267",
+     "quote": "Allowing linked flexibility bids would unlock more flexibility and reduce the need for precise spot forecasts when participating with flexibility.",
+     "source": "Jamtkraft response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_6b11a57f2b4b",
+     "quote": "I would like to emphasize the need for more advanced products, especially in the day-ahead market.",
+     "source": "Jamtkraft response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Jamtkraft",
+   "party_id": "p_jamtkraft",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_02597253b267",
+     "quote": "Allowing linked flexibility bids would unlock more flexibility and reduce the need for precise spot forecasts when participating with flexibility.",
+     "source": "Jamtkraft response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Metlen",
+   "party_id": "p_metlen",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_8bceb0b8c2a7",
+     "quote": "it is proposed\n            to access if there is the capability (or the computational capacity) to apply the\n            proposed co-optimization model in its full form",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_3a834d2e2410",
+     "quote": "We would invite ACER to include the above mentioned considerations in a consecutive\n        phase of its analysis regarding this proposal",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Metlen",
+   "party_id": "p_metlen",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_00af16154a3e",
+     "quote": "the\n            flexibility provided to market participants regarding bid submissions in the Day\n            Ahead Market for the utilization of their assets through more complex types of\n            orders",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_8bceb0b8c2a7",
+     "quote": "it is proposed\n            to access if there is the capability (or the computational capacity) to apply the\n            proposed co-optimization model in its full form",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Metlen",
+   "party_id": "p_metlen",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_0706212493c3",
+     "quote": "The model does not account for energy storage systems (except pumped storage\n           units), dispatchable RES, and demand response.",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_00af16154a3e",
+     "quote": "the\n            flexibility provided to market participants regarding bid submissions in the Day\n            Ahead Market for the utilization of their assets through more complex types of\n            orders",
+     "source": "Metlen response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "NEMOs",
+   "party_id": "p_nemos",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_30506690b7f0",
+     "quote": "NEMOs would have higher flexibility to reflect market participants’ needs. SDAC would retain its attractiveness;",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_b9bce5678f6a",
+     "quote": "the EMD ruled out the possibility of making unit-based bidding mandatory, but the co-optimization model seems not to follow-up this principle",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "NEMOs",
+   "party_id": "p_nemos",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_30506690b7f0",
+     "quote": "NEMOs would have higher flexibility to reflect market participants’ needs. SDAC would retain its attractiveness;",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_93d056418681",
+     "quote": "doesn’t mention in any way bids from demand response and storage/batteries, which are expected to play an important role in the future power market.",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "NEMOs",
+   "party_id": "p_nemos",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_93d056418681",
+     "quote": "doesn’t mention in any way bids from demand response and storage/batteries, which are expected to play an important role in the future power market.",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_30506690b7f0",
+     "quote": "NEMOs would have higher flexibility to reflect market participants’ needs. SDAC would retain its attractiveness;",
+     "source": "NEMOs response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Orsted",
+   "party_id": "p_orsted",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_8388be6ccb6f",
+     "quote": "we urge ACER to spend sufficient time in collaboration with market participants investigating the consequences of co-optimization on the SDAC market outcomes.",
+     "source": "Orsted response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_ed236a12d922",
+     "quote": "We therefore strongly encourage ACER to investigate the impact on market efficiency by increased complexity and market participants’ reduced ability to optimize their own assets.",
+     "source": "Orsted response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Orsted",
+   "party_id": "p_orsted",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_1202dede5e1d",
+     "quote": "there are different requirements to balancing bids than to bids in day ahead (bid size,\n minimum/maximum price, activation time and so forth) and these are priced differently.",
+     "source": "Orsted response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_6a8c8d570227",
+     "quote": "This implies that when a CHP is producing heat in back pressure mode (or\n somewhere else in the PQ diagram) it has a forced electricity production which must be sold.",
+     "source": "Orsted response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Orsted",
+   "party_id": "p_orsted",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_296cb5a6c8e0",
+     "quote": "The impacts on market efficiency by increased complexity and market participants’ reduced ability to optimize\ntheir own assets needs to be further assessed.",
+     "source": "Orsted response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "RAP",
+   "party_id": "p_rap",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d3e5c47da47c",
+     "quote": "Facilitating cheaper bids from elsewhere through sharing of reserves",
+     "source": "RAP response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "RAP",
+   "party_id": "p_rap",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_5e040e0f4eb6",
+     "quote": "Integrate balancing capacity markets into stack and thereby unlocking efficiency gains.",
+     "source": "RAP response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_786b64b6f7db",
+     "quote": "Reducing uncertainty by reducing reliance on forecasts, removing need to rely on an uncertain assessment of opportunity costs, unlocking efficiency gains.",
+     "source": "RAP response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "RWE Supply & Trading",
+   "party_id": "p_rwe_supply_&_trading",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_70eea30e33d8",
+     "quote": "the structure of both balancing and electricity products should allow MPs to see how their actions in one market affect volumes and prices in the other.",
+     "source": "RWE Supply & Trading response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_3a0652d6fa7a",
+     "quote": "The analysis lacks a thorough examination of multilateral linking. The model does not consider different market designs, such as central dispatch versus self-dispatch.",
+     "source": "RWE Supply & Trading response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "RWE Supply & Trading",
+   "party_id": "p_rwe_supply_&_trading",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_bcc0d1fedae2",
+     "quote": "this approach could likely result in a reduction of risk for bidders, which would be advantageous.",
+     "source": "RWE Supply & Trading response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_875f306faf1b",
+     "quote": "MPs would need the opportunity to communicate their bids in both markets simultaneously. It would then be important for market participants to be able to communicate how these bids interact",
+     "source": "RWE Supply & Trading response to ACER consultation PC_2024_E_01",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_01_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "RWE Supply & Trading",
+   "party_id": "p_rwe_supply_&_trading",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_e46e4e40198d",
+     "quote": "there is no explanation regarding how bids should be structured in the context of co- optimisation, a process that can prove highly complex or even unfeasible, particularly for storage power plants.",
+     "source": "RWE Supply & Trading response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Swedenergy",
+   "party_id": "p_swedenergy",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d6c72b1705e7",
+     "quote": "With increasing shares of non-planeable power production, it is difficult to find any advantages in moving the gate closure of the market further away from real time.",
+     "source": "Swedenergy response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Swedenergy",
+   "party_id": "p_swedenergy",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_8862aa27e228",
+     "quote": "Particularly, we find the authors are rather dismissive of the possibilities of the intraday market.",
+     "source": "Swedenergy response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_7f4a87838edb",
+     "quote": "The price forecasts of market participants are based on more refined methods than a “similar day” approach.",
+     "source": "Swedenergy response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Swedenergy",
+   "party_id": "p_swedenergy",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_d6c72b1705e7",
+     "quote": "With increasing shares of non-planeable power production, it is difficult to find any advantages in moving the gate closure of the market further away from real time.",
+     "source": "Swedenergy response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "TIWAG",
+   "party_id": "p_tiwag",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_2666206f9aaf",
+     "quote": "TIWAG disagrees with the proposal to further assess the bid design without an explicit price for balancing capacity.",
+     "source": "TIWAG response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "TIWAG",
+   "party_id": "p_tiwag",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_2c4d8a24acd5",
+     "quote": "TIWAG strongly believes that freedom of pricing – including the pricing of balancing capacity bids – should remain a cornerstone of the liberalized electricity markets.",
+     "source": "TIWAG response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    },
+    {
+     "fact": "f_2666206f9aaf",
+     "quote": "TIWAG disagrees with the proposal to further assess the bid design without an explicit price for balancing capacity.",
+     "source": "TIWAG response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  },
+  {
+   "party": "Yuso",
+   "party_id": "p_yuso",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_46d3ae2276bd",
+     "quote": "We also ask whether there would be any overall positive impact from changing the activation strategy when considering both active and reactive balancing volumes.",
+     "source": "Yuso response letter, annex of CREG decision (B)3047",
+     "url": "https://www.creg.be/fr/publications/decision-b3047",
+     "published": "2025-07-17"
+    }
+   ]
+  },
+  {
+   "party": "Yuso",
+   "party_id": "p_yuso",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "stance": "asks_change",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_b92fc70acf93",
+     "quote": "However, we note that the impact of changing the activation strategy on reactive balancing - a key part of Elia's balancing philosophy - has not been addressed.",
+     "source": "Yuso response letter, annex of CREG decision (B)3047",
+     "url": "https://www.creg.be/fr/publications/decision-b3047",
+     "published": "2025-07-17"
+    },
+    {
+     "fact": "f_289130bffa15",
+     "quote": "If Elia were to activate only aFRR on such a day, it would likely lose the entire \"reactive balancing merit order\" because the real-time price would not trigger any reactive balancing response.",
+     "source": "Yuso response letter, annex of CREG decision (B)3047",
+     "url": "https://www.creg.be/fr/publications/decision-b3047",
+     "published": "2025-07-17"
+    }
+   ]
+  },
+  {
+   "party": "Yuso",
+   "party_id": "p_yuso",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_289130bffa15",
+     "quote": "If Elia were to activate only aFRR on such a day, it would likely lose the entire \"reactive balancing merit order\" because the real-time price would not trigger any reactive balancing response.",
+     "source": "Yuso response letter, annex of CREG decision (B)3047",
+     "url": "https://www.creg.be/fr/publications/decision-b3047",
+     "published": "2025-07-17"
+    }
+   ]
+  },
+  {
+   "party": "illwerke vkw AG",
+   "party_id": "p_illwerke_vkw",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "stance": "supports",
+   "model": "claude-opus-5-5",
+   "rests_on": [
+    {
+     "fact": "f_fd9f23bdfb2a",
+     "quote": "But in pratice it is not applicable for all types of assets (e.g. unknown level of hydro storages).",
+     "source": "illwerke vkw AG response to ACER consultation PC_2024_E_04",
+     "url": "https://www.acer.europa.eu/sites/default/files/2024-09/PC_2024_E_04_Responses.zip",
+     "published": "2024-09-24"
+    }
+   ]
+  }
+ ],
+ "no_history": [
+  {
+   "party": "DK district heating",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "EON Energy Markets",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "EON Energy Markets",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  },
+  {
+   "party": "Eneco Energy Trade",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "Eneco Energy Trade",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  },
+  {
+   "party": "Energinet",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  },
+  {
+   "party": "Fluvius",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "Fluvius",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "files": 1
+  },
+  {
+   "party": "Green Power Denmark",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 3
+  },
+  {
+   "party": "RAP",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  },
+  {
+   "party": "TIWAG",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  },
+  {
+   "party": "illwerke vkw AG",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "illwerke vkw AG",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "files": 1
+  },
+  {
+   "party": "Österreichs E-Wirtschaft",
+   "topic": "ACER's open-source model to assess flexibility needs across the EU",
+   "files": 1
+  },
+  {
+   "party": "Österreichs E-Wirtschaft",
+   "topic": "modelling short-term markets (day-ahead, intraday, balancing) in the flexibility needs assessment",
+   "files": 1
+  },
+  {
+   "party": "Österreichs E-Wirtschaft",
+   "topic": "contribution of storage, demand response and flexible generation to flexibility needs",
+   "files": 1
+  }
+ ]
+}

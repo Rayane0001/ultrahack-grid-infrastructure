@@ -369,10 +369,9 @@ def extract(step, prompt, schema):
     return out
 
 
-def predict(party: str, desc: str, history: list[dict], topic: str):
+def predict(party: str, desc: str, history: list[dict], topic: str, prompt: str = PREDICT_PROMPT):
     """Q6: the likely stance as one closed label; no text, no figure, no name comes back."""
-    prompt = PREDICT_PROMPT.format(party=party, desc=desc, topic=topic,
-                                   history=json.dumps(history, ensure_ascii=False))
+    prompt = prompt.format(party=party, desc=desc, topic=topic, history=json.dumps(history, ensure_ascii=False))
     out, meta = call("predict", prompt, PREDICT_SCHEMA)
     if out.get("stance") not in STANCES:
         raise LLMError(f"predict returned a stance outside its schema: {out}")

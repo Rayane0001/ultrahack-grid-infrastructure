@@ -63,6 +63,15 @@ On the {{ b.test_from }} to {{ b.test_to }} test (trained to 31 December 2025, s
 {% set p = d.predictions %}
 <p>Replay on the last 4 consultations: {% if p.replay.graded %}{{ pct(p.replay.right, p.replay.graded) }} stances right{% else %}<span class="flag">replay not loaded on this server</span>{% endif %} (baseline "same as usual": {{ d.rate.baseline }} of {{ d.rate.total }}). <span class="flag">graded by a model</span></p>
 <p>Live: {{ p.live.logged }} logged, {{ p.live.graded }} graded so far{% if p.live.graded %}, {{ p.live.right }} right{% endif %}.</p>
+{# P8 #}{% set o = d.open %}{% if o %}
+<h3 id="open-consultation">On a consultation open now: <a href="{{ o.consultation.url }}">{{ o.consultation.title }}</a></h3>
+<p>Predicted on {{ o.made_at[:10] }}, before any response is public; graded when ACER publishes the responses (the consultation closes on {{ o.consultation.closes }}). Stance only: specific points are not predicted ({{ o.rate.points_right }} of {{ o.rate.points_total }} guessed in the replay). The method was measured on Elia consultations: {{ pct(o.rate.right, o.rate.total) }} right, against {{ pct(o.rate.baseline, o.rate.total) }} for "same as usual" <span class="flag">graded by a model</span>; never on ACER's.</p>
+<ul class="predictions">{% for x in o.predictions %}
+  <li><b>PREDICTION</b> {{ x.party }} on {{ x.topic }}: <b>{{ x.stance | replace('_', ' ') }}</b>{% if x.outcome %} · <b class="{{ x.outcome }}">{{ x.outcome }}</b>{% else %} · not graded yet{% endif %}.
+    Rests on: {% for q in x.rests_on %}"{{ q.quote }}" (<a href="{{ q.url }}">{{ q.source }}</a>, {{ q.published }}){% if not loop.last %}; {% endif %}{% endfor %}</li>{% endfor %}
+</ul>
+{% if o.no_history %}<p>No prediction, no past statement on the topic in their responses: {% for x in o.no_history %}{{ x.party }} on {{ x.topic }} ({{ x.files }} files read){% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+{% endif %}
 
 <h2>Nothing important missed</h2>
 <p>{% if d.recall %}{{ pct(d.recall.found, d.recall.events) }} of the events of November 2026 that a person listed from public sources were in the replayed 07:00 digests (measured {{ d.recall.at[:10] }}).{% if d.recall.missed %} Missed: {{ d.recall.missed | join('; ') }}.{% endif %}{% else %}<span class="flag">not measured yet: needs the list of November 2026 events from a person (M8)</span>{% endif %}</p>

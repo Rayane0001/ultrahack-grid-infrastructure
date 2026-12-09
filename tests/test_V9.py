@@ -156,3 +156,38 @@ def test_gemini_sends_effort_and_bills_thinking_as_output(monkeypatch):
     out = llm.choose(INJECTED, FACTS)
     assert seen["url"].startswith("https://generativelanguage.googleapis.com/") and seen["model"] == "gemini-4-hydrogen"
     assert seen["reasoning_effort"] == "high" and out["_meta"]["output_tokens"] == 1655 - 253
+
+
+def test_a_live_step_falls_back_to_the_second_model_said_in_its_meta(monkeypatch, capsys):  # the 9 Dec outage
+    body = {"choices": [{"message": {"content": '{"lines": [], "reading": null}'}}],
+            "usage": {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}}
+    asked = []
+
+    def post(url, json, **kw):
+        asked.append((url, json["model"]))
+        if "nvidia" in url:
+            raise httpx.ReadTimeout("The read operation timed out")
+        return httpx.Response(200, json=body)
+
+    monkeypatch.setenv("ONRECORD_LLM", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "test")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.delenv("ONRECORD_LLM_CACHE", raising=False)
+    monkeypatch.delenv("ONRECORD_LLM_RECORD", raising=False)
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(httpx.ReadTimeout):  # no fallback configured: the failure is the answer
+        llm.call("choose", "q", llm.choose_schema(["f_a"]))
+    monkeypatch.setenv("ONRECORD_LLM_FALLBACK", "gemini:gemini-test")
+    out, meta = llm.call("choose", "q", llm.choose_schema(["f_a"]))
+    assert asked[-1] == (llm.COMPATIBLE["gemini"][0], "gemini-test") and meta["model"] == "gemini-test"
+    assert meta["provider"] == "gemini" and "ReadTimeout" in meta["fallback_from"]
+    assert "model fallback on choose" in capsys.readouterr().err
+    with pytest.raises(httpx.ReadTimeout):  # an extraction (batch) is never answered by another model
+        llm.call("creg_steps", "q", llm.choose_schema(["f_a"]))
+
+
+def test_one_model_setting_for_every_step(monkeypatch):  # a new step ("file") no longer escapes a per-step override
+    monkeypatch.setenv("ONRECORD_LLM", "nvidia")
+    monkeypatch.setenv("ONRECORD_MODEL", "nvidia/m")
+    monkeypatch.setenv("ONRECORD_MODEL_CHOOSE", "nvidia/c")
+    assert (llm.model("file"), llm.model("choose")) == ("nvidia/m", "nvidia/c")

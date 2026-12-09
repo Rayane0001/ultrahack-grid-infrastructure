@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -136,7 +137,7 @@ def provider():
 def model(step):
     name = os.environ.get("ONRECORD_LLM")
     default = COMPATIBLE[name][2] if name in COMPATIBLE else "claude-opus-5-5"
-    return os.environ.get(f"ONRECORD_MODEL_{step.upper()}", default)
+    return os.environ.get(f"ONRECORD_MODEL_{step.upper()}") or os.environ.get("ONRECORD_MODEL") or default
 
 
 def key(step, prompt, schema):
@@ -159,12 +160,12 @@ def _anthropic(step, prompt, schema):
 RETRY_429, RETRY_429_BATCH = (2, 4, 8), (15, 30, 60, 120)  # seconds: an answer waits little, an extraction more
 
 
-def _compatible(step, prompt, schema):
+def _compatible(step, prompt, schema, name=None, mdl=None):
     import httpx
 
-    name, live = provider(), step in LIVE_STEPS
+    name, live = name or provider(), step in LIVE_STEPS
     url, var, _ = COMPATIBLE[name]
-    body = {"model": model(step),
+    body = {"model": mdl or model(step),
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
             "response_format": {"type": "json_schema", "json_schema": {"name": step, "schema": schema, "strict": True}}}
     if name == "nvidia":
@@ -226,8 +227,19 @@ def call(step, prompt, schema):
                                                  "input_tokens": 0, "output_tokens": 0}
     global paid
     paid += 1
-    out, usage = ({"anthropic": _anthropic, "claude-cli": _claude_cli, "replay": _replay}
-                  | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)
+    used, why = model(step), None
+    try:
+        out, usage = ({"anthropic": _anthropic, "claude-cli": _claude_cli, "replay": _replay}
+                      | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)
+    except Exception as e:  # 9 Dec 2026: the free model stopped answering and every live answer failed for an hour
+        fallback = os.environ.get("ONRECORD_LLM_FALLBACK")
+        if not fallback or step not in LIVE_STEPS:
+            raise
+        why, (name, _, used) = f"{name} {model(step)}: {e!r}"[:200], fallback.partition(":")
+        used = used or COMPATIBLE[name][2]
+        print(f"model fallback on {step}: {why}; answered by {name} {used}", file=sys.stderr, flush=True)
+        out, usage = _compatible(step, prompt, schema, name, used)
+        cached = None  # never stored under the main model's name
     if cached:
         cached.parent.mkdir(parents=True, exist_ok=True)
         cached.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
@@ -235,7 +247,8 @@ def call(step, prompt, schema):
         Path(rec).mkdir(parents=True, exist_ok=True)
         (Path(rec) / f"{key(step, prompt, schema)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False),
                                                                  encoding="utf-8")
-    return out, {"provider": name, "model": model(step), "seconds": round(time.monotonic() - t, 2), **usage}
+    return out, {"provider": name, "model": used, "seconds": round(time.monotonic() - t, 2), **usage} | (
+        {"fallback_from": why} if why else {})
 
 
 def understand(question, as_of, previous=None):

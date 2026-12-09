@@ -123,9 +123,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         meta.append(out.pop("_meta"))
         by_key = {i.key: i for i in items}
         chosen, reading = [by_key[x["fact_id"]] for x in out["lines"]], out["reading"]
-        if not chosen and u["type"] in ("Q2", "Q4"):  # every item is the price events or the company asked: the model
-            chosen = items[:limit]  # finding none left "nothing found" (the Ringvaart owner's brief; "why were prices
-            # high last week?" with its 14,400 EUR/MWh shortfall)
+        if not chosen:
+            chosen = cands.sure[:limit]
         rejected += [{"fact_ids": [r["fact_id"]], "text": f"model chose {r['fact_id']}", "reasons": [r["reason"]]}
                      for r in out["rejected"]]
     step("choose")

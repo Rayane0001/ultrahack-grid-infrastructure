@@ -57,7 +57,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     items += [assets] if assets else []
     items += disagreements(conn, party, press, as_of, lang)
     extra = [absence(conn, party, u.get("topic"), quotes, year_ago, as_of, lang)]
-    return Candidates([i for i in items if i], searched, extra=[e for e in extra if e], notice=notice)
+    items = [i for i in items if i]  # every one is about the company asked
+    return Candidates(items, searched, extra=[e for e in extra if e], notice=notice, sure=items)
 
 
 def absence(conn, party, topic, quotes, year_ago, as_of, lang) -> Item | None:

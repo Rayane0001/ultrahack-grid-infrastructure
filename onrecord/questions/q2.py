@@ -60,7 +60,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         items += [outage(conn, x, as_of, lang) for x in units] + [event(f, lang, dated=len(cards) > 1)]
         if n == 0 and c["covered"]:
             items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
-    return Candidates([i for i in items if i], searched, chart=chart(conn, c, as_of, lang),
+    items = [i for i in items if i]
+    return Candidates(items, searched, chart=chart(conn, c, as_of, lang), sure=items,
                       reading=dayahead(conn, c, as_of, lang), ordered=len(cards) > 1)  # a week: the largest first, not
     # the model's pick (it left out the 14,400 EUR/MWh shortfall of "why were prices high last week?")
 

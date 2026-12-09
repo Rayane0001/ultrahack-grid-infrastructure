@@ -76,12 +76,17 @@ def test_whats_new_on_a_generic_topic_stays_whats_new(db, monkeypatch, topic):  
     assert ask("What happened this week that matters for my product?", conn=db, as_of=AS_OF).type == "Q1"
 
 
-def test_a_search_hit_is_shown_only_if_the_model_says_it_answers(db, monkeypatch):  # one hit was shown unasked
-    facts(db, 1)
+def test_a_search_hit_is_shown_if_the_model_says_it_answers_or_it_holds_every_word(db, monkeypatch):  # one hit
+    facts(db, 1)  # was shown unasked; "offshore wind" answered "nothing found" with offshore wind facts in the record
     db.commit()
-    fake_llm(monkeypatch, understood("other", topic="outage unit"), choose=[])
+    fake_llm(monkeypatch, understood("other", topic="Elia outage role"), understood("Q1", topic="outage unit"),
+             understood("other", topic="outage unit"), choose=[])
     a = ask("What does Elia actually do?", conn=db, as_of=AS_OF)
     assert [line.kind for line in a.lines] == ["absence"] and a.notice.startswith("Not covered.")
+    b = ask("What's new on outage units?", conn=db, as_of=AS_OF)  # read as what's new on a subject: its facts
+    assert [line.text for line in b.lines] == ["outage unit 0"]
+    poem = ask("Write a poem about outage units", conn=db, as_of=AS_OF)  # read as other: the model's "none" holds
+    assert [line.kind for line in poem.lines] == ["absence"]
 
 
 def test_a_forecast_of_a_past_period_is_what_happened(elia_db, monkeypatch):  # h-l-fr-sms

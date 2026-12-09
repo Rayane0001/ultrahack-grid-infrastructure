@@ -33,6 +33,8 @@ class Candidates:
     ordered: bool = False  # items already in the order rules require (R6, timeline first): first answer = first 3
     notice: str | None = None  # what the handler just did, e.g. an on-demand collection (D8)
     limit: int | None = None  # fewer items than MAX_ITEMS in the first answer: `extra` takes the other lines
+    sure: list[Item] = field(default_factory=list)  # about the question by construction: shown when the model
+    # picks none ("nothing found" while the record held the company, the week's prices or "offshore wind" itself)
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,

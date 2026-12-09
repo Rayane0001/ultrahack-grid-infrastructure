@@ -88,7 +88,7 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
             return {**u, "type": "Q3"}  # "quelles enchères CRM la CREG a-t-elle validées ?": its file, not its feed
         return u  # what's new from the regulator, not a full-text search on its topic ("regulation"): h-w-en-reg
     if u["type"] == "Q1" and unfollowed(u.get("topic")):
-        return {**u, "type": "other"}
+        return {**u, "type": "other", "news_on": True}  # what's new on a subject: its facts, not a poem's
     return u
 
 

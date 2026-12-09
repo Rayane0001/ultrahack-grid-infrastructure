@@ -28,7 +28,8 @@ uv run onrecord ask "Why was the imbalance price so high on 9 November 2026?"
 ```
 
 `init` reads CREG and ACER decisions with the model: copy `data/extract/` from a running install to skip that (cached
-extractions are reused). `onrecord collect <source>` reruns one source; `onrecord eval` runs the question set;
+extractions are reused). `onrecord collect <source>` reruns one source; `onrecord eval` runs the question set
+(`onrecord eval --dev [q5 x-trap ...]` is the fast loop while changing the bot: see below);
 `onrecord replay 2026-11-09` prints a day as it was public. MCP clients: command `uv run --directory <repo> onrecord mcp`
 (stdio; tools `ask`, `party_brief`, `event`, `positions`, `file_status`).
 
@@ -46,6 +47,46 @@ The image holds the code and the locked dependencies; `.env`, `data/` and `mater
 8 Dec with Podman: image built from a clean base, 152 tests passed with no network, the web page served an empty
 database. `init`, the worker and the Teams bot were not run in a container. The VM does not use this image: it runs
 the same commands under systemd (`deploy/`).
+
+## Fast loop: did my change make the answers better?
+
+```
+uv run onrecord eval --dev            # 42 fixed questions + the stretch set (onrecord/evals/stretch.yaml)
+uv run onrecord eval --dev q5 x-trap  # only the ids starting with these; prints each failing answer
+```
+
+It prints what is wrong, then `FIXED:` and `BROKEN:` against the previous dev run, then the score. Model answers are
+kept in `data/llm_cache/` by prompt and model, so a run costs model calls only for the prompts your change altered:
+about 5 s when nothing reaches the model, about 6 s more per question that does (free quota, shared with the VM).
+Nothing goes to the scoreboard. A jury-style question the bot gets wrong goes into `stretch.yaml` first.
+
+```
+ONRECORD_LLM=nvidia uv run onrecord eval --bench   # every written question: fixed, stretch, hand-written (hand.yaml)
+```
+
+The benchmark: one table by kind of question (price events, files, trust, pushback, bait, vague...), dev beside
+holdout, with answer time and length, and the movement since the last full run (`data/eval_history.jsonl`).
+`hand.yaml` is human-written, each expected value read in the raw rows (`read:`); half of it is a holdout chosen by a
+hash of the id: fix on dev failures only, never read the holdout's (`--holdout` prints its score alone).
+
+At scale, with the expected values read from the source tables, never from the line under test
+(`onrecord/evals/bulk.py`); every answer also passes a line audit: each cited fact exists and was public at `as_of`,
+its link is its fact's source, its quote is word for word in its document, no person is named:
+
+```
+uv run onrecord eval --bulk                  # ~2,100 cases from the record, no model, ~40 s
+uv run onrecord eval --bulk q2 trap          # only these families
+uv run onrecord eval --bulk --all-langs      # every case in EN, FR, NL, DE: ~8,500 cases, ~2 min
+uv run onrecord eval --bulk --model 6        # plus 6 cases per family asked as plain text through the model
+uv run onrecord eval --bulk --online 25      # plus 25 links per kind opened on the live Elia API, figures compared
+ONRECORD_DB=data/prod.db uv run onrecord eval --bulk   # the same on a copy of the production database
+uv run onrecord eval --audit data/prod.db    # every real answer logged in production, audited line by line
+```
+
+Each family prints its rate and the 95% lower bound (Wilson) of what its cases prove; failures with their answers go
+to `data/eval_bulk.failures.json`. Without `--model`, the question type and its fields are given, so these runs
+measure search, wording and verification; only `--model` measures the understanding step. A production copy:
+`ssh onrecord@<host> 'sqlite3 app/data/onrecord.db ".backup /tmp/a.db"'`, then `scp` it to `data/prod.db`.
 
 ## Deployment
 

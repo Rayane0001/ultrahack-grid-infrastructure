@@ -604,3 +604,13 @@ card_none:
 rows_csv: {en: rows (CSV), fr: lignes (CSV), nl: rijen (CSV), de: Zeilen (CSV)}
 sides_head: {en: "| Organisation | Position | Quote | Source | Published |", fr: "| Organisation | Position | Citation | Source | Publié |", nl: "| Organisatie | Standpunt | Citaat | Bron | Gepubliceerd |", de: "| Organisation | Position | Zitat | Quelle | Veröffentlicht |"}
 sides_copy: {en: Copy the table, fr: Copier le tableau, nl: Tabel kopiëren, de: Tabelle kopieren}
+# Q12: press beside a market event
+q12_press:
+  en: "Press ({stories} {story}, {outlets} {outlet}): \"{title}\" ({source}, {day})."
+  fr: "Presse ({stories} {story}, {outlets} {outlet}) : « {title} » ({source}, {day})."
+  nl: "Pers ({stories} {story}, {outlets} {outlet}): \"{title}\" ({source}, {day})."
+  de: "Presse ({stories} {story}, {outlets} {outlet}): \"{title}\" ({source}, {day})."
+q12_story: {en: story, fr: sujet, nl: bericht, de: Meldung}
+q12_stories: {en: stories, fr: sujets, nl: berichten, de: Meldungen}
+q12_outlet: {en: outlet, fr: média, nl: medium, de: Medium}
+q12_outlets: {en: outlets, fr: médias, nl: media, de: Medien}

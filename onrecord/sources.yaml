@@ -294,6 +294,27 @@ gdelt:
   terms: "Free API, no key, documented limit one query per 5 s (enforced in code). Headline, outlet, link and date only. May return nothing: never the only source."
   terms_checked: 2026-12-02
 
+# D16: press history, stored as history (never new). Asked week by week, `per_run` weeks an hour, resumable.
+gdelt_history:
+  collector: gdelt
+  kind: press
+  title: "GDELT DOC 2.0 article search, the last 13 weeks: seed parties and market topics, Belgian outlets in EN, FR, NL, DE"
+  url: https://api.gdeltproject.org/api/v2/doc/doc
+  languages: [en, fr, nl, de]
+  cadence: hourly
+  weeks: 13
+  per_run: 12
+  names_per_query: 8
+  filter: "sourcecountry:belgium"
+  topics:
+    - "(Tihange OR Doel OR kerncentrale OR \"centrale nucléaire\" OR Kernkraftwerk)"
+    - "(stroomprijs OR stroomprijzen OR \"prix de l'électricité\" OR Strompreis OR \"electricity price\")"
+    - "(batterijpark OR thuisbatterij OR \"batterie de stockage\" OR Batteriespeicher OR \"battery storage\")"
+    - "(netcongestie OR \"congestion du réseau\" OR capaciteitsmechanisme OR \"mécanisme de capacité\" OR \"capacity mechanism\")"
+    - "(onbalans OR \"déséquilibre du réseau\" OR Regelenergie OR \"balancing market\" OR blackout)"
+  terms: "Same API and terms as gdelt (checked 2 Dec 2026): free, no key, one query per 5 s (enforced in code), headline, outlet, link and date only."
+  terms_checked: 2026-12-09
+
 # Weather warnings (D13): one entry per country; the national service is the source shown (Meteoalarm terms).
 meteoalarm_be:
   collector: meteoalarm

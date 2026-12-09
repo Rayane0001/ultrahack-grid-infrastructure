@@ -48,7 +48,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     start = since(conn, user, u, as_of)
     end = min(u.get("period_to") or as_of, as_of) if looking_back(u, as_of) else as_of  # "in 2025": not Nov 2026
     facts = dbm.visible(conn, end, f"visible_from > ? AND ({KINDS}) AND id NOT IN (SELECT fact_id FROM seen WHERE "
-                        "user_id = ?) AND NOT (kind = 'news' AND id NOT IN (SELECT lead_fact_id FROM story))",
+                        "user_id = ?) AND NOT (kind = 'news' AND (id NOT IN (SELECT lead_fact_id FROM story) OR "
+                        "coalesce(json_extract(payload, '$.history'), 0)))",  # press loaded as history is never new
                         (start, user or ""))  # one story counts once: only its lead (earliest) item is shown
     searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
                         start[:10], end[:10], len(facts))

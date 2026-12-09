@@ -119,7 +119,7 @@ def _batch(conn, items, source, live) -> int:
             visible_from=dbm.now() if live else it["published"], key=it["url"], dossier_id=it["dossier"],
             party_id=it["parties"][0] if it["parties"] else None, tags=tag(f"{it['title']} {it['english']}"),
             search=it["title"] if it["language"] == "en" else f"{it['title']} ({it['english']})",
-            payload={"template": "news", "source": source, **{k: it[k] for k in (
+            payload={"template": "news", "source": source, "history": not live, **{k: it[k] for k in (
                 "title", "outlet", "language", "kind", "parties", "dossier", "english")}})
         it["story_id"] = _story(conn, fid, it)
         conn.execute("UPDATE fact SET payload = json_set(payload, '$.story', ?) WHERE id=?", (it["story_id"], fid))

@@ -1,13 +1,13 @@
 """Q2: "Prices spiked on Tuesday evening. What happened, and has this happened before?" (both directions)."""
 import re
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
 from onrecord.collect import energycharts, sources
 from onrecord.facts.events import SOLAR_SWITCH
 from onrecord.questions import Candidates, Item, counts, item
-from onrecord.render import day, eur, hm, mw, t, when, word
+from onrecord.render import BRUSSELS, day, eur, hm, mw, num, t, when, word
 from onrecord.render.chart import event_chart
 
 START = "2024-05-22"
@@ -62,8 +62,35 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
     items = [i for i in items if i]
     return Candidates(items, searched, chart=chart(conn, c, as_of, lang), sure=items,
-                      reading=dayahead(conn, c, as_of, lang), ordered=len(cards) > 1)  # a week: the largest first, not
-    # the model's pick (it left out the 14,400 EUR/MWh shortfall of "why were prices high last week?")
+                      reading=dayahead(conn, c, as_of, lang), ordered=len(cards) > 1,  # a week: the largest first,
+                      extra=[x for x in [press(conn, c, as_of, lang)] if x])  # not the model's pick (it left out
+    # the 14,400 EUR/MWh shortfall of "why were prices high last week?")
+
+
+def press(conn, c: dict, as_of: str, lang: str) -> Item | None:
+    """Q12: press that names one of the event's units, from its start to the end of the second Belgian day after it.
+    Chosen by code, a story counted once with every outlet that carried it; no match, no line."""
+    if not c["units"]:
+        return None
+    start = min([u["start"] for u in c["units"]] + [c["at"]])
+    end = (datetime.fromisoformat(c["day"]).replace(tzinfo=BRUSSELS) + timedelta(days=3)).astimezone(UTC)
+    unit = re.compile("|".join(r"\b" + r"\s*".join(map(re.escape, u["unit"].split())) + r"\b" for u in c["units"]),
+                      re.I)  # 'TIHANGE 3' is 'Tihange 3' or 'Tihange3' in a headline, never 'Tihange 1'
+    hits = [f for f in dbm.visible(conn, as_of, "kind = 'news' AND published >= ? AND published < ?",
+                                   (start, end.strftime("%Y-%m-%dT%H:%M:%SZ")))
+            if unit.search(f"{f['payload']['title']} {f['payload'].get('english', '')}")]
+    if not hits:
+        return None
+    stories = sorted({f["payload"]["story"] for f in hits})
+    outlets = conn.execute(f"SELECT count(DISTINCT source_title) FROM fact WHERE kind = 'news' AND visible_from <= ? "
+                           f"AND json_extract(payload, '$.story') IN ({','.join('?' * len(stories))})",
+                           (as_of, *stories)).fetchone()[0]
+    first = min(hits, key=lambda f: f["published"])
+    text, allowed = t(lang, "q12_press", stories=num(len(stories), lang), outlets=num(outlets, lang),
+                      story=word(lang, "q12_story" if len(stories) == 1 else "q12_stories"),
+                      outlet=word(lang, "q12_outlet" if outlets == 1 else "q12_outlets"),
+                      title=first["payload"]["title"], source=first["source_title"], day=day(first["published"], lang))
+    return item(first, text, allowed, facts=[first])
 
 
 def outage(conn, unit: dict, as_of: str, lang: str) -> Item | None:

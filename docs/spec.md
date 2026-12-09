@@ -69,7 +69,7 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | R7 | Organisations only. No record, search or answer about a person. Signatories never extracted. Contact fields of `ods196` never read. |
 | R8 | Public sources only, terms of use respected, no circumvention. elia.be blocks scripts: never fetched by script. |
 | R9 | The error count is shown. Zero is never claimed. What failed stays shown (guessing specific points: 12 of 64). |
-| R10 | Closed answering, open collection. Answers come only from the dated record. If the subject is absent, the tool may run a targeted collection (D8), store the results with their dates, then answer from the record. No web result goes straight into an answer. |
+| R10 | Closed answering, open collection. Answers come only from the dated record. If the subject is absent, the tool may run a targeted collection (D8), store the results with their dates, then answer from the record. No web result goes straight into an answer. The analysis block (F13) is the one place where the model's own knowledge is shown, as reasoning and never as a fact. |
 | R11 | Every query takes an "as of" date (`as_of`): only facts whose `visible_from` (§5.4) is earlier are visible. |
 
 ## 5. What the tool answers
@@ -89,37 +89,38 @@ Two kinds of users: those who decide how Elia's market products evolve, those wh
 | F9 | Receipt under every answer: sources consulted, live links, quotes verified, figures recomputed, lines rejected, duration. | Present on every surface; numbers match the journal | 2026-12-02 |
 | F10 | Copy for a note: the text with numbered sources (title, date, link). A chart's data downloads as CSV. | Pasting into Outlook and Word keeps the links | 2026-12-02 |
 | F11 | Follow-up question: "and for Febeliec?" reuses the topic and period of the previous question. One level of memory. | 3 chains in the test set | 2026-12-02 |
-| F12 | "Are you sure?", "where does that figure come from?" after an answer: each line of that answer with how it was made and its check redone now (query re-run, quote searched again in the stored letter); the model wrote none of its figures or names. | A challenge after a Q2, a Q5 and a Q1 answer |  |
+| F12 | "Are you sure?", "where does that figure come from?" after an answer: each line of that answer with how it was made and its check redone now (query re-run, quote searched again in the stored letter); the model wrote none of its figures or names. | A challenge after a Q2, a Q5 and a Q1 answer | 2026-12-09 |
+| F13 | "Our analysis", only when asked: after an answer ("your analysis?", "what do you advise?"), or when the question itself asks for advice, an impact or a what-if ("should we…", "what if we…"). The model reasons freely, with its own knowledge of the market, over every line the question found, every quote of the party or topic asked about, and the market backdrop computed by code. It is shown under the sourced lines, apart from them and labelled as ours (the brief: "keeps what sources say apart from its own interpretation"): a position, at most 5 points (why, risk, watch, ask), a confidence level and what it is least sure of. A point shows the lines of the record it rests on, with source and date, or "own reasoning". The facts stay locked: the analysis writes no quantity at all (a quantity is read on the line a point rests on), and code deletes a sentence that holds a figure, or a date, a year, an identifier or an organisation name absent from the record given to the model, or a person's name, and counts it on the receipt. A position deleted whole is asked once more, the model told what was deleted and why; deleted again, no analysis is shown. Its quality is not measured, and the block says so. | An analysis asked after a Q4 answer; a point with a figure (even one of the record), an unknown date, identifier or organisation, a person: deleted and counted; a position deleted twice: no analysis; a what-if question gets lines and analysis in one answer; a plain question makes no extra model call |  |
 
-Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's only free sentence is the optional "reading" line: no digit, names from the party table.
+Every surface renders the same answer object (§11). Visible text is assembled by code from templates and exact quotes. The model's free text is the optional "reading" line (no digit, names from the party table) and, when asked, the analysis block (F13).
 
 ### 5.2 The brief's six questions
 
 Each must work on any date since 22 May 2024 and any party in the registers.
 
-**Q1. "What happened this week that matters for my product?"** Done: ☐
+**Q1. "What happened this week that matters for my product?"** Done: 2026-12-09
 - Answer: items new since this user's last update, filtered by profile (U3), rarity (U5), justified (U6): market events, register changes (`ods179`, `ods202`), regulatory steps, deduplicated news about parties.
 - Test: two requests in a row, the second answers "nothing new". A story carried by several outlets appears once.
 
-**Q2. "Prices spiked on Tuesday evening. What happened, and has this happened before?"** Reuse: `elia_proof.py spike`, `coverage`. Done: ☐
+**Q2. "Prices spiked on Tuesday evening. What happened, and has this happened before?"** Reuse: `elia_proof.py spike`, `coverage`. Done: 2026-12-09
 - Answer: the spike (price, time), the drivers in MW, the unexplained share, the units affected, the precedents (§5.4), each with its main driver; those sharing this event's main driver come first, labelled "same cause", the others "different cause".
 - Both directions: price spikes and negative prices. Dates in everyday language are understood. Belgian and neighbouring day-ahead prices are added as context, marked "reading". Says "not explained" when so (15 Aug 2026: spike without a shortfall).
 - Test: `elia_proof.py check` (Tihange 3 = −1,030 MW) passes through `ask`; 6 Apr 2026 (−15,000 EUR/MWh) comes out with its drivers; 10 random dates give figures identical to the queries.
 
-**Q3. "Where does this regulatory change stand, what would it mean for us, and what is the next step?"** Reuse: `elia_proof.py rule`, `units`. Done: ☐
+**Q3. "Where does this regulatory change stand, what would it mean for us, and what is the next step?"** Reuse: `elia_proof.py rule`, `units`. Done: 2026-12-09
 - Answer: the dated timeline of the file (consultation opened, closed, Elia's report, proposal to CREG, decision, entry into force), each step with its source; the next step as written in a source, otherwise "not found"; the quantified effect when Elia published a simulation (`ods212` against `ods134`); the units affected (`ods179`); who said what.
 - Test: for the 7 files of the ledger and one ACER file (D11), every timeline date equals the hand-read value in its reference document: Elia's consultation report (CREG annex) for opened, closed, report; the CREG decision for proposal and decision; for entry into force and next step, the document that states them, else expected value "not found".
 
-**Q4. "I meet Company X on Thursday. What should I know?"** Done: ☐
+**Q4. "I meet Company X on Thursday. What should I know?"** Done: 2026-12-09
 - Answer: what it did recently (registers first, press second), what it said (latest position, quote), what was not found ("no public statement on Y in the last 12 months"). Full brief: assets, positions by topic, evolution, news, open consultations.
 - A party with no letter gets registers and press, with "no response found in N consultations". A company absent from the record triggers D8.
 - Test: works for the 7 parties of the ledger, 10 companies from `ods179` and `ods196`, 3 companies absent from everything.
 
-**Q5. "Who supports this proposal, who opposes it, and why?"** Reuse: `positions/ledger.json`. Done: ☐
+**Q5. "Who supports this proposal, who opposes it, and why?"** Reuse: `positions/ledger.json`. Done: 2026-12-09
 - Answer: per party, stance and exact quote, date of the letter, link to the CREG decision. Parties with no response are listed as such.
 - Test: the example of §5.5 (activation strategy, decision B3047) comes out identical.
 
-**Q6. "Based on its past positions, how is Company Y likely to react to this new topic?"** Reuse: `positions/stance.py`. Done: ☐
+**Q6. "Based on its past positions, how is Company Y likely to react to this new topic?"** Reuse: `positions/stance.py`. Done: 2026-12-09
 - Answer: the likely stance, marked "prediction", with the closest past quotes and the measured rate (62% against 38% for "same as usual"), or "no prior position found". Specific points are not predicted, or else marked as a guess (19% hit rate). No role play. Every prediction goes into the prediction ledger (M5).
 - Test: a topic with no precedent returns "no prior position found".
 
@@ -229,6 +230,7 @@ One core (`ask`), thin surfaces, same answer everywhere.
 | S6 | MCP server: the core exposed as tools (`ask`, party brief, event, positions, file status) for the assistants Elia already has. | An MCP client asks Q5 and receives the same answer object | 2026-12-07 |
 | S7 | Replay page: any day since history start replayed at speed, with only what was public at each instant (R11, E1). | See E1 | 2026-12-07 |
 | S8 | `/outlook`: one page listing the views Q8 to Q11, three lines each then "more" (the full answer on the ask page), linked from the home page (no tab), read for the visitor's profile. Each view is first an answer of the ask box, in the same answer object: now and the coming hours are asked on request without a model, one answer a minute per profile; the last hour is the worker's report, and a report missing or older than two hours is said. The weather disclaimer is shown once. | At 360 px each view shows three lines at most (`tests/test_S8.py`); served in under 2 s on the VM | 2026-12-09 for Q8 to Q10 (0.2 s on the laptop; not measured on the VM: not deployed) |
+| S9 | `/dashboard`, a tab: the record's figures on load, without a question and without a model call, one view per subject. Overview: imbalance price, day-ahead price now and tomorrow, spike risk (shown as a PREDICTION), forced outages running, load, wind, solar, then the size and state of the record (sources up to date, quotes, events, question set, journal). Market: imbalance price and system imbalance of the last 48 hours, day-ahead prices of Belgium and its neighbours today and tomorrow, Elia's forecasts for the next 36 hours, imbalance price per Belgian month. Assets and outages: forced outages running, planned outages of the week, largest price events of 90 days, their main drivers, units with the most forced outages, latest changes to installed units. Parties and files: stances on record, organisations with the most quotes, regulatory files with their last step. Every figure carries the time of its value and its source, a single value the query that returns it; a measured value more than 2 hours old is marked "not current", a missing one says so, a day only partly published gives no mean. Only what was public at the instant of the page is shown (R11). Buttons ("Explain", "Brief me", "Status") ask the question in the ask box. The owner asked for it on 9 Dec against the rule "no dashboard" of `AGENTS.md`; the ask page stays the home page. | Figures of the 9 November evening read from the fixtures, with query and Belgian time; an old value marked, a missing one said; an empty record shows no figure and no chart; a month's mean is the mean of its quarter-hours; a letter not public yet is not counted; no model call; 404 for an unknown view, 403 without the QR link | 2026-12-09 |
 
 - **Teams:** a Teams-managed bot (no Azure subscription) in our own tenant, the Microsoft 365 Business Standard free trial. Tenant setup in §12. Register with the Teams Developer CLI: `teams app create --name "On Record" --endpoint https://<host>/api/messages --env .env` (writes `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID`; prints the install link). Code: Python Teams SDK (`github.com/microsoft/teams.py`, `microsoft_teams.apps.App`, `@app.on_message`). Digests and alerts: store each user's conversation id at first contact, then `app.send()`. The jury never enters our Teams: it uses S4 and we show Teams ourselves.
 - **Email:** a free mailbox, no own domain, no personal name in the address; IMAP + SMTP from the standard library. Reply only to senders passing SPF/DKIM, with a limit per sender and per day.

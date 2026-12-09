@@ -108,11 +108,12 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   lost 13 of 42 questions to it. A paid key (People, not code) removes this; until then, avoid running the question set while the jury asks. The laptop's `.env` holds
   the same key: on 8 Dec an `eval --dev` run on the laptop blocked the VM's answers for over 10 minutes.
 - **Teams (S2):** works only inside our Microsoft 365 trial tenant (Teams → Apps → Built for your org → On Record);
-  the jury's phones use the web page. Checked end to end by script on 8 Dec (welcome on install, answer, push to the
-  chat); the thumbs and the inline chart have not yet been seen in the Teams client by a person. Since that check, the
-  running step is shown under the question instead of "typing" (Teams' stream API): on 8 Dec Teams accepted the four
-  status lines and the card as the stream's last message, sent by script to our chat; how it looks has not been seen
-  by a person. If Teams refuses it, the answer still arrives and the journal says "teams status lines failed".
+  the jury's phones use the web page. Seen in the Teams client on 9 Dec (teams-for-linux, our chat, driven by script
+  with screenshots, no person at the keyboard): the 9 November answer as a card with its inline chart, links and
+  receipt; a thumb up opens Teams' own "What did you like?" box and the rating is stored; "digest daily" then pushes
+  the first digest at once; "digest now" answers "nothing new since". Not seen: the running-step lines (the answer
+  came in 1.5 s), the follow-up buttons and the Q7 chart (not deployed yet). If Teams refuses the stream, the answer
+  still arrives and the journal says "teams status lines failed" (none since 8 Dec).
 - **CREG from the VM:** creg.be's firewall answers 403 to the VM for a paged decision listing (`&page=N`), since 7 Dec.
   The VM reads the first page without a page number (200) and a daily run needs no other; a full backfill runs on the
   laptop. If the first page is refused too, `/sources` shows `creg` late and the journal says why.
@@ -157,6 +158,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [ ] Predictions on current consultations (P5) — blocked: needs the consultation texts in `data/manual/` (spec §14) — Claude
 - [x] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
 - [x] Teams bot (S2) — Claude
+- [x] Teams: `digest now` (P3); chart on the Q7 outlook and spike alerts pushed as that answer (Q7, P1); follow-up buttons (F11, F12, Q7) — Claude. The "today" line of the 07:00 digest is P7 (Mirac), not built twice
 - [x] MCP server (S6) — Claude
 - [x] Replay page with honest visibility (S7, E1) — Claude
 - [x] Evaluation: question set of 42, nightly run, scoreboard page, real questions re-run (M1–M3, M9) — Claude. Mentors' questions (M4) are added to `onrecord/evals/questions.yaml` when we have them

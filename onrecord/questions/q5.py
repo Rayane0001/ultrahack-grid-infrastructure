@@ -10,6 +10,9 @@ from onrecord.questions import HISTORY_START, STOP, Candidates, Item, match, quo
 from onrecord.render import t, word
 from onrecord.verify import norm
 
+MONTHS = set("january february march april may june july august september october november december janvier février "
+             "mars avril mai juin juillet août septembre octobre novembre décembre januari februari maart juni juli "
+             "augustus oktober januar februar märz dezember".split())  # a date in the topic is not its subject
 STANCES = ["supports", "opposes", "asks_change", "asks_clarification", "other"]
 TAKES_STANCE = {"supports", "opposes", "asks_change"}
 
@@ -25,12 +28,20 @@ def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
     if m := re.search(r"(?<!\w)\(?B\)?\s?(\d{4})\b", topic or "", re.I):
         did = f"creg_B{m.group(1)}"
     else:
-        score, terms = Counter(), [w.lower()[:5] for w in re.findall(r"\w{3,}", topic or "") if w.lower() not in STOP]
-        for i, f in enumerate(hits):  # a file only if one of its quotes holds every word of the topic: "nuclear" alone
-            if all(w in f["search"].lower() for w in terms):  # is not "the nuclear phase-out law" (h-q5-en-nuclear)
-                score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
+        score = Counter()
+        for i, f in enumerate(hits):
+            score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
         did = score.most_common(1)[0][0] if score else None
+        terms = [w.lower()[:5] for w in re.findall(r"[^\W\d]{3,}", topic or "") if w.lower() not in STOP | MONTHS]
+        said = " ".join([f["search"] for f in hits if f["dossier_id"] == did] + [titles(conn, did)]).lower()
+        if terms and sum(w in said for w in terms) < .75 * len(terms):  # "nuclear" alone is not "the nuclear
+            did = None  # phase-out law" (h-q5-en-nuclear: half its words); "reactive power model contract" is 3 of 4
     return did, [f for f in hits if f["dossier_id"] == did]
+
+
+def titles(conn, did: str | None) -> str:
+    row = did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()
+    return row[0] if row else ""
 
 
 def opening(conn, quotes: list[dict]) -> dict:

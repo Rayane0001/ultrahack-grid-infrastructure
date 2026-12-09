@@ -119,6 +119,9 @@ Each is one edit of one file, pinned by a test in `tests/test_O8.py`.
 ## What does not work (freeze pass, 10 Dec 2026 00:00; a later push reopens it)
 
 Shown as such in the product (scoreboard "What failed") or listed here; never demoed as working.
+- **Three lines on one phone screen (R12):** at 360 × 740 px a price-event answer runs slightly past one screen and a
+  who-supports answer takes about 1.5 screens (three whole quotes; a quote is never cut). The answer scrolls into view
+  when it arrives; screenshots of the six example questions, 9 Dec.
 - **Model quota:** the free NVIDIA endpoint answers 429 above a few dozen calls a minute. An answer retries for 14 s,
   then says "ask again in a minute"; the 7 Dec run of the question set on the VM, sharing the key with other runs,
   lost 13 of 42 questions to it. A paid key (People, not code) removes this; until then, avoid running the question set while the jury asks. The laptop's `.env` holds

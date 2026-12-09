@@ -9,6 +9,7 @@ v2.0. Private. Editable by any agent. Never reuse an ID. Write the date in "Done
 - `proof/` holds working scripts and the results measured on 29 Nov. Reuse the logic, never edit the files. "Reuse:" names the script.
 - One test per requirement in `tests/`, named after its ID.
 - Code, README, default interface: English.
+- Requirements added for the code freeze: `docs/spec-freeze.md`.
 
 ## 1. Goal and scoring
 

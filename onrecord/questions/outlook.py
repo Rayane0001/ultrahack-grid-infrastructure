@@ -1,20 +1,23 @@
 """Q8 "is anything critical right now?": what is in force at as_of, each line with its proof and the profile rule
-that selected it (U6); what is not in force is said with what was read and when (R4). Written by code."""
+that selected it (U6); what is not in force is said with what was read and when (R4). Q9 "what is coming in the next
+24 to 36 hours?": the day-ahead prices already published and Elia's forecasts. Written by code."""
 from collections import defaultdict
 from datetime import timedelta
+from itertools import pairwise
 
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
-from onrecord.collect import meteoalarm, sources
+from onrecord.collect import energycharts, meteoalarm, sources
 from onrecord.collect.elia import PAGE
 from onrecord.facts.alerts import OUTAGE_RATE
-from onrecord.facts.events import api, ts
+from onrecord.facts.events import api, iso, ts
 from onrecord.llm import MAX_ITEMS
-from onrecord.questions import Candidates, Item
-from onrecord.render import day, hm, mw, num, t, when, word
+from onrecord.questions import Candidates, Item, figure
+from onrecord.render import day, eur, hm, mw, num, t, when, word
 from onrecord.tags import profiles
 
 CREDIT, SITE = "EUMETNET – MeteoAlarm", "https://www.meteoalarm.org/"
+AUCTION = "13:00"  # Belgian time, the day before delivery (energycharts.published)
 RATE_MINUTES, RATE_TOP = 90, 1  # what OUTAGE_RATE measures: a top-1% price within 90 minutes (elia_proof.py alert)
 
 
@@ -121,7 +124,6 @@ def spike(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item],
     """The latest spike risk (P1): the prediction line when it is at alert level, else one line saying it is not;
     a score whose 90 minutes are over says nothing about now."""
     from onrecord.facts import alerts
-    from onrecord.questions import figure
 
     prof, _ = rule(profile, "price_percentile")
     if not prof:
@@ -129,7 +131,7 @@ def spike(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item],
     s = figure.score(conn, as_of)
     if not s:
         return [], [figure.spike_risk(conn, lang, as_of)]
-    if ts(s["at"]) + timedelta(minutes=15 * alerts.proof().AHEAD) <= ts(as_of):
+    if not figure.running(s, as_of):
         text, allowed = t(lang, "q8_spike_old", quarter=when(s["at"], lang))
         return [], [Item(Line(kind="absence", text=text, source=figure.scoreboard(s)), allowed, [],
                          source_name="ods162")]
@@ -162,3 +164,48 @@ def critical(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     return Candidates(items, Searched([CREDIT, "Elia Open Data ods202", "spike model scores"], as_of[:10], as_of[:10],
                                       len(items)), extra=extra, ordered=True, limit=max(1, MAX_ITEMS - len(extra)),
                       notice=meteoalarm.DISCLAIMER if warned else None)
+
+
+def prices(conn, zone: str, lang: str, start: str, end: str, as_of: str) -> Item | None:
+    """The day-ahead prices of one zone public at as_of inside the window: range, highest, lowest, and where they
+    stop when the next auction is not published yet."""
+    energycharts.table(conn)
+    rows = conn.execute("SELECT datetime, price, visible_from, first_seen FROM dayahead WHERE zone = ? AND datetime "
+                        ">= ? AND datetime < ? AND visible_from <= ? AND price IS NOT NULL ORDER BY datetime",
+                        (zone, start, end, as_of)).fetchall()
+    if not rows:
+        return None
+    step = min((ts(b["datetime"]) - ts(a["datetime"]) for a, b in pairwise(rows)), default=timedelta(hours=1))
+    last = iso(ts(rows[-1]["datetime"]) + step)  # hourly until 30 Sep 2025, quarter-hourly since
+    low, high = min(rows, key=lambda r: r["price"]), max(rows, key=lambda r: r["price"])
+    parts = [t(lang, "figure_prices", zone=word(lang, f"country_{zone}"), start=when(rows[0]["datetime"], lang),
+               end=when(last, lang), low=eur(low["price"], lang), high=eur(high["price"], lang),
+               peak=when(high["datetime"], lang), trough=when(low["datetime"], lang))]
+    if last < end:
+        parts.append(t(lang, "figure_prices_later", auction=AUCTION))
+    url = f"{energycharts.API}?bzn={energycharts.ZONES[zone]}&start={rows[0]['datetime'][:10]}&end={last[:10]}"
+    src = Source(energycharts.CREDIT, url, max(r["visible_from"] for r in rows), max(r["first_seen"] for r in rows))
+    return Item(Line(kind="fact", text=" ".join(p[0] for p in parts), source=src, query=url),
+                [a for p in parts for a in p[1]], [], source_name="energycharts")
+
+
+def ahead(conn, u: dict, as_of: str, start, end) -> Candidates:
+    """Q9, the day view: Belgian day-ahead prices, Elia's forecasts, then the neighbours' prices; three lines, the
+    rest in the brief. The spike risk joins only while its 90 minutes run: it says nothing about tomorrow."""
+    lang, lo, hi = u["language"], iso(start), iso(end)
+    span = dict(start=when(lo, lang), end=when(hi, lang))
+    fc = {ds: figure.forecast(conn, ds, lang, lo, hi, as_of, clock=lambda x: when(x, lang)) for ds in figure.FORECASTS}
+    px = {z: prices(conn, z, lang, lo, hi, as_of) for z in energycharts.ZONES}
+    items = [px[z] for z in ("BE",) if px[z]] + [f for f in fc.values() if f.line.kind == "fact"]
+    items += [px[z] for z in energycharts.ZONES if z != "BE" and px[z]]
+    extra = []
+    if not any(px.values()):
+        text, allowed = t(lang, "figure_prices_none", **span, auction=AUCTION)
+        extra.append(Item(Line(kind="absence", text=text), allowed, []))
+    if missing := [word(lang, figure.FORECASTS[ds]) for ds, f in fc.items() if f.line.kind != "fact"]:
+        text, allowed = t(lang, "figure_outlook_none", what=", ".join(missing), **span)
+        extra.append(Item(Line(kind="absence", text=text), allowed, []))
+    if (s := figure.score(conn, as_of)) and figure.running(s, as_of) and ts(lo) - ts(as_of) < timedelta(minutes=15):
+        items.append(figure.spike_risk(conn, lang, as_of))
+    return Candidates(items, Searched([energycharts.CREDIT, "Elia day-ahead forecasts"], lo[:10], hi[:10], len(items)),
+                      extra=extra, ordered=True, limit=max(1, MAX_ITEMS - len(extra)))

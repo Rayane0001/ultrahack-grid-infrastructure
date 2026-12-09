@@ -32,6 +32,7 @@ class Candidates:
     reading: Item | None = None  # a code-made reading line (e.g. neighbouring prices), never from the model
     ordered: bool = False  # items already in the order rules require (R6, timeline first): first answer = first 3
     notice: str | None = None  # what the handler just did, e.g. an on-demand collection (D8)
+    limit: int | None = None  # fewer items than MAX_ITEMS in the first answer: `extra` takes the other lines
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,

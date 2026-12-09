@@ -70,8 +70,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         else:
             line, allowed = t(lang, "q3_no_next", n=num(len(steps), lang), file=d["title"])
             extra.append(Item(Line(kind="absence", text=line), allowed, []))
-        extra[:0] = [timeline_item(s, sib, lang) for s in siblings(conn, d, steps, as_of)
-                     if (sib := timeline(conn, s["id"], as_of))]  # right under the file's own timeline
+        same = [] if NAMED.search(text) else siblings(conn, d, steps, as_of)  # a file named by number is that one
+        extra[:0] = [timeline_item(s, sib, lang) for s in same if (sib := timeline(conn, s["id"], as_of))]
         quotes = dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,))  # who said what on the file
         by_party: dict[str, list] = {}
         for f in quotes:

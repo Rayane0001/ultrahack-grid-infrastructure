@@ -336,7 +336,7 @@ Search: by fields (party, file, period, tags), then full text. The question is b
 
 - Organisations only (R7, V10). Signatories of letters never extracted or displayed. `ods196`: only `displayname`, `officialname`, `eiccode` are read.
 - Users: U4. Questions are logged without a name and deleted after 30 days.
-- Web page: unguessable link in the QR code, rate limit, bounded question length. Email: SPF/DKIM and limits (§6).
+- Web page: open to anyone (the QR code is only a shortcut), rate limit per visitor, bounded question length. Email: SPF/DKIM and limits (§6).
 - The model has no tools at answer time (V9).
 - febeliec.be disallows AI crawlers: its positions come from CREG copies.
 

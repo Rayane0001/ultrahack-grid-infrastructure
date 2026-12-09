@@ -66,3 +66,10 @@ def test_a_search_hit_is_shown_only_if_the_model_says_it_answers(db, monkeypatch
     fake_llm(monkeypatch, understood("other", topic="outage unit"), choose=[])
     a = ask("What does Elia actually do?", conn=db, as_of=AS_OF)
     assert [line.kind for line in a.lines] == ["absence"] and a.notice.startswith("Not covered.")
+
+
+def test_a_forecast_of_a_past_period_is_what_happened(elia_db, monkeypatch):  # h-l-fr-sms
+    fake_llm(monkeypatch, {**understood("figure", metric="grid_outlook", language="fr"),
+                           "period_from": "2025-11-20T12:00:00Z", "period_to": "2025-11-20T18:00:00Z"}, choose=[])
+    assert ask("slt ya eu koi le 20/11/2025 aprem sur le desequilibre", conn=elia_db, as_of="2025-11-22T12:00:00Z"
+               ).type == "Q2"

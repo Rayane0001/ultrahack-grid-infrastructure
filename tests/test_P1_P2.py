@@ -121,3 +121,12 @@ def test_grid_outlook_for_the_hours_asked(live, monkeypatch):  # Q7 grid_outlook
     assert "group_by=datetime" in wind.query
     assert solar.text.endswith(": 0 MW throughout.")
     assert spike.text.startswith("Price spike risk for the 90 minutes from ")
+
+
+def test_grid_outlook_on_a_database_collected_before_the_latest_forecast(db):  # laptop fallback (O5): no crash
+    from onrecord.questions import figure
+
+    db.execute("CREATE TABLE elia_ods002_da (datetime TEXT, dayaheadforecast, first_seen TEXT NOT NULL, "
+               "visible_from TEXT NOT NULL, PRIMARY KEY (datetime))")
+    load = figure.forecast(db, "ods002_da", "en", "2026-12-09T16:00:00Z", "2026-12-09T21:00:00Z", dbm.now())
+    assert load.line.kind == "absence" and load.line.text.startswith("Total load: no forecast from Elia collected")

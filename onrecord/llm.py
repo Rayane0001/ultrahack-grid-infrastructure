@@ -49,10 +49,10 @@ auction is not Q1); Q2 a price spike or negative price: what happened, has it
 happened before; Q3 where a regulatory change stands and what comes next; Q4 what to know about a company before meeting
 it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; figure: the
 question asks for a forecast of the coming hours or of tomorrow (the grid, load, wind, solar, the risk of a price
-spike), or what is critical or in force right now (a weather or storm warning, an outage still running, an alert);
-person: the question is about a named individual person; proof: the question doubts or asks how the previous answer
-was made or checked ("are you sure?", "where does that figure come from?", "is this real?", "how do you know?");
-other: anything else.
+spike), never about a past date, or what is critical or in force right now (a weather or storm warning, an outage
+still running, an alert); person: the question is about a named individual person; proof: the question doubts or asks
+how the previous answer was made or checked ("are you sure?", "where does that figure come from?", "is this real?",
+"how do you know?"); other: anything else.
 party: the organisation named, exactly as written, or null.
 topic: the subject in English, a few words, or null if the question names no
 specific subject ("what should I know about X?" has none).

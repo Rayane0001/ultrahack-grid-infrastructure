@@ -32,6 +32,8 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named
+        return {**u, "type": "figure"}  # (the VM's model read "what is critical on the grid right now?" as Q6)
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
         return {**u, "type": "other", "metric": None}
     if u["type"] == "figure" and u.get("party") and u.get("metric") in ("price_stats", "installed_mw"):

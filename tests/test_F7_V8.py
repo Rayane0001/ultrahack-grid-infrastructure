@@ -127,6 +127,9 @@ def test_a_past_day_of_prices_is_its_events_and_a_company_s_money_is_not_a_price
     assert route(db, {**understood("Q1"), **hour}, "2025-07-15T12:00:00Z")["type"] == "Q1"
     money = understood("figure", party="Yuso", topic="aFRR revenue", metric="price_stats")
     assert route(db, money, "2026-12-07T12:00:00Z")["type"] == "other"
+    now = understood("Q6", topic="grid critical status", metric="critical_now")  # no company: the figure named
+    assert route(db, now, "2026-12-07T12:00:00Z")["type"] == "figure"
+    assert route(db, {**now, "party": "Febeliec", "metric": None}, "2026-12-07T12:00:00Z")["type"] == "Q6"
 
 
 def test_a_plant_named_for_a_brief_is_its_owner_and_an_unknown_name_in_the_record_is_searched(elia_db):

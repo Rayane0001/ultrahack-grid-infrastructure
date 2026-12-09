@@ -137,7 +137,10 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
             misses.append(q["id"])  # beyond what the record answers, and said so: not wrong, not right either
             if dev:  # but a miss when the record holds it: listed, so it is looked at, not filed as honest
                 print(f"~ {q['id']} (said 'not found'): {'; '.join(wrong)}", flush=True)
-        elif wrong:
+        elif dev and not wrong and q.get("expect") and q.get("kinds") != ["absence"] and q.get("type") != "proof" \
+                and a.lines and all(x.kind == "absence" for x in a.lines):
+            print(f"~ {q['id']}: passed on a 'not found' line alone, look at it", flush=True)
+        if wrong and q["id"] not in misses:
             failures.append({"id": q["id"], "q": q["q"], "wrong": wrong} | ({"answer": plain(a)} if dev else {}))
         results.append({"id": q["id"], "outcome": "honest" if q["id"] in misses else "wrong" if wrong else "right",
                         "seconds": a.receipt.seconds, "chars": len(plain(a)),

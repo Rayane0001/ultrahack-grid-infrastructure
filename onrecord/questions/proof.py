@@ -81,9 +81,10 @@ def check(conn, line: Line, lang: str) -> Item:
                      query=line.query), allowed + [line.text], [])  # whole: a disputed value is in it
 
 
-def errors(conn, lang: str) -> list[Item]:
-    """"How often are you wrong?": the last measured run on the questions held out, with the page listing each one."""
-    run = conn.execute("SELECT at, measures FROM eval_run ORDER BY id DESC LIMIT 1").fetchone()
+def errors(conn, lang: str, as_of: str) -> list[Item]:
+    """"How often are you wrong?": the last run measured by then on the questions held out, with the page listing
+    each one."""
+    run = conn.execute("SELECT at, measures FROM eval_run WHERE at <= ? ORDER BY at DESC LIMIT 1", (as_of,)).fetchone()
     if not run:
         return []
     m = json.loads(run["measures"])
@@ -99,7 +100,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     searched = Searched(["your previous answer"], as_of[:10], as_of[:10], 1 if row else 0)
     if not row:  # "are you a ChatGPT wrapper?": how any answer is made, and where its errors are counted
         text, allowed = t(lang, "proof_ask_first")
-        return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, []), *errors(conn, lang)],
+        ask_first = Item(Line(kind="absence", text=text), allowed, [])
+        return Candidates([], searched, extra=[*errors(conn, lang, as_of), ask_first],
                           notice=f'{t(lang, "proof_nothing")[0]} {t(lang, "proof_method")[0]}')
     prev = Answer.from_dict(json.loads(row["answer"]))
     head, allowed = t(lang, "proof_head", lines=num(len(prev.lines), lang), day=day(row["at"], lang),

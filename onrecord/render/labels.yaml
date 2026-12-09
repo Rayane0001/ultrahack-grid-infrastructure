@@ -324,10 +324,10 @@ proof_nothing:
   nl: "Geen eerder antwoord in dit gesprek om te controleren."
   de: "Keine frühere Antwort in diesem Gespräch zu prüfen."
 proof_errors:
-  en: "Last measured on {day}: {wrong} answers wrong of {questions} held-out questions; each failure is listed on the scoreboard."
-  fr: "Dernière mesure le {day} : {wrong} réponses fausses sur {questions} questions tenues à l'écart ; chaque échec est listé sur le scoreboard."
-  nl: "Laatst gemeten op {day}: {wrong} antwoorden fout op {questions} achtergehouden vragen; elke fout staat op het scoreboard."
-  de: "Zuletzt gemessen am {day}: {wrong} Antworten falsch von {questions} zurückgehaltenen Fragen; jeder Fehler steht auf dem Scoreboard."
+  en: "Last measured on {day}: wrong on {wrong} of {questions} held-out questions; each failure is listed on the scoreboard."
+  fr: "Dernière mesure le {day} : faux sur {wrong} des {questions} questions tenues à l'écart ; chaque échec est listé sur le scoreboard."
+  nl: "Laatst gemeten op {day}: fout op {wrong} van {questions} achtergehouden vragen; elke fout staat op het scoreboard."
+  de: "Zuletzt gemessen am {day}: falsch bei {wrong} von {questions} zurückgehaltenen Fragen; jeder Fehler steht auf dem Scoreboard."
 proof_ask_first:
   en: "Ask a question first, then ask \"are you sure?\": each line's check is redone on the spot."
   fr: "Posez d'abord une question, puis demandez « vous êtes sûr ? » : la vérification de chaque ligne est refaite sur-le-champ."

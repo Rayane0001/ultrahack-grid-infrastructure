@@ -176,3 +176,12 @@ def test_every_line_kind_loses_a_figure_code_did_not_write(db, elia_db, monkeypa
                 assert check_line(it.line.text + " Prices will rise by 600%.", kind=it.line.kind,
                                   allowed=it.allowed) == ["figure without origin: 600"]
     assert seen == {"fact", "prediction", "absence"}
+
+
+def test_now_is_not_a_period_already_over(db, monkeypatch):  # the model may give "right now" as the period's end
+    from tests.fakes import fake_llm, understood
+
+    feeds(db)
+    fake_llm(monkeypatch, {**understood("figure", metric="critical_now"), "period_from": NOW, "period_to": NOW})
+    a = ask("Any storm warning right now?", conn=db, as_of=NOW)
+    assert a.type == "figure" and RED in a.lines[0].text

@@ -80,6 +80,12 @@ def test_press_in_four_languages(db, monkeypatch):
              for n, lang in feeds.items()}
     # the source link is the article, never the feed entry or its picture (VRT lines linked to a .jpg until 9 Dec)
     assert items["nl"][0]["url"] == "https://vrtnws.be/p.ZWKGm8W4E"
+    entry = ('<entry><title>Prices spike tomorrow</title><published>2026-03-24T09:31:48Z</published><updated>{}'
+             '</updated><link href="https://x.be/liveblog/1" rel="alternate"/></entry>')
+    left = []  # a live blog: started in March, today's headline, so no date to show for it
+    feed = "<feed>" + entry.format("2026-12-03T17:00:00Z") + entry.format("2026-03-24T10:00:00Z") + "</feed>"
+    assert [i["published"] for i in parse(feed.encode(), "x", "en", left)] == ["2026-03-24T09:31:48Z"]
+    assert left == ["Prices spike tomorrow"]
     assert not [i["url"] for v in items.values() for i in v if re.search(r"\.(jpe?g|png|webp|xml)$", i["url"])]
     monkeypatch.setattr(news, "ENERGY", re.compile("."))  # every recorded headline passes the prefilter
     fake_extract(monkeypatch, {i[0]["title"]: ([], "other", None) for i in items.values()})

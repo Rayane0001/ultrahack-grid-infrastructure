@@ -51,6 +51,8 @@ def plain(a: Answer) -> str:
         out.append(word(lang, "brief_offer"))
     if block.offered(a):
         out.append(word(lang, "analysis_offer"))
+    if a.left_out:  # U8
+        out.append(f"{word(lang, 'more')}: {a.left_out}")
     return "\n".join([*out, receipt(a)])
 
 
@@ -71,6 +73,8 @@ def markdown(a: Answer) -> str:
         out.append(word(lang, "brief_offer"))
     if block.offered(a):
         out.append(word(lang, "analysis_offer"))
+    if a.left_out:  # U8
+        out.append(f"_{word(lang, 'more')}: {a.left_out}_")
     return "\n\n".join([*out, f"<sub>{receipt(a)}</sub>"])
 
 
@@ -126,6 +130,9 @@ def html_lines(a: Answer, bare: bool = False) -> str:
     out += block.as_html(a)
     if a.brief_available:
         out.append(f'<p class="brief-offer">{word(lang, "brief_offer")}</p>')
+    if a.left_out:  # U8: folded, never a fourth line
+        out.append(f'<details class="left-out"><summary>{word(lang, "more")}</summary>'
+                   f'{html.escape(a.left_out)}</details>')
     out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')
     return "\n".join(out)
 

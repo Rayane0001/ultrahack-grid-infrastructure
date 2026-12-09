@@ -48,7 +48,7 @@ def run(conn, u: dict, as_of: str, send=None):
     from onrecord.ask import ask
 
     a = ask("What happened that matters for my product?", conn=conn, user=u["id"], channel=u["channel"],
-            qtype="Q1", brief=True, as_of=as_of)
+            qtype="Q1", brief=True, as_of=as_of, given={"digest": True})
     news = [x for x in a.lines if x.kind != "absence"]
     if news:  # P7: the day's outlook (Q9) under what is new
         ahead = ask(OUTLOOK, conn=conn, channel="digest", qtype="figure", given={"metric": "grid_outlook"},

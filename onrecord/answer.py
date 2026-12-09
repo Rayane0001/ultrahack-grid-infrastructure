@@ -65,12 +65,16 @@ class Answer:
     # F13: the model's own reasoning, apart from the lines: position, points (kind, text, basis), confidence,
     # least_sure, model, read (record lines given), deleted (sentences removed by code)
     analysis: dict | None = None
+    left_out: str | None = None  # U8: a digest's items checked and left out for the profile, shown folded
+
 
     def to_dict(self) -> dict:
         d = asdict(self)
         d["searched"]["from"], d["searched"]["to"] = d["searched"].pop("start"), d["searched"].pop("end")
         if d["analysis"] is None:  # present only when asked for: every other answer keeps its shape
             del d["analysis"]
+        if d["left_out"] is None:
+            del d["left_out"]
         return d
 
     @classmethod

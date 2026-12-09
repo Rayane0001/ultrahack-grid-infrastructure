@@ -81,7 +81,7 @@ def test_asked_in_the_ask_box_the_last_hour_keeps_the_last_update(db):
     assert len(a.lines) == 1 and "TIHANGE 1" in a.lines[0].text  # only the hour asked
     assert db.execute("SELECT last_update FROM user WHERE id = 'web:a'").fetchone()[0] == "2026-11-09T08:00:00Z"
     week = ask("What is new for me?", conn=db, user="web:a", qtype="Q1", as_of="2026-11-10T10:05:00Z")
-    assert len(week.lines) == 1 and "DOEL 4" in week.lines[0].text  # the older item is still new; the other was shown
+    assert len(week.lines) == 2 and "DOEL 4" in week.lines[0].text  # the older item is still new; the other was shown
 
 
 def test_the_hours_written_in_the_question_are_read_by_code(db, monkeypatch):

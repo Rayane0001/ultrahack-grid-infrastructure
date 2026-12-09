@@ -171,3 +171,9 @@ input[type="date"] { flex: 1; min-width: 0; font: inherit; border: 2px solid var
   .rate span { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .line { animation: none; } .steps li { transition: none; } }
+/* F16: the meeting card prints as one page: no navigation, no buttons */
+@media print {
+  .bar, .credit, .hint { display: none; }
+  .card { font-size: 10.5pt; }
+  .card a { color: inherit; }
+}

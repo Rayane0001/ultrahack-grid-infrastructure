@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block main %}
+<section class="note card"><h1>{{ answer.notice }}</h1>
+<p class="hint"><button type="button" onclick="print()">Print</button> Or select all and copy: the links are kept.</p>
+<div class="note-body">{{ note[1] | safe }}</div></section>
+{% endblock %}

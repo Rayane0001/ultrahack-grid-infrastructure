@@ -1,12 +1,15 @@
 """One answer object, rendered for each surface: plain text (CLI, email), Markdown (Teams), HTML (web, email)."""
 import html
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
+from urllib.parse import parse_qsl, urlencode
 
 from onrecord.answer import Answer, Line, Searched
 from onrecord.render import LANGS, day, local, num, t, word
 from onrecord.render import analysis as block
 from onrecord.verify import NUMBER
+
+ELIA_API = "https://opendata.elia.be/api/explore/"
 
 
 def receipt(a: Answer) -> str:
@@ -15,14 +18,23 @@ def receipt(a: Answer) -> str:
              figures=r.figures_recomputed, rejected=r.lines_rejected, seconds=num(r.seconds, a.language, 1))[0]
 
 
+ASKED = ("Q1", "Q2", "figure", "other")  # the handlers that search the period asked
+
+
 def reading(u: dict, lang: str, searched: Searched | None = None) -> str:
-    """F14: how the question was read, from the understood fields; the period is the one searched."""
+    """F14: how the question was read, from the understood fields; the period asked, in Belgian days (the searched
+    dates are UTC days: "9 November in the evening" read back as "8 to 9 November"), else the one searched (a company
+    brief searches 12 months whatever day the meeting is)."""
     parts = [word(lang, f"read_{u.get('metric') or 'figure' if u['type'] == 'figure' else u['type']}")]
     if u.get("market"):
         parts.append(t(lang, "read_market", country=u["market"])[0])
     parts += [x for x in (u.get("party"), u.get("topic")) if x]
-    if searched and searched.start:
-        a, b = day(searched.start, lang), day(searched.end, lang)
+    if u["type"] in ASKED and u.get("period_from") and u.get("period_to"):  # an end at 00:00 is the day before's end
+        start, end = u["period_from"], (local(u["period_to"]) - timedelta(seconds=1)).isoformat()
+    else:
+        start, end = (searched.start, searched.end) if searched else (None, None)
+    if start:
+        a, b = day(start, lang), day(end, lang)
         parts.append(a if a == b else t(lang, "read_period", start=a, end=b)[0])
     return " · ".join(parts)
 
@@ -62,6 +74,29 @@ def notes(line: Line, lang: str) -> list[str]:
 def source_text(line: Line, lang: str) -> str:
     s = line.source
     return f"[{s.title} · {word(lang, 'published')} {day(s.published, lang)} · {s.url}]" if s else ""
+
+
+def rows_csv(query: str | None) -> str | None:
+    """F17: the rows behind a figure: its Elia query exported as CSV, same select, where and grouping, every row."""
+    if not query or not query.startswith(ELIA_API) or "/records?" not in query:
+        return None
+    base, _, params = query.partition("?")
+    keep = [(k, v) for k, v in parse_qsl(params) if k not in ("limit", "offset")]
+    return base.removesuffix("/records") + "/exports/csv?" + urlencode(keep)
+
+
+def sides(a: Answer) -> str:
+    """F17: the positions of an answer as a Markdown table to paste in a note, each quote word for word."""
+    lang, cell = a.language, lambda x: " ".join(x.split()).replace("|", "\\|")
+    shape = re.compile(re.escape(word(lang, "quote_line")).replace(r"\{party\}", "(?P<party>.+?)")
+                       .replace(r"\{stance\}", "(?P<stance>.+?)").replace(r"\{quote\}", "(?P<quote>.*)") + "$", re.S)
+    head = word(lang, "sides_head")
+    rows = [head, "|---" * head.count("|", 1) + "|"]
+    for x in a.lines:
+        if x.kind == "quote" and x.source and (m := shape.match(x.text)):
+            rows.append(f"| {cell(m['party'])} | {cell(m['stance'])} | {cell(m['quote'])} | "
+                        f"[{cell(x.source.title)}]({x.source.url}) | {day(x.source.published, lang)} |")
+    return "\n".join(rows)
 
 
 def plain(a: Answer) -> str:
@@ -174,8 +209,10 @@ def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
     out.append("<ol class=\"lines\">")
     for line in a.lines:
         s = line.source
+        csv = (f' · <a href="{html.escape(rows, quote=True)}">{word(lang, "rows_csv")}</a>'
+               if (rows := rows_csv(line.query)) else "")
         src = (f'<div class="src"><a href="{html.escape(s.url, quote=True)}">{html.escape(s.title)}</a> · '
-               f'{word(lang, "published")} {day(s.published, lang)}</div>') if s else ""
+               f'{word(lang, "published")} {day(s.published, lang)}{csv}</div>') if s else ""
         summary = f'<div class="summary">{word(lang, "summary_ours")}: {html.escape(line.summary)}</div>' \
             if line.summary else ""
         flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang))

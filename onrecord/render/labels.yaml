@@ -589,3 +589,18 @@ age_years_n: {en: "{n} years", fr: "{n} ans", nl: "{n} jaar", de: "{n} Jahren"}
 old_source: {en: "old source", fr: "source ancienne", nl: "oude bron", de: "alte Quelle"}
 # R12: the detail of a line, folded under its first sentence
 details: {en: Details, fr: Détails, nl: Details, de: Details}
+# F16: the meeting card; F17: the rows behind a figure, the positions as a table
+card_link: {en: Meeting card, fr: Fiche de réunion, nl: Vergaderkaart, de: Meeting-Karte}
+card_notice:
+  en: "Meeting card: {party}, as of {day}. Print it or forward it as is: every line has its source and date."
+  fr: "Fiche de réunion : {party}, au {day}. Imprimez-la ou transférez-la telle quelle : chaque ligne a sa source et sa date."
+  nl: "Vergaderkaart: {party}, op {day}. Druk ze af of stuur ze zo door: elke regel heeft zijn bron en datum."
+  de: "Meeting-Karte: {party}, Stand {day}. Drucken oder so weiterleiten: Jede Zeile hat ihre Quelle und ihr Datum."
+card_none:
+  en: "The meeting card is made from a company brief: ask about a company first, then \"send me the card\"."
+  fr: "La fiche de réunion se fait à partir d'une fiche d'entreprise : posez d'abord une question sur une entreprise, puis « envoie-moi la fiche »."
+  nl: "De vergaderkaart wordt gemaakt van een bedrijfsnota: vraag eerst naar een bedrijf, dan \"stuur me de kaart\"."
+  de: "Die Meeting-Karte entsteht aus einem Unternehmensbriefing: Fragen Sie zuerst nach einem Unternehmen, dann „schick mir die Karte“."
+rows_csv: {en: rows (CSV), fr: lignes (CSV), nl: rijen (CSV), de: Zeilen (CSV)}
+sides_head: {en: "| Organisation | Position | Quote | Source | Published |", fr: "| Organisation | Position | Citation | Source | Publié |", nl: "| Organisatie | Standpunt | Citaat | Bron | Gepubliceerd |", de: "| Organisation | Position | Zitat | Quelle | Veröffentlicht |"}
+sides_copy: {en: Copy the table, fr: Copier le tableau, nl: Tabel kopiëren, de: Tabelle kopieren}

@@ -28,14 +28,14 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from onrecord import config, llm
+from onrecord import config, llm, meeting
 from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
 from onrecord.collect.meteoalarm import DISCLAIMER
-from onrecord.render import local
+from onrecord.render import local, word
 from onrecord.render.chart import png, to_csv
-from onrecord.render.text import html_lines, note
+from onrecord.render.text import html_lines, note, sides
 from onrecord.surfaces import report
 from onrecord.tags import profiles
 
@@ -56,6 +56,8 @@ pages = Jinja2Templates(HERE / "templates")
 pages.env.filters["short"] = lambda iso: (local(iso) if "T" in iso else datetime.fromisoformat(iso)).strftime("%d %b")
 pages.env.filters["year"] = lambda iso: iso[:4]
 pages.env.filters["clock"] = lambda iso: local(iso).strftime("%H:%M")
+pages.env.filters["sides"] = sides  # F17
+pages.env.globals["word"] = word
 recent: dict[str, deque] = defaultdict(deque)
 
 
@@ -228,6 +230,20 @@ def signed_chart(answer_id: int, sig: str, c: Conn):
 @app.get("/note/{answer_id}", response_class=HTMLResponse)
 def note_page(request: Request, answer_id: int, uid: Visitor, c: Conn):
     return page(request, "note.html", note=note(logged(c, answer_id)))
+
+
+@app.get("/card/{answer_id}", response_class=HTMLResponse)
+def card_page(request: Request, answer_id: int, uid: Visitor, c: Conn):
+    """F16: the meeting card of a company brief, one page to print or forward."""
+    if not (a := meeting.card(c, answer_id)):
+        raise HTTPException(404, "No company brief behind this answer")
+    return page(request, "card.html", answer=a, note=note(a))
+
+
+@app.get("/table/{answer_id}.md", response_class=PlainTextResponse)
+def table(answer_id: int, uid: Visitor, c: Conn):
+    """F17: the positions as Markdown, for a reader without the copy button."""
+    return sides(logged(c, answer_id))
 
 
 @app.get("/sources", response_class=HTMLResponse)

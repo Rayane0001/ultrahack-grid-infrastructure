@@ -30,9 +30,11 @@ def test_each_type_reads_back_its_fields(u, en):
     assert reading(u, "de", YEAR).endswith("9 Dezember 2025 bis 9 Dezember 2026")
 
 
-def test_one_day_is_said_once():
+def test_one_day_is_said_once_and_the_period_asked_is_a_belgian_day():
     assert reading(understood("Q2"), "en", Searched([], "2026-11-09", "2026-11-09", 1)) == \
         "a market event · 9 November 2026"
+    evening = {**understood("Q2"), "period_from": "2026-11-09T15:00:00Z", "period_to": "2026-11-09T22:59:00Z"}
+    assert reading(evening, "en", Searched([], "2026-11-08", "2026-11-09", 1)) == "a market event · 9 November 2026"
 
 
 def test_the_answer_opens_with_its_reading_and_how_to_correct_it(db, monkeypatch):

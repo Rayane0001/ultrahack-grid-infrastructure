@@ -24,6 +24,9 @@ MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
 DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+"
                     r"(daily|weekly|off|stop|now|maintenant|nu|jetzt)\s*$", re.I)
+CARD = re.compile(r"^\s*(?:(?:(?:send|give) me )?(?:the )?(?:meeting )?card|(?:envoie[sz]?-moi )?(?:la )?fiche"
+                  r"(?: de réunion)?|(?:stuur me )?de (?:vergader)?kaart|(?:schick mir )?die (?:Meeting-)?Karte)\W*$",
+                  re.I)  # F16
 CHOICE = re.compile(r"^\s*([12])\W*$")  # F15: the reading chosen after an ask back
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 # F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
@@ -69,6 +72,13 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
+    if CARD.match(question):  # F16: "send me the card" after a company brief
+        from onrecord import meeting
+
+        lang = language or (urow and urow["language"]) or "en"
+        return (prev and meeting.card(conn, prev["answer"], channel)) or Answer(
+            type="card", language=lang, as_of=as_of, lines=[], searched=Searched([], as_of[:10], as_of[:10], 0),
+            receipt=Receipt(), notice=t(lang, "card_none")[0])
     advise, only, asked, raw = bool(ADVICE.search(question)), False, question, None
     if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]

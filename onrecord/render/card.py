@@ -5,7 +5,7 @@ import json
 from onrecord.answer import Answer, Line
 from onrecord.render import analysis as block
 from onrecord.render import day, word
-from onrecord.render.text import notes, read, receipt
+from onrecord.render.text import notes, read, receipt, rows_csv
 
 COLOR = {"fact": "Accent", "tally": "Accent", "quote": "Good", "reading": "Warning", "prediction": "Warning",
          "absence": "Attention"}
@@ -26,6 +26,8 @@ def row(line: Line, lang: str) -> dict:
     links = [f"[{s.title}]({s.url})"] if s else []
     if line.query and line.query != (s and s.url):
         links.append(f"[{word(lang, 'query')}]({line.query})")
+    if rows := rows_csv(line.query):  # F17
+        links.append(f"[{word(lang, 'rows_csv')}]({rows})")
     what = [text(word(lang, line.kind), weight="Bolder", size="Small", color=COLOR[line.kind]), text(line.text,
                                                                                                     spacing="Small")]
     if line.summary:

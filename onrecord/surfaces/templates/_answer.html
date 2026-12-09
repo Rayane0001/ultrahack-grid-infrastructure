@@ -17,6 +17,10 @@
       <button name="rating" value="not_useful">Not useful</button>
     </form>
     <a class="copy" href="/note/{{ answer.id }}" data-note="{{ answer.id }}">Copy for a note</a>
+    {% if answer.type == 'Q4' and answer.lines %}<a class="copy" href="/card/{{ answer.id }}">{{ word(answer.language, 'card_link') }}</a>{% endif %}
+    {% if answer.type == 'Q5' and answer.lines|selectattr('kind', 'equalto', 'quote')|list %}
+    <a class="copy" href="/table/{{ answer.id }}.md" data-table="{{ answer.id }}">{{ word(answer.language, 'sides_copy') }}</a>
+    <template id="table-{{ answer.id }}">{{ answer | sides }}</template>{% endif %}
     <template id="note-{{ answer.id }}">{{ note[1] | safe }}</template>
   </div>
 </article>

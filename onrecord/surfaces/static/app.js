@@ -48,6 +48,14 @@ document.addEventListener("submit", async (e) => {
   if (r.ok) f.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
 });
 
+document.addEventListener("click", async (e) => {  // F17: the positions as a Markdown table
+  const a = e.target.closest("a[data-table]");
+  if (!a || !navigator.clipboard) return;
+  e.preventDefault();
+  await navigator.clipboard.writeText(document.getElementById("table-" + a.dataset.table).content.textContent);
+  a.textContent = "Copied (Markdown)";
+});
+
 document.addEventListener("click", async (e) => {
   const a = e.target.closest("a[data-note]");
   if (!a || !window.ClipboardItem) return;

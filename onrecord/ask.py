@@ -100,7 +100,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
 
     names = names + [i.line.text for i in items]
     extra = cands.extra + ([cands.reading] if cands.reading else [])
-    if not chosen and not any(i.line.kind == "absence" for i in extra):  # a handler's own absence line wins
+    if not chosen and not any(i.line.kind in ("absence", "fact") for i in extra):  # a handler's own line wins
         extra.append(_absence(cands.searched, lang))
     kept = []
     for it in chosen + extra:

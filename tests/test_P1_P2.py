@@ -83,7 +83,7 @@ def test_spike_risk_on_request(live, monkeypatch):  # P1 asked through Q7: the l
     risk["value"] = 0.965
     alerts.spike(conn, as_of=dbm.now())
     conn.commit()
-    line = ask(q, conn=conn, as_of=dbm.now()).lines[0]
+    [line] = ask(q, conn=conn, as_of=dbm.now()).lines  # no "nothing found" under it
     assert line.text.startswith("Price spike risk for the 90 minutes from 9 November 2026, 19:00 (Belgian time): "
                                 "riskier than 96% of")
     assert "84% of its alerts were followed by an imbalance price above 286.00 EUR/MWh, against 71%" in line.text

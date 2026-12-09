@@ -78,6 +78,9 @@ def test_press_in_four_languages(db, monkeypatch):
     assert langs >= set(feeds.values())
     items = {lang: parse(gzip.open(Path(__file__).parent / f"fixtures/press/{n}.xml.gz").read(), n, lang)
              for n, lang in feeds.items()}
+    # the source link is the article, never the feed entry or its picture (VRT lines linked to a .jpg until 9 Dec)
+    assert items["nl"][0]["url"] == "https://vrtnws.be/p.ZWKGm8W4E"
+    assert not [i["url"] for v in items.values() for i in v if re.search(r"\.(jpe?g|png|webp|xml)$", i["url"])]
     monkeypatch.setattr(news, "ENERGY", re.compile("."))  # every recorded headline passes the prefilter
     fake_extract(monkeypatch, {i[0]["title"]: ([], "other", None) for i in items.values()})
     news.store(db, [i for v in items.values() for i in v], "press", live=True)

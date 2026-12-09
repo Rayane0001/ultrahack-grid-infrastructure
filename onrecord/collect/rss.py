@@ -24,8 +24,9 @@ def parse(xml: bytes, outlet: str, language: str) -> list[dict]:
         if _local(el.tag) not in ("item", "entry"):
             continue
         f = {_local(c.tag): c for c in el}
-        link = f.get("link")
-        url = (link.get("href") or link.text) if link is not None else None
+        # Atom gives several links (the feed itself, the article, its picture): the article is rel="alternate"
+        links = [c for c in el if _local(c.tag) == "link" and c.get("rel", "alternate") == "alternate"]
+        url = (links[0].get("href") or links[0].text) if links else None
         date = next((f[k].text for k in ("pubDate", "published", "updated", "date") if k in f), None)
         if not (url and date and f.get("title") is not None and f["title"].text):
             raise ValueError(f"{outlet}: feed item without title, link or date")

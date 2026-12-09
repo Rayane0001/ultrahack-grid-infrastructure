@@ -131,10 +131,11 @@ def precedent(rs: list[dict], r: dict, c: dict, notices, series) -> dict:
     """A day with the largest imbalance at 80% or more of this one's, described at its deepest quarter-hour."""
     t = ts(r["datetime"])
     lo, up = iso(t - timedelta(hours=2)), iso(t + timedelta(hours=3))
-    win = [x["p"] for x in rs if lo <= x["datetime"] <= up]
+    win = [x for x in rs if lo <= x["datetime"] <= up]
+    peak = max(win, key=lambda x: x["p"]) if c["sgn"] < 0 else min(win, key=lambda x: x["p"])
     main = main_driver(drivers(r["datetime"], notices, series)[0], c["sgn"])
-    return {"day": bday(r["datetime"]), "at": r["datetime"], "imbalance": r["si"],
-            "price": max(win) if c["sgn"] < 0 else min(win), "main_driver": main,
+    return {"day": bday(r["datetime"]), "at": r["datetime"], "imbalance": r["si"], "price": peak["p"],
+            "price_at": peak["datetime"], "main_driver": main,
             "same_cause": main is not None and main == c["main_driver"],
             "query": api("ods134", f"datetime>=date'{lo}' and datetime<=date'{up}'",
                          "datetime,systemimbalance,imbalanceprice")}
@@ -187,7 +188,9 @@ def store(conn, c: dict) -> None:
             conn, kind="measure", key=("precedents", c["day"], c["direction"]), payload={"template": "precedents"},
             source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["at"],
             visible_from=c["visible_from"], tags=tag(text, "ods134"), search=f"earlier days like the {text}",
-            query=api("ods134", " or ".join(f"datetime=date'{p['at']}'" for p in c["precedents"]) or where,
+            # each day's imbalance and price quarter-hours: every figure of the line is in the query's reply (F3, F17)
+            query=api("ods134", " or ".join(f"datetime=date'{x}'" for p in c["precedents"]
+                                            for x in dict.fromkeys((p["at"], p["price_at"]))) or where,
                       "datetime,systemimbalance,imbalanceprice"))
         conn.execute("UPDATE fact SET payload = ? WHERE id = ?",
                      (json.dumps({"template": "precedents", **prec}), c["precedents_fact_id"]))

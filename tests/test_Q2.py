@@ -4,6 +4,7 @@ import random
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import unquote_plus
 
 import httpx
 import pytest
@@ -49,6 +50,10 @@ def test_tihange_3_through_ask(q2db, monkeypatch):
                             "deepest shortfall since 29 June 2024; main driver: forced outages. Against forecast: "
                             "forced outages -1,030 MW, wind +93 MW, load -52 MW, solar 0 MW; 451 MW not explained.")
     assert prec.startswith("Earlier days beyond 1,152 MW (shortfall): 29 June 2024: 1,681 MW, 625.00 EUR/MWh")
+    days = json.loads(q2db.execute("SELECT payload FROM fact WHERE id = ?", (a.lines[2].fact_ids[0],)).fetchone()[0])
+    asked = unquote_plus(a.lines[2].query)  # each day's price quarter-hour is in the query: its price is in the reply
+    assert all(f"datetime=date'{p['price_at']}'" in asked and f"datetime=date'{p['at']}'" in asked
+               for p in days["precedents"])
     assert prec.count("different cause") == 5
     assert a.lines[3].kind == "reading" and "BE 426.70 EUR/MWh" in a.lines[3].text
     assert max(v["price"] for v in a.chart["data"]["values"]) == 1234.34

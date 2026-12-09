@@ -1,8 +1,10 @@
 """Routing by code after the model's reading: the model's type alone sent a German question to Belgian price events
 and "latest news on Luminus" to the general feed (F7)."""
 import re
+from datetime import timedelta
 
 from onrecord.facts import parties
+from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts
 from onrecord.questions.q3 import NAMED
 from onrecord.tags import tag
@@ -14,6 +16,8 @@ GENERIC = set("my our me product products market markets news update updates ene
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
               "key main top notable impressive remarkable significant regulation regulatory weekly daily monthly "
               "yearly annual overview summary recap review report".split())
+PRICES = re.compile(r"pric|prix|prij|preis|imbalance|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
+                    r"spike|shortfall|surplus|grid|r[ée]seau", re.I)
 SAID = set("consultation consultations response responses said say says position positions statement statements "
            "letter letters view views opinion opinions stance stances".split())  # what a party said, no file named
 
@@ -30,6 +34,12 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
         return {**u, "type": "other", "metric": None}
+    if u["type"] == "figure" and u.get("party") and u.get("metric") in ("price_stats", "installed_mw"):
+        return {**u, "type": "other", "metric": None}  # "how much did Yuso make from aFRR?": no company's money here
+    if u["type"] == "Q1" and u.get("period_from") and u.get("period_to") and not u.get("party") \
+            and ts(u["period_to"]) - ts(u["period_from"]) <= timedelta(hours=48) \
+            and ts(u["period_to"]) <= ts(as_of) - timedelta(hours=12) and PRICES.search(u.get("topic") or "prices"):
+        return {**u, "type": "Q2"}  # "what happened to imbalance prices on 7 July 2025?": that day's events
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
             and u.get("metric") not in ("critical_now", "spike_risk", *counts.METRICS):  # about now, or a past figure
         return {**u, "type": "Q2", "metric": None}

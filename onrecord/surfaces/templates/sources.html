@@ -14,4 +14,15 @@
 </tr>
 {% endfor %}
 </tbody></table>
+{# D17 #}
+<h2>Not collected, and why</h2>
+<p class="hint">Named in Elia's brief or looked at, and left out: no scraping behind a login or against a site's terms.</p>
+<table class="table">
+<thead><tr><th scope="col">Source</th><th scope="col">Why</th></tr></thead>
+<tbody>
+{% for name, s in missing.items() %}
+<tr><td>{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</td>
+  <td data-label="Why"><b>{{ s.why }}</b><small>{{ s.reason }}</small></td></tr>
+{% endfor %}
+</tbody></table>
 {% endblock %}

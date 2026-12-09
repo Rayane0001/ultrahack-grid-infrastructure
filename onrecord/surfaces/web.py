@@ -248,12 +248,12 @@ def table(answer_id: int, uid: Visitor, c: Conn):
 
 @app.get("/sources", response_class=HTMLResponse)
 def sources_view(request: Request, uid: Visitor, c: Conn):
-    from onrecord.collect import register, stale
+    from onrecord.collect import not_collected, register, stale
 
     register(c)
     rows = [dict(r) for r in c.execute("SELECT * FROM source ORDER BY kind, name")]
     late = stale(c, [r["name"] for r in rows])
-    return page(request, "sources.html", rows=rows, late=late)
+    return page(request, "sources.html", rows=rows, late=late, missing=not_collected())
 
 
 @app.get("/journal", response_class=HTMLResponse)

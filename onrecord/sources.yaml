@@ -359,3 +359,59 @@ meteoalarm_lu:
   cadence: 5min
   terms: "Terms and Conditions of meteoalarm.org (last updated 15/03/2024, read 9 Dec 2026): use and redistribution under terms equivalent to CC BY 4.0, plus: show the national service as source (one country) or 'EUMETNET - MeteoAlarm' (several), the time of issue, a link to www.meteoalarm.org and their disclaimer; the feed's own text is shown unchanged; shown as current only when collected less than 10 minutes ago. robots.txt of feeds.meteoalarm.org bans nothing. The feed holds active warnings only: history is what we store."
   terms_checked: 2026-12-09
+
+# D17: sources the brief names that we do not collect, and why (terms, login, not built). Shown on /sources; never
+# collected while `collected: false`.
+elia_website:
+  collected: false
+  title: "Elia website: public consultations and their reports"
+  url: https://www.elia.be/en/public-consultation
+  why: terms
+  reason: "elia.be refuses scripts (spec R8), so it is never fetched by one. Letters and Elia's reports are read from the CREG copies (`creg_letters`); a current consultation text only if a person downloads it."
+febeliec_website:
+  collected: false
+  title: "Febeliec website: position papers"
+  url: https://www.febeliec.be/
+  why: terms
+  reason: "febeliec.be disallows AI crawlers. Febeliec's positions come from its letters published by CREG."
+entsoe_transparency:
+  collected: false
+  title: "ENTSO-E Transparency Platform"
+  url: https://transparency.entsoe.eu/
+  why: terms
+  reason: "Its re-use terms page refuses scripts, and no person has read it yet. Day-ahead prices come from energy-charts, the same values on 8 Dec 2026."
+regelleistung:
+  collected: false
+  title: "regelleistung.net: balancing capacity auction results"
+  url: https://www.regelleistung.net/
+  why: not built
+  reason: "No collector yet."
+entsoe_consultations:
+  collected: false
+  title: "ENTSO-E consultations and position papers"
+  url: https://www.entsoe.eu/
+  why: not built
+  reason: "No collector yet (spec D11)."
+eurlex:
+  collected: false
+  title: "EUR-Lex and the European Commission: energy legislation"
+  url: https://eur-lex.europa.eu/
+  why: not built
+  reason: "No collector yet (spec D11)."
+annual_reports:
+  collected: false
+  title: "Annual reports of market parties"
+  why: not built
+  reason: "No collector yet."
+open_meteo:
+  collected: false
+  title: "Open-Meteo: weather forecasts"
+  url: https://open-meteo.com/
+  why: terms
+  reason: "Free use is non-commercial only and its pages disagree on the historical API; read on 9 Dec 2026 by a page fetch, not a person. Forecasts run without weather."
+rmi_opendata:
+  collected: false
+  title: "RMI open data: Belgian weather"
+  url: https://opendata.meteo.be/
+  why: terms
+  reason: "No licence found: the page returned no content and its disclaimer address answered 404 (9 Dec 2026)."

@@ -18,8 +18,18 @@ RETRY = timedelta(hours=1)
 
 
 @cache
-def sources() -> dict:
+def entries() -> dict:
     return yaml.safe_load(SOURCES_FILE.read_text(encoding="utf-8"))
+
+
+@cache
+def sources() -> dict:
+    """The sources collected; an entry with `collected: false` is only listed on /sources with its reason (D17)."""
+    return {k: v for k, v in entries().items() if v.get("collected", True)}
+
+
+def not_collected() -> dict:
+    return {k: v for k, v in entries().items() if not v.get("collected", True)}
 
 
 def compliant(cfg: dict) -> bool:

@@ -234,7 +234,7 @@
 - {id: h-q1-en-feluy, type: Q1, lang: en, as_of: "2026-11-06T12:00:00Z", q: "anything new on batteries this week?", expect: ["TotalEnergies Integr Power ESS BE BESS Feluy"], read: "ods179 new unit 2026-11-03T23:00Z, 24.9 MW"}
 - {id: h-q1-fr-brecht, type: Q1, lang: fr, as_of: "2026-11-02T12:00:00Z", q: "Du nouveau côté stockage cette semaine ?", expect: ["Brecht E19 BESS"], read: "ods179 Brecht E19 BESS 24.25 -> 24.99 MW on 2026-10-30T23:00Z"}
 - {id: h-q1-nl-arcelor, type: Q1, lang: nl, as_of: "2026-10-20T12:00:00Z", q: "Iets nieuws in het register van Elia deze week?", expect: ["ArcelorMittal Belgium Gent Top Gaz Recup Turbine"], read: "ods179 new unit 2026-10-16T22:00Z, 6.5 MW"}
-- {id: h-q1-de-estor, type: Q1, lang: de, as_of: "2026-08-06T12:00:00Z", q: "Gibt es diese Woche neue Batteriespeicher?", expect: ["Estor-Lux II Aubange BESS 1"], read: "ods179 new unit 2026-08-03T22:00Z, 100 MW"}
+- {id: h-q1-de-estor, type: [Q1, figure], lang: de, as_of: "2026-08-06T12:00:00Z", q: "Gibt es diese Woche neue Batteriespeicher?", expect: ["Estor-Lux II Aubange BESS 1"], read: "ods179 new unit 2026-08-03T22:00Z, 100 MW"}
 - {id: h-q1-en-crm, type: [Q1, Q3], lang: en, as_of: "2026-10-30T12:00:00Z", q: "anything new on the CRM this week?", expect: ["28 October 2026"], read: "B3310, B3311, B3312 auction results validated 2026-10-28"}
 
 # Daily work: the way a market team member asks at 8 in the morning

@@ -1,4 +1,5 @@
 """Q7 figures over a past period: written by code from the stored rows, each with the Elia query that returns it."""
+import re
 from urllib.parse import unquote_plus
 
 import pytest
@@ -50,5 +51,6 @@ def test_installed_storage_and_what_is_new(elia_db, monkeypatch):
     assert line.text.startswith("Energy Storage on Elia's unit register of 2 December 2026: 20 units, 914 MW in all, "
                                 "the largest ")
     assert "fueltypepublication=\"Energy Storage\" and date = date'2026-12-01T23:00:00Z'" in unquote_plus(line.query)
+    assert re.search(r"were not on the register of \d+ \w+ \d{4}: [^-].* \(\d+ MW\)", line.text)  # h-q1-de-estor
     [none] = asked(elia_db, monkeypatch, "How many MW are installed?", metric="installed_mw").lines
     assert none.kind == "absence"

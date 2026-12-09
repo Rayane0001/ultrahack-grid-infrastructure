@@ -14,6 +14,8 @@ GENERIC = set("my our me product products market markets news update updates ene
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
               "key main top notable impressive remarkable significant regulation regulatory weekly daily monthly "
               "yearly annual overview summary recap review report".split())
+SAID = set("consultation consultations response responses said say says position positions statement statements "
+           "letter letters view views opinion opinions stance stances".split())  # what a party said, no file named
 
 # the weather asked for itself, not a warning or its effect on the grid: only the warnings are in the record
 WEATHER = re.compile(r"\b(?:weather|m[ée]t[ée]o|quel temps|het weer|wetter)\b", re.I)
@@ -42,6 +44,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] == "other" and u.get("topic") and u.get("party") \
             and (p := parties.find(conn, u["party"])) and p["type"] == "regulator":
         return {**u, "type": "Q3"}  # "when did ACER decide on the pricing methodology?": the model said other
+    if u["type"] == "Q5" and u.get("party") and parties.find(conn, u["party"]) \
+            and not set(re.findall(r"[^\W\d]+", (u.get("topic") or "").lower())) - STOP - GENERIC - SAID:
+        return {**u, "type": "Q4"}  # "Febeliec, qu'ont-ils dit dans les consultations ?": its positions, no file named
     if u["type"] in ("Q1", "Q4") and u.get("party") and parties.owner_of_unit(u["party"]) \
             and not parties.find(conn, u["party"]):
         return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": a plant, not a company to brief on

@@ -138,6 +138,7 @@ why_new_brp: {en: "{profile} profile: new balance responsible party", fr: "profi
 why_named: {en: "{profile} profile: a change on the product you asked about", fr: "profil {profile} : changement sur le produit demandé", nl: "profiel {profile}: wijziging bij het gevraagde product", de: "Profil {profile}: Änderung beim erfragten Produkt"}
 why_step: {en: "{profile} profile: new step of a file on your product", fr: "profil {profile} : nouvelle étape d'un dossier sur votre produit", nl: "profiel {profile}: nieuwe stap in een dossier over uw product", de: "Profil {profile}: neuer Schritt eines Verfahrens zu Ihrem Produkt"}
 why_news: {en: "{profile} profile: story about a party you follow", fr: "profil {profile} : article sur un acteur suivi", nl: "profiel {profile}: bericht over een gevolgde partij", de: "Profil {profile}: Meldung über einen verfolgten Akteur"}
+q1_dated: {en: "{day}: {text}", fr: "{day} : {text}", nl: "{day}: {text}", de: "{day}: {text}"}
 q1_new_unit: {en: "{name}: new unit of {mw} ({fuel}) in Elia's unit register, listed {day}.", fr: "{name} : nouvelle unité de {mw} ({fuel}) au registre d'Elia, listée le {day}.", nl: "{name}: nieuwe eenheid van {mw} ({fuel}) in Elia's register, vermeld op {day}.", de: "{name}: neue Anlage mit {mw} ({fuel}) im Elia-Register, gelistet am {day}."}
 q1_capacity_change: {en: "{name}: capacity changed from {old_mw} to {mw} in Elia's unit register, {day}.", fr: "{name} : capacité passée de {old_mw} à {mw} au registre d'Elia, le {day}.", nl: "{name}: capaciteit gewijzigd van {old_mw} naar {mw} in Elia's register, {day}.", de: "{name}: Leistung von {old_mw} auf {mw} geändert im Elia-Register, {day}."}
 q1_removed_unit: {en: "{name} ({mw}): removed from Elia's unit register, {day}.", fr: "{name} ({mw}) : retiré du registre d'Elia, le {day}.", nl: "{name} ({mw}): verwijderd uit Elia's register, {day}.", de: "{name} ({mw}): aus dem Elia-Register entfernt, {day}."}
@@ -461,10 +462,10 @@ count_outages:
   nl: "Gedwongen onbeschikbaarheden gestart van {start} tot {end}: {total}. Meeste per eenheid: {units}. Per eigenaar: {owners}."
   de: "Erzwungene Ausfälle mit Beginn vom {start} bis {end}: {total}. Am meisten je Einheit: {units}. Je Eigentümer: {owners}."
 count_installed:
-  en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}."
-  fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0}."
-  nl: "{fuel} in Elia's eenhedenregister van {date}: {units} eenheden, {mw} in totaal, de grootste {largest} ({largest_mw}); {new} ervan ({new_mw}) stonden niet in het register van {date0}."
-  de: "{fuel} im Anlagenregister von Elia vom {date}: {units} Einheiten, {mw} insgesamt, die größte {largest} ({largest_mw}); {new} davon ({new_mw}) standen nicht im Register vom {date0}."
+  en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}: {names}."
+  fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0} : {names}."
+  nl: "{fuel} in Elia's eenhedenregister van {date}: {units} eenheden, {mw} in totaal, de grootste {largest} ({largest_mw}); {new} ervan ({new_mw}) stonden niet in het register van {date0}: {names}."
+  de: "{fuel} im Anlagenregister von Elia vom {date}: {units} Einheiten, {mw} insgesamt, die größte {largest} ({largest_mw}); {new} davon ({new_mw}) standen nicht im Register vom {date0}: {names}."
 count_none:
   en: "{source} has no row for this from {start} to {end}."
   fr: "{source} n'a aucune ligne pour cela du {start} au {end}."

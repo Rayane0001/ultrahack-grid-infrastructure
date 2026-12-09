@@ -87,7 +87,9 @@ def installed_mw(conn, lang: str, fuel: str | None, since: str | None, as_of: st
     big = max(now, key=now.get)
     text, allowed = t(lang, "count_installed", fuel=fuel, date=day(d, lang), units=num(len(now), lang),
                       mw=mw(sum(now.values()), lang), largest=big, largest_mw=mw(now[big], lang),
-                      new=num(len(new), lang), new_mw=mw(sum(new.values()), lang), date0=day(d0, lang))
+                      new=num(len(new), lang), new_mw=mw(sum(new.values()), lang), date0=day(d0, lang),
+                      names="".join(f"{', ' * bool(i)}{u} ({mw(p, lang)})" for i, (u, p) in enumerate(
+                          sorted(new.items(), key=lambda x: -x[1])[:3])) + ", …" * (len(new) > 3) or "-")
     query = api("ods179", f"fueltypepublication=\"{fuel}\" and date = date'{d}'",
                 "count(*) as units, sum(technicalpmax) as mw") + "&limit=1"
     return [fact(text, allowed, "ods179", query, d)]

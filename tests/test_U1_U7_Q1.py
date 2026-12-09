@@ -168,3 +168,12 @@ def test_product_named_in_the_question_filters_that_answer_only(db, week, monkey
     assert not {x.text for x in again.lines} & {x.text for x in a.lines}  # shown once
     rest = askm.ask(Q1, conn=db, user="web:v", channel="web", as_of=AS_OF)  # the other products' news is still new
     assert "unfiltered" in rest.notice and any("Voltra Energy BV" in x.text for x in rest.lines)
+
+
+def test_each_kind_in_turn_in_the_first_three(week, db):  # h-q1-fr-imbalance: 3 of a kind hid a 559 MW outage
+    for n in (2, 3, 4):
+        add(db, "change", f"u{n}0", {"template": "change", "change": "new_unit", "name": f"Big BESS {n}", "mw": 100 * n,
+                                     "fuel": "Storage", "day": DAY}, "new unit", "ods179")
+    db.commit()
+    first = [q1._kind(i.facts[0]) for i in shown(db, "storage").items[:3]]
+    assert first == ["change", "outage", "change"]

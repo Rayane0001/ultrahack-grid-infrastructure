@@ -62,9 +62,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                 f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
     items.sort(key=lambda i: i.facts[0]["visible_from"], reverse=True)  # newest first, then largest first per kind
     items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
-    if looking_back(u, as_of):  # the largest of each kind in turn, not three of the same kind
-        count, turn = Counter(), []
-        for i in items:
+    if not u.get("named"):  # the largest of each kind in turn, not three of the same kind: three price events of a
+        count, turn = Counter(), []  # week hid its 559 MW forced outage (h-q1-fr-imbalance); "anything new on
+        for i in items:  # batteries?" is about the units first (h-q1-en-feluy)
             count[_kind(i.facts[0])] += 1
             turn.append(count[_kind(i.facts[0])])
         items = [i for _, i in sorted(zip(turn, items, strict=True), key=lambda x: x[0])]  # stable: R6 within a turn
@@ -93,8 +93,11 @@ def _party_type(conn, pid):
 
 def line(conn, f: dict, lang: str) -> Item | None:
     p, kind = f["payload"], _kind(f)
-    if kind == "event":
-        return event(f, lang)
+    if kind == "event":  # a week holds several: each says its day
+        it = event(f, lang)
+        text, allowed = t(lang, "q1_dated", day=day(p["at"], lang), text=it.line.text)
+        it.line.text, it.allowed = text, it.allowed + allowed
+        return it
     if kind == "outage":
         text, allowed = t(lang, "q2_outage", unit=p["unit"], time=when(p["start"], lang), mw=mw(p["lost_mw"], lang),
                           notice=when(p["notice"], lang))

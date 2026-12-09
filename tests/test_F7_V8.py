@@ -107,3 +107,11 @@ def test_a_named_decision_or_a_topic_put_to_a_regulator_is_its_file(db, monkeypa
     assert ask("status of B3047?", conn=db, as_of=AS_OF).type == "Q3"
     assert ask("When did ACER decide on the pricing methodology?", conn=db, as_of=AS_OF).type == "Q3"
     assert ask("status of B9999?", conn=db, as_of=AS_OF).type == "other"  # not in the record: no file to show
+
+
+def test_what_a_party_said_with_no_file_named_is_its_brief(db):  # h-q4-fr-febeliec
+    from onrecord.questions.route import route
+
+    parties.build(db)
+    assert route(db, understood("Q5", party="Febeliec", topic="consultation responses"), AS_OF)["type"] == "Q4"
+    assert route(db, understood("Q5", party="Febeliec", topic="T&C BRP"), AS_OF)["type"] == "Q5"

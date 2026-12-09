@@ -116,7 +116,7 @@ Each is one edit of one file, pinned by a test in `tests/test_O8.py`.
   hotspot.
 - **After the pitch, delete everything:** `az group delete -n onrecord-rg --yes`. Shutting the VM down from inside keeps the compute billed; "deallocate" stops compute but the disk and public IP still bill; only deleting the group stops all of it. Check with `az resource list -g onrecord-rg` (it must fail: group not found).
 
-## What does not work (7 Dec 2026)
+## What does not work (freeze pass, 10 Dec 2026 00:00; a later push reopens it)
 
 Shown as such in the product (scoreboard "What failed") or listed here; never demoed as working.
 - **Model quota:** the free NVIDIA endpoint answers 429 above a few dozen calls a minute. An answer retries for 14 s,
@@ -153,8 +153,12 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
 - **Spike alerts:** no live alert graded yet, so live precision is not measured; the replay does not replay spike risk.
 - **On-demand collection (D8):** organisations only, one press query (GDELT often refuses or finds nothing), no
   "collecting, answer later" reply beyond 30 s.
-- **Not done by a person yet:** clean-machine install (O3), fallback rehearsal (O5), mentors' questions (M4), list of
-  November events (M8), 50 lines re-read (V7).
+- **Tomorrow's risky hours (P9):** live since 9 Dec 22:37 (first forecast: no hour of 10 Dec at alert level); no
+  flagged hour graded yet, so its live rate is not measured. The backtest first written (54% of 409) did not reproduce
+  on the laptop's cache; the rerun, 51% of 407 against 35%, is the one shown.
+- **Not done by a person yet** (`docs/people-checklist.md`): expert ratings (M12), 5-second test (M13), 50 stances
+  (M6, also V7), clean-machine install (O3); fallback from a real phone on the hotspot (O5), mentors' questions (M4),
+  list of November events (M8), Teams asked from a phone (S2).
 
 ## Tasks
 

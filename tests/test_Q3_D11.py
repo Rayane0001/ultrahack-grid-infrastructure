@@ -102,3 +102,23 @@ def test_a_follow_up_keeps_the_file_its_claim_does_not_choose_it(files, monkeypa
     ask("Non, la CREG l'a approuvé en 2023, pas en 2025.", conn=files, as_of=AS_OF)
     asked = next(p for p in calls["prompts"] if "Regulatory files in the record" in p)
     assert "load-frequency control block agreement" in asked and "2023" not in asked.split("</untrusted>")[0]
+
+
+def test_files_decided_the_same_day_with_the_same_title_come_with_it(db, monkeypatch):  # h-c-fr-crm
+    from onrecord import db as dbm
+
+    title = ("Décision relative à la validation des résultats de la Mise aux enchères {} avant la période de "
+             "fourniture de capacité {}, organisée par Elia Transmission Belgium")  # as CREG titles them
+    files = {"creg_B3310": title.format("un an", "2027-2028"), "creg_B3311": title.format("deux ans", "2028-2029"),
+             "creg_B3312": title.format("quatre ans", "2030-2031"), "creg_B3313": "Projet de décision sur le FNA"}
+    for did, t in files.items():
+        db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES (?, ?, '[]', ?, 'CREG', "
+                   "'u')", (did, t, did[-5:]))
+        dbm.add_fact(db, kind="step", key=(did, "decision"), dossier_id=did, tags=[], source_title=did,
+                     url=f"https://x/{did}", published="2026-10-28", visible_from="2026-10-28T00:00:00Z",
+                     payload={"step": "decision", "date": "2026-10-28", "title": t}, search=t)
+    db.commit()
+    fake_llm(monkeypatch, understood("Q3", topic="CRM auctions", language="fr"), choose=[], file="creg_B3312")
+    a = ask("Quelles enchères CRM la CREG a-t-elle validées en octobre 2026 ?", conn=db, as_of=AS_OF)
+    text = " ".join(x.text for x in a.lines)
+    assert all(y in text for y in ("2027-2028", "2028-2029", "2030-2031")) and "FNA" not in text

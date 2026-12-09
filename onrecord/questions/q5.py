@@ -6,7 +6,7 @@ from collections import Counter
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
 from onrecord.facts import parties
-from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item, titled
+from onrecord.questions import HISTORY_START, STOP, Candidates, Item, match, quote_item, titled
 from onrecord.render import t, word
 from onrecord.verify import norm
 
@@ -25,9 +25,10 @@ def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
     if m := re.search(r"(?<!\w)\(?B\)?\s?(\d{4})\b", topic or "", re.I):
         did = f"creg_B{m.group(1)}"
     else:
-        score = Counter()
-        for i, f in enumerate(hits):
-            score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
+        score, terms = Counter(), [w.lower()[:5] for w in re.findall(r"\w{3,}", topic or "") if w.lower() not in STOP]
+        for i, f in enumerate(hits):  # a file only if one of its quotes holds every word of the topic: "nuclear" alone
+            if all(w in f["search"].lower() for w in terms):  # is not "the nuclear phase-out law" (h-q5-en-nuclear)
+                score[f["dossier_id"]] += 1 / (1 + i)  # top-heavy: a few strong matches beat many weak ones
         did = score.most_common(1)[0][0] if score else None
     return did, [f for f in hits if f["dossier_id"] == did]
 

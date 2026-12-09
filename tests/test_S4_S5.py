@@ -75,3 +75,8 @@ def test_health_public(client, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     h = client.get("/health").json()
     assert {"sources", "last_job", "last_eval", "not_configured"} <= h.keys()
+
+
+def test_search_console_file_public_and_only_ours(client):
+    assert client.get(f"/{web.GSC}").text == f"google-site-verification: {web.GSC}"
+    assert client.get("/google0000000000000000.html").status_code == 404  # nobody else can claim the site

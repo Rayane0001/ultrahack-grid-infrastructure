@@ -16,7 +16,14 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.responses import (
+    HTMLResponse,
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
@@ -165,7 +172,7 @@ def reader(c, uid: str) -> str | None:
     return row and row[0]
 
 
-@app.get("/outlook", response_class=HTMLResponse)
+@app.get("/ahead", response_class=HTMLResponse)
 def outlook(request: Request, uid: Visitor, c: Conn):
     """S8: the outlook views (Q8 to Q10), three lines each, read for the visitor's profile."""
     profile, now, views = reader(c, uid), datetime.fromisoformat(dbm.now().replace("Z", "+00:00")), []
@@ -180,7 +187,7 @@ def outlook(request: Request, uid: Visitor, c: Conn):
     return page(request, "outlook.html", views=views, reading=reading, disclaimer=warned and DISCLAIMER)
 
 
-@app.post("/outlook/{name}", response_class=HTMLResponse)
+@app.post("/ahead/{name}", response_class=HTMLResponse)
 def outlook_more(request: Request, name: str, uid: Visitor, c: Conn):
     if name not in OUTLOOK:
         raise HTTPException(404, "Unknown view")
@@ -311,3 +318,12 @@ def health(c: Conn):
         "last_eval": one("SELECT max(at) FROM eval_run"),
         "not_configured": config.missing(),
     })
+
+
+GSC = "googled0533dfb1c337964.html"
+
+
+@app.get(f"/{GSC}", response_class=PlainTextResponse)
+def search_console():
+    """Public: proves to Google Search Console that we own the site, to ask for a review of Chrome's phishing flag."""
+    return f"google-site-verification: {GSC}"

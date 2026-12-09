@@ -10,7 +10,7 @@
   {% if v.answer %}
   {% if v.old %}<p class="notice">No report has been written since {{ v.answer.as_of | short }}, {{ v.answer.as_of | clock }}. What follows is that report, not the last hour.</p>{% endif %}
   <div class="body">{{ v.body | safe }}</div>
-  <form method="post" action="/outlook/{{ v.name }}"><button aria-describedby="view-{{ v.name }}">More</button></form>
+  <form method="post" action="/ahead/{{ v.name }}"><button aria-describedby="view-{{ v.name }}">More</button></form>
   {% else %}
   <p class="notice">No hourly report has been written yet. The worker writes one an hour.</p>
   {% endif %}

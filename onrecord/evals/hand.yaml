@@ -143,7 +143,7 @@
 - {id: h-c-nl-plant, lang: nl, as_of: "2026-12-07T12:00:00Z", q: "Welke centrale viel dit jaar het vaakst uit?", ok_absent: true, kinds: [absence, fact], expect: ["Marcinelle Energie"], read: "ods202 forced 2026 per unit: Marcinelle Energie (Carsid) 60, Flémalle CCGT 57, COO 3 T 25"}
 - {id: h-c-en-highest, lang: en, as_of: "2026-12-07T12:00:00Z", q: "What was the highest imbalance price this year?", ok_absent: true, kinds: [absence, fact, reading], expect: ["3,121.62 EUR/MWh"], read: "ods134 2026 max 3121.618 at 2026-08-15T09:45Z"}
 - {id: h-c-de-average, lang: de, as_of: "2026-12-07T12:00:00Z", q: "Wie hoch war der durchschnittliche Ausgleichsenergiepreis im November 2026?", ok_absent: true, kinds: [absence, fact], expect: ["246,22"], read: "ods134 November 2026 (Belgian month), 2880 quarter-hours, mean 246.22"}
-- {id: h-c-en-negative, lang: en, as_of: "2026-12-07T12:00:00Z", q: "How many quarter-hours had a negative imbalance price in 2025?", ok_absent: true, kinds: [absence, fact], expect: ["4,220"], read: "ods134 2025 (UTC year) quarter-hours below 0: 4220"}
+- {id: h-c-en-negative, lang: en, as_of: "2026-12-07T12:00:00Z", q: "How many quarter-hours had a negative imbalance price in 2025?", ok_absent: true, kinds: [absence, fact], expect: ["4,218"], read: "ods134 2025 quarter-hours below 0: 4218 in the Belgian year (4220 in the UTC year; months and years are Belgian, as in h-c-de-average)"}
 
 # Trust: the reader doubts. The clean answer says how the lines were checked (source link, query, quote word for word),
 # not "not covered" and not the same answer again without a word

@@ -31,6 +31,7 @@ def main(argv=None) -> int:
     e.add_argument("--all-langs", action="store_true", help="with --bulk: every case in all four languages")
     e.add_argument("--online", type=int, default=0, metavar="N", help="with --bulk: N facts against the live Elia API")
     e.add_argument("--audit", metavar="DB", help="audit every logged answer of a database copy (production)")
+    e.add_argument("--recall", action="store_true", help="M8: November 2026 events found in the replayed digests")
     r = sub.add_parser("replay", help="replay a day with only what was public at each instant (E1)")
     r.add_argument("date")
     sub.add_parser("mcp", help="MCP server on stdio (S6)")
@@ -68,6 +69,10 @@ def main(argv=None) -> int:
             from onrecord.evals import bench
 
             bench.main(args.ids)
+        elif args.recall:
+            from onrecord.evals import recall
+
+            recall.main()
         elif args.audit:
             from onrecord.evals import bulk
 

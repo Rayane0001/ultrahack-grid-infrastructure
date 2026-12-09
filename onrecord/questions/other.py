@@ -1,7 +1,7 @@
 """Question type "other": full-text search over the facts, then the same choose and verify steps."""
 from onrecord.answer import Searched
 from onrecord.glossary import mentions_market
-from onrecord.questions import HISTORY_START, Candidates, item, match
+from onrecord.questions import HISTORY_START, Candidates, item, match, q1, quote_item
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
@@ -10,5 +10,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     rows = match(conn, " ".join(filter(None, [u.get("topic"), u.get("party")])), as_of, limit=10)
     if market := u.get("market"):  # another country: only facts that are about it
         rows = [f for f in rows if mentions_market(f["search"], market)]
-    # shortcut: shows the fact's English search text (code-written at collection); per-kind templates if F6 needs
-    return Candidates([item(f, f["search"], [f["search"]]) for f in rows if f["search"]], searched)
+    # a register or price fact in its rendered line ("1,030 MW", the reader's language), a quote word for word under
+    # its party; others in their English search text, written by code at collection
+    lines = [q1.line(conn, f, u["language"]) if q1._kind(f) in q1.ORDER else quote_item(f, u["language"])
+             if f["kind"] == "quote" else item(f, f["search"], [f["search"]]) for f in rows if f["search"]]
+    return Candidates(lines, searched)

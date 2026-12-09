@@ -27,8 +27,9 @@ def command(text: str, has_profile: bool) -> str | None:
     return match(text) if not has_profile and len(text.split()) <= 3 else None
 
 
-def why(key: str, fact: dict, lang: str) -> tuple[str, list[str]] | None:
-    """The rule of profile `key` that makes this fact rare (U5), stated for the user (U6); None = keep silent."""
+def why(key: str, fact: dict, lang: str, named: bool = False) -> tuple[str, list[str]] | None:
+    """The rule of profile `key` that makes this fact rare (U5), stated for the user (U6); None = keep silent. named:
+    the question names this product ("anything new on batteries?"), so every change to its units counts."""
     p, f = profiles()[key], fact["payload"]
     rare, name, kind = p["rare"], p["label"], f.get("template") or fact["kind"]
     if key not in fact["tags"]:
@@ -45,6 +46,8 @@ def why(key: str, fact: dict, lang: str) -> tuple[str, list[str]] | None:
             return t(lang, "why_new_unit", profile=name, mw=mw(rare["new_unit_mw"], lang))
         if f["change"] == "new_brp" and rare.get("new_brp"):
             return t(lang, "why_new_brp", profile=name)
+        if named:  # a 24.9 MW battery is below the 25 MW rule, not below a question about batteries (h-q1-en-feluy)
+            return t(lang, "why_named", profile=name)
     elif fact["kind"] == "step":
         return t(lang, "why_step", profile=name)
     elif fact["kind"] == "news" and fact.get("party_type") in p["party_kinds"]:
@@ -52,9 +55,9 @@ def why(key: str, fact: dict, lang: str) -> tuple[str, list[str]] | None:
     return None
 
 
-def why_any(profile: str | None, fact: dict, lang: str):
+def why_any(profile: str | None, fact: dict, lang: str, named: bool = False):
     """With a profile, its rule; without one (unfiltered), the first profile whose rule holds."""
     for key in [profile] if profile else profiles():
-        if reason := why(key, fact, lang):
+        if reason := why(key, fact, lang, named):
             return reason
     return None

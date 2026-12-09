@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}5-second test · On Record{% endblock %}
+{% block main %}
+<h1>5-second test</h1>
+<p class="hint">Hand the phone to the reader and press Show. The answer stays 5 seconds. Then ask: what is the key point? Mark whether they said it. Nothing about the reader is stored.</p>
+<p><b>Question {{ i + 1 }} of {{ examples | length }}:</b> {{ question }}</p>
+<p class="failed" role="alert"{% if not failed %} hidden{% endif %}>{{ failed or '' }}</p>
+{% if body %}
+<button type="button" id="show">Show for 5 seconds</button>
+<section id="five" hidden>{{ body | safe }}</section>
+<form method="post" action="/five" id="mark" hidden>
+  <input type="hidden" name="i" value="{{ i }}"><input type="hidden" name="k" value="{{ k }}">
+  <span>Key point stated?</span>
+  <button name="passed" value="1">Yes</button> <button name="passed" value="0">No</button>
+</form>
+<script>
+document.getElementById("show").addEventListener("click", (e) => {
+  const five = document.getElementById("five");
+  e.target.hidden = true;
+  five.hidden = false;
+  setTimeout(() => { five.hidden = true; document.getElementById("mark").hidden = false; }, 5000);
+});
+</script>
+{% endif %}
+{% endblock %}

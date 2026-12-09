@@ -94,6 +94,9 @@ def data(conn) -> dict:
                           "ORDER BY id DESC LIMIT 1").fetchone()
     complete = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M11 recall:%' "
                             "ORDER BY id DESC LIMIT 1").fetchone()  # M11
+    human = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M6 agreement:%' "
+                         "ORDER BY id DESC LIMIT 1").fetchone()
+    five = conn.execute("SELECT coalesce(sum(passed), 0), count(*) FROM five").fetchone()  # M13
     return {
         "now": dbm.now(), "runs": _runs(conn),
         "quotes": {"exact": quotes, "ledger": ledger, "annex": {"decisions": annex[0], "letters": annex[1] or 0,
@@ -102,5 +105,9 @@ def data(conn) -> dict:
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
         "backtests": BACKTESTS, "recall": recall and {"at": recall["at"], **json.loads(recall["data"])},
         "complete": complete and {"at": complete["at"], **json.loads(complete["data"])},
+        "human": human and {"at": human["at"], **json.loads(human["data"])},
+        "experts": [dict(r) for r in conn.execute("SELECT role, sum(rating = 'useful') AS useful, count(*) AS n FROM "
+                                                  "review GROUP BY role ORDER BY role")],  # M12
+        "five": {"passed": five[0], "n": five[1]},
         "operations": _operations(conn), "risky": risky_hours.live(conn),
     }

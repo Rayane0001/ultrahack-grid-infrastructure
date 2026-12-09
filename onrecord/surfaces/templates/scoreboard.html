@@ -26,6 +26,11 @@
 <p>{{ d.real.answers }} answers to real questions; {% if d.real.rated %}{{ pct(d.real.useful, d.real.rated) }} rated "useful"{% else %}none rated yet{% endif %}.
 {% if r and r.real %} Re-run at their own instant: {{ r.real.same }} of {{ r.real.rerun }} gave the same lines{% if r.real.differ %} (differ: answers {{ r.real.differ | join(', ') }}){% endif %}{% if r.real.errors %}; {{ r.real.errors | length }} failed to run{% endif %}.{% endif %}</p>
 
+{# M12, M13 #}
+<h2>Read by people</h2>
+<p><b>Elia experts, per role:</b> {% for e in d.experts %}{{ e.role }}: {{ pct(e.useful, e.n) }} of the lines they rated "useful for my role"{% if not loop.last %}; {% endif %}{% else %}<span class="flag">no line rated by an Elia expert yet (M12)</span>{% endfor %}</p>
+<p><b>5-second test:</b> {% if d.five.n %}the reader stated the key point after seeing an answer for 5 seconds on a phone {{ pct(d.five.passed, d.five.n) }}{% else %}<span class="flag">not run with readers yet (M13)</span>{% endif %}</p>
+
 <h2>Quotes</h2>
 {% set ax = d.quotes.annex %}
 <p>Measured ledger (7 consultations): {{ pct(d.quotes.exact, d.quotes.ledger) }} of extracted quotes found word for word in the letter; the others are never shown.</p>
@@ -60,7 +65,7 @@ On the {{ b.test_from }} to {{ b.test_to }} test (trained to 31 December 2025, s
 <h2>What failed</h2>
 <ul class="fails">
 <li><b>Specific points a party will raise:</b> {{ d.rate.points_right }} of {{ d.rate.points_total }} guessed. Not offered as a feature.</li>
-<li><b>Human check of model grading (M6):</b> not done yet; needs a person.</li>
+{% if d.human %}<li><b>Human check of model grading (M6):</b> a person agrees with the model's stance on {{ pct(d.human.agree, d.human.rows) }} quotes drawn at random (measured {{ d.human.at[:10] }}).{% if d.human.differ %} Differ: {{ d.human.differ | join('; ') }}.{% endif %}</li>{% else %}<li><b>Human check of model grading (M6):</b> not done yet; needs a person.</li>{% endif %}
 {% set b = d.backtests %}
 <li><b>Day-ahead price of tomorrow, forecast before the auction:</b> mean error {{ b.price.mae }} EUR/MWh, against {{ b.price.baseline }} for the price of the same hour today. Not shown.</li>
 <li><b>Spike risk per hour of tomorrow, without day-ahead prices:</b> {{ b.hourly_no_prices.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly_no_prices.baseline }}% for the same hour yesterday. Not shown.</li>

@@ -311,3 +311,8 @@ GSC = "googled0533dfb1c337964.html"
 def search_console():
     """Public: proves to Google Search Console that we own the site, to ask for a review of Chrome's phishing flag."""
     return f"google-site-verification: {GSC}"
+
+
+from onrecord.surfaces import people  # noqa: E402  (its pages use this module's helpers)
+
+app.include_router(people.router)

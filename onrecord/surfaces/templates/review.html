@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Review · On Record{% endblock %}
+{% block main %}
+<h1>Review for {{ label }}</h1>
+<p class="hint">Ask the questions you would ask in your role. Rate each line: useful for your role or not. Nothing about you is stored: only the role, the question and the ratings. Your questions become test cases.</p>
+<form class="ask" method="post" action="/review">
+  <label for="q">Your question</label>
+  <div class="field">
+    <textarea id="q" name="q" rows="2" maxlength="{{ max_question }}" required>{{ question or '' }}</textarea>
+    <button type="submit">Ask</button>
+  </div>
+  <input type="hidden" name="role" value="{{ role }}"><input type="hidden" name="k" value="{{ k }}">
+</form>
+<p class="failed" role="alert"{% if not failed %} hidden{% endif %}>{{ failed or '' }}</p>
+{% if answer %}
+{% if answer.notice %}<p class="notice">{{ answer.notice }}</p>{% endif %}
+<ol class="lines review">
+{% for line in answer.lines %}
+  <li class="line {{ line.kind }}"><div class="what"><span class="text">{{ line.text }}</span>
+    {% if line.source %}<div class="src"><a href="{{ line.source.url }}">{{ line.source.title }}</a> · published {{ line.source.published[:10] }}</div>{% endif %}
+    <form method="post" action="/review/rate/{{ answer.id }}/{{ loop.index0 }}?role={{ role }}&amp;k={{ k | urlencode }}" class="rate">
+      <button name="rating" value="useful">Useful for my role</button>
+      <button name="rating" value="not_useful">Not useful</button>
+    </form></div></li>
+{% endfor %}
+</ol>
+{% endif %}
+{% endblock %}

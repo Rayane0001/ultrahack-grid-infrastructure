@@ -32,6 +32,11 @@ def main(argv=None) -> int:
     e.add_argument("--online", type=int, default=0, metavar="N", help="with --bulk: N facts against the live Elia API")
     e.add_argument("--audit", metavar="DB", help="audit every logged answer of a database copy (production)")
     e.add_argument("--recall", action="store_true", help="M8: November 2026 events found in the replayed digests")
+    e.add_argument("--human", metavar="CSV", help="M6: a person's stance labels (data/manual/m6.csv) against the "
+                   "model's")
+    e.add_argument("--m6-sheet", action="store_true", help="M6: write the 50 rows a person labels, data/manual/m6.csv")
+    e.add_argument("--experts", metavar="DB", help="M12: add the questions rated on /review in a database copy to the "
+                   "stretch set")
     e.add_argument("--complete", action="store_true", help="M11: last 30 days of price events, outages of 300 MW or "
                    "more and decisions, found in the replayed digests")
     r = sub.add_parser("replay", help="replay a day with only what was public at each instant (E1)")
@@ -71,6 +76,18 @@ def main(argv=None) -> int:
             from onrecord.evals import bench
 
             bench.main(args.ids)
+        elif args.human or args.m6_sheet or args.experts:
+            from pathlib import Path
+
+            from onrecord import db
+            from onrecord.evals import human
+
+            if args.m6_sheet:
+                print(f"M6: {human.ROWS} rows to label in {human.sheet()}")
+            elif args.human:
+                print(human.agreement(db.connect(), Path(args.human)))
+            else:
+                print(f"M12: {human.experts(args.experts)} expert questions added to the stretch set")
         elif args.complete:
             from onrecord.evals import complete
 

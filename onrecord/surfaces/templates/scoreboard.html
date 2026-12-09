@@ -54,6 +54,8 @@ On the {{ b.test_from }} to {{ b.test_to }} test (trained to 31 December 2025, s
 
 <h2>Nothing important missed</h2>
 <p>{% if d.recall %}{{ pct(d.recall.found, d.recall.events) }} of the events of November 2026 that a person listed from public sources were in the replayed 07:00 digests (measured {{ d.recall.at[:10] }}).{% if d.recall.missed %} Missed: {{ d.recall.missed | join('; ') }}.{% endif %}{% else %}<span class="flag">not measured yet: needs the list of November 2026 events from a person (M8)</span>{% endif %}</p>
+{# M11 #}{% set c = d.complete %}
+<p>{% if c and c["items"] %}{{ pct(c.found, c["items"]) }} of every top-1% price day, forced outage of 300 MW or more and CREG or ACER decision from {{ c["from"][:10] }} to {{ c.to[:10] }} reached the replayed 07:00 digest of a profile it touches (measured {{ c.at[:10] }}).{% if c.missed %} Missed: {{ c.missed | join('; ') }}.{% endif %}{% elif c %}From {{ c["from"][:10] }} to {{ c.to[:10] }}: no top-1% price day, forced outage of 300 MW or more or decision to find.{% else %}<span class="flag">complete lists not measured yet on this server (M11)</span>{% endif %}{% if c and c.no_profile %} Touch no profile, so in no digest: {{ c.no_profile | join('; ') }}.{% endif %}{% if c and c.pending %} {{ c.pending }} not due in a digest yet.{% endif %}</p>
 
 <h2>What failed</h2>
 <ul class="fails">

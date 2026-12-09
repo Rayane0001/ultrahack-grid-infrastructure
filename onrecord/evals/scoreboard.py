@@ -92,6 +92,8 @@ def data(conn) -> dict:
                         ).fetchone()
     recall = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M8 recall:%' "
                           "ORDER BY id DESC LIMIT 1").fetchone()
+    complete = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M11 recall:%' "
+                            "ORDER BY id DESC LIMIT 1").fetchone()  # M11
     return {
         "now": dbm.now(), "runs": _runs(conn),
         "quotes": {"exact": quotes, "ledger": ledger, "annex": {"decisions": annex[0], "letters": annex[1] or 0,
@@ -99,5 +101,6 @@ def data(conn) -> dict:
         "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
         "backtests": BACKTESTS, "recall": recall and {"at": recall["at"], **json.loads(recall["data"])},
+        "complete": complete and {"at": complete["at"], **json.loads(complete["data"])},
         "operations": _operations(conn), "risky": risky_hours.live(conn),
     }

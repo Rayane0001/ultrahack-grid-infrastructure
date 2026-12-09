@@ -6,6 +6,9 @@ prediction: {en: PREDICTION, fr: PRÉDICTION, nl: VOORSPELLING, de: PROGNOSE}
 absence: {en: NOT FOUND, fr: NON TROUVÉ, nl: NIET GEVONDEN, de: NICHT GEFUNDEN}
 tally: {en: TALLY, fr: DÉCOMPTE, nl: TELLING, de: ÜBERSICHT}
 brief_button: {en: Full brief, fr: Note complète, nl: Volledige nota, de: Vollständiges Briefing}
+ask_sure: {en: "Are you sure?", fr: "Vous êtes sûr ?", nl: "Weet u het zeker?", de: "Sind Sie sicher?"}
+ask_spike: {en: "Is there a spike risk now?", fr: "Y a-t-il un risque de pic maintenant ?", nl: "Is er nu een risico op een prijspiek?", de: "Gibt es jetzt ein Risiko einer Preisspitze?"}
+ask_sides: {en: "Who supports it and who opposes it?", fr: "Qui le soutient et qui s'y oppose ?", nl: "Wie steunt het en wie is ertegen?", de: "Wer unterstützt es und wer ist dagegen?"}
 brief_offer:
   en: "Do you want the full brief?"
   fr: "Voulez-vous la note complète ?"

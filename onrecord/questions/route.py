@@ -19,7 +19,8 @@ def route(conn, u: dict, as_of: str) -> dict:
     (a regulator or TSO stays what's new). What's new on a topic no profile follows: the full-text search. A forecast
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end."""
-    if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of and u.get("metric") != "critical_now":
+    if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
+            and u.get("metric") not in ("critical_now", "spike_risk"):  # both are about now, never over
         return {**u, "type": "Q2", "metric": None}
     country = u.get("country") or "BE"  # answers logged before 9 Dec 2026 have no country: they were Belgian
     keeps_party = u["type"] in ("Q4", "Q6") and u.get("party")

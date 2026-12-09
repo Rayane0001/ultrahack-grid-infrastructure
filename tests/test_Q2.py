@@ -190,3 +190,15 @@ def test_a_day_not_validated_yet_is_read_from_the_near_real_time_feed(db, monkey
     a = ask("What happened on the balancing market yesterday?", conn=db, as_of="2026-12-09T21:40:00Z")
     assert a.lines[0].text.startswith("Elia has not yet published its validated prices on 8 December 2026")
     assert "1,000.00 EUR/MWh" in a.lines[1].text and "ods162" in a.lines[1].query
+
+
+def test_why_prices_were_high_starts_with_the_highest(q2db):  # not a -1,000 EUR/MWh one, larger in absolute value
+    from onrecord.questions import q2 as q2m
+
+    period = {"language": "en", "period_from": "2024-05-22T00:00:00Z", "period_to": AS_OF, "user": None}
+    def first(question):
+        c = q2m.search(q2db, {**period, "question": question}, AS_OF, None)
+        return next(i.facts[0]["payload"]["price"] for i in c.items if i.facts[0]["payload"].get("template") == "event")
+    prices = [f["payload"]["price"] for f in dbm.visible(q2db, AS_OF, f"{q2m.EVENT} AND json_extract(payload, "
+                                                         "'$.level') IN ('top1', 'bottom1')")]
+    assert first("Why were prices so high?") == max(prices) and first("Why were prices negative?") == min(prices)

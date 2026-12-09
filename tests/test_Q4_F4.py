@@ -65,3 +65,22 @@ def test_the_model_picking_none_still_briefs_on_the_company(elia_db, monkeypatch
     fake_llm(monkeypatch, understood("Q4", party="Luminus"), choose=[])  # not brief: the model picks, and picks none
     a = ask("I meet the owner of the Ringvaart gas plant on Thursday, brief me", conn=elia_db, as_of=dbm.now())
     assert a.lines[0].kind == "fact" and "Luminus" in " ".join(x.text for x in a.lines)
+
+
+def test_a_brief_lists_the_company_s_latest_first(elia_db):  # "brief me on Engie": three plant removals of March
+    db = elia_db  # were listed before its 1,030 MW Tihange 3 trip of November, and the model read them first
+    parties.build(db)
+    pid = parties.find(db, "Engie")["id"]
+    for key, payload, seen in (
+            ("c1", {"template": "change", "change": "removed_unit", "name": "DOEL 2", "mw": 445, "day": "2026-03-20"},
+             "2026-03-20T00:00:00Z"),
+            ("o1", {"template": "outage", "unit": "TIHANGE 3", "lost_mw": 1030, "start": "2026-11-09T17:54:00Z",
+                    "notice": "2026-11-09T17:56:00Z"}, "2026-11-09T17:56:00Z")):
+        dbm.add_fact(db, kind="change" if key == "c1" else "measure", key=key, payload=payload, source_title="t",
+                     url=f"https://x/{key}", published=seen, visible_from=seen, party_id=pid, tags=[], search=key)
+    db.commit()
+    texts = [i.line.text for i in q4.search(db, {"language": "en", "party": "Engie"}, "2026-12-07T12:00:00Z",
+                                            None).items]
+    def at(unit):
+        return next(n for n, x in enumerate(texts) if unit in x)
+    assert at("TIHANGE 3") < at("DOEL 2")

@@ -8,6 +8,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     total = conn.execute("SELECT count(*) FROM fact WHERE visible_from <= ?", (as_of,)).fetchone()[0]
     searched = Searched(sources=["all facts (full text)"], start=HISTORY_START, end=as_of[:10], documents=total)
     rows = match(conn, " ".join(filter(None, [u.get("topic"), u.get("party")])), as_of, limit=10)
+    rows.sort(key=lambda f: f["visible_from"], reverse=True)  # of the ten best matches, the newest first: "the latest
+    # news on offshore wind" read 2025's 307/309 MW register flips before 2026's positions
     if market := u.get("market"):  # another country: only facts that are about it
         rows = [f for f in rows if mentions_market(f["search"], market)]
     # a register or price fact in its rendered line ("1,030 MW", the reader's language), a quote word for word under

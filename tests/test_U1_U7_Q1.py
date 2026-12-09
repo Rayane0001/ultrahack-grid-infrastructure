@@ -159,8 +159,8 @@ def test_largest_first_within_a_kind(week, db):  # the 3 shown are the biggest, 
 
 def test_product_named_in_the_question_filters_that_answer_only(db, week, monkeypatch):  # U7
     fake_llm(monkeypatch, understood("Q1"), understood("Q1"), understood("Q1"), choose=[])
-    add(db, "change", "pv", {"template": "change", "change": "capacity", "name": "Jemeppe PV", "mw": 41, "old_mw": 60,
-                             "fuel": "Solar", "day": DAY}, "capacity", "ods179")  # in the storage feed's dataset
+    add(db, "change", "pv", {"template": "change", "change": "capacity_change", "name": "Jemeppe PV", "mw": 41,
+                             "old_mw": 60, "fuel": "Solar", "day": DAY}, "capacity", "ods179")  # in storage's dataset
     db.commit()
     storage = "What happened this week that matters for storage?"
     a = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)

@@ -12,7 +12,7 @@ from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, q1
 from onrecord.questions.route import route
-from onrecord.questions.when import named_day
+from onrecord.questions.when import hours_back, named_day
 from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
@@ -68,6 +68,10 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
                                            if v is not None and not (k == "type" and v == "other")}}
     if not qtype and (d := named_day(question, as_of, u["language"])):  # weekdays read by code, in Belgian time
         u = {**u, "period_from": d[0], "period_to": d[1]}
+    if not qtype and (h := hours_back(question, as_of)):  # "the last hour" (Q10): read by code, like the weekdays
+        u = {**u, "period_from": h[0], "period_to": h[1]}
+        if u["type"] == "figure":  # the model read a forecast: what changed in hours already over is what is new
+            u = {**u, "type": "Q1", "metric": None, "topic": None}
     if not qtype:
         u = route(conn, u, as_of, question)
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them

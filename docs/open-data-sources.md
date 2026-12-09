@@ -32,3 +32,14 @@ Key verified 2026 dataset IDs:
 - **European Commission / EUR-Lex**: Energy directives, regulations, legislative pipeline status.
 - **Other European TSOs**: 50Hertz, TenneT, RTE, Amprion press releases and market updates.
 - **Market Parties & News (EN/NL/FR/DE)**: Corporate press releases, annual reports, public position papers (e.g. Belgian/EU utilities, BSPs, BESS developers, aggregators), public energy news & GDELT 2.0 DOC API (`api.gdeltproject.org/api/v2/doc/doc` — **[Live-verified, no key]**).
+
+## 3. Warnings and weather (for the outlook views; terms read by a person or in a browser before any call)
+
+### Meteoalarm, EUMETNET (`feeds.meteoalarm.org`) — terms read 9 Dec 2026, in use (spec D13)
+- **What**: Atom feed per country of the national services' weather warnings (Belgium: RMI; the Netherlands: KNMI; France: Météo-France; Germany: DWD; Luxembourg: MeteoLux). Per warning and area: level (green to red), type (wind, snow-ice, rain, fog...), time of issue, onset, expiry, a link to the area on meteoalarm.org and to the CAP message.
+- **Terms** (meteoalarm.org, "Terms and Conditions", last updated 15/03/2024): use and redistribution under terms equivalent to **CC BY 4.0**, commercial use included, with additional requirements: the information is shown unchanged; the source shown is the national service (one country) or "EUMETNET – MeteoAlarm" (several countries); the time of issue is shown; a link to www.meteoalarm.org; their disclaimer about time delays is published; operational redistribution in real time, on average under 5 minutes and never over 10 minutes behind their site.
+- **What this means for us**: collected every 5 minutes; a warning is shown as current only from a reading less than 10 minutes old, otherwise the answer says "not up to date since"; the title is the feed's own, never reworded.
+- **Limits**: no key, no stated rate limit, no ETag (each call returns the whole feed: Germany 3.9 MB, Belgium 50 KB on 9 Dec). WebSub push is offered; not used. `robots.txt` bans nothing.
+- **Languages**: feed titles in English; the national-language texts are in each CAP message, which we do not fetch.
+- **History**: none. The feed lists active warnings only and drops cancelled ones, so there is no "what it did to prices" until our own record is long enough: collected since 9 Dec 2026.
+- **People**: none named.

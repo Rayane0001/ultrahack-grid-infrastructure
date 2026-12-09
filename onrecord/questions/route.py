@@ -7,9 +7,11 @@ from onrecord.questions import STOP
 from onrecord.tags import tag
 
 HOME = ("BE", "EU")
+# words that name no subject: "the most impressive event of 2025" is what's new over that year, not a search
 GENERIC = set("my our me product products market markets news update updates energy electricity power belgium belgian "
               "week this last recent recently latest thing things anything everything important matters matter "
-              "happened new developments today yesterday month".split())
+              "happened new developments today yesterday month year grid balancing event events most biggest big major "
+              "key main top notable impressive remarkable significant".split())
 
 
 def route(conn, u: dict) -> dict:
@@ -24,6 +26,6 @@ def route(conn, u: dict) -> dict:
         if not p or p["type"] not in ("regulator", "TSO"):
             return {**u, "type": "Q4"}
     if u["type"] == "Q1" and u.get("topic") and not tag(u["topic"]) \
-            and set(re.findall(r"\w+", u["topic"].lower())) - STOP - GENERIC:
+            and set(re.findall(r"[^\W\d]+", u["topic"].lower())) - STOP - GENERIC:  # a year is a period
         return {**u, "type": "other"}
     return u

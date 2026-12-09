@@ -53,8 +53,10 @@ def test_whats_new_on_a_topic_outside_the_profiles_is_searched(db, monkeypatch):
     assert ask("Anything on the nuclear phase-out law?", conn=db, as_of=AS_OF).type == "other"
 
 
-def test_whats_new_on_a_generic_topic_stays_whats_new(db, monkeypatch):
-    fake_llm(monkeypatch, understood("Q1", topic="market news for my product"), choose=[])
+@pytest.mark.parametrize("topic", ["market news for my product", "most impressive event", "key events 2025",
+                                   "Belgian grid events 2025", "Belgian balancing market"])
+def test_whats_new_on_a_generic_topic_stays_whats_new(db, monkeypatch, topic):  # the year in review: h-y-*
+    fake_llm(monkeypatch, understood("Q1", topic=topic), choose=[])
     assert ask("What happened this week that matters for my product?", conn=db, as_of=AS_OF).type == "Q1"
 
 

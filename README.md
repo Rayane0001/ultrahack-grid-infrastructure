@@ -171,6 +171,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 
 - [ ] Answers: how the question was read, asking back, source age; plain first sentence; meeting card and CSV (F14, F15, V11, R12, F16, F17) — a-answers
 - [ ] Proof on screen: left out, next step, recall, expert ratings, 5-second test, privacy, journal, one-edit additions (U8, Q1, M11, M12, M13, D17, V12, O7, O8) — c-proof
+- [ ] Tomorrow's risky hours: the P6 winner computed live, shown in the day view, graded (P9) — Claude
 
 ### Data runs (real database)
 - [x] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude

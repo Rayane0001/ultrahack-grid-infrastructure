@@ -39,7 +39,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     changes = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND kind = 'change'", (pid, year_ago))
     outages = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND json_extract(payload, '$.template') = "
                           "'outage' AND json_extract(payload, '$.lost_mw') >= ?", (pid, year_ago, OUTAGE_MW))
-    items += [line(conn, f, lang) for f in changes + outages[:MAX_OUTAGES]]
+    latest = sorted(changes + outages[:MAX_OUTAGES], key=lambda f: f["visible_from"], reverse=True)  # the model
+    items += [line(conn, f, lang) for f in latest]  # read Engie's three plant removals of March, not its 1,030 MW
+    # Tihange 3 trip of November listed after them
     if brp := brp_item(conn, party, as_of, lang):
         items.append(brp)
     press = dbm.visible(conn, as_of, "kind = 'news' AND visible_from >= ? AND id IN (SELECT lead_fact_id FROM story) "

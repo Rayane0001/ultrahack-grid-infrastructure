@@ -33,6 +33,7 @@ class Candidates:
     ordered: bool = False  # items already in the order rules require (R6, timeline first): first answer = first 3
     notice: str | None = None  # what the handler just did, e.g. an on-demand collection (D8)
     limit: int | None = None  # fewer items than MAX_ITEMS in the first answer: `extra` takes the other lines
+    left_out: str | None = None  # U8: what a digest checked and left out, folded under "More"
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,

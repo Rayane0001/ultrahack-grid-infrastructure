@@ -1,4 +1,5 @@
 """Q2: "Prices spiked on Tuesday evening. What happened, and has this happened before?" (both directions)."""
+import re
 from datetime import datetime, timedelta
 
 from onrecord import db as dbm
@@ -18,6 +19,17 @@ def shift(iso: str, hours: float) -> str:
     return (datetime.fromisoformat(iso.replace("Z", "+00:00")) + timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+HIGH = re.compile(r"\b(?:high|higher|spike|spiked|peak|élevé|élevés|hauts?|pic|flamb|hoog|hoge|piek|hoch|hohe|spitze)",
+                  re.I)
+LOW = re.compile(r"\b(?:low|lower|negative|négati|bas|laag|lage|negatie|niedrig|negativ)", re.I)
+
+
+def direction(u: dict) -> int:
+    """"Why were prices high?": the highest first, not a -1,000 EUR/MWh one (abs); "negative prices": the lowest."""
+    q = u.get("question") or ""
+    return 1 if HIGH.search(q) and not LOW.search(q) else -1 if LOW.search(q) and not HIGH.search(q) else 0
+
+
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang = u["language"]
     hi = min(u.get("period_to") or as_of, as_of)
@@ -26,7 +38,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     cards = sorted(dbm.visible(conn, as_of, f"{EVENT} AND json_extract(payload, '$.price_at') >= ? AND "
                                "json_extract(payload, '$.price_at') < ?",  # 00:00 is the next day's first quarter
                                (shift(lo, -pad), shift(hi, pad))),
-                   key=lambda f: (LEVEL.get(f["payload"]["level"], 2), -abs(f["payload"]["price"])))
+                   key=lambda f: (LEVEL.get(f["payload"]["level"], 2), -direction(u) * f["payload"]["price"]
+                                  if direction(u) else -abs(f["payload"]["price"])))
     rows = conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ?",
                         (lo, hi, as_of)).fetchone()[0]
     solar = "ods209" if hi >= SOLAR_SWITCH else "ods032"

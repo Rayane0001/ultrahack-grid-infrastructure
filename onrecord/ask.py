@@ -281,7 +281,7 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
         sources=sorted({i.line.source.title for i in shown if i.line.source}))
     answer = Answer(type=u["type"], language=lang, as_of=as_of, lines=[i.line for i in kept], searched=cands.searched,
                     receipt=receipt, reading=reading, brief_available=brief_available,
-                    chart=None if only else cands.chart, notice=notice, analysis=analysis)
+                    chart=None if only else cands.chart, notice=notice, analysis=analysis, left_out=cands.left_out)
     tokens = sum(m.get("input_tokens", 0) + m.get("output_tokens", 0) for m in meta)
     answer.id = conn.execute(
         "INSERT INTO answer_log (at, question, profile, channel, type, facts, rejected, timings, tokens, answer)"

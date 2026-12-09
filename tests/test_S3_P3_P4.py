@@ -126,7 +126,7 @@ def test_digest_now(db, monkeypatch):  # the 07:00 digest as the reply: items ma
     user = dict(conn=db, user="mail:analyst@example.org", channel="mail")
     a = ask("digest now", **user, as_of="2026-12-08T07:30:00Z")
     assert "Balancing rules (2026): regulator's decision, 7 December 2026." in [x.text for x in a.lines]
-    [line] = ask("Samenvatting nu", **user, as_of="2026-12-08T08:00:00Z").lines
+    line = ask("Samenvatting nu", **user, as_of="2026-12-08T08:00:00Z").lines[0]  # then the next step
     assert line.text.startswith("Nothing new since your last update (8 December 2026, 08:30")
     assert [r[0] for r in db.execute("SELECT text FROM journal WHERE kind = 'digest' ORDER BY id")] == [
         "digest sent on mail", "digest kept silent: nothing new on mail"]

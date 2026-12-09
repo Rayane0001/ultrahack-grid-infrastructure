@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched
 from onrecord.collect.meteoalarm import DISCLAIMER
+from onrecord.llm import MAX_ITEMS
 from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
 from onrecord.questions.outlook import warnings
@@ -51,13 +52,14 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                         (start, user or ""))  # one story counts once: only its lead (earliest) item is shown
     searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
                         start[:10], end[:10], len(facts))
-    items, silent = [], Counter()
+    items, silent, other = [], Counter(), 0
     for f in facts:
         if f["kind"] == "news":
             f["party_type"] = _party_type(conn, f["party_id"])
         reason = why_any(profile, f, lang, bool(u.get("named")))
         if not reason:
             silent[_kind(f)] += 1
+            other += profile not in f["tags"] if profile else not f["tags"]
             continue
         if it := line(conn, f, lang):
             it.line.why = reason[0]
@@ -76,12 +78,45 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         items = [i for _, i in sorted(zip(turn, items, strict=True), key=lambda x: x[0])]  # stable: R6 within a turn
     hour = recent(u, as_of)  # Q10: warnings issued since then come first; they are not facts of the record
     new = warnings(conn, lang, as_of, profile, since=start)[0] if hour else []
+    ahead = [] if hour or looking_back(u, as_of) else next_step(conn, lang, as_of, profile, user)  # what comes next
+    items = [i for i in items if not ahead or i.key not in ahead[0].line.fact_ids]  # said once, with its quote
+    left = None
+    if u.get("digest") and silent:  # U8: what the digest left out, and why
+        left = t(lang, "left_out", n=num(silent.total(), lang), other=num(other, lang),
+                 below=num(silent.total() - other, lang),
+                 profile=profiles()[profile]["label"] if profile else word(lang, "every_profile"))[0]
     if not new + items:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "q10_nothing", since=when(start, lang), sources=word(lang, "q10_sources")) if hour \
             else t(lang, "nothing_new", since=when(start, lang))
-        return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, [])])
-    return Candidates(new + items, searched, ordered=True, notice=DISCLAIMER if new else None)
+        return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, []), *ahead],
+                          left_out=left)
+    nxt = [a for a in ahead if a.facts]  # the brief's last line; in the first answer when the news leaves room
+    none = [a for a in ahead if not a.facts and len(new + items) < MAX_ITEMS]
+    return Candidates(new + items + nxt, searched, extra=none, ordered=True, notice=DISCLAIMER if new else None,
+                      left_out=left)
+
+
+def next_step(conn, lang: str, as_of: str, profile: str | None, user: str | None) -> list[Item]:
+    """The earliest dated step still ahead on a file tagged for the profile (any file, unfiltered), as written in its
+    source (Q3's data); none known is said, never a date guessed. Shown to a user once, like any item (novelty)."""
+    steps = [f for f in dbm.visible(conn, as_of, "kind = 'step' AND json_extract(payload, '$.step') = 'next_step' "
+                                    "AND json_extract(payload, '$.date') >= ?", (as_of[:10],))
+             if not profile or profile in f["tags"]]
+    if not steps:
+        text, allowed = t(lang, "q1_no_next", profile=profiles()[profile]["label"] if profile
+                          else word(lang, "every_profile"))
+        return [Item(Line(kind="absence", text=text), allowed, [])]
+    f = min(steps, key=lambda f: (f["payload"]["date"], f["id"]))
+    if user and conn.execute("SELECT 1 FROM seen WHERE user_id = ? AND fact_id = ?", (user, f["id"])).fetchone():
+        return []
+    d = conn.execute("SELECT title, authority FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
+    text, allowed = t(lang, "q1_next", file=d["title"], source=f["source_title"],
+                      quote=" ".join(f["payload"]["quote"].split()), day=day(f["payload"]["date"], lang))
+    it = item(f, text, allowed, source_name=d["authority"].lower())
+    key = profile or next(iter(f["tags"]), None)
+    it.line.why = t(lang, "why_next", profile=profiles()[key]["label"])[0] if key else word(lang, "why_next_any")  # U6
+    return [it]
 
 
 def _kind(f: dict) -> str:

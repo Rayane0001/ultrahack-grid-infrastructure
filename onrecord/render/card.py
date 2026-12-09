@@ -56,6 +56,10 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
         end.append({"type": "Image", "url": chart_url, "altText": alt,
                     "spacing": "Medium", "msteams": {"allowExpand": True},
                     "selectAction": {"type": "Action.OpenUrl", "url": chart_url}})
+    if a.left_out:  # U8: folded under "More", opened by a tap
+        end.append({"type": "ActionSet", "actions": [{"type": "Action.ToggleVisibility", "title": word(lang, "more"),
+                                                       "targetElements": ["left-out"]}]})
+        end.append(text(a.left_out, id="left-out", isVisible=False, isSubtle=True, size="Small"))
     if a.lines:  # a command's reply ("digest daily") checked nothing: no receipt
         end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
     bodies, plain = [head], [[a.notice] if a.notice else []]

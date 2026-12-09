@@ -255,7 +255,9 @@ def check(conn, c: dict, a: Answer, names) -> list[str]:
             if "party" in c and f["party_id"] not in (None, c["party"]) \
                     and c["party"] not in f["payload"].get("parties", []):
                 wrong.append(f"line about another party: {f['party_id']}")
-            if "window" in c and c["type"] == "Q1" and not c["window"][0] < f["visible_from"] <= c["window"][1]:
+            ahead = f["kind"] == "step" and f["payload"]["step"] == "next_step"  # Q1's last line: what comes next
+            if "window" in c and c["type"] == "Q1" and not c["window"][0] < f["visible_from"] <= c["window"][1] \
+                    and not (ahead and f["payload"]["date"] >= c["window"][1][:10]):
                 wrong.append(f"line outside the week asked: {f['id']} public {f['visible_from']}")
             if "window" in c and f["payload"].get("template") == "event" \
                     and not c["window"][0] <= f["payload"]["price_at"] < c["window"][1]:

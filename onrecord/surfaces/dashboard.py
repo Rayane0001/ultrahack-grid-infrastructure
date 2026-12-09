@@ -141,13 +141,13 @@ def market_tiles(conn, as_of: str) -> list[dict]:
                           measured=False, url=price_url("BE", lo, hi), href=view))
     else:
         tiles.append(tile("Day-ahead price, tomorrow", as_of, href=view,
-                          missing=f"Not published yet: the auction closes at {AUCTION} Belgian time."))
+                          missing=f"Not in the record: published around {AUCTION} Belgian time, collected once a day."))
     tiles.append(spike_tile(conn, as_of))
     out = forced_now(conn, as_of)
     seen = conn.execute("SELECT max(visible_from) FROM elia_ods202 WHERE visible_from <= ?", (as_of,)).fetchone()[0]
     units = f"{len(out)} unit{'s' * (len(out) != 1)}" + (f", largest {out[0]['productionunitname']}" if out else "")
     tiles.append(tile("Forced outages running", as_of, seen and n0(sum(o["lost"] for o in out)), "MW unavailable",
-                      sub=units, at=seen, source=ELIA.format("ods202"), url=f"{PAGE}/ods202/",
+                      sub=units, at=seen, source=ELIA.format("ods202"), measured=False, url=f"{PAGE}/ods202/",
                       href="/dashboard/assets"))
     for label, datasets in (("Load", ("ods002", "ods001")), ("Wind", ("ods086", "ods031")),
                             ("Solar", ("ods210", "ods032"))):

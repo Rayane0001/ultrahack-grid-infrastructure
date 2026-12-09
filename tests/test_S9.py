@@ -60,8 +60,9 @@ def test_an_old_value_is_marked_and_a_missing_one_is_said(client, record, monkey
     monkeypatch.setattr(dbm, "now", lambda: "2026-12-05T12:00:00Z")  # the record stops on 1 December
     t = tiles(client.get("/dashboard").text)
     assert OLD in t["Imbalance price"] and "old" in t["Imbalance price"].split('"')[0]
+    assert OLD not in t["Forced outages running"]  # the time of the last notice read is not an age
     assert "NOT FOUND" in t["Day-ahead price, this hour"] and "<b>" not in t["Day-ahead price, this hour"]
-    assert "Not published yet: the auction closes at 13:00 Belgian time." in t["Day-ahead price, tomorrow"]
+    assert "published around 13:00 Belgian time, collected once a day." in t["Day-ahead price, tomorrow"]
 
 
 def test_an_empty_record_shows_no_figure(client, db):
@@ -90,7 +91,7 @@ def test_market_view_draws_what_the_record_holds(client, record):
 def test_what_was_not_public_yet_is_not_shown(client, record, monkeypatch):
     monkeypatch.setattr(dbm, "now", lambda: "2026-11-09T10:30:00Z")  # before the next day is published
     t = tiles(client.get("/dashboard").text)
-    assert "Not published yet" in t["Day-ahead price, tomorrow"] and "596.44" not in t["Imbalance price"]
+    assert "Not in the record" in t["Day-ahead price, tomorrow"] and "596.44" not in t["Imbalance price"]
 
 
 def test_assets_and_parties_views(client, db, monkeypatch):

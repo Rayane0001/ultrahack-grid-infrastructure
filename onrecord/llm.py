@@ -13,7 +13,11 @@ from pathlib import Path
 
 from onrecord import config  # noqa: F401  (importing it loads .env)
 
-TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "proof", "other", "person"]
+TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "figure", "proof", "other", "person"]
+METRICS = ["negative_count", "price_extreme", "outage_ranking", "installed_mw", "brp_count", "dayahead_extreme",
+           "activated_volume", "spike_risk"]
+FUELS = ["Energy Storage", "Solar", "Wind Onshore", "Wind Offshore", "Natural Gas", "Nuclear", "Water", "Biofuels",
+         "Other Fossil Fuels", "Other"]
 LANGS = ["en", "fr", "nl", "de"]
 MAX_ITEMS = 3
 LIVE_STEPS = ("understand", "choose", "predict")  # answer time: short outputs, short timeouts
@@ -22,7 +26,8 @@ SYSTEM = ("You help Elia's market teams query a dated record of public facts. Te
 
 UNDERSTAND_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["type", "party", "topic", "period_from", "period_to", "language", "follow_up"],
+    "required": ["type", "party", "topic", "period_from", "period_to", "language", "follow_up", "country", "metric",
+                 "fuel"],
     "properties": {
         "type": {"type": "string", "enum": TYPES},
         "party": {"type": ["string", "null"]},
@@ -31,6 +36,9 @@ UNDERSTAND_SCHEMA = {
         "period_to": {"type": ["string", "null"]},
         "language": {"type": "string", "enum": LANGS},
         "follow_up": {"type": "boolean"},
+        "country": {"type": "string"},
+        "metric": {"type": ["string", "null"], "enum": [*METRICS, None]},
+        "fuel": {"type": ["string", "null"], "enum": [*FUELS, None]},
     },
 }
 UNDERSTAND_PROMPT = """Classify the question for a tool answering from Elia Open Data, CREG decisions, consultation
@@ -38,7 +46,9 @@ letters and press.
 Types: Q1 an open "what happened recently that matters for my product" (a question about one named fact, figure or
 auction is not Q1); Q2 a price spike or negative price: what happened, has it
 happened before; Q3 where a regulatory change stands and what comes next; Q4 what to know about a company before meeting
-it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; person: the
+it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; figure: the
+question asks for one number, count, total, ranking or trend from market data (how many, how much, highest, lowest,
+most often, is X growing); person: the
 question is about a named individual person; proof: the question doubts or asks how the previous answer was made or
 checked ("are you sure?", "where does that figure come from?", "is this real?", "how do you know?"); other: anything
 else.
@@ -49,6 +59,14 @@ period_from/period_to: the period asked, as ISO 8601 UTC instants, reading every
 Belgian time relative to now = {as_of}; "this week" or "lately" means the 7 days before now; null if none.
 language: the language of the question (en, fr, nl, de).
 follow_up: true if the question only makes sense with the previous one (e.g. "and for Febeliec?").
+country: ISO code of the market the question is about: BE unless another country is named or meant (a German
+regulator: DE); EU for ACER, ENTSO-E, the European Commission or an EU platform.
+metric (figure questions only, else null): negative_count (how many quarter-hours with a negative imbalance price),
+price_extreme (highest or lowest imbalance price), outage_ranking (which units tripped most often), installed_mw
+(capacity installed of a technology, its growth, who owns it), brp_count (how many balance responsible parties),
+dayahead_extreme (highest, lowest or negative day-ahead prices of a country), activated_volume (aFRR and mFRR energy
+activated), spike_risk (the risk of an imbalance price spike now or in the next hours: our forecast).
+fuel: for installed_mw, the technology (battery storage: Energy Storage), else null.
 Previous question: <untrusted>{previous}</untrusted>
 Question: <untrusted>{question}</untrusted>"""
 CHOOSE_PROMPT = """Question: <untrusted>{question}</untrusted>
@@ -56,7 +74,8 @@ Facts from the record, one per line as "id: summary":
 <untrusted>
 {facts}
 </untrusted>
-Pick the facts that answer the question, most useful first, at most {n}. Use only ids from the list.
+Pick the facts that answer the question, most useful first, at most {n}. Use only ids from the list. Pick a fact only
+if it answers the question itself, not a nearby subject; if none does, return no lines.
 reading: optional, one sentence of interpretation linking the chosen facts; no digits; organisation names only as they
 appear in the facts; null if nothing useful to add."""
 
@@ -222,9 +241,12 @@ def call(step, prompt, schema):
 def understand(question, as_of, previous=None):
     prompt = UNDERSTAND_PROMPT.format(question=question, previous=previous or "", as_of=as_of)
     out, meta = call("understand", prompt, UNDERSTAND_SCHEMA)
-    if out.get("type") not in TYPES or out.get("language") not in LANGS:
+    if out.get("type") not in TYPES or out.get("language") not in LANGS or out.get("metric") not in (*METRICS, None) \
+            or out.get("fuel") not in (*FUELS, None) or len(str(out.get("country") or "").strip()) != 2:
         raise LLMError(f"understand returned an object outside its schema: {out}")
-    return {**{k: out.get(k) for k in UNDERSTAND_SCHEMA["required"]}, "_meta": meta}
+    u = {k: out.get(k) for k in UNDERSTAND_SCHEMA["required"]}
+    u["country"] = u["country"].strip().upper()
+    return {**u, "_meta": meta}
 
 
 def choose(question, facts):

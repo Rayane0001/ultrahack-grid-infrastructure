@@ -17,4 +17,9 @@
 <section id="answer" aria-live="polite">
 {% if answer %}{% include "_answer.html" %}{% endif %}
 </section>
+<form class="examples" method="post" action="/ask" aria-labelledby="examples">
+  <h2 id="examples">Questions to try</h2>
+  {% for q in examples %}<button name="q" value="{{ q }}">{{ q }}</button>
+  {% endfor %}
+</form>
 {% endblock %}

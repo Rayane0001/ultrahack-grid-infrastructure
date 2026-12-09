@@ -11,6 +11,7 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, q1
+from onrecord.questions.route import route
 from onrecord.questions.when import named_day
 from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
@@ -56,7 +57,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         question, u, brief = prev["question"], prev["understood"], True
     elif qtype:
         u = {"type": qtype, "party": None, "topic": None, "period_from": None, "period_to": None,
-             "language": language or (urow and urow["language"]) or "en", "follow_up": False, **(given or {})}
+             "language": language or (urow and urow["language"]) or "en", "follow_up": False, "country": "BE",
+             "metric": None, "fuel": None, **(given or {})}
     else:
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))
@@ -65,6 +67,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
                                            if v is not None and not (k == "type" and v == "other")}}
     if not qtype and (d := named_day(question, as_of, u["language"])):  # weekdays read by code, in Belgian time
         u = {**u, "period_from": d[0], "period_to": d[1]}
+    if not qtype:
+        u = route(conn, u)
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]
@@ -83,6 +87,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
 
     reading, items = None, cands.items
     chosen = items if brief or len(items) <= MAX_ITEMS else items[:MAX_ITEMS] if cands.ordered else None
+    if u["type"] == "other" and items and not brief:  # a full-text hit is shown only if the model says it answers
+        chosen = None
     if chosen is None:
         out = llm.choose(question, [{"id": i.key, "text": i.line.text} for i in items])
         meta.append(out.pop("_meta"))
@@ -111,7 +117,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     notice = cands.notice
     if not chosen and u["type"] == "other":  # F7; the model may find none of the items relevant
         notice = t(lang, "not_covered")[0]
-        if subject := u.get("party") or u.get("topic"):
+        if u.get("market"):
+            notice += " " + t(lang, "not_covered_market")[0]
+        elif subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
     if len(named) == 1:
         notice = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]

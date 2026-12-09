@@ -1,0 +1,10 @@
+# Words for markets and topics, in EN, FR, NL, DE. Adding a market or a topic = one line here.
+# markets: a question about another country gets only what the record holds on it (route.py, other.py).
+markets:
+  FR: [France, French, française, français, Frankrijk, Frans, Franse, Frankreich, französisch, RTE, CRE]
+  NL: [Netherlands, Dutch, Pays-Bas, néerlandais, Nederland, Nederlandse, Niederlande, niederländisch, TenneT, ACM]
+  DE: [Germany, German, Allemagne, allemand, allemande, Duitsland, Duitse, Deutschland, deutsch, deutschen, deutsche,
+       Bundesnetzagentur, BNetzA, Amprion, 50Hertz, TransnetBW]
+  LU: [Luxembourg, Luxemburg, Creos]
+  GB: [United Kingdom, Britain, British, England, Royaume-Uni, britannique, Verenigd Koninkrijk, Groot-Brittannië,
+       Engeland, Großbritannien, britisch, Ofgem, National Grid]

@@ -25,6 +25,12 @@ if (form && window.EventSource) {
     es.addEventListener("failed", (ev) => { failed.textContent = JSON.parse(ev.data); failed.hidden = false; end(); });
     es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; failed.textContent = "Connection lost. Ask again."; failed.hidden = false; end(); };
   });
+  document.querySelector("form.examples").addEventListener("submit", (e) => {  // an example goes through the stream too
+    e.preventDefault();
+    form.q.value = e.submitter.value;
+    form.requestSubmit();
+    form.scrollIntoView();
+  });
 }
 
 document.addEventListener("submit", async (e) => {

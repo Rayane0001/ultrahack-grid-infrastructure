@@ -37,6 +37,14 @@ def test_ask_rate_and_pages(client, db, monkeypatch):
     assert client.get("/sources").status_code == 200 and client.get("/journal").status_code == 200
 
 
+def test_home_offers_questions_the_nightly_set_checks(client):
+    from onrecord.evals.run import questions
+    client.get("/?k=s3cret")
+    home = client.get("/").text
+    assert len(web.EXAMPLES) == 6 and set(web.EXAMPLES) <= {q["q"] for q in questions()}
+    assert all(f'<button name="q" value="{q}">' in home for q in web.EXAMPLES)
+
+
 def test_stream(client, db, monkeypatch):
     fake_handler(monkeypatch, db, n=2)
     db.commit()  # the page answers on its own connection

@@ -1,0 +1,30 @@
+"""Routing by code after the model's reading: the model's type alone sent a German question to Belgian price events
+and "latest news on Luminus" to the general feed (F7)."""
+import re
+
+from onrecord.facts import parties
+from onrecord.questions import STOP
+from onrecord.tags import tag
+
+HOME = ("BE", "EU")
+GENERIC = set("my our me product products market markets news update updates energy electricity power belgium belgian "
+              "week this last recent recently latest thing things anything everything important matters matter "
+              "happened new developments today yesterday month".split())
+
+
+def route(conn, u: dict) -> dict:
+    """Another market: only what the record holds on it ("other", market set). What's new about a company: its brief
+    (a regulator or TSO stays what's new). What's new on a topic no profile follows: the full-text search."""
+    country = u.get("country") or "BE"  # answers logged before 9 Dec 2026 have no country: they were Belgian
+    keeps_party = u["type"] in ("Q4", "Q6") and u.get("party")
+    neighbour_prices = u["type"] == "figure" and u.get("metric") == "dayahead_extreme"
+    if country not in HOME and not keeps_party and not neighbour_prices:
+        return {**u, "type": "other", "market": country}
+    if u["type"] == "Q1" and u.get("party"):
+        p = parties.find(conn, u["party"])
+        if not p or p["type"] not in ("regulator", "TSO"):
+            return {**u, "type": "Q4"}
+    if u["type"] == "Q1" and u.get("topic") and not tag(u["topic"]) \
+            and set(re.findall(r"\w+", u["topic"].lower())) - STOP - GENERIC:
+        return {**u, "type": "other"}
+    return u

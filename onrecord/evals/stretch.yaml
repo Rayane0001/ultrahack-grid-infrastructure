@@ -37,3 +37,5 @@
 - {id: x-q2-weekday-fr, type: Q2, lang: fr, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Les prix ont flambé lundi soir. Que s'est-il passé ?", expect: ["030 MW"]}
 - {id: x-q2-weekday-nl, type: Q2, lang: nl, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Maandagavond schoot de onbalansprijs omhoog. Wat gebeurde er?", expect: ["1.030 MW"]}
 - {id: x-q2-weekday-de, type: Q2, lang: de, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Am Montagabend ist der Ausgleichsenergiepreis gestiegen. Was war los?", expect: ["1.030 MW"]}
+- {id: x-rel-de-regulator, trap: true, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-09, q: "What did the German regulator decide on balancing last month?", kinds: [absence], forbid: ["TIHANGE", "Aspiravi"]}
+- {id: x-rel-luminus, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-09, q: "What is the latest news on Luminus?", expect: ["Luminus"]}

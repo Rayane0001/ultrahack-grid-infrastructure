@@ -8,6 +8,7 @@ import pytest
 from onrecord import db as dbm
 from onrecord.collect import elia
 from onrecord.facts import alerts, events
+from onrecord.surfaces.digest import alert_text
 
 
 def test_outage_alert_tihange_3(elia_db):
@@ -41,7 +42,8 @@ def live(elia_db, monkeypatch):
     elia.store(elia_db, "ods162", rows, live=True)
     risk = {"value": 0.9}
     monkeypatch.setattr(alerts, "model", lambda: {"model": Stub(risk["value"]), "cutoff": 0.5, "threshold": 286.0,
-                                                  "precision": 0.84, "alerts": 1631, "test_from": "2026-01-01",
+                                                  "precision": 0.84, "baseline": 0.71, "alerts": 1631,
+                                                  "test_from": "2026-01-01", "ranks": [i / 100 for i in range(101)],
                                                   "test_to": "2026-12-06"})
     return elia_db, risk
 
@@ -50,13 +52,16 @@ def test_spike_alert_once_per_window_and_graded(live):
     conn, risk = live
     a = alerts.spike(conn, as_of=dbm.now())
     assert a["payload"]["quarter"] == "2026-11-09T18:00:00Z" and a["payload"]["risk"] == 0.9
+    assert alert_text(a, "en").endswith("84% of its 1,631 alerts were followed by a top-5% price. Alerting whenever "
+                                        "prices were already high in the last hour, with as many alerts: 71%.")
     assert alerts.spike(conn, as_of=dbm.now()) is None  # this quarter-hour is already scored
     elia.store(conn, "ods162", [{"datetime": "2026-11-09T18:00:00+00:00", "qualitystatus": "NotValidated",
                                  "systemimbalance": "-1000", "imbalanceprice": "700"}], live=True)
     assert alerts.spike(conn, as_of=dbm.now()) is None  # within 90 minutes of the last alert
     assert conn.execute("SELECT count(*) FROM spike_score").fetchone()[0] == 2
     alerts.grade(conn)
-    assert conn.execute("SELECT outcome FROM alert WHERE kind = 'spike'").fetchone()[0] == "right"
+    outcome, p = conn.execute("SELECT outcome, payload FROM alert WHERE kind = 'spike'").fetchone()
+    assert outcome == "right" and json.loads(p)["peak"] == 1234.34 and json.loads(p)["limit"] == 286.0  # shown with it
 
 
 def test_low_risk_no_alert(live):
@@ -64,3 +69,21 @@ def test_low_risk_no_alert(live):
     risk["value"] = 0.2
     assert alerts.spike(conn, as_of=dbm.now()) is None
     assert conn.execute("SELECT count(*) FROM alert").fetchone()[0] == 0
+
+
+def test_spike_risk_on_request(live, monkeypatch):  # P1 asked through Q7: the latest live score, ranked, with its rate
+    from onrecord.ask import ask
+    from tests.fakes import fake_llm, understood
+
+    conn, risk = live
+    q = "Is there a risk of a price spike in the next hours?"
+    fake_llm(monkeypatch, understood("figure", metric="spike_risk"), understood("figure", metric="spike_risk"))
+    assert ask(q, conn=conn, as_of=dbm.now()).lines[0].kind == "absence"  # nothing scored yet
+    risk["value"] = 0.965
+    alerts.spike(conn, as_of=dbm.now())
+    conn.commit()
+    line = ask(q, conn=conn, as_of=dbm.now()).lines[0]
+    assert line.text.startswith("Price spike risk for the 90 minutes from 9 November 2026, 19:00 (Belgian time): "
+                                "riskier than 96% of")
+    assert "84% of its alerts were followed by an imbalance price above 286.00 EUR/MWh, against 71%" in line.text
+    assert line.source.url.endswith("/scoreboard")

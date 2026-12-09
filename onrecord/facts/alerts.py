@@ -59,10 +59,18 @@ def train(cache: str = "data/elia_cache") -> dict:
     y = future >= thr
     tr, te = ok & (t < split), ok & (t >= split)
     model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, random_state=0).fit(X[tr], y[tr])
-    p = model.predict_proba(X[te])[:, 1]
+    p, base, yt = model.predict_proba(X[te])[:, 1], X[te, 5], y[te]  # base: the script's "highest price in last hour"
+
+    def right(s, m):  # the script's report: share of alerts followed by a spike, the same 5% alert budget for both
+        return float(yt[m][np.argsort(-s[m])[:max(1, int(0.05 * m.sum()))]].mean())
+
     k = max(1, int(0.05 * te.sum()))
     top = np.argsort(-p)[:k]
-    m = {"model": model, "threshold": thr, "cutoff": float(p[top[-1]]), "precision": float(y[te][top].mean()),
+    every, calm = np.ones(len(p), bool), base < thr  # calm: no top-5% price in the last hour yet
+    m = {"model": model, "threshold": thr, "cutoff": float(p[top[-1]]), "precision": right(p, every),
+         "baseline": right(base, every), "calm": right(p, calm), "calm_baseline": right(base, calm),
+         "chance": float(yt.mean()), "calm_chance": float(yt[calm].mean()),
+         "ranks": np.quantile(p, np.linspace(0, 1, 101)).tolist(),  # ranks[i]: riskier than i% of the test
          "alerts": k, "test_from": sm.SPLIT.date().isoformat(), "test_to": (sm.T0 + timedelta(minutes=15 * n)).date()
          .isoformat(), "trained": dbm.now()}
     MODEL.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +146,8 @@ def spike(conn, as_of: str | None = None) -> dict | None:
         return None
     return _alert(conn, f"spike_{start}", "spike", as_of, None, {
         "quarter": start, "risk": risk, "cutoff": m["cutoff"], "threshold": m["threshold"],
-        "precision": m["precision"], "test_alerts": m["alerts"], "test_from": m["test_from"], "test_to": m["test_to"]})
+        "precision": m["precision"], "baseline": m["baseline"], "test_alerts": m["alerts"], "test_from": m["test_from"],
+        "test_to": m["test_to"]})
 
 
 def outages(conn, as_of: str | None = None) -> list[dict]:
@@ -179,7 +188,9 @@ def grade(conn, now: str | None = None) -> int:
     now, sm, n = now or dbm.now(), proof(), 0
     th = conn.execute("SELECT data FROM event_threshold ORDER BY at DESC LIMIT 1").fetchone() if \
         conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'event_threshold'").fetchone() else None
-    for a in conn.execute("SELECT * FROM alert WHERE outcome IS NULL").fetchall():
+    # graded before 9 Dec 2026 without its evidence: graded again, validated price first
+    for a in conn.execute("SELECT * FROM alert WHERE outcome IS NULL OR json_extract(payload, '$.peak') IS NULL"
+                          ).fetchall():
         p = json.loads(a["payload"])
         start = _t(p["quarter"] if a["kind"] == "spike" else p["start"]).replace(second=0)
         start -= timedelta(minutes=start.minute % 15)
@@ -190,12 +201,13 @@ def grade(conn, now: str | None = None) -> int:
         for q in quarters:
             r = (_rows(conn, "elia_ods134", "imbalanceprice", q, f"datetime = '{q}'") or
                  _rows(conn, "elia_ods162", "imbalanceprice", q, f"datetime = '{q}'"))
-            prices += [r[0][1]] if r else []
+            prices += [(r[0][1], q)] if r else []
         if len(prices) < len(quarters) or (a["kind"] == "outage" and not th):
             continue
         limit = p["threshold"] if a["kind"] == "spike" else json.loads(th[0])["p99"]
-        conn.execute("UPDATE alert SET outcome = ? WHERE id = ?", ("right" if max(prices) >= limit else "wrong",
-                                                                    a["id"]))
+        peak, at = max(prices)
+        conn.execute("UPDATE alert SET outcome = ?, payload = json_set(payload, '$.peak', ?, '$.peak_at', ?, "
+                     "'$.limit', ?) WHERE id = ?", ("right" if peak >= limit else "wrong", peak, at, limit, a["id"]))
         n += 1
     conn.commit()
     return n

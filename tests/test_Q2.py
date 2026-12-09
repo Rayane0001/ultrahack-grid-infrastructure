@@ -35,8 +35,8 @@ def q2db(built, monkeypatch):
 
 
 def q2(db, monkeypatch, start, end, lang="en", choose=None):
-    fake_llm(monkeypatch, {"type": "Q2", "party": None, "topic": "price spike", "period_from": start,
-                           "period_to": end, "language": lang, "follow_up": False}, choose=choose)
+    fake_llm(monkeypatch, {**understood("Q2", topic="price spike", language=lang), "period_from": start,
+                           "period_to": end}, choose=choose)
     return ask("Prices spiked. What happened, and has this happened before?", conn=db, as_of=AS_OF)
 
 

@@ -10,9 +10,10 @@ AS_OF = "2026-11-12T12:00:00Z"
 SEARCHED = Searched(["ods134", "ods202"], "2024-05-22", "2026-11-12", 42)
 
 
-def understood(qtype="Q2", party=None, topic=None, follow_up=False, language="en"):
+def understood(qtype="Q2", party=None, topic=None, follow_up=False, language="en", country="BE", metric=None,
+               fuel=None):
     return {"type": qtype, "party": party, "topic": topic, "period_from": None, "period_to": None,
-            "language": language, "follow_up": follow_up}
+            "language": language, "follow_up": follow_up, "country": country, "metric": metric, "fuel": fuel}
 
 
 def fake_llm(monkeypatch, *answers, choose=None, predict=None):

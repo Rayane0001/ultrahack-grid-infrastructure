@@ -163,9 +163,10 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
 
 def rerun_real(conn) -> dict:
     """M9: each real question of the last 24 hours asked again at its own instant; the same lines must come back.
-    Q1 and commands depend on the user's state and are skipped."""
+    Q1, "are you sure?" and commands depend on the user's state and are skipped."""
     rows = conn.execute("SELECT id, question, answer FROM answer_log WHERE origin = 'live' AND type NOT IN "
-                        "('Q1', 'profile', 'digest', 'person') AND at >= strftime('%Y-%m-%dT%H:%M:%SZ', ?, '-1 day')",
+                        "('Q1', 'proof', 'profile', 'digest', 'person') "
+                        "AND at >= strftime('%Y-%m-%dT%H:%M:%SZ', ?, '-1 day')",
                         (dbm.now(),)).fetchall()  # the run is at night: "today" would hold almost nothing
     same, differ, errors = 0, [], []
     for r in rows:

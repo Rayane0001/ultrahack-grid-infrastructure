@@ -52,6 +52,10 @@ textarea::placeholder { color: #6b6554; }
 button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 4px; }
 .field button { background: var(--ink); color: var(--yellow); border: 2px solid var(--ink); padding: 0 1.1rem; }
 .field button:disabled { opacity: .55; cursor: progress; }
+.examples { display: grid; gap: .4rem; margin-top: 2rem; }
+.examples h2 { font-size: 1rem; font-weight: 800; margin: 0; }
+.examples button { background: #fff; color: var(--ink); border: 2px solid var(--ink); padding: .55rem .7rem;
+  min-height: 2.75rem; text-align: left; font-weight: 600; }
 
 /* progress: four segments filling like a platform indicator */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 0; margin: 0 0 1rem;
@@ -114,6 +118,8 @@ p.reading { padding: .8rem .1rem; margin: 0; border-bottom: 1px solid var(--rule
 .journal time { color: var(--muted); }
 .journal .rejected b, .journal .error b { color: var(--red); }
 .journal .silent b { color: var(--muted); }
+.alerts { padding-left: 1.1rem; font-size: .9rem; } .alerts li { margin-bottom: .5rem; }
+.alerts .wrong { color: var(--red); }
 h2 { font-size: 1.15rem; font-weight: 800; margin: 2rem 0 .4rem; border-top: 3px solid var(--ink); padding-top: .5rem; }
 h3 { font-size: .95rem; font-weight: 800; margin: 1.2rem 0 .3rem; }
 .table th[scope="row"] { background: none; width: 8.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }

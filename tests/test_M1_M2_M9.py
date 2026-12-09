@@ -94,6 +94,9 @@ def test_real_questions_rerun_at_their_instant(db, monkeypatch):  # M9
     db.commit()
     monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-08T01:00:00Z")
     assert run.rerun_real(db)["rerun"] == 1
+    db.execute("UPDATE answer_log SET type = 'proof'")  # "are you sure?" checks the answer before it: not re-run alone
+    assert run.rerun_real(db)["rerun"] == 0
+    db.execute("UPDATE answer_log SET type = 'Q2'")
     monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-09T01:00:00Z")
     assert run.rerun_real(db)["rerun"] == 0
 
@@ -113,7 +116,10 @@ def test_scoreboard_page(db, monkeypatch):  # M3, O2
                json.dumps(measures | {"wrong": 2}), json.dumps([
                    {"id": "trap-x", "q": "Q?", "wrong": ["missing 'y'"]},
                    {"id": "q-quota", "q": "Q2?", "wrong": ["error: LLMError('NVIDIA API 429')"]}])))
-    db.execute("INSERT INTO alert (id, kind, at, outcome) VALUES ('a1', 'spike', '2026-12-07T10:00:00Z', 'right')")
+    db.execute("INSERT INTO alert (id, kind, at, outcome, payload) VALUES ('a1', 'spike', '2026-12-07T10:00:00Z', "
+               "'right', ?)", (json.dumps({"quarter": "2026-12-07T10:00:00Z", "precision": 0.84, "test_alerts": 1631,
+                                           "test_from": "2026-01-01", "test_to": "2026-12-06", "peak": 412.5,
+                                           "peak_at": "2026-12-07T10:30:00Z", "limit": 281.27}),))
     db.commit()
     monkeypatch.setattr(alerts, "MODEL", alerts.MODEL.with_name("absent.pkl"))
     monkeypatch.setenv("QR_SECRET", "s")
@@ -123,7 +129,8 @@ def test_scoreboard_page(db, monkeypatch):  # M3, O2
     for s in ("1 wrong, 1 not answered (error, listed below) of 42", "2 failed, listed above",
               "100% (97 of 97)", "median 2.3 s", "trap-x", "334 of 340", "100% (1 of 1) right",
               "model not trained on this server", "11% within 90 minutes", "12 of 64", "needs a person",
-              "median 4.0 s", "46.41 USD a month"):
+              "median 4.0 s", "46.41 USD a month", "Right.</b> Alert: price spike risk from 7 December 2026, 11:00",
+              "highest imbalance price 412.50 EUR/MWh in the quarter-hour of 7 December 2026, 11:30"):
         assert s in text, s
 
 
@@ -171,3 +178,26 @@ def test_novelty_counts_items_shown_twice_only():  # M2: the next unseen items o
     first = N(lines=[N(kind="fact", fact_ids=["a"]), N(kind="fact", fact_ids=["b"])])
     assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["c"]), N(kind="absence", fact_ids=[])])) == 0
     assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["b"]), N(kind="fact", fact_ids=["d"])])) == 1
+
+
+def test_scoreboard_compares_the_spike_model_with_its_baselines(db, monkeypatch, tmp_path):  # M3, P1
+    import pickle
+
+    from fastapi.testclient import TestClient
+
+    from onrecord.facts import alerts, positions
+    from onrecord.surfaces import web
+
+    positions.load(db)
+    db.commit()
+    m = {"precision": 0.842, "baseline": 0.713, "chance": 0.13, "calm": 0.372, "calm_baseline": 0.321,
+         "calm_chance": 0.065, "alerts": 1631, "test_from": "2026-01-01", "test_to": "2026-12-06"}
+    monkeypatch.setattr(alerts, "MODEL", tmp_path / "spike_model.pkl")
+    alerts.MODEL.write_bytes(pickle.dumps(m))
+    monkeypatch.setenv("QR_SECRET", "s")
+    client = TestClient(web.app)
+    client.get("/?k=s")
+    text = " ".join(client.get("/scoreboard").text.split())
+    assert ("84% of 1631 alerts right, against 71% for alerting whenever prices were already high in the last hour, "
+            "with as many alerts, and 13% for a quarter-hour picked at random") in text
+    assert "no top-5% price in the last hour): 37% right, against 32% and 6%" in text

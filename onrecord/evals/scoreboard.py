@@ -8,6 +8,8 @@ import statistics
 from onrecord import db as dbm
 from onrecord.facts import alerts, predictions
 from onrecord.facts.positions import PROOF
+from onrecord.render import eur, when
+from onrecord.surfaces.digest import alert_text
 
 # Azure Retail Prices API (prices.azure.com), Poland Central, pay-as-you-go, read 7 Dec 2026
 HOSTING = {"vm": "Standard_B2als_v2", "vm_hour": 0.0432, "disk": "Premium SSD P6 (64 GB)", "disk_month": 11.227,
@@ -31,8 +33,16 @@ def _alerts(conn) -> dict:
                          "WHERE kind = ?", (kind,)).fetchone()
         out[kind] = {"sent": r[0], "right": r[1] or 0, "graded": r[2] or 0, "since": r[3]}
     m = pickle.loads(alerts.MODEL.read_bytes()) if alerts.MODEL.exists() else None
-    out["spike"]["test"] = m and {k: m[k] for k in ("precision", "alerts", "test_from", "test_to")}
+    out["spike"]["test"] = m and {k: m[k] for k in ("precision", "baseline", "chance", "calm", "calm_baseline",
+                                                    "calm_chance", "alerts", "test_from", "test_to")}
     out["outage"]["test"] = alerts.OUTAGE_RATE
+    out["recent"] = []
+    for r in conn.execute("SELECT * FROM alert ORDER BY at DESC LIMIT 10"):
+        a = {**dict(r), "payload": json.loads(r["payload"])}
+        p = a["payload"]
+        out["recent"].append({"text": alert_text(a, "en"), "outcome": a["outcome"], "followed": "peak" in p and (
+            f"Then: highest imbalance price {eur(p['peak'], 'en')} in the quarter-hour of {when(p['peak_at'], 'en')}"
+            f"; the alert counts as right from {eur(p['limit'], 'en')}.")})
     return out
 
 

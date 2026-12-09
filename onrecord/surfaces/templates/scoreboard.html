@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% set nav = 'scoreboard' %}{% block title %}Scoreboard · On Record{% endblock %}
 {% macro pct(a, b) %}{{ (100 * a / b) | round | int }}% ({{ a }} of {{ b }}){% endmacro %}
+{% macro p(x) %}{{ (100 * x) | round | int }}%{% endmacro %}
 {% block main %}
 {% set r = d.runs[0] if d.runs else None %}
 <h1>Scoreboard</h1>
@@ -33,9 +34,15 @@
 <h2>Alerts</h2>
 {% set s, o = d.alerts.spike, d.alerts.outage %}
 <p><b>Spike risk:</b> Live: {% if s.graded %}{{ pct(s.right, s.graded) }} right{% else %}no alert graded yet{% endif %}{% if s.since %} since {{ s.since[:10] }}, {{ s.sent }} sent{% endif %}. 
-{% if s.test %}On the {{ s.test.test_from }} to {{ s.test.test_to }} test: {{ (100 * s.test.precision) | round | int }}% of {{ s.test.alerts }} alerts right.{% else %}<span class="flag">model not trained on this server</span>{% endif %}</p>
+{% if s.test %}{% set c = s.test %}On the {{ c.test_from }} to {{ c.test_to }} test (trained on earlier data only): {{ p(c.precision) }} of {{ c.alerts }} alerts right, against {{ p(c.baseline) }} for alerting whenever prices were already high in the last hour, with as many alerts, and {{ p(c.chance) }} for a quarter-hour picked at random.
+When prices were still calm (no top-5% price in the last hour): {{ p(c.calm) }} right, against {{ p(c.calm_baseline) }} and {{ p(c.calm_chance) }}.{% else %}<span class="flag">model not trained on this server</span>{% endif %}</p>
 <p><b>Forced outage of 300 MW or more:</b> Live: {% if o.graded %}{{ pct(o.right, o.graded) }} followed by a top-1% price within 90 minutes{% else %}no alert graded yet{% endif %}{% if o.since %} since {{ o.since[:10] }}{% endif %}.
 Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.after }}% within 90 minutes, against {{ o.test.any }}% at any time.</p>
+{% if d.alerts.recent %}<h3>Last alerts, as sent</h3>
+<ul class="alerts">{% for a in d.alerts.recent %}
+  <li><b class="{{ a.outcome or 'waiting' }}">{{ {'right': 'Right.', 'wrong': 'Wrong.'}.get(a.outcome, 'Waiting for the next 90 minutes.') }}</b>
+    {{ a.text }}{% if a.followed %} {{ a.followed }}{% endif %}</li>{% endfor %}
+</ul>{% endif %}
 
 <h2>Predicted reactions</h2>
 {% set p = d.predictions %}

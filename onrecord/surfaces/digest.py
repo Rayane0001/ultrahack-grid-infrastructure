@@ -67,8 +67,11 @@ def alert_text(a: dict, lang: str) -> str:
         return t(lang, "alert_outage", unit=p["unit"], mw=mw(p["lost_mw"], lang), notice=when(a["notice_at"], lang),
                  after=num(r["after"], lang), any=num(r["any"], lang), n=num(r["notices"], lang),
                  start=day(r["since"], lang))[0]
-    return t(lang, "alert_spike", quarter=when(p["quarter"], lang), precision=num(100 * p["precision"], lang),
+    text = t(lang, "alert_spike", quarter=when(p["quarter"], lang), precision=num(100 * p["precision"], lang),
              n=num(p["test_alerts"], lang), test_from=day(p["test_from"], lang), test_to=day(p["test_to"], lang))[0]
+    if "baseline" not in p:  # alerts sent before 9 Dec 2026 did not carry it: shown as they were sent
+        return text
+    return text + " " + t(lang, "alert_spike_baseline", baseline=num(100 * p["baseline"], lang))[0]
 
 
 def push_alerts(conn) -> int:

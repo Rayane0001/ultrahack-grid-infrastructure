@@ -31,6 +31,13 @@ from onrecord.render.text import html_lines, note
 
 HERE = Path(__file__).parent
 RATE = (10, 60)  # questions per window of seconds, per visitor
+# The brief's six example questions with real names; each is in the fixed question set, so it is checked every night
+EXAMPLES = ["What happened this week that matters for my product?",
+            "Prices spiked on Monday 9 November 2026 in the evening. What happened, and has this happened before?",
+            "What is the status of the LFC block operational agreement, and what comes next?",
+            "I meet Aspiravi on Thursday. What should I know?",
+            "Who supports the new FRR activation strategy, who opposes it, and why?",
+            "How is Febeliec likely to react to a new aFRR activation strategy?"]
 app = FastAPI(title="On Record", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages = Jinja2Templates(HERE / "templates")
@@ -74,7 +81,7 @@ def limited(uid: str) -> bool:
 
 
 def page(request, name, **ctx):
-    return pages.TemplateResponse(request, name, {"max_question": MAX_QUESTION, **ctx})
+    return pages.TemplateResponse(request, name, {"max_question": MAX_QUESTION, "examples": EXAMPLES, **ctx})
 
 
 @app.get("/", response_class=HTMLResponse)

@@ -3,7 +3,7 @@ import html
 import re
 from datetime import datetime
 
-from onrecord.answer import Answer, Line
+from onrecord.answer import Answer, Line, Searched
 from onrecord.render import LANGS, day, local, num, t, word
 from onrecord.render import analysis as block
 from onrecord.verify import NUMBER
@@ -15,11 +15,42 @@ def receipt(a: Answer) -> str:
              figures=r.figures_recomputed, rejected=r.lines_rejected, seconds=num(r.seconds, a.language, 1))[0]
 
 
+def reading(u: dict, lang: str, searched: Searched | None = None) -> str:
+    """F14: how the question was read, from the understood fields; the period is the one searched."""
+    parts = [word(lang, f"read_{u.get('metric') or 'figure' if u['type'] == 'figure' else u['type']}")]
+    if u.get("market"):
+        parts.append(t(lang, "read_market", country=u["market"])[0])
+    parts += [x for x in (u.get("party"), u.get("topic")) if x]
+    if searched and searched.start:
+        a, b = day(searched.start, lang), day(searched.end, lang)
+        parts.append(a if a == b else t(lang, "read_period", start=a, end=b)[0])
+    return " · ".join(parts)
+
+
+def age(line: Line, lang: str) -> str:
+    """V11: 'old source · published 14 months ago'."""
+    m = line.age_months
+    n = t(lang, "age_years_n", n=m // 12)[0] if m >= 24 else word(lang, "age_month_1") if m == 1 else \
+        t(lang, "age_months_n", n=m)[0]
+    said = t(lang, "age_words", age=n)[0]
+    return f"{word(lang, 'old_source')} · {said}" if line.old else said
+
+
+def read(a: Answer) -> list[str]:
+    """F14 for text surfaces: how the question was read, and how to correct it."""
+    return [f"{a.read} {word(a.language, 'read_fix')}"] if a.read else []
+
+
+def choices(a: Answer) -> list[str]:
+    """F15: the two readings to choose from."""
+    return [f"{i}. {c}" for i, c in enumerate(a.choices or [], 1)]
+
+
 def notes(line: Line, lang: str) -> list[str]:
-    """Flags under a line: why for you (U6), age (F5), collection down (D7), dead link (V4)."""
+    """Flags under a line: why for you (U6), age (V11), collection down (D7), dead link (V4)."""
     out = [f"{word(lang, 'why')}: {line.why}"] if line.why else []
     if line.age_months:
-        out.append(t(lang, "age", months=line.age_months)[0])
+        out.append(age(line, lang))
     if (s := line.source) and s.stale_since:
         since = day(s.stale_since, lang) if s.stale_since != "never" else "-"
         out.append(t(lang, "stale", source=s.title, since=since)[0])
@@ -34,7 +65,7 @@ def source_text(line: Line, lang: str) -> str:
 
 
 def plain(a: Answer) -> str:
-    lang, out = a.language, [a.notice] if a.notice else []
+    lang, out = a.language, read(a) + ([a.notice] if a.notice else []) + choices(a)
     for i, line in enumerate(a.lines, 1):
         out.append(f"{i}. {word(lang, line.kind)}  {line.text}")
         if line.summary:
@@ -51,11 +82,13 @@ def plain(a: Answer) -> str:
         out.append(word(lang, "brief_offer"))
     if block.offered(a):
         out.append(word(lang, "analysis_offer"))
+    if a.left_out:  # U8
+        out.append(f"{word(lang, 'more')}: {a.left_out}")
     return "\n".join([*out, receipt(a)])
 
 
 def markdown(a: Answer) -> str:
-    lang, out = a.language, [f"_{a.notice}_"] if a.notice else []
+    lang, out = a.language, [f"_{x}_" for x in read(a) + ([a.notice] if a.notice else [])] + choices(a)
     for i, line in enumerate(a.lines, 1):
         s = line.source
         src = f" [{s.title}, {day(s.published, lang)}]({s.url})" if s else ""
@@ -71,6 +104,8 @@ def markdown(a: Answer) -> str:
         out.append(word(lang, "brief_offer"))
     if block.offered(a):
         out.append(word(lang, "analysis_offer"))
+    if a.left_out:  # U8
+        out.append(f"_{word(lang, 'more')}: {a.left_out}_")
     return "\n\n".join([*out, f"<sub>{receipt(a)}</sub>"])
 
 
@@ -80,9 +115,22 @@ NOT_FIGURE = re.compile(rf"\d{{1,2}}\.? (?:{MONTHS}) \d{{4}}|\b(?:19|20)\d\d\b" 
                         r"|[A-Z]{2,} \d{1,2}\b(?![.,]\d)|[A-Za-z)]\d+")  # unit names (DOEL 4), ids (ods202, B3047)
 
 
-def linked(line: Line) -> str:
-    """F3: every figure of a code-written line links to its query or computation."""
-    text = html.escape(line.text, quote=False)  # element text: an escaped apostrophe (&#x27;) would be linked as "27"
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«\"(\[])")
+HEAD = 220  # characters: past this, a list's first item is the head (three lines on a 360 px screen)
+
+
+def first_sentence(text: str) -> tuple[str, str]:
+    """R12: the plain point, and the detail folded under it."""
+    head, rest = (SENTENCE.split(text, maxsplit=1) + [""])[:2]
+    if len(head) > HEAD and (cut := head.rfind("; ", 0, HEAD)) > 0:
+        head, rest = head[:cut + 1], f"{head[cut + 2:]} {rest}".strip()
+    return head, rest
+
+
+def linked(line: Line, part: str | None = None) -> str:
+    """F3: every figure of a code-written line links to its query or computation. part: a piece of the line."""
+    # element text: an escaped apostrophe (&#x27;) would be linked as "27"
+    text = html.escape(line.text if part is None else part, quote=False)
     if not line.query or line.kind == "quote":
         return text
     q = html.escape(line.query, quote=True)
@@ -103,9 +151,26 @@ def stamp(line: Line, lang: str) -> str:
             f"</b><small>{d.year}</small></time>")
 
 
-def html_lines(a: Answer, bare: bool = False) -> str:
-    """bare: the lines alone (a view of /ahead), without the notice, the offer of the brief and the receipt."""
+def folded(line: Line, lang: str) -> str:
+    """R12: the first sentence shown, the rest one tap away; a quote is shown whole, word for word."""
+    head, rest = (line.text, "") if line.kind == "quote" else first_sentence(line.text)
+    more = f'<details><summary>{word(lang, "details")}</summary>{linked(line, rest)}</details>' if rest else ""
+    return f'<span class="text">{linked(line, head)}</span>{more}'
+
+
+def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
+    """bare: the lines alone (a view of /ahead), without the notice, the offer of the brief and the receipt.
+    web: on the page, where the ask box is (an email says how to correct the reading in words instead)."""
     lang, out = a.language, [f'<p class="notice">{html.escape(a.notice)}</p>'] if a.notice and not bare else []
+    if a.read and not bare:  # F14: the box above still holds the question, to say it otherwise
+        fix = f'<a href="#q">{word(lang, "read_fix_web")}</a>' if web else html.escape(word(lang, "read_fix"))
+        out.insert(0, f'<p class="read">{html.escape(a.read)} {fix}</p>')
+    if a.choices and not web:
+        out.append("".join(f"<p>{html.escape(c)}</p>" for c in choices(a)))
+    elif a.choices:  # F15: each reading is a button; the reply "1" or "2" answers it
+        out.append('<form class="more choices" method="post" action="/ask">' + "".join(
+            f'<button name="q" value="{i}">{i}. {html.escape(c)}</button>' for i, c in enumerate(a.choices, 1))
+            + "</form>")
     out.append("<ol class=\"lines\">")
     for line in a.lines:
         s = line.source
@@ -116,7 +181,7 @@ def html_lines(a: Answer, bare: bool = False) -> str:
         flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang))
         out.append(f'<li class="line {line.kind}">{stamp(line, lang)}<div class="what">'
                    f'<span class="kind">{word(lang, line.kind)}</span> '
-                   f'<span class="text">{linked(line)}</span>{summary}{src}{flags}</div></li>')
+                   f'{folded(line, lang)}{summary}{src}{flags}</div></li>')
     out.append("</ol>")
     if a.reading:
         out.append(f'<p class="line reading"><span class="kind">{word(lang, "reading")}</span> '
@@ -126,6 +191,9 @@ def html_lines(a: Answer, bare: bool = False) -> str:
     out += block.as_html(a)
     if a.brief_available:
         out.append(f'<p class="brief-offer">{word(lang, "brief_offer")}</p>')
+    if a.left_out:  # U8: folded, never a fourth line
+        out.append(f'<details class="left-out"><summary>{word(lang, "more")}</summary>'
+                   f'{html.escape(a.left_out)}</details>')
     out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')
     return "\n".join(out)
 

@@ -91,6 +91,24 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "other", "news_on": True}  # what's new on a subject: its facts, not a poem's
     return u
 
+# F15: a second reading by code, from words that name one question type; the model's reading is the other
+CUES = {
+    "Q5": r"\bwho (?:supports?|opposes?|is (?:for|against))\b|\bqui (?:soutient|s'oppose|est (?:pour|contre))\b|"
+          r"\bwie (?:steunt|is (?:voor|tegen))\b|\bwer (?:unterstützt|ist (?:dafür|dagegen))\b",
+    "Q6": r"\b(?:likely|how (?:would|will)) .{0,40}\breact|\bréagir(?:ait|a)?\b|\breageren\b|\breagieren\b",
+    "Q4": r"\b(?:i(?:'m| am)? meet(?:ing)?|meeting with|before (?:my|our|the) meeting|brief me on|"
+          r"je (?:rencontre|vois)|rendez-vous avec|réunion avec|ik (?:ontmoet|zie)|afspraak met|vergadering met|"
+          r"ich treffe|treffen mit|termin mit)\b",
+    "Q3": r"\bwhere (?:does|do|is|are) .{0,60}\bstand\b|\bwhere are we on\b|\bstatus of\b|\boù en (?:est|sont)\b|"
+          r"\bstand van zaken\b|\bwie ist der stand\b",
+}
+
+
+def cue(question: str) -> str | None:
+    """The question type its own words name, if they name exactly one."""
+    hits = [k for k, p in CUES.items() if re.search(p, question, re.I)]
+    return hits[0] if len(hits) == 1 else None
+
 
 def words(topic: str | None) -> set[str]:
     return set(re.findall(r"[^\W\d]+", (topic or "").lower())) - STOP

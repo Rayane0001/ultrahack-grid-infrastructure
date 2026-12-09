@@ -1,6 +1,6 @@
 """Worker (O1, O6, V4): every minute, collect the sources that are due, then precompute facts and alerts; at night,
-check links, run the question set, delete questions older than 30 days, back up the database. Late sources notify
-the team once per outage."""
+check links, run the question set, measure recall on the complete lists (M11), delete questions older than 30 days,
+back up the database. Late sources notify the team once per outage."""
 import sqlite3
 import sys
 import time
@@ -14,7 +14,8 @@ import httpx
 from onrecord import collect, config
 from onrecord import db as dbm
 from onrecord.collect.elia import UA
-from onrecord.facts import events, parties, positions, predictions, registers
+from onrecord.evals import complete
+from onrecord.facts import events, parties, positions, predictions, registers, risky_hours
 
 NIGHT_HOUR, BACKUPS, KEEP_DAYS = 2, 3, 30  # Belgian time; backups kept; days a question is kept (§10)
 
@@ -29,6 +30,12 @@ def precompute(conn) -> None:
     if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods179'").fetchone():
         registers.build(conn)
     alerts.check(conn)
+    try:  # P9 fails alone, loudly in the journal: the other facts are already built
+        risky_hours.decide(conn)
+        risky_hours.grade(conn)
+    except Exception as e:
+        conn.rollback()
+        dbm.log(conn, "error", f"risky hours failed: {e!r}"[:300])
 
 
 def cycle(conn, now: datetime | None = None) -> dict:
@@ -138,7 +145,8 @@ def purge(conn) -> None:
 
 
 def nightly(conn) -> None:
-    for name, job in (("links", links), ("eval", _eval), ("purge", purge), ("backup", backup)):
+    for name, job in (("links", links), ("eval", _eval), ("recall", complete.main), ("purge", purge),
+                      ("backup", backup)):
         t0 = time.monotonic()
         try:
             job(conn)

@@ -88,12 +88,13 @@ def _rows(conn, table: str, cols: str, since: str, where: str = "1"):
     return conn.execute(f"SELECT datetime, {cols} FROM {table} WHERE datetime >= ? AND ({where})", (since,)).fetchall()
 
 
-def live_arrays(conn, t: int, as_of: str) -> tuple[dict, np.ndarray]:
-    """The inputs around quarter-hour t, from the stored series public at as_of: validated first, else live."""
+def live_arrays(conn, t: int, as_of: str, back: int = 8) -> tuple[dict, np.ndarray]:
+    """The inputs from `back` quarter-hours before t to its 90 minutes, from the stored series public at as_of:
+    validated first, else live."""
     sm = proof()
     size = t + sm.AHEAD + 1
     a = {k: np.full(size, np.nan) for k in KEYS}
-    since = dbm_iso(sm.T0 + timedelta(minutes=15 * (t - 8)))
+    since = dbm_iso(sm.T0 + timedelta(minutes=15 * (t - back)))
     vis = f"visible_from <= '{as_of}'"
     for table, m, f in (("elia_ods162", "imb_m", "imb_f"), ("elia_ods134", "imb_m", "imb_f")):  # validated wins
         for r in _rows(conn, table, "imbalanceprice, systemimbalance", since, vis):

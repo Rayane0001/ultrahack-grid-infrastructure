@@ -38,6 +38,9 @@
 When prices were still calm (no top-5% price in the last hour): {{ p(c.calm) }} right, against {{ p(c.calm_baseline) }} and {{ p(c.calm_chance) }}.{% else %}<span class="flag">model not trained on this server</span>{% endif %}</p>
 <p><b>Forced outage of 300 MW or more:</b> Live: {% if o.graded %}{{ pct(o.right, o.graded) }} followed by a top-1% price within 90 minutes{% else %}no alert graded yet{% endif %}{% if o.since %} since {{ o.since[:10] }}{% endif %}.
 Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.after }}% within 90 minutes, against {{ o.test.any }}% at any time.</p>
+{% set b, h = d.backtests, d.risky %}
+<p><b>Tomorrow's risky hours (decided after 18:30 for the next day):</b> Live: {% if h.graded %}{{ pct(h.right, h.graded) }} of flagged hours right since {{ h.since }}{% else %}no flagged hour graded yet{% endif %}.
+On the {{ b.test_from }} to {{ b.test_to }} test (trained to 31 December 2025, setting chosen on July to December 2025): {{ b.hourly.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly.baseline }}% for the same hour yesterday.</p>
 {% if d.alerts.recent %}<h3>Last alerts, as sent</h3>
 <ul class="alerts">{% for a in d.alerts.recent %}
   <li><b class="{{ a.outcome or 'waiting' }}">{{ {'right': 'Right.', 'wrong': 'Wrong.'}.get(a.outcome, 'Waiting for the next 90 minutes.') }}</b>
@@ -51,6 +54,8 @@ Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.aft
 
 <h2>Nothing important missed</h2>
 <p>{% if d.recall %}{{ pct(d.recall.found, d.recall.events) }} of the events of November 2026 that a person listed from public sources were in the replayed 07:00 digests (measured {{ d.recall.at[:10] }}).{% if d.recall.missed %} Missed: {{ d.recall.missed | join('; ') }}.{% endif %}{% else %}<span class="flag">not measured yet: needs the list of November 2026 events from a person (M8)</span>{% endif %}</p>
+{# M11 #}{% set c = d.complete %}
+<p>{% if c and c["items"] %}{{ pct(c.found, c["items"]) }} of every top-1% price day, forced outage of 300 MW or more and CREG or ACER decision from {{ c["from"][:10] }} to {{ c.to[:10] }} reached the replayed 07:00 digest of a profile it touches (measured {{ c.at[:10] }}).{% if c.missed %} Missed: {{ c.missed | join('; ') }}.{% endif %}{% elif c %}From {{ c["from"][:10] }} to {{ c.to[:10] }}: no top-1% price day, forced outage of 300 MW or more or decision to find.{% else %}<span class="flag">complete lists not measured yet on this server (M11)</span>{% endif %}{% if c and c.no_profile %} Touch no profile, so in no digest: {{ c.no_profile | join('; ') }}.{% endif %}{% if c and c.pending %} {{ c.pending }} not due in a digest yet.{% endif %}</p>
 
 <h2>What failed</h2>
 <ul class="fails">
@@ -59,7 +64,6 @@ Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.aft
 {% set b = d.backtests %}
 <li><b>Day-ahead price of tomorrow, forecast before the auction:</b> mean error {{ b.price.mae }} EUR/MWh, against {{ b.price.baseline }} for the price of the same hour today. Not shown.</li>
 <li><b>Spike risk per hour of tomorrow, without day-ahead prices:</b> {{ b.hourly_no_prices.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly_no_prices.baseline }}% for the same hour yesterday. Not shown.</li>
-<li><b>Spike risk per hour of tomorrow, with day-ahead prices:</b> {{ b.hourly.right }}% of {{ b.alerts }} alerts right, against {{ b.hourly.baseline }}% for the same hour yesterday (test {{ b.test_from }} to {{ b.test_to }}, setting chosen on July to December 2025). Measured only: the product does not compute it, so no line shows it.</li>
 <li><b>Weather as an input of these forecasts:</b> not tested: no weather source whose terms we could check allows it.</li>
 {% if r and r.wrong %}<li><b>Question set:</b> {{ r.wrong }} failed, listed above.</li>{% endif %}
 </ul>

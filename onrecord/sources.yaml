@@ -204,7 +204,7 @@ energycharts:
   title: "Day-ahead prices BE, FR, NL, DE (energy-charts.info, used until the ENTSO-E token works)"
   url: https://api.energy-charts.info/
   languages: [en]
-  cadence: daily
+  cadence: hourly  # tomorrow's prices stored by 18:30 for P9 (published about 13:00)
   terms: "CC BY 4.0, credit 'Bundesnetzagentur | SMARD.de' (license_info in every response); robots.txt 'Allow: /'. The API rate-limits hard: one call per month of data, back-off on 429."
   terms_checked: 2026-12-02
 

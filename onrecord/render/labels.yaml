@@ -20,10 +20,10 @@ receipt:
   nl: "Bewijs: {sources} bronnen · {links} werkende links · {quotes} citaten gecontroleerd · {figures} cijfers herberekend · {rejected} regels verworpen · {seconds} s"
   de: "Beleg: {sources} Quellen · {links} aktive Links · {quotes} Zitate geprüft · {figures} Zahlen nachgerechnet · {rejected} Zeilen verworfen · {seconds} s"
 absence_line:
-  en: "Nothing found in {sources}, {start} to {end} ({documents} documents searched)."
-  fr: "Rien trouvé dans {sources}, du {start} au {end} ({documents} documents consultés)."
-  nl: "Niets gevonden in {sources}, van {start} tot {end} ({documents} documenten doorzocht)."
-  de: "Nichts gefunden in {sources}, {start} bis {end} ({documents} Dokumente durchsucht)."
+  en: "Nothing found from {start} to {end} ({documents} documents searched). Looked in: {sources}."
+  fr: "Rien trouvé du {start} au {end} ({documents} documents consultés). Sources consultées : {sources}."
+  nl: "Niets gevonden van {start} tot {end} ({documents} documenten doorzocht). Gezocht in: {sources}."
+  de: "Nichts gefunden vom {start} bis {end} ({documents} Dokumente durchsucht). Gesucht in: {sources}."
 not_covered:
   en: "Not covered. The record holds Elia market data, CREG and ACER files, consultation positions and press about market parties."
   fr: "Hors du périmètre. Le registre contient les données de marché d'Elia, les dossiers CREG et ACER, les positions de consultation et la presse sur les acteurs du marché."
@@ -90,7 +90,7 @@ d_wind: {en: wind, fr: éolien, nl: wind, de: Wind}
 d_solar: {en: solar, fr: solaire, nl: zon, de: Solar}
 d_load: {en: load, fr: consommation, nl: verbruik, de: Last}
 d_none: {en: no public driver above 200 MW, fr: aucun facteur public au-delà de 200 MW, nl: geen publieke oorzaak boven 200 MW, de: kein öffentlicher Treiber über 200 MW}
-na: {en: n/a, fr: n.d., nl: n.b., de: k.A.}
+na: {en: not published, fr: non publié, nl: niet gepubliceerd, de: nicht veröffentlicht}  # R12
 same_cause: {en: same cause, fr: même cause, nl: zelfde oorzaak, de: gleiche Ursache}
 different_cause: {en: different cause, fr: autre cause, nl: andere oorzaak, de: andere Ursache}
 flag: {en: "Elia flag: {flag}", fr: "statut Elia : {flag}", nl: "Elia-status: {flag}", de: "Elia-Status: {flag}"}
@@ -100,10 +100,10 @@ q2_outage:
   nl: "{unit} viel uit op {time}: {mw} verloren. Melding gepubliceerd om {notice}."
   de: "{unit} fiel am {time} aus: {mw} verloren. Meldung veröffentlicht um {notice}."
 q2_event:
-  en: "The {direction} reached {si} at {t} and the price {price} at {pt}: the deepest {direction} since {since}. Forced outages {outages}; wind {wind}, load {load}, solar {solar} against forecast; {unexplained} not explained. Main driver: {main}."
-  fr: "Déséquilibre en {direction} : {si} à {t}, et prix {price} à {pt} : le plus fort {direction} depuis le {since}. Arrêts forcés {outages} ; éolien {wind}, consommation {load}, solaire {solar} par rapport à la prévision ; {unexplained} non expliqués. Facteur principal : {main}."
-  nl: "Het {direction} bereikte {si} om {t} en de prijs {price} om {pt}: het diepste {direction} sinds {since}. Gedwongen uitval {outages}; wind {wind}, verbruik {load}, zon {solar} tegenover de prognose; {unexplained} niet verklaard. Hoofdoorzaak: {main}."
-  de: "Die {direction} erreichte {si} um {t} und der Preis {price} um {pt}: die tiefste {direction} seit {since}. Ungeplante Ausfälle {outages}; Wind {wind}, Last {load}, Solar {solar} gegenüber der Prognose; {unexplained} nicht erklärt. Haupttreiber: {main}."
+  en: "The {direction} reached {si} at {t} and the price {price} at {pt}, the deepest {direction} since {since}; main driver: {main}. Against forecast: forced outages {outages}, wind {wind}, load {load}, solar {solar}; {unexplained} not explained."
+  fr: "Déséquilibre en {direction} : {si} à {t}, et prix {price} à {pt}, le plus fort {direction} depuis le {since} ; facteur principal : {main}. Par rapport à la prévision : arrêts forcés {outages}, éolien {wind}, consommation {load}, solaire {solar} ; {unexplained} non expliqués."
+  nl: "Het {direction} bereikte {si} om {t} en de prijs {price} om {pt}, het diepste {direction} sinds {since}; hoofdoorzaak: {main}. Tegenover de prognose: gedwongen uitval {outages}, wind {wind}, verbruik {load}, zon {solar}; {unexplained} niet verklaard."
+  de: "Die {direction} erreichte {si} um {t} und der Preis {price} um {pt}, die tiefste {direction} seit {since}; Haupttreiber: {main}. Gegenüber der Prognose: ungeplante Ausfälle {outages}, Wind {wind}, Last {load}, Solar {solar}; {unexplained} nicht erklärt."
 q2_not_covered:
   en: "The price reached {price} at {pt}, but the largest imbalance within two hours was {si} at {t}, too small to explain it. That price came from the activated bids, which we do not analyse."
   fr: "Le prix a atteint {price} à {pt}, mais le plus grand déséquilibre dans les deux heures était de {si} à {t}, trop faible pour l'expliquer. Ce prix vient des offres activées, que nous n'analysons pas."
@@ -147,6 +147,14 @@ q1_removed_brp: {en: "{name}: no longer a balance responsible party in Elia's re
 q1_step: {en: "{dossier}: {step}, {day}.", fr: "{dossier} : {step}, le {day}.", nl: "{dossier}: {step}, {day}.", de: "{dossier}: {step}, {day}."}
 q1_news: {en: "{outlet}: \"{title}\"{repeats}", fr: "{outlet} : « {title} »{repeats}", nl: "{outlet}: \"{title}\"{repeats}", de: "{outlet}: \"{title}\"{repeats}"}
 q1_repeats: {en: " (also carried by {n} other outlets)", fr: " (repris par {n} autres médias)", nl: " (ook gebracht door {n} andere media)", de: " (auch von {n} weiteren Medien gemeldet)"}
+# U8, Q1 next step
+q1_next: {en: "Next step on {file}, as written in {source}: \"{quote}\" ({day}).", fr: "Prochaine étape de {file}, selon {source} : « {quote} » ({day}).", nl: "Volgende stap in {file}, volgens {source}: \"{quote}\" ({day}).", de: "Nächster Schritt in {file} laut {source}: \"{quote}\" ({day})."}
+q1_no_next: {en: "Next step: no dated step ahead is in the record for the files of {profile}.", fr: "Prochaine étape : aucune étape datée à venir n'est au registre pour les dossiers de {profile}.", nl: "Volgende stap: er staat geen komende gedateerde stap in het register voor de dossiers van {profile}.", de: "Nächster Schritt: Das Register enthält keinen kommenden datierten Schritt für die Verfahren von {profile}."}
+why_next: {en: "{profile} profile: next dated step of a file on your product", fr: "profil {profile} : prochaine étape datée d'un dossier sur votre produit", nl: "profiel {profile}: volgende gedateerde stap in een dossier over uw product", de: "Profil {profile}: nächster datierter Schritt eines Verfahrens zu Ihrem Produkt"}
+why_next_any: {en: "next dated step of any file in the record", fr: "prochaine étape datée d'un dossier du registre", nl: "volgende gedateerde stap van een dossier in het register", de: "nächster datierter Schritt eines Verfahrens im Register"}
+every_profile: {en: every profile, fr: tous les profils, nl: alle profielen, de: alle Profile}
+more: {en: More, fr: Plus, nl: Meer, de: Mehr}
+left_out: {en: "{n} other items checked, left out: {other} about another product, {below} below the rarity thresholds of {profile}.", fr: "{n} autres éléments vérifiés, écartés : {other} sur un autre produit, {below} sous les seuils de rareté de {profile}.", nl: "{n} andere items gecontroleerd, weggelaten: {other} over een ander product, {below} onder de zeldzaamheidsdrempels van {profile}.", de: "{n} weitere Einträge geprüft, weggelassen: {other} zu einem anderen Produkt, {below} unter den Seltenheitsschwellen von {profile}."}
 step_consultation_opened: {en: consultation opened, fr: consultation ouverte, nl: consultatie geopend, de: Konsultation eröffnet}
 step_consultation_closed: {en: consultation closed, fr: consultation clôturée, nl: consultatie gesloten, de: Konsultation beendet}
 step_elia_report: {en: Elia's consultation report, fr: rapport de consultation d'Elia, nl: consultatieverslag van Elia, de: Konsultationsbericht von Elia}
@@ -248,6 +256,26 @@ figure_spike_live:
   fr: "En direct depuis le {since} : {right} de ses {graded} alertes évaluées justes ({precision} %)."
   nl: "Live sinds {since}: {right} van zijn {graded} beoordeelde alerts juist ({precision}%)."
   de: "Live seit {since}: {right} seiner {graded} bewerteten Warnungen richtig ({precision} %)."
+risky_hours:
+  en: "Prediction, decided {decided}: the hours of {day} most at risk of an imbalance price at or above {threshold}: {hours} ({tz}). Tested on {test_from} to {test_to}, unseen in training: {precision}% of its {alerts} alerts right, against {baseline}% for the same hour yesterday."
+  fr: "Prédiction, faite le {decided} : les heures du {day} les plus exposées à un prix de déséquilibre d'au moins {threshold} : {hours} ({tz}). Testée du {test_from} au {test_to}, jamais vu à l'entraînement : {precision} % de ses {alerts} alertes justes, contre {baseline} % pour la même heure la veille."
+  nl: "Voorspelling, gemaakt op {decided}: de uren van {day} met het grootste risico op een onbalansprijs van minstens {threshold}: {hours} ({tz}). Getest van {test_from} tot {test_to}, nooit gezien bij de training: {precision}% van zijn {alerts} alerts juist, tegen {baseline}% voor hetzelfde uur de dag ervoor."
+  de: "Prognose, erstellt am {decided}: die Stunden des {day} mit dem höchsten Risiko eines Ausgleichsenergiepreises von mindestens {threshold}: {hours} ({tz}). Getestet vom {test_from} bis {test_to}, beim Training nie gesehen: {precision} % seiner {alerts} Warnungen richtig, gegenüber {baseline} % für dieselbe Stunde am Vortag."
+risky_hours_none:
+  en: "Prediction, decided {decided}: no hour of {day} reaches our alert level for an imbalance price at or above {threshold}; the riskiest is {top} ({tz}). Tested on {test_from} to {test_to}, unseen in training: {precision}% of its {alerts} alerts right, against {baseline}% for the same hour yesterday."
+  fr: "Prédiction, faite le {decided} : aucune heure du {day} n'atteint notre seuil d'alerte pour un prix de déséquilibre d'au moins {threshold} ; la plus risquée est {top} ({tz}). Testée du {test_from} au {test_to}, jamais vu à l'entraînement : {precision} % de ses {alerts} alertes justes, contre {baseline} % pour la même heure la veille."
+  nl: "Voorspelling, gemaakt op {decided}: geen uur van {day} haalt ons alarmniveau voor een onbalansprijs van minstens {threshold}; het riskantste is {top} ({tz}). Getest van {test_from} tot {test_to}, nooit gezien bij de training: {precision}% van zijn {alerts} alerts juist, tegen {baseline}% voor hetzelfde uur de dag ervoor."
+  de: "Prognose, erstellt am {decided}: keine Stunde des {day} erreicht unsere Warnschwelle für einen Ausgleichsenergiepreis von mindestens {threshold}; die riskanteste ist {top} ({tz}). Getestet vom {test_from} bis {test_to}, beim Training nie gesehen: {precision} % seiner {alerts} Warnungen richtig, gegenüber {baseline} % für dieselbe Stunde am Vortag."
+risky_live:
+  en: "Live since {since}: {right} of {graded} flagged hours graded right."
+  fr: "En direct depuis le {since} : {right} des {graded} heures signalées et évaluées justes."
+  nl: "Live sinds {since}: {right} van de {graded} gemelde en beoordeelde uren juist."
+  de: "Live seit {since}: {right} der {graded} gemeldeten und bewerteten Stunden richtig."
+risky_later:
+  en: "Tomorrow's risky hours are not predicted yet: our model decides after {at} Belgian time, once tomorrow's day-ahead prices and Elia's day-ahead forecasts are stored."
+  fr: "Les heures à risque de demain ne sont pas encore prédites : notre modèle décide après {at}, heure belge, une fois stockés les prix day-ahead de demain et les prévisions à un jour d'Elia."
+  nl: "De risico-uren van morgen zijn nog niet voorspeld: ons model beslist na {at} Belgische tijd, zodra de day-aheadprijzen van morgen en de day-ahead-prognoses van Elia zijn opgeslagen."
+  de: "Die Risikostunden von morgen sind noch nicht vorhergesagt: unser Modell entscheidet nach {at} Uhr belgischer Zeit, sobald die Day-Ahead-Preise von morgen und Elias Day-Ahead-Prognosen gespeichert sind."
 figure_outlook_old:
   en: "Warning: this forecast was last collected on {seen}, more than a day ago."
   fr: "Attention : cette prévision a été collectée pour la dernière fois le {seen}, il y a plus d'un jour."
@@ -524,3 +552,40 @@ trend_drivers:
   fr: "Contexte de marché, principal facteur public de ces jours : {drivers}."
   nl: "Marktachtergrond, belangrijkste publieke oorzaak van die dagen: {drivers}."
   de: "Markthintergrund, wichtigster öffentlicher Treiber dieser Tage: {drivers}."
+# F14: how the question was read, written by code; F15: asking back; V11: a source's age
+read_as: {en: "Read as: {reading}.", fr: "Compris comme : {reading}.", nl: "Gelezen als: {reading}.", de: "Verstanden als: {reading}."}
+read_fix:
+  en: "Not what you meant? Ask again in other words, naming the company, the file or the period."
+  fr: "Ce n'est pas ce que vous vouliez dire ? Reformulez en nommant l'entreprise, le dossier ou la période."
+  nl: "Niet wat u bedoelde? Vraag het anders, met het bedrijf, het dossier of de periode erbij."
+  de: "Nicht gemeint? Fragen Sie anders und nennen Sie das Unternehmen, das Verfahren oder den Zeitraum."
+read_fix_web: {en: "Not what you meant? Rephrase", fr: "Pas ce que vous vouliez dire ? Reformuler", nl: "Niet wat u bedoelde? Anders vragen", de: "Nicht gemeint? Anders fragen"}
+read_period: {en: "{start} to {end}", fr: "du {start} au {end}", nl: "{start} tot {end}", de: "{start} bis {end}"}
+read_market: {en: "market {country}", fr: "marché {country}", nl: "markt {country}", de: "Markt {country}"}
+read_Q1: {en: "what is new", fr: "les nouveautés", nl: "wat nieuw is", de: "was neu ist"}
+read_Q2: {en: "a market event", fr: "un événement de marché", nl: "een marktgebeurtenis", de: "ein Marktereignis"}
+read_Q3: {en: "where a regulatory file stands", fr: "où en est un dossier réglementaire", nl: "de stand van een reguleringsdossier", de: "Stand eines Regulierungsverfahrens"}
+read_Q4: {en: "company brief", fr: "fiche d'entreprise", nl: "bedrijfsnota", de: "Unternehmensbriefing"}
+read_Q5: {en: "who supports or opposes", fr: "qui soutient ou s'oppose", nl: "wie steunt of is tegen", de: "wer unterstützt oder ablehnt"}
+read_Q6: {en: "likely reaction of a company", fr: "réaction probable d'une entreprise", nl: "waarschijnlijke reactie van een bedrijf", de: "wahrscheinliche Reaktion eines Unternehmens"}
+read_other: {en: "search of the record", fr: "recherche dans le registre", nl: "zoekopdracht in het register", de: "Suche im Register"}
+read_proof: {en: "check of the previous answer", fr: "vérification de la réponse précédente", nl: "controle van het vorige antwoord", de: "Prüfung der vorigen Antwort"}
+read_spike_risk: {en: "spike risk now", fr: "risque de pic maintenant", nl: "risico op een prijspiek nu", de: "Risiko einer Preisspitze jetzt"}
+read_grid_outlook: {en: "grid outlook", fr: "perspectives du réseau", nl: "vooruitzicht voor het net", de: "Netzausblick"}
+read_critical_now: {en: "what is critical now", fr: "ce qui est critique maintenant", nl: "wat nu kritiek is", de: "was jetzt kritisch ist"}
+read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de déséquilibre", nl: "cijfers van de onbalansprijs", de: "Zahlen zum Ausgleichsenergiepreis"}
+read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
+read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
+read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
+clarify:
+  en: "I can read your question two ways. Reply 1 or 2:"
+  fr: "Je peux lire votre question de deux façons. Répondez 1 ou 2 :"
+  nl: "Ik kan uw vraag op twee manieren lezen. Antwoord 1 of 2:"
+  de: "Ich kann Ihre Frage auf zwei Arten lesen. Antworten Sie 1 oder 2:"
+age_words: {en: "published {age} ago", fr: "publié il y a {age}", nl: "{age} geleden gepubliceerd", de: "vor {age} veröffentlicht"}
+age_months_n: {en: "{n} months", fr: "{n} mois", nl: "{n} maanden", de: "{n} Monaten"}
+age_month_1: {en: "1 month", fr: "1 mois", nl: "1 maand", de: "1 Monat"}
+age_years_n: {en: "{n} years", fr: "{n} ans", nl: "{n} jaar", de: "{n} Jahren"}
+old_source: {en: "old source", fr: "source ancienne", nl: "oude bron", de: "alte Quelle"}
+# R12: the detail of a line, folded under its first sentence
+details: {en: Details, fr: Détails, nl: Details, de: Details}

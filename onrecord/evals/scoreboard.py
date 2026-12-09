@@ -6,7 +6,7 @@ import pickle
 import statistics
 
 from onrecord import db as dbm
-from onrecord.facts import alerts, predictions
+from onrecord.facts import alerts, predictions, risky_hours
 from onrecord.facts.positions import PROOF
 from onrecord.render import eur, when
 from onrecord.surfaces.digest import alert_text
@@ -72,12 +72,13 @@ def _operations(conn) -> dict:
     }
 
 
-# `uv run proof/outlook_backtest.py data/elia_cache`, run 9 Dec 2026 (spec P6): forecasts for the hours of tomorrow,
-# trained to 31 Dec 2025. Hit rates in % of the alerts (the 5% riskiest hours of the test); `hourly` is the setting
-# chosen on July to December 2025, before its test; `price` is a mean absolute error in EUR/MWh.
-BACKTESTS = {"test_from": "2026-01-01", "test_to": "2026-12-07", "alerts": 409,
-             "hourly": {"right": 54, "baseline": 35}, "hourly_no_prices": {"right": 34, "baseline": 35},
-             "price": {"mae": 42.5, "baseline": 32.7}}
+# `ONRECORD_DB=data/prod.db uv run proof/outlook_backtest.py data/elia_cache`, run 9 Dec 2026 22:15 on the laptop
+# (spec P6; the Elia cache ends 6 Dec): forecasts for the hours of tomorrow, trained to 31 Dec 2025. Hit rates in % of
+# the alerts (the 5% riskiest hours of the test); `hourly` is the setting chosen on July to December 2025, before its
+# test, and the model the product runs (P9); `price` is a mean absolute error in EUR/MWh.
+BACKTESTS = {"test_from": "2026-01-01", "test_to": "2026-12-06", "alerts": 407,
+             "hourly": {"right": 51, "baseline": 35}, "hourly_no_prices": {"right": 32, "baseline": 35},
+             "price": {"mae": 42.3, "baseline": 32.6}}
 
 
 def data(conn) -> dict:
@@ -91,6 +92,8 @@ def data(conn) -> dict:
                         ).fetchone()
     recall = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M8 recall:%' "
                           "ORDER BY id DESC LIMIT 1").fetchone()
+    complete = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M11 recall:%' "
+                            "ORDER BY id DESC LIMIT 1").fetchone()  # M11
     return {
         "now": dbm.now(), "runs": _runs(conn),
         "quotes": {"exact": quotes, "ledger": ledger, "annex": {"decisions": annex[0], "letters": annex[1] or 0,
@@ -98,5 +101,6 @@ def data(conn) -> dict:
         "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
         "backtests": BACKTESTS, "recall": recall and {"at": recall["at"], **json.loads(recall["data"])},
-        "operations": _operations(conn),
+        "complete": complete and {"at": complete["at"], **json.loads(complete["data"])},
+        "operations": _operations(conn), "risky": risky_hours.live(conn),
     }

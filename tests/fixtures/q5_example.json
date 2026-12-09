@@ -20,7 +20,8 @@
    "query": null,
    "why": null,
    "summary": null,
-   "age_months": null
+   "age_months": null,
+   "old": false
   },
   {
    "kind": "quote",
@@ -39,7 +40,8 @@
    "query": null,
    "why": null,
    "summary": null,
-   "age_months": null
+   "age_months": null,
+   "old": false
   },
   {
    "kind": "quote",
@@ -58,7 +60,8 @@
    "query": null,
    "why": null,
    "summary": null,
-   "age_months": null
+   "age_months": null,
+   "old": false
   }
  ],
  "reading": null,
@@ -84,5 +87,7 @@
   ],
   "added": []
  },
- "id": null
+ "id": null,
+ "read": null,
+ "choices": null
 }

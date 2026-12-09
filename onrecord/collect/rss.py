@@ -1,10 +1,11 @@
 """Press feeds (RSS 2.0 or Atom): title, outlet, link, date. Never the text behind the link."""
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
 import httpx
 
+from onrecord import db as dbm
 from onrecord.collect.elia import UA
 from onrecord.facts import news
 
@@ -18,7 +19,9 @@ def _when(s: str) -> str:
     return d.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def parse(xml: bytes, outlet: str, language: str) -> list[dict]:
+def parse(xml: bytes, outlet: str, language: str, undated: list | None = None) -> list[dict]:
+    """undated receives the headlines left out: a live blog keeps the date it started and a headline of today
+    (VRT, 9 Dec: a December headline dated March), so no single publication date can be shown for it."""
     out = []
     for el in ET.fromstring(xml).iter():
         if _local(el.tag) not in ("item", "entry"):
@@ -30,6 +33,11 @@ def parse(xml: bytes, outlet: str, language: str) -> list[dict]:
         date = next((f[k].text for k in ("pubDate", "published", "updated", "date") if k in f), None)
         if not (url and date and f.get("title") is not None and f["title"].text):
             raise ValueError(f"{outlet}: feed item without title, link or date")
+        stamps = [_when(f[k].text.strip()) for k in ("published", "updated") if k in f and f[k].text]
+        if len(stamps) == 2 and datetime.fromisoformat(stamps[1]) - datetime.fromisoformat(stamps[0]) > timedelta(1):
+            if undated is not None:
+                undated.append(" ".join(f["title"].text.split()))
+            continue
         out.append({"title": " ".join(f["title"].text.split()), "url": url.strip(), "published": _when(date.strip()),
                     "outlet": outlet, "language": language})
     return out
@@ -38,4 +46,9 @@ def parse(xml: bytes, outlet: str, language: str) -> list[dict]:
 def collect(conn, name: str, cfg: dict) -> int:
     r = httpx.get(cfg["feed"], headers=UA, timeout=60, follow_redirects=True)
     r.raise_for_status()
-    return news.store(conn, parse(r.content, cfg["outlet"], cfg["languages"][0]), source=name, live=True)
+    undated = []
+    items = parse(r.content, cfg["outlet"], cfg["languages"][0], undated)
+    if undated:
+        dbm.log(conn, "silent", f"{name}: {len(undated)} headlines left out, published and updated more than a day "
+                "apart (live blogs): no single publication date")
+    return news.store(conn, items, source=name, live=True)

@@ -72,8 +72,8 @@ def test_same_question_two_profiles(week, db, monkeypatch):  # U3, U6, R6
     fake_llm(monkeypatch, understood("Q1"), understood("Q1"))
     a = askm.ask(Q1, conn=db, profile="storage", as_of=AS_OF)
     b = askm.ask(Q1, conn=db, profile="imbalance", as_of=AS_OF)
-    assert [ln.fact_ids[0] for ln in a.lines] == [week["unit"], week["outage"]]  # a units-first profile
-    assert [ln.fact_ids[0] for ln in b.lines] == [week["outage"], week["brp"]]  # what moved the market, then registers
+    assert [ln.fact_ids[0] for ln in a.lines[:-1]] == [week["unit"], week["outage"]]  # a units-first profile; last:
+    assert [ln.fact_ids[0] for ln in b.lines[:-1]] == [week["outage"], week["brp"]]  # the next step (test_Q1_next)
     assert a.lines[0].why == "Storage and new entrants profile: new unit of 25 MW or more"
     assert a.lines[1].why != b.lines[1].why and "Imbalance (BRP) profile" in b.lines[1].why
 
@@ -95,14 +95,14 @@ def test_q1_twice_same_user(week, db, monkeypatch):  # U4
     user = "web:cookie-1"
     db.execute("INSERT INTO user (id, channel, profile) VALUES (?, 'web', 'storage')", (user,))
     first = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
-    assert len(first.lines) == 2
+    assert len(first.lines) == 3  # the last is the next step (test_Q1_next)
     row = dict(db.execute("SELECT * FROM user WHERE id = ?", (user,)).fetchone())
     assert set(row) == {"id", "channel", "profile", "language", "last_update", "cadence", "conversation",
                         "last_question"}
     assert row["last_update"] == AS_OF and row["profile"] == "storage"
     assert {r[0] for r in db.execute("SELECT fact_id FROM seen")} == {week["unit"], week["outage"]}
     second = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
-    assert [ln.kind for ln in second.lines] == ["absence"] and second.lines[0].text.startswith("Nothing new since")
+    assert [ln.kind for ln in second.lines] == ["absence"] * 2 and second.lines[0].text.startswith("Nothing new since")
     fake_handler(monkeypatch, db, 1)
     askm.ask("What happened on 9 November?", conn=db, user=user, channel="web", as_of="2026-11-13T12:00:00Z")
     assert db.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()[0] == AS_OF  # Q2: unchanged
@@ -166,12 +166,12 @@ def test_product_named_in_the_question_filters_that_answer_only(db, week, monkey
     a = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
     assert a.notice == ('Product read from your question: Storage and new entrants. Reply "profile" and your '
                         "product to keep it.")
-    assert a.lines and all(x.why.startswith("Storage and new entrants profile") for x in a.lines)  # no new BRP
+    assert a.lines and all(x.why.startswith("Storage and new entrants profile") for x in a.lines[:-1])  # no new BRP
     assert any("Tiny BESS" in x.text for x in a.lines)  # below the 25 MW rule, but storage is what was asked
     assert not any("Jemeppe" in x.text for x in a.lines)  # a PV plant is not storage, named or not
     assert db.execute("SELECT profile FROM user WHERE id = 'web:v'").fetchone()[0] is None
     again = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
-    assert not {x.text for x in again.lines} & {x.text for x in a.lines}  # shown once
+    assert not {x.text for x in again.lines[:-1]} & {x.text for x in a.lines[:-1]}  # shown once
     rest = askm.ask(Q1, conn=db, user="web:v", channel="web", as_of=AS_OF)  # the other products' news is still new
     assert "unfiltered" in rest.notice and any("Voltra Energy BV" in x.text for x in rest.lines)
 

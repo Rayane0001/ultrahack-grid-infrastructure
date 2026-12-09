@@ -1,6 +1,9 @@
 """F6: templates and labels exist in the 4 languages, with the same placeholders; numbers and times per language."""
+import re
 import string
+from pathlib import Path
 
+from onrecord import render
 from onrecord.render import LANGS, eur, labels, mw, num, t, when
 
 
@@ -25,3 +28,10 @@ def test_numbers_and_times_per_language():
 def test_t_returns_allowed_values():
     text, allowed = t("de", "stale", source="ods134", since="2. Dezember 2026")
     assert text == "ods134 nicht aktuell seit 2. Dezember 2026." and allowed == ["ods134", "2. Dezember 2026"]
+
+
+
+def test_no_label_defined_twice():
+    """YAML keeps the last of two equal keys silently: one agent's words replaced another's ("more", 9 Dec)."""
+    keys = re.findall(r"^(\w+):", (Path(render.__file__).with_name("labels.yaml")).read_text("utf-8"), re.M)
+    assert sorted(k for k in set(keys) if keys.count(k) > 1) == []

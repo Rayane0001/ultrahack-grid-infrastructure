@@ -13,6 +13,7 @@ from onrecord.facts.alerts import OUTAGE_RATE
 from onrecord.facts.events import api, iso, ts
 from onrecord.llm import MAX_ITEMS
 from onrecord.questions import Candidates, Item, figure
+from onrecord.questions import risky as risk
 from onrecord.render import day, eur, hm, mw, num, t, when, word
 from onrecord.tags import profiles
 
@@ -193,7 +194,8 @@ def prices(conn, zone: str, lang: str, start: str, end: str, as_of: str) -> Item
 
 def ahead(conn, u: dict, as_of: str, start, end) -> Candidates:
     """Q9, the day view: Belgian day-ahead prices, Elia's forecasts, then the neighbours' prices; three lines, the
-    rest in the brief. The spike risk joins only while its 90 minutes run: it says nothing about tomorrow."""
+    rest in the brief. The spike risk joins only while its 90 minutes run: it says nothing about tomorrow; tomorrow's
+    risky hours (P9) come second, after the Belgian prices."""
     lang, lo, hi = u["language"], iso(start), iso(end)
     span = dict(start=when(lo, lang), end=when(hi, lang))
     fc = {ds: figure.forecast(conn, ds, lang, lo, hi, as_of, clock=lambda x: when(x, lang)) for ds in figure.FORECASTS}
@@ -209,5 +211,12 @@ def ahead(conn, u: dict, as_of: str, start, end) -> Candidates:
         extra.append(Item(Line(kind="absence", text=text), allowed, []))
     if (s := figure.score(conn, as_of)) and figure.running(s, as_of) and ts(lo) - ts(as_of) < timedelta(minutes=15):
         items.append(figure.spike_risk(conn, lang, as_of))
+    risky, later = risk.lines(conn, lang, as_of, lo, hi)  # P9: the one forecast of tomorrow's hours that won
+    n = 1 if px["BE"] else 0  # right after the Belgian prices it reads
+    items = items[:n] + risky + items[n:]
+    if items:  # "not decided yet" after the facts, never in place of one
+        items += later
+    else:
+        extra += later
     return Candidates(items, Searched([energycharts.CREDIT, "Elia day-ahead forecasts"], lo[:10], hi[:10], len(items)),
                       extra=extra, ordered=True, limit=max(1, MAX_ITEMS - len(extra)))

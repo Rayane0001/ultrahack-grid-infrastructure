@@ -23,7 +23,8 @@ class Line:
     query: str | None = None
     why: str | None = None  # U6: the profile rule that selected the item
     summary: str | None = None  # F6: our English claim under a quote in another language
-    age_months: int | None = None  # F5: source older than 12 months
+    age_months: int | None = None  # V11: months since the source was published, from 1 (market data: none)
+    old: bool = False  # V11: past the limit of its kind of source
 
     def __post_init__(self):
         if self.kind not in KINDS:
@@ -65,12 +66,17 @@ class Answer:
     # F13: the model's own reasoning, apart from the lines: position, points (kind, text, basis), confidence,
     # least_sure, model, read (record lines given), deleted (sentences removed by code)
     analysis: dict | None = None
+    left_out: str | None = None  # U8: a digest's items checked and left out for the profile, shown folded
+    read: str | None = None  # F14: how the question was read, written by code
+    choices: list[str] | None = None  # F15: the two readings offered when the model and code disagree
 
     def to_dict(self) -> dict:
         d = asdict(self)
         d["searched"]["from"], d["searched"]["to"] = d["searched"].pop("start"), d["searched"].pop("end")
         if d["analysis"] is None:  # present only when asked for: every other answer keeps its shape
             del d["analysis"]
+        if d["left_out"] is None:
+            del d["left_out"]
         return d
 
     @classmethod

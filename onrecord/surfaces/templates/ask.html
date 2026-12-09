@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% set nav = 'ask' %}
 {% block main %}
-<form class="ask" method="post" action="/ask" data-stream="/ask/stream">
+<form class="ask" method="post" action="/ask#answer" data-stream="/ask/stream">
   <label for="q">Your question</label>
   <div class="field">
     <textarea id="q" name="q" rows="2" maxlength="{{ max_question }}" required
@@ -18,7 +18,7 @@
 {% if answer %}{% include "_answer.html" %}{% endif %}
 </section>
 <p class="ahead"><a href="/ahead">Stay ahead of the market</a> Critical now, next 36 hours, last hour.</p>
-<form class="examples" method="post" action="/ask" aria-labelledby="examples">
+<form class="examples" method="post" action="/ask#answer" aria-labelledby="examples">
   <h2 id="examples">Questions to try</h2>
   {% for q in examples %}<button name="q" value="{{ q }}">{{ q }}</button>
   {% endfor %}

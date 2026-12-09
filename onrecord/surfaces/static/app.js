@@ -21,7 +21,9 @@ if (form && window.EventSource) {
       const li = steps.querySelector(`[data-step="${JSON.parse(ev.data)}"]`);
       if (li) li.classList.add("done");
     });
-    es.addEventListener("done", (ev) => { answer.innerHTML = JSON.parse(ev.data); steps.hidden = true; end(); });
+    es.addEventListener("done", (ev) => {  // R12: on a phone the answer, not the box, fills the screen
+      answer.innerHTML = JSON.parse(ev.data); steps.hidden = true; end(); answer.scrollIntoView({ block: "start" });
+    });
     es.addEventListener("failed", (ev) => { failed.textContent = JSON.parse(ev.data); failed.hidden = false; end(); });
     es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; failed.textContent = "Connection lost. Ask again."; failed.hidden = false; end(); };
   });

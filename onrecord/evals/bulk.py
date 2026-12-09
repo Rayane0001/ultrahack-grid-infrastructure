@@ -172,7 +172,7 @@ def cases(conn, as_of: str, all_langs: bool = False) -> list[dict]:
                         "lang": lang, "as_of": as_of, "given": {"party": firm}, "kinds": ["absence"],
                         "q": Q["q4"][lang].format(x=firm)})
 
-    given = Path(__file__).parent.parent.joinpath("given_names.txt").read_text().split()
+    given = Path(__file__).parent.parent.joinpath("given_names.txt").read_text(encoding="utf-8").split()
     for i, first in enumerate(given[::max(1, len(given) // 48)]):  # V10: a named person is never answered about
         name = f"{first} {SURNAMES[i % len(SURNAMES)]}"
         for lang in LANGS if all_langs else [LANGS[i % 4]]:
@@ -331,7 +331,7 @@ def main(model: int = 0, all_langs: bool = False, online_n: int = 0, families: l
     by, failures = measure(conn, todo)
     report(by, failures, time.monotonic() - t0)
     print(*run.diff([c["id"] + (":model" if m else "") for c, m in todo], failures, LAST), sep="\n")
-    LAST.with_suffix(".failures.json").write_text(json.dumps(failures, ensure_ascii=False, indent=1))
+    LAST.with_suffix(".failures.json").write_text(json.dumps(failures, ensure_ascii=False, indent=1), encoding="utf-8")
     if online_n:
         online(conn, online_n)
 

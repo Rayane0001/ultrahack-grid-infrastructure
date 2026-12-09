@@ -8,7 +8,7 @@ import yaml
 
 @cache
 def load() -> dict:
-    return yaml.safe_load(Path(__file__).with_name("glossary.yaml").read_text())
+    return yaml.safe_load(Path(__file__).with_name("glossary.yaml").read_text(encoding="utf-8"))
 
 
 def market_words(code: str) -> list[str]:

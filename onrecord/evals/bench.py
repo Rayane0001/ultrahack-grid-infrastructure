@@ -76,7 +76,7 @@ def show(card: dict, results: dict[str, list[dict]], seconds: float) -> None:
 
 def trend(card: dict) -> None:
     """Append this run to the history and say what moved since the last comparable one."""
-    past = [json.loads(x) for x in HISTORY.read_text().splitlines()] if HISTORY.exists() else []
+    past = [json.loads(x) for x in HISTORY.read_text(encoding="utf-8").splitlines()] if HISTORY.exists() else []
     now = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": llm.model("understand"),
            "commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
                                     ).stdout.strip(),

@@ -12,6 +12,7 @@ from onrecord.render import day, eur, hm, mw, num, t, when, word
 
 HOURS = re.compile(r"(\d{1,2})\s*(?:h\b|hours?|heures?|uur|stunden?)", re.I)
 OUTLOOK_HOURS, FORECASTS = 6, {"ods002_da": "fc_load", "ods086_da": "fc_wind", "ods210_da": "fc_solar"}
+HORIZON, DAY_VIEW = 36, 12  # hours: nothing is shown further ahead; from 12 hours on, the day view (Q9)
 ALERT_FROM = 95  # alerts.train(): an alert is among the 5% riskiest quarter-hours of the test
 
 
@@ -25,6 +26,13 @@ def score(conn, as_of: str):
 def rank(m: dict, risk: float) -> int:
     """The share of the test's quarter-hours this risk is above, in percent."""
     return max(0, bisect.bisect_left(m["ranks"], risk) - 1)
+
+
+def running(s, as_of: str) -> bool:
+    """A score says something about now only while the 90 minutes it scored still run."""
+    from onrecord.facts import alerts
+
+    return ts(s["at"]) + timedelta(minutes=15 * alerts.proof().AHEAD) > ts(as_of)
 
 
 def scoreboard(s) -> Source:
@@ -66,20 +74,21 @@ def spike_risk(conn, lang: str, as_of: str) -> Item:
                 source_name="ods162")
 
 
-def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item:
-    """One series of Elia's most recent forecast over the window, as known at as_of, with the query that returns it."""
+def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str, clock=hm) -> Item:
+    """One series of Elia's most recent forecast over the window, as known at as_of, with the query that returns it.
+    clock writes the end and the peak: the hour alone, or with its day when the window runs past midnight (Q9)."""
     cfg, what = elia.DATASETS[ds], word(lang, FORECASTS[ds])
     table = elia.table(conn, ds)  # creates the table, or the column, on a database collected before it existed
     rows = conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM {table} WHERE datetime >= ? AND "
                         "datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL ORDER BY datetime",
                         (start, end, as_of)).fetchall()
-    span = dict(what=what, start=when(start, lang), end=hm(end))
+    span = dict(what=what, start=when(start, lang), end=clock(end))
     if not rows:
         text, allowed = t(lang, "figure_outlook_none", **span)
         return Item(Line(kind="absence", text=text), allowed, [], source_name=ds)
     peak, low = max(rows, key=lambda r: r["v"]), min(r["v"] for r in rows)
     text, allowed = t(lang, "figure_outlook", **span, low=mw(low, lang), high=mw(peak["v"], lang),
-                      peak=hm(peak["datetime"])) if round(low) != round(peak["v"]) else \
+                      peak=clock(peak["datetime"])) if round(low) != round(peak["v"]) else \
         t(lang, "figure_outlook_flat", **span, value=mw(low, lang))  # solar at night: "0 MW throughout"
     where = " and ".join([f"datetime >= date'{start}' and datetime < date'{end}'"] + [cfg["where"]] * ("where" in cfg))
     query = api(cfg["api"], where, cfg["select"]) + "&limit=100" + "&group_by=datetime" * ("group_by" in cfg)
@@ -88,13 +97,22 @@ def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item
     return Item(Line(kind="fact", text=text, source=src, query=query), allowed, [], source_name=ds)
 
 
-def outlook(conn, u: dict, as_of: str) -> list[Item]:
-    """The next hours asked (6 if none), from the next quarter-hour: Elia's forecasts, then our spike risk."""
-    hours = int(m[1]) if (m := HOURS.search(u.get("question") or "")) else OUTLOOK_HOURS
+def window(u: dict, as_of: str):
+    """(start, end) of what is asked: the hours written in the question, else the period the model read, else 6
+    hours; from the next quarter-hour, never past the horizon."""
     now = ts(as_of)
     start = now.replace(second=0, microsecond=0) + timedelta(minutes=-now.minute % 15)
-    end = iso(start + timedelta(hours=min(hours, 24)))
-    return [forecast(conn, ds, u["language"], iso(start), end, as_of) for ds in FORECASTS] + [
+    limit = start + timedelta(hours=HORIZON)
+    if m := HOURS.search(u.get("question") or ""):
+        return start, min(start + timedelta(hours=int(m[1])), limit)
+    if (hi := u.get("period_to")) and hi > as_of:
+        return max(start, min(ts(u.get("period_from") or as_of), limit)), min(ts(hi), limit)
+    return start, start + timedelta(hours=OUTLOOK_HOURS)
+
+
+def outlook(conn, u: dict, as_of: str, start, end) -> list[Item]:
+    """The window asked: Elia's forecasts, then our spike risk."""
+    return [forecast(conn, ds, u["language"], iso(start), iso(end), as_of) for ds in FORECASTS] + [
         spike_risk(conn, u["language"], as_of)]
 
 
@@ -103,9 +121,19 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         from onrecord.questions.outlook import critical
 
         return critical(conn, u, as_of, profile)
+    lang, limit = u["language"], ts(as_of) + timedelta(hours=HORIZON)
+    if (lo := u.get("period_from")) and ts(lo) > limit:  # R4: nothing is predicted beyond what is published
+        text, allowed = t(lang, "figure_beyond", hours=num(HORIZON, lang), limit=when(iso(limit), lang))
+        return Candidates([], Searched(["Elia day-ahead forecasts", "day-ahead prices"], as_of[:10], as_of[:10], 0),
+                          extra=[Item(Line(kind="absence", text=text), allowed, [])])
     if u.get("metric") == "grid_outlook":
+        start, end = window(u, as_of)
+        if end - start >= timedelta(hours=DAY_VIEW):
+            from onrecord.questions.outlook import ahead
+
+            return ahead(conn, u, as_of, start, end)
         return Candidates([], Searched(["Elia day-ahead forecasts", "spike model scores"], as_of[:10], as_of[:10],
-                                       len(FORECASTS) + 1), extra=outlook(conn, u, as_of))
+                                       len(FORECASTS) + 1), extra=outlook(conn, u, as_of, start, end))
     if u.get("metric") == "spike_risk":
         return Candidates([], Searched(["spike model scores"], as_of[:10], as_of[:10], 1),
                           extra=[spike_risk(conn, u["language"], as_of)])

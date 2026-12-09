@@ -394,3 +394,24 @@ q8_spike_old:
   fr: "Risque de pic : le dernier score porte sur le quart d'heure du {quarter}, trop ancien pour dire quoi que ce soit sur maintenant ; rien de plus récent n'a été calculé ici."
   nl: "Piekrisico: de laatste score geldt voor het kwartier van {quarter}, te oud om iets over nu te zeggen; hier is niets recenters berekend."
   de: "Spitzenrisiko: der letzte Wert gilt für die Viertelstunde vom {quarter}, zu alt für eine Aussage über jetzt; hier wurde nichts Neueres berechnet."
+# Outlook (Q9): the next 24 to 36 hours, only what is published.
+figure_prices:
+  en: "Day-ahead price, {zone}, {start} to {end}: {low} to {high}, highest at {peak}, lowest at {trough}."
+  fr: "Prix day-ahead, {zone}, du {start} au {end} : de {low} à {high}, au plus haut le {peak}, au plus bas le {trough}."
+  nl: "Day-aheadprijs, {zone}, van {start} tot {end}: {low} tot {high}, het hoogst op {peak}, het laagst op {trough}."
+  de: "Day-Ahead-Preis, {zone}, vom {start} bis {end}: {low} bis {high}, am höchsten am {peak}, am niedrigsten am {trough}."
+figure_prices_later:
+  en: "No later price is in the record: the auction result is published around {auction} Belgian time the day before."
+  fr: "Aucun prix ultérieur dans le registre : le résultat de l'enchère est publié vers {auction}, heure belge, la veille."
+  nl: "Geen latere prijs in het register: het veilingresultaat wordt de dag ervoor rond {auction} Belgische tijd gepubliceerd."
+  de: "Kein späterer Preis im Register: das Auktionsergebnis wird am Vortag gegen {auction} belgischer Zeit veröffentlicht."
+figure_prices_none:
+  en: "No day-ahead price is in the record for {start} to {end}: the auction result is published around {auction} Belgian time the day before."
+  fr: "Aucun prix day-ahead dans le registre du {start} au {end} : le résultat de l'enchère est publié vers {auction}, heure belge, la veille."
+  nl: "Geen day-aheadprijs in het register van {start} tot {end}: het veilingresultaat wordt de dag ervoor rond {auction} Belgische tijd gepubliceerd."
+  de: "Kein Day-Ahead-Preis im Register vom {start} bis {end}: das Auktionsergebnis wird am Vortag gegen {auction} belgischer Zeit veröffentlicht."
+figure_beyond:
+  en: "This outlook covers the next {hours} hours, to {limit}: day-ahead prices are not published further, and we predict nothing beyond what is published."
+  fr: "Ces perspectives couvrent les {hours} prochaines heures, jusqu'au {limit} : les prix day-ahead ne sont pas publiés au-delà, et nous ne prédisons rien au-delà de ce qui est publié."
+  nl: "Deze vooruitblik beslaat de komende {hours} uur, tot {limit}: verder zijn de day-aheadprijzen niet gepubliceerd, en wij voorspellen niets voorbij wat gepubliceerd is."
+  de: "Dieser Ausblick umfasst die nächsten {hours} Stunden, bis {limit}: weiter sind die Day-Ahead-Preise nicht veröffentlicht, und wir sagen nichts über das Veröffentlichte hinaus voraus."

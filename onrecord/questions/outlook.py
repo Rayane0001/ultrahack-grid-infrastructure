@@ -33,10 +33,11 @@ def _places(lang: str, countries) -> str:
     return ", ".join(word(lang, f"country_{c}") for c in countries)
 
 
-def warnings(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item], list[Item], int]:
+def warnings(conn, lang: str, as_of: str, profile: str | None, since: str = "") -> tuple[list[Item], list[Item], int]:
     """(lines in force, the line saying what is not or was not read, warnings kept silent). One line per country
     and level: the count of areas and the most recently issued warning, its title as the national service wrote
-    it. No source_name: a feed is current for 10 minutes (their terms), stricter than D7, and the line says so."""
+    it. No source_name: a feed is current for 10 minutes (their terms), stricter than D7, and the line says so.
+    since: only the lines that hold a warning first read after that instant (the hourly report, Q10)."""
     prof, r = rule(profile, "warning")
     if not prof:
         return [], [], 0
@@ -50,6 +51,7 @@ def warnings(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Ite
     for w in mine:
         if meteoalarm.LEVELS.index(w["level"]) >= meteoalarm.LEVELS.index(r["level"]) and w["type"] in r["types"]:
             groups[w["country"], w["level"]].append(w)
+    groups = {k: ws for k, ws in groups.items() if any(w["first_seen"] > since for w in ws)}
     level = word(lang, f"level_{r['level']}")
     why = t(lang, "why_warning", profile=prof["label"], level=level, countries=", ".join(r["countries"]),
             types=", ".join(r["types"]))[0]

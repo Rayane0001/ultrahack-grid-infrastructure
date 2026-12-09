@@ -50,10 +50,11 @@ def cycle(conn, now: datetime | None = None) -> dict:
 
 
 def surfaces(conn) -> None:
-    """Mail in, digests and alerts out (S3, P1-P4); each step fails alone, loudly in the journal."""
-    from onrecord.surfaces import digest, mail
+    """Mail in, digests and alerts out (S3, P1-P4), the hourly report written (Q10); each step fails alone, loudly
+    in the journal."""
+    from onrecord.surfaces import digest, mail, report
 
-    steps = [("digests", digest.send_digests), ("alerts", digest.push_alerts)]
+    steps = [("digests", digest.send_digests), ("alerts", digest.push_alerts), ("report", report.hourly)]
     if not config.missing().get("mail"):
         steps.insert(0, ("mail", mail.poll))
     for name, step in steps:

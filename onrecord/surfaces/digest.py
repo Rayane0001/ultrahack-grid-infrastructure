@@ -9,6 +9,7 @@ from onrecord import db as dbm
 from onrecord.render import day, mw, num, t, when
 
 HOUR = 7  # Belgian time
+OUTLOOK = "What is coming in the next 36 hours?"  # P7: the day view of Q9, under what is new
 EVERY = {"daily": timedelta(hours=20), "weekly": timedelta(days=6)}  # margins so a late cycle still sends
 
 
@@ -49,6 +50,10 @@ def run(conn, u: dict, as_of: str, send=None):
     a = ask("What happened that matters for my product?", conn=conn, user=u["id"], channel=u["channel"],
             qtype="Q1", brief=True, as_of=as_of)
     news = [x for x in a.lines if x.kind != "absence"]
+    if news:  # P7: the day's outlook (Q9) under what is new
+        ahead = ask(OUTLOOK, conn=conn, channel="digest", qtype="figure", given={"metric": "grid_outlook"},
+                    language=a.language, as_of=as_of)
+        a.lines += [x for x in ahead.lines if x.kind != "absence"]
     if news and send:
         send(a)
     dbm.log(conn, "digest", f"digest {'sent' if news else 'kept silent: nothing new'} on {u['channel']}",

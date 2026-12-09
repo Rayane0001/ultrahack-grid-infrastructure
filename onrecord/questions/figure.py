@@ -39,11 +39,10 @@ def spike_risk(conn, lang: str, as_of: str) -> Item:
 def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item:
     """One series of Elia's most recent forecast over the window, as known at as_of, with the query that returns it."""
     cfg, what = elia.DATASETS[ds], word(lang, FORECASTS[ds])
-    has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (f"elia_{ds}",)).fetchone()
-    rows = has and conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM elia_{ds} WHERE datetime >= ? "
-                                "AND datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL "
-                                "ORDER BY datetime",
-                                (start, end, as_of)).fetchall()
+    table = elia.table(conn, ds)  # creates the table, or the column, on a database collected before it existed
+    rows = conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM {table} WHERE datetime >= ? AND "
+                        "datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL ORDER BY datetime",
+                        (start, end, as_of)).fetchall()
     span = dict(what=what, start=when(start, lang), end=hm(end))
     if not rows:
         text, allowed = t(lang, "figure_outlook_none", **span)

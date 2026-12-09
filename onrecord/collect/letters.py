@@ -91,32 +91,40 @@ def store(conn, dossier: dict, name: str, text: str, stats: dict) -> None:
             if verify.norm(o) in verify.norm(text) and not verify.names_person(o, names)]
     for org in orgs:
         party = parties.find(conn, org) or {"id": parties._add(conn, org, None, []), "name": org}
+        title = f"{party['name']} response letter, annex of CREG decision (B){dec[1:]}"
         doc_id = positions.add_doc(conn, f"doc_{dec}_{party['id']}_{dbm.fact_id(name)[:8]}", "creg", dossier["url"],
-                                   f"{party['name']} response letter, annex of CREG decision (B){dec[1:]}",
-                                   dossier["published"], text)
-        out = llm.extract("annex_positions", EXTRACT.format(party=org, label=dossier["title"], text=text[:MAX_TEXT]),
-                          POSITIONS_SCHEMA)["positions"]
-        stats["extracted"] += len(out)
-        for p in out:
-            if len(p["quote"].split()) < MIN_WORDS or not verify.quote_found(p["quote"], text) or \
-                    verify.names_person(p["quote"], names) or (
-                    len(orgs) > 1 and not own_section(text, p["quote"], org, [o for o in orgs if o != org])):
-                stats["rejected"] += 1
-                dbm.log(conn, "rejected", f"annex quote of {org} on {p['topic']} not displayable (short, V1, V10 "
-                        "or section)", decision=dec, doc=name)
-                continue
-            claim = p["claim"] if positions.claim_ok(p["claim"], p["quote"], names) else None
-            dbm.add_fact(conn, kind="quote", key=("annex", dec, party["id"], p["quote"]), party_id=party["id"],
-                         dossier_id=dossier["id"], tags=tag(f"{p['topic']} {p['claim']} {dossier['title']}"),
-                         payload={"decision": dec, "consultation": dossier["title"], "party": party["name"],
-                                  "topic": p["topic"], "stance": p["stance"], "quote": p["quote"], "claim": claim,
-                                  "doc_id": doc_id, "language": language(text), "origin": "annex"},
-                         source_title=f"{party['name']} response letter, annex of CREG decision (B){dec[1:]}",
-                         url=dossier["url"], published=dossier["published"], visible_from=dossier["published"],
-                         first_seen=dossier["published"], search=f"{p['topic']} {p['claim']} {p['quote']}")
-            stats["quotes"] += 1
-        stats["letters"] += 1
+                                   title, dossier["published"], text)
+        letter(conn, dossier, org, party, text, doc_id, title, stats, [o for o in orgs if o != org])
     conn.commit()
+
+
+def letter(conn, dossier: dict, org: str, party: dict, text: str, doc_id: str, title: str, stats: dict,
+           others=(), prompt: str = EXTRACT, reject=lambda quote: False, url: str | None = None) -> None:
+    """One organisation's positions in one document: kept only if word for word (V1), naming no person (V10), long
+    enough, under its own name in a bundle, and not refused by `reject`."""
+    dec, names = dossier["decision"], parties.names(conn)
+    out = llm.extract("annex_positions", prompt.format(party=org, label=dossier["title"], text=text[:MAX_TEXT]),
+                      POSITIONS_SCHEMA)["positions"]
+    stats["extracted"] += len(out)
+    for p in out:
+        if len(p["quote"].split()) < MIN_WORDS or not verify.quote_found(p["quote"], text) or \
+                verify.names_person(p["quote"], names) or reject(p["quote"]) or (
+                others and not own_section(text, p["quote"], org, list(others))):
+            stats["rejected"] += 1
+            dbm.log(conn, "rejected", f"quote of {org} on {p['topic']} not displayable (short, V1, V10, section or "
+                    "shared text)", decision=dec, doc=doc_id)
+            continue
+        claim = p["claim"] if positions.claim_ok(p["claim"], p["quote"], names) else None
+        dbm.add_fact(conn, kind="quote", key=("annex", dec, party["id"], p["quote"]), party_id=party["id"],
+                     dossier_id=dossier["id"], tags=tag(f"{p['topic']} {p['claim']} {dossier['title']}"),
+                     payload={"decision": dec, "consultation": dossier["title"], "party": party["name"],
+                              "topic": p["topic"], "stance": p["stance"], "quote": p["quote"], "claim": claim,
+                              "doc_id": doc_id, "language": language(text), "origin": "annex"},
+                     source_title=title, url=url or dossier["url"], published=dossier["published"],
+                     visible_from=dossier["published"], first_seen=dossier["published"],
+                     search=f"{p['topic']} {p['claim']} {p['quote']}")
+        stats["quotes"] += 1
+    stats["letters"] += 1
 
 
 def collect(conn, name: str = "creg_letters", cfg: dict | None = None) -> int:

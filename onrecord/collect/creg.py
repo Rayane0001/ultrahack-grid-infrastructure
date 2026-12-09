@@ -68,10 +68,13 @@ def listing(page: int, client) -> list[dict]:
 
 
 def pdf_text(url: str, client) -> str:
-    r = get(client, url)
+    return pdf_bytes(get(client, url).content)
+
+
+def pdf_bytes(data: bytes) -> str:
     # Closed before pdftotext opens it: Windows refuses to open a file another process still holds.
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete_on_close=False) as f:
-        f.write(r.content)
+        f.write(data)
         f.close()
         return subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", f.name, "-"], capture_output=True, text=True,
                               encoding="utf-8", errors="replace", check=True).stdout

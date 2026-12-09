@@ -24,9 +24,10 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     year_ago = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(days=365)).strftime(
         "%Y-%m-%dT%H:%M:%SZ")
     party = parties.find(conn, name)
-    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response letter%' AND published <= ?",
+    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response%' AND published <= ?",
                            (as_of,)).fetchone()[0]
-    searched = Searched(["Elia registers (ods179, ods196, ods202)", "consultation letters (CREG annexes)", "press"],
+    searched = Searched(["Elia registers (ods179, ods196, ods202)", "consultation responses (CREG annexes, ACER)",
+                         "press"],
                         year_ago[:10], as_of[:10], letters)
     notice = None
     if not party and name and as_of >= dbm.now()[:10]:  # D8, only for questions about today: replays stay honest

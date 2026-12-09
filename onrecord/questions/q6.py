@@ -18,9 +18,9 @@ DESC = {"FEBEG": "the federation of Belgian electricity and gas companies (gener
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang, topic = u["language"], u.get("topic") or ""
-    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response letter%' AND published <= ?",
+    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response%' AND published <= ?",
                            (as_of,)).fetchone()[0]
-    searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
+    searched = Searched(["consultation responses (CREG annexes, ACER)"], HISTORY_START, as_of[:10], letters)
     party = parties.find(conn, u.get("party") or "")
     if not party:
         return Candidates([], searched)

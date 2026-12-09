@@ -54,9 +54,9 @@ def opening(conn, quotes: list[dict]) -> dict:
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang = u["language"]
-    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response letter%' AND published <= ?",
+    letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response%' AND published <= ?",
                            (as_of,)).fetchone()[0]
-    searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
+    searched = Searched(["consultation responses (CREG annexes, ACER)"], HISTORY_START, as_of[:10], letters)
     def title(did):
         return did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()[0]
     did, quotes = dossier(conn, u.get("topic") or "", as_of)
@@ -83,11 +83,11 @@ def tally(conn, did: str, quotes: list[dict], as_of: str, lang: str) -> Item:
     rows = conn.execute("SELECT DISTINCT json_extract(payload, '$.party') AS party, dossier_id FROM fact "
                         "WHERE kind = 'quote' AND visible_from <= ?", (as_of,)).fetchall()
     silent = sorted({r["party"] for r in rows} - {r["party"] for r in rows if r["dossier_id"] == did})
-    d = conn.execute("SELECT title, decision, url FROM dossier WHERE id = ?", (did,)).fetchone()
+    d = conn.execute("SELECT title, decision, authority, url FROM dossier WHERE id = ?", (did,)).fetchone()
     none = word(lang, "none_found")
     text, allowed = t(lang, "q5_tally", file=d["title"], opposes=", ".join(opposes) or none,
                       silent=", ".join(silent) or none)
     first = quotes[0]
-    src = Source(f"CREG decision ({d['decision'][0]}){d['decision'][1:]}", d["url"], first["published"],
-                 first["first_seen"])
+    src = Source(f"CREG decision ({d['decision'][0]}){d['decision'][1:]}" if d["authority"] == "CREG" else d["title"],
+                 d["url"], first["published"], first["first_seen"])
     return Item(Line(kind="tally", text=text, fact_ids=[f["id"] for f in quotes], source=src), allowed, [])

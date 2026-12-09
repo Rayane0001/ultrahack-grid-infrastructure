@@ -16,7 +16,8 @@ RECORDED = {"articles": [
     {"url": f"https://{d}/zelzate", "title": t, "seendate": s, "domain": d, "language": lang}
     for d, t, s, lang in [("www.grenzecho.net", "Centrica eröffnet Batteriespeicher in Zelzate", "20261111T090000Z",
                            "German"),
-                          ("www.lalibre.be", "Centrica ouvre un parc de batteries à Zelzate", "20261110T063000Z", "French"),
+                          ("www.lalibre.be", "Centrica ouvre un parc de batteries à Zelzate", "20261110T063000Z",
+                           "French"),
                           ("www.vrt.be", "Centrica opent batterijpark in Zelzate", "20261109T194000Z", "Dutch")]]}
 
 
@@ -58,7 +59,8 @@ def test_backfilled_press_is_one_story_and_never_new(db, monkeypatch):
     outlets = {r[0] for r in db.execute("SELECT source_title FROM fact WHERE kind = 'news'")}
     assert len(outlets) >= 3 and db.execute("SELECT count(*), max(repeats) FROM story").fetchone()[:] == (
         1, len(titles) - 1)  # three outlets or more, one story
-    live = {"title": "Batterijpark Centrica in Zelzate draait", "url": "https://press.example/zelzate", "outlet": "De Tijd",
+    live = {"title": "Batterijpark Centrica in Zelzate draait", "url": "https://press.example/zelzate",
+            "outlet": "De Tijd",
             "published": "2026-11-14T10:00:00Z", "language": "nl"}
     fake_extract(monkeypatch, {live["title"]: ([CENTRICA], "new asset", lead)})
     assert news.store(db, [live], source="press_vrt", live=True) == 1

@@ -198,6 +198,17 @@ acer:
   terms: "robots.txt (checked 7 Dec 2026) allows the documents pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents; one request at a time with a pause."
   terms_checked: 2026-12-07
 
+# D15: organisations' responses to ACER consultations, into the position ledger
+acer_responses:
+  collector: acer_responses
+  kind: regulator
+  title: "ACER public consultations on electricity since 2023: published responses, one PDF per organisation"
+  url: https://www.acer.europa.eu/documents/public-consultations/calendar
+  languages: [en]
+  cadence: weekly
+  terms: "ACER legal notice (acer.europa.eu/legal-notice, read 9 Dec 2026): documents on its pages are public and may be reproduced, totally or in part, for non-commercial and commercial purposes, ACER always acknowledged as the source; citations allowed without prior permission with the URL. robots.txt disallows /search/ only: the calendar and consultation pages are read, never the site search. The surveys state that ACER publishes company names and no personal data."
+  terms_checked: 2026-12-09
+
 energycharts:
   collector: energycharts
   kind: dataset

@@ -52,7 +52,8 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
         end.append({"type": "Image", "url": chart_url, "altText": alt,
                     "spacing": "Medium", "msteams": {"allowExpand": True},
                     "selectAction": {"type": "Action.OpenUrl", "url": chart_url}})
-    end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
+    if a.lines:  # a command's reply ("digest daily") checked nothing: no receipt
+        end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
     bodies, plain = [head], [[a.notice] if a.notice else []]
     for line in a.lines:
         r = row(line, lang)
@@ -65,7 +66,14 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
     out = [{"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json", "version": "1.5",
             "msteams": {"width": "Full"}, "body": b, "fallbackText": "\n".join(p)}  # shown where a card cannot be
            for b, p in zip(bodies, plain, strict=True)]
-    if a.brief_available:
-        out[-1]["actions"] = [{"type": "Action.Submit", "title": word(lang, "brief_button"),
-                               "data": {"msteams": {"type": "imBack", "value": "yes"}}}]
+    taps = [(word(lang, "brief_button"), "yes")] if a.brief_available else []
+    if a.lines and a.type not in ("proof", "profile", "digest"):  # each tap is a question, sent as if typed
+        taps.append((word(lang, "ask_sure"),) * 2)  # F12
+        if a.type == "Q2":
+            taps.append((word(lang, "ask_spike"),) * 2)  # Q7
+        if a.type == "Q3" and any(x.kind == "quote" for x in a.lines):  # Q5, the file carried by the follow-up (F11)
+            taps.append((word(lang, "ask_sides"),) * 2)
+    if taps:
+        out[-1]["actions"] = [{"type": "Action.Submit", "title": title,
+                               "data": {"msteams": {"type": "imBack", "value": value}}} for title, value in taps[:3]]
     return out

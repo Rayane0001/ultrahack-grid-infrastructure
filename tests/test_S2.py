@@ -153,3 +153,25 @@ def test_welcome_in_the_user_language():
 def test_push_without_keys_fails_loudly(db):
     with pytest.raises(RuntimeError, match="Teams is not configured"):
         teams.push(db, {"id": "teams:19:abc", "conversation": None}, text="Digest")
+
+
+def test_follow_up_buttons_per_answer_type():  # F12 under every answer, Q7 under a price event, Q5 under a file
+    from onrecord.answer import Answer, Line, Receipt, Searched
+    from onrecord.render import card
+
+    def buttons(kind, lines, lang="en", brief=False):
+        a = Answer(kind, lang, "2026-12-08T16:35:00Z", lines, Searched([], "2026-12-01", "2026-12-08", 0), Receipt(),
+                   brief_available=brief)
+        c = card.cards(a)[-1]
+        assert all(b["data"]["msteams"]["value"] == b["title"] or b["data"]["msteams"]["value"] == "yes"
+                   for b in c.get("actions", []))  # the tap sends the question shown, as if typed
+        return [b["title"] for b in c.get("actions", [])]
+
+    fact, quote = Line(kind="fact", text="A fact."), Line(kind="quote", text="A quote.")
+    assert buttons("Q2", [fact], brief=True) == ["Full brief", "Are you sure?", "Is there a spike risk now?"]
+    assert buttons("Q3", [fact, quote]) == ["Are you sure?", "Who supports it and who opposes it?"]
+    assert buttons("Q3", [fact]) == ["Are you sure?"]  # no consultation letter in the record: no such question
+    assert buttons("Q1", [fact], lang="fr") == ["Vous êtes sûr ?"]
+    assert buttons("digest", []) == [] and buttons("proof", [fact]) == []
+    assert "Receipt" not in json.dumps(card.cards(Answer("digest", "en", "2026-12-08T16:35:00Z", [], Searched(
+        [], "2026-12-08", "2026-12-08", 0), Receipt(), notice="Digest: every morning."))[0])  # a command, not an answer

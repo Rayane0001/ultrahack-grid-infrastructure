@@ -9,6 +9,7 @@ import vl_convert
 from onrecord.render import local, mw, num, word
 
 INK, MUTED, GRID, PAPER, SHORT, LONG, GREY = "#16140f", "#554f40", "#ebe5d2", "#fffdf6", "#b0101c", "#0a55a3", "#8f8775"
+SOLAR = "#b07a00"
 WIDTH = 340
 STYLE = {"background": PAPER, "padding": 12, "view": {"stroke": None},
          "font": "Liberation Sans, Arial, Helvetica, sans-serif",
@@ -90,6 +91,35 @@ def event_chart(rows: list[dict], lang: str, title: str, units: tuple = (), driv
                                                                                       "y": {}}},
                                  label("datum.mw < 0", "right", -4), label("datum.mw >= 0", "left", 4)]})
     return styled({"title": title, "data": {"values": values}, "vconcat": panels}, lang)
+
+
+def outlook_chart(series: list[dict], prices: list[dict], scored: tuple | None, lang: str, title: dict) -> dict:
+    """Q7: series [{"time", "series", "mw"}] are Elia's most recent forecasts, prices [{"time", "price"}] the last
+    hours of imbalance price, scored the (start, end) our spike model scored; stored values, unchanged."""
+    def at(rows):
+        return [{**r, **{k: local(r[k]).strftime("%Y-%m-%dT%H:%M") for k in ("time", "end") if k in r}} for r in rows]
+    axis = {"format": "%H:%M", "labelAngle": 0, "tickCount": 5, "grid": False}
+    x = {"field": "time", "type": "temporal", "title": None, "axis": axis}
+    marked = [{"mark": {"type": "rect", "color": SHORT, "opacity": 0.12},
+               "data": {"values": at([{"time": scored[0], "end": scored[1]}])},
+               "encoding": {"x": {"field": "time", "type": "temporal"}, "x2": {"field": "end"}}}] if scored else []
+    panels = []
+    if prices:
+        panels.append({"width": WIDTH, "height": 110, "layer": [*marked, {
+            "data": {"values": at(prices)}, "mark": {"type": "line", "color": INK, "strokeWidth": 2,
+                                                     "interpolate": "step-after"},
+            "encoding": {"x": x, "y": {"field": "price", "type": "quantitative", "title": "EUR/MWh",
+                                       "axis": {"format": ",.0f", "tickCount": 4}}}}]})
+    if series:
+        names = list(dict.fromkeys(r["series"] for r in series))
+        panels.append({"width": WIDTH, "height": 140, "layer": [*marked, {
+            "data": {"values": at(series)}, "mark": {"type": "line", "strokeWidth": 2, "strokeDash": [5, 3]},
+            "encoding": {"x": {**x, "title": word(lang, "belgian_time")},
+                         "y": {"field": "mw", "type": "quantitative", "title": "MW",
+                               "axis": {"format": ",.0f", "tickCount": 4}},
+                         "color": {"field": "series", "type": "nominal", "sort": names,
+                                   "scale": {"domain": names, "range": [INK, LONG, SOLAR]}}}}]})
+    return styled({"title": title, "vconcat": panels, "resolve": {"scale": {"x": "shared"}}}, lang)
 
 
 def timeline_chart(steps: list[dict], lang: str, title: str, subtitle: list[str]) -> dict:

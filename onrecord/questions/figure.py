@@ -9,9 +9,10 @@ from onrecord.collect import elia, sources
 from onrecord.facts.events import api, iso, ts
 from onrecord.questions import HISTORY_START, Candidates, Item
 from onrecord.render import day, eur, hm, mw, num, t, when, word
+from onrecord.render.chart import outlook_chart
 
 HOURS = re.compile(r"(\d{1,2})\s*(?:h\b|hours?|heures?|uur|stunden?)", re.I)
-OUTLOOK_HOURS, FORECASTS = 6, {"ods002_da": "fc_load", "ods086_da": "fc_wind", "ods210_da": "fc_solar"}
+OUTLOOK_HOURS, PRICE_HOURS, FORECASTS = 6, 3, {"ods002_da": "fc_load", "ods086_da": "fc_wind", "ods210_da": "fc_solar"}
 HORIZON, DAY_VIEW = 36, 12  # hours: nothing is shown further ahead; from 12 hours on, the day view (Q9)
 ALERT_FROM = 95  # alerts.train(): an alert is among the 5% riskiest quarter-hours of the test
 
@@ -70,18 +71,28 @@ def spike_risk(conn, lang: str, as_of: str) -> Item:
                       precision=num(100 * m["precision"], lang), threshold=eur(m["threshold"], lang),
                       baseline=num(100 * m["baseline"], lang))
     more, origins = inputs(conn, lang, s)
+    from onrecord.evals.scoreboard import _alerts
+
+    if (live := _alerts(conn)["spike"])["graded"]:  # measured live, once alerts are graded (P1)
+        rate, also = t(lang, "figure_spike_live", since=day(live["since"], lang), right=num(live["right"], lang),
+                       graded=num(live["graded"], lang), precision=num(100 * live["right"] / live["graded"], lang))
+        more, origins = f"{more} {rate}", origins + also
     return Item(Line(kind="prediction", text=f"{text} {more}", source=scoreboard(s)), allowed + origins, [],
                 source_name="ods162")
+
+
+def forecast_rows(conn, ds: str, start: str, end: str, as_of: str) -> list:
+    table = elia.table(conn, ds)  # creates the table, or the column, on a database collected before it existed
+    return conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM {table} WHERE datetime >= ? AND "
+                        "datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL ORDER BY datetime",
+                        (start, end, as_of)).fetchall()
 
 
 def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str, clock=hm) -> Item:
     """One series of Elia's most recent forecast over the window, as known at as_of, with the query that returns it.
     clock writes the end and the peak: the hour alone, or with its day when the window runs past midnight (Q9)."""
     cfg, what = elia.DATASETS[ds], word(lang, FORECASTS[ds])
-    table = elia.table(conn, ds)  # creates the table, or the column, on a database collected before it existed
-    rows = conn.execute(f"SELECT datetime, mostrecentforecast v, first_seen FROM {table} WHERE datetime >= ? AND "
-                        "datetime < ? AND first_seen <= ? AND mostrecentforecast IS NOT NULL ORDER BY datetime",
-                        (start, end, as_of)).fetchall()
+    rows = forecast_rows(conn, ds, start, end, as_of)
     span = dict(what=what, start=when(start, lang), end=clock(end))
     if not rows:
         text, allowed = t(lang, "figure_outlook_none", **span)
@@ -92,7 +103,10 @@ def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str, clock=h
         t(lang, "figure_outlook_flat", **span, value=mw(low, lang))  # solar at night: "0 MW throughout"
     where = " and ".join([f"datetime >= date'{start}' and datetime < date'{end}'"] + [cfg["where"]] * ("where" in cfg))
     query = api(cfg["api"], where, cfg["select"]) + "&limit=100" + "&group_by=datetime" * ("group_by" in cfg)
-    seen = max(r["first_seen"] for r in rows)
+    seen = max(r["first_seen"] for r in rows)  # rows are replaced at each collection: the forecast's age
+    if ts(seen) < ts(as_of) - timedelta(days=1):  # 7-9 Dec 2026: the collection stopped, the old forecast stayed
+        old, also = t(lang, "figure_outlook_old", seen=when(seen, lang))
+        text, allowed = f"{text} {old}", allowed + also
     src = Source(sources()[ds]["title"], f"{elia.PAGE}/{cfg['api']}/", seen, seen)
     return Item(Line(kind="fact", text=text, source=src, query=query), allowed, [], source_name=ds)
 
@@ -116,6 +130,24 @@ def outlook(conn, u: dict, as_of: str, start, end) -> list[Item]:
         spike_risk(conn, u["language"], as_of)]
 
 
+def chart(conn, lang: str, as_of: str, start, end) -> dict | None:
+    """Q7's chart: the stored rows behind its lines, the last hours of imbalance price, the 90 minutes scored."""
+    from onrecord.facts import alerts
+
+    series = [{"time": r["datetime"], "series": word(lang, FORECASTS[ds]), "mw": r["v"]}
+              for ds in FORECASTS for r in forecast_rows(conn, ds, iso(start), iso(end), as_of)]
+    prices = [{"time": r[0], "price": r[1]} for r in conn.execute(
+        f"SELECT datetime, imbalanceprice FROM {elia.table(conn, 'ods162')} WHERE datetime >= ? AND visible_from <= ?"
+        " AND imbalanceprice IS NOT NULL ORDER BY datetime", (iso(ts(as_of) - timedelta(hours=PRICE_HOURS)), as_of))]
+    s = score(conn, as_of)
+    scored = s and (s["at"], iso(ts(s["at"]) + timedelta(minutes=15 * alerts.proof().AHEAD)))
+    if not series and not prices:
+        return None
+    title = {"text": t(lang, "figure_outlook_chart")[0], "subtitle": [t(lang, k)[0] for k in (
+        "figure_outlook_dashed", "figure_outlook_shaded")[:1 + bool(scored)]]}
+    return outlook_chart(series, prices, scored or None, lang, title)
+
+
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     if u.get("metric") == "critical_now":
         from onrecord.questions.outlook import critical
@@ -133,10 +165,11 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
 
             return ahead(conn, u, as_of, start, end)
         return Candidates([], Searched(["Elia day-ahead forecasts", "spike model scores"], as_of[:10], as_of[:10],
-                                       len(FORECASTS) + 1), extra=outlook(conn, u, as_of, start, end))
+                                       len(FORECASTS) + 1), extra=outlook(conn, u, as_of, start, end),
+                          chart=chart(conn, lang, as_of, start, end), notice=u.get("alert"))
     if u.get("metric") == "spike_risk":
         return Candidates([], Searched(["spike model scores"], as_of[:10], as_of[:10], 1),
-                          extra=[spike_risk(conn, u["language"], as_of)])
+                          extra=[spike_risk(conn, lang, as_of)], chart=chart(conn, lang, as_of, *window(u, as_of)))
     text, allowed = t(u["language"], "figure_none")
     return Candidates([], Searched(["Elia Open Data", "day-ahead prices"], HISTORY_START, as_of[:10], 0),
                       extra=[Item(Line(kind="absence", text=text), allowed, [])])

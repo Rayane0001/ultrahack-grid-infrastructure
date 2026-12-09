@@ -12,28 +12,58 @@ from onrecord.render import day, eur, hm, mw, num, t, when, word
 
 HOURS = re.compile(r"(\d{1,2})\s*(?:h\b|hours?|heures?|uur|stunden?)", re.I)
 OUTLOOK_HOURS, FORECASTS = 6, {"ods002_da": "fc_load", "ods086_da": "fc_wind", "ods210_da": "fc_solar"}
+ALERT_FROM = 95  # alerts.train(): an alert is among the 5% riskiest quarter-hours of the test
+
+
+def score(conn, as_of: str):
+    """The latest spike-risk score computed by as_of (P1), or None."""
+    has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'spike_score'").fetchone()
+    return has and conn.execute("SELECT at, risk, scored_at FROM spike_score WHERE scored_at <= ? ORDER BY at DESC "
+                                "LIMIT 1", (as_of,)).fetchone()
+
+
+def rank(m: dict, risk: float) -> int:
+    """The share of the test's quarter-hours this risk is above, in percent."""
+    return max(0, bisect.bisect_left(m["ranks"], risk) - 1)
+
+
+def scoreboard(s) -> Source:
+    return Source("Scoreboard (ours)", os.environ.get("PUBLIC_URL", "") + "/scoreboard", s["scored_at"], s["scored_at"])
+
+
+def inputs(conn, lang: str, s) -> tuple[str, list[str]]:
+    """The age of what a score read: when it was computed, and when Elia's day-ahead forecasts for its quarter-hour
+    were last collected; a forecast that is not stored is named (on 9 Dec 2026 they had not been refreshed since 7)."""
+    seen, missing = [], []
+    for ds, name in FORECASTS.items():
+        has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (f"elia_{ds}",)).fetchone()
+        r = has and conn.execute(f"SELECT first_seen FROM elia_{ds} WHERE datetime = ? AND dayaheadforecast IS NOT "
+                                 "NULL", (s["at"],)).fetchone()
+        (seen if r else missing).append(r[0] if r else word(lang, name))
+    if missing:
+        return t(lang, "figure_spike_inputs_missing", scored=when(s["scored_at"], lang), missing=", ".join(missing))
+    return t(lang, "figure_spike_inputs", scored=when(s["scored_at"], lang), seen=when(min(seen), lang))
 
 
 def spike_risk(conn, lang: str, as_of: str) -> Item:
-    """The latest live score of the spike model (P1), ranked against its 2026 test, with its measured hit rate."""
+    """The latest live score of the spike model (P1), ranked against its 2026 test, with its measured hit rate and
+    the age of its inputs: a prediction, marked as one (R5)."""
     from onrecord.facts import alerts
 
-    has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'spike_score'").fetchone()
-    s = has and conn.execute("SELECT at, risk, scored_at FROM spike_score WHERE scored_at <= ? ORDER BY at DESC "
-                             "LIMIT 1", (as_of,)).fetchone()
+    s = score(conn, as_of)
     if not s:
         text, allowed = t(lang, "figure_spike_none")
         return Item(Line(kind="absence", text=text), allowed, [], source_name="ods162")
     m = alerts.model()
     text, allowed = t(lang, "figure_spike_risk", quarter=when(s["at"], lang),
                       minutes=num(15 * alerts.proof().AHEAD, lang),
-                      alert_from=num(95, lang),  # train(): an alert is among the 5% riskiest of the test
-                      rank=num(max(0, bisect.bisect_left(m["ranks"], s["risk"]) - 1), lang),
+                      alert_from=num(ALERT_FROM, lang), rank=num(rank(m, s["risk"]), lang),
                       test_from=day(m["test_from"], lang), test_to=day(m["test_to"], lang),
                       precision=num(100 * m["precision"], lang), threshold=eur(m["threshold"], lang),
                       baseline=num(100 * m["baseline"], lang))
-    src = Source("Scoreboard (ours)", os.environ.get("PUBLIC_URL", "") + "/scoreboard", s["scored_at"], s["scored_at"])
-    return Item(Line(kind="fact", text=text, source=src), allowed, [], source_name="ods162")
+    more, origins = inputs(conn, lang, s)
+    return Item(Line(kind="prediction", text=f"{text} {more}", source=scoreboard(s)), allowed + origins, [],
+                source_name="ods162")
 
 
 def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item:
@@ -69,6 +99,10 @@ def outlook(conn, u: dict, as_of: str) -> list[Item]:
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    if u.get("metric") == "critical_now":
+        from onrecord.questions.outlook import critical
+
+        return critical(conn, u, as_of, profile)
     if u.get("metric") == "grid_outlook":
         return Candidates([], Searched(["Elia day-ahead forecasts", "spike model scores"], as_of[:10], as_of[:10],
                                        len(FORECASTS) + 1), extra=outlook(conn, u, as_of))

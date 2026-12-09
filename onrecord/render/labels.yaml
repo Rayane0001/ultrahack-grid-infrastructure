@@ -323,3 +323,74 @@ proof_method:
   fr: "Comment chaque réponse est faite : un modèle lit seulement la question et choisit des lignes ; le code écrit chaque phrase, chiffre et nom à partir de sources publiques. Chaque chiffre renvoie à la requête dont il vient, chaque citation est vérifiée mot pour mot dans la lettre conservée, et une ligne invérifiable est retirée et comptée dans le reçu. Les erreurs mesurées sont sur la page scoreboard."
   nl: "Hoe elk antwoord gemaakt wordt: een model leest alleen de vraag en kiest regels; code schrijft elke zin, elk cijfer en elke naam uit openbare bronnen. Elk cijfer linkt naar de query waar het vandaan komt, elk citaat wordt woord voor woord gecontroleerd in de bewaarde brief, en een regel die niet te verifiëren is, wordt geschrapt en geteld in het ontvangstbewijs. Gemeten fouten staan op de pagina scoreboard."
   de: "Wie jede Antwort entsteht: ein Modell liest nur die Frage und wählt Zeilen aus; der Code schreibt jeden Satz, jede Zahl und jeden Namen aus öffentlichen Quellen. Jede Zahl verlinkt auf die Abfrage, aus der sie stammt, jedes Zitat wird Wort für Wort im gespeicherten Brief geprüft, und eine nicht überprüfbare Zeile wird entfernt und im Beleg gezählt. Gemessene Fehler stehen auf der Seite scoreboard."
+# Outlook (Q8): what is in force now. A warning's title is the national service's own, never translated.
+country_BE: {en: Belgium, fr: Belgique, nl: België, de: Belgien}
+country_NL: {en: the Netherlands, fr: Pays-Bas, nl: Nederland, de: Niederlande}
+country_FR: {en: France, fr: France, nl: Frankrijk, de: Frankreich}
+country_DE: {en: Germany, fr: Allemagne, nl: Duitsland, de: Deutschland}
+country_LU: {en: Luxembourg, fr: Luxembourg, nl: Luxemburg, de: Luxemburg}
+level_Yellow: {en: yellow, fr: jaune, nl: code geel, de: Stufe Gelb}
+level_Orange: {en: orange, fr: orange, nl: code oranje, de: Stufe Orange}
+level_Red: {en: red, fr: rouge, nl: code rood, de: Stufe Rot}
+q8_warning:
+  en: "{country}: {level} weather warning in force in {n} areas. Most recent: \"{title}\", issued {sent}, valid until {until}. Feed read at {read}. No history yet: warnings collected since {since}."
+  fr: "{country} : avertissement météo {level} en vigueur dans {n} zones. Le plus récent : « {title} », émis le {sent}, valable jusqu'au {until}. Flux lu à {read}. Pas encore d'historique : avertissements collectés depuis le {since}."
+  nl: "{country}: weerwaarschuwing {level} van kracht in {n} gebieden. Meest recent: \"{title}\", uitgegeven op {sent}, geldig tot {until}. Feed gelezen om {read}. Nog geen historiek: waarschuwingen verzameld sinds {since}."
+  de: "{country}: Wetterwarnung {level} in Kraft in {n} Gebieten. Neueste: „{title}“, ausgegeben am {sent}, gültig bis {until}. Feed gelesen um {read}. Noch keine Historie: Warnungen erfasst seit {since}."
+q8_warning_one:
+  en: "{country}: {level} weather warning in force in {n} area. \"{title}\", issued {sent}, valid until {until}. Feed read at {read}. No history yet: warnings collected since {since}."
+  fr: "{country} : avertissement météo {level} en vigueur dans {n} zone. « {title} », émis le {sent}, valable jusqu'au {until}. Flux lu à {read}. Pas encore d'historique : avertissements collectés depuis le {since}."
+  nl: "{country}: weerwaarschuwing {level} van kracht in {n} gebied. \"{title}\", uitgegeven op {sent}, geldig tot {until}. Feed gelezen om {read}. Nog geen historiek: waarschuwingen verzameld sinds {since}."
+  de: "{country}: Wetterwarnung {level} in Kraft in {n} Gebiet. „{title}“, ausgegeben am {sent}, gültig bis {until}. Feed gelesen um {read}. Noch keine Historie: Warnungen erfasst seit {since}."
+q8_no_warning:
+  en: "No weather warning at {level} or higher in force for {countries} (feeds read at {read}; {lower} warnings in force at a lower level or of another type are not shown). See www.meteoalarm.org."
+  fr: "Aucun avertissement météo de niveau {level} ou supérieur en vigueur pour : {countries} (flux lus à {read} ; {lower} avertissements en vigueur d'un niveau inférieur ou d'un autre type ne sont pas affichés). Voir www.meteoalarm.org."
+  nl: "Geen weerwaarschuwing {level} of hoger van kracht voor: {countries} (feeds gelezen om {read}; {lower} waarschuwingen van een lager niveau of een ander type worden niet getoond). Zie www.meteoalarm.org."
+  de: "Keine Wetterwarnung {level} oder höher in Kraft für: {countries} (Feeds gelesen um {read}; {lower} Warnungen niedrigerer Stufe oder anderer Art werden nicht angezeigt). Siehe www.meteoalarm.org."
+q8_warnings_stale:
+  en: "Weather warnings for {countries} are not up to date: feeds last read {since}. Nothing is shown as current; see www.meteoalarm.org."
+  fr: "Les avertissements météo ne sont pas à jour pour : {countries} (flux lus pour la dernière fois le {since}). Rien n'est affiché comme actuel ; voir www.meteoalarm.org."
+  nl: "De weerwaarschuwingen zijn niet actueel voor: {countries} (feeds laatst gelezen op {since}). Niets wordt als actueel getoond; zie www.meteoalarm.org."
+  de: "Die Wetterwarnungen sind nicht aktuell für: {countries} (Feeds zuletzt gelesen am {since}). Nichts wird als aktuell angezeigt; siehe www.meteoalarm.org."
+q8_warnings_never:
+  en: "Weather warnings for {countries} were never read here. Nothing is shown; see www.meteoalarm.org."
+  fr: "Les avertissements météo n'ont jamais été lus ici pour : {countries}. Rien n'est affiché ; voir www.meteoalarm.org."
+  nl: "De weerwaarschuwingen zijn hier nooit gelezen voor: {countries}. Niets wordt getoond; zie www.meteoalarm.org."
+  de: "Die Wetterwarnungen wurden hier nie gelesen für: {countries}. Nichts wird angezeigt; siehe www.meteoalarm.org."
+q8_outage:
+  en: "{unit}: forced outage running since {start}, {mw} unavailable, planned end {end}; notice of {notice}. In the {minutes} minutes after such a notice a top-{top}% imbalance price followed in {after}% of cases, against {any}% at any time ({n} notices since {since})."
+  fr: "{unit} : arrêt forcé en cours depuis le {start}, {mw} indisponibles, fin prévue le {end} ; avis du {notice}. Dans les {minutes} minutes après un tel avis, un prix de déséquilibre du top {top} % a suivi dans {after} % des cas, contre {any} % à tout moment ({n} avis depuis le {since})."
+  nl: "{unit}: gedwongen uitval bezig sinds {start}, {mw} onbeschikbaar, gepland einde {end}; melding van {notice}. In de {minutes} minuten na zo'n melding volgde een onbalansprijs in de top {top}% in {after}% van de gevallen, tegen {any}% op een willekeurig moment ({n} meldingen sinds {since})."
+  de: "{unit}: ungeplanter Ausfall seit {start}, {mw} nicht verfügbar, geplantes Ende {end}; Meldung vom {notice}. In den {minutes} Minuten nach einer solchen Meldung folgte in {after} % der Fälle ein Ausgleichsenergiepreis im obersten {top} %, gegenüber {any} % zu beliebiger Zeit ({n} Meldungen seit {since})."
+q8_no_outage:
+  en: "No forced outage of {mw} or more is running, by Elia's notices ({source}; latest notice collected {seen})."
+  fr: "Aucun arrêt forcé de {mw} ou plus en cours, d'après les avis d'Elia ({source} ; dernier avis collecté le {seen})."
+  nl: "Geen gedwongen uitval van {mw} of meer bezig, volgens de meldingen van Elia ({source}; laatste melding verzameld op {seen})."
+  de: "Kein ungeplanter Ausfall von {mw} oder mehr läuft, laut den Meldungen von Elia ({source}; letzte Meldung erfasst am {seen})."
+q8_outage_unread:
+  en: "Forced outages: Elia's notices ({source}) have not been collected here, so nothing is shown."
+  fr: "Arrêts forcés : les avis d'Elia ({source}) n'ont pas été collectés ici, rien n'est donc affiché."
+  nl: "Gedwongen uitval: de meldingen van Elia ({source}) zijn hier niet verzameld, dus wordt niets getoond."
+  de: "Ungeplante Ausfälle: die Meldungen von Elia ({source}) wurden hier nicht erfasst, daher wird nichts angezeigt."
+q8_no_spike:
+  en: "No spike alert: the latest risk score, for the quarter-hour of {quarter}, is riskier than {rank}% of the test's quarter-hours; our model alerts from {alert_from}%."
+  fr: "Pas d'alerte de pic : le dernier score de risque, pour le quart d'heure du {quarter}, est plus risqué que {rank} % des quarts d'heure du test ; notre modèle alerte à partir de {alert_from} %."
+  nl: "Geen piekalert: de laatste risicoscore, voor het kwartier van {quarter}, is riskanter dan {rank}% van de kwartieren van de test; ons model alarmeert vanaf {alert_from}%."
+  de: "Keine Spitzenwarnung: der letzte Risikowert, für die Viertelstunde vom {quarter}, ist riskanter als {rank} % der Viertelstunden des Tests; unser Modell warnt ab {alert_from} %."
+why_warning: {en: "{profile} profile: weather warning at {level} or higher in {countries} ({types})", fr: "profil {profile} : avertissement météo de niveau {level} ou supérieur en {countries} ({types})", nl: "profiel {profile}: weerwaarschuwing {level} of hoger in {countries} ({types})", de: "Profil {profile}: Wetterwarnung {level} oder höher in {countries} ({types})"}
+why_spike: {en: "{profile} profile: follows extreme imbalance prices", fr: "profil {profile} : suit les prix de déséquilibre extrêmes", nl: "profiel {profile}: volgt extreme onbalansprijzen", de: "Profil {profile}: verfolgt extreme Ausgleichsenergiepreise"}
+figure_spike_inputs:
+  en: "Score computed {scored}; the day-ahead forecasts of Elia it read were collected {seen}."
+  fr: "Score calculé le {scored} ; les prévisions à un jour d'Elia qu'il a lues ont été collectées le {seen}."
+  nl: "Score berekend op {scored}; de day-ahead-prognoses van Elia die hij las, zijn verzameld op {seen}."
+  de: "Wert berechnet am {scored}; die Day-Ahead-Prognosen von Elia, die er las, wurden am {seen} erfasst."
+figure_spike_inputs_missing:
+  en: "Score computed {scored}; no day-ahead forecast of Elia was stored for that quarter-hour for: {missing}."
+  fr: "Score calculé le {scored} ; aucune prévision à un jour d'Elia n'était enregistrée pour ce quart d'heure pour : {missing}."
+  nl: "Score berekend op {scored}; voor dat kwartier was geen day-ahead-prognose van Elia opgeslagen voor: {missing}."
+  de: "Wert berechnet am {scored}; für diese Viertelstunde war keine Day-Ahead-Prognose von Elia gespeichert für: {missing}."
+q8_spike_old:
+  en: "Spike risk: the latest score is for the quarter-hour of {quarter}, too old to say anything about now; nothing more recent was scored here."
+  fr: "Risque de pic : le dernier score porte sur le quart d'heure du {quarter}, trop ancien pour dire quoi que ce soit sur maintenant ; rien de plus récent n'a été calculé ici."
+  nl: "Piekrisico: de laatste score geldt voor het kwartier van {quarter}, te oud om iets over nu te zeggen; hier is niets recenters berekend."
+  de: "Spitzenrisiko: der letzte Wert gilt für die Viertelstunde vom {quarter}, zu alt für eine Aussage über jetzt; hier wurde nichts Neueres berechnet."

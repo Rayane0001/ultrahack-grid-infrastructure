@@ -87,7 +87,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     step("search")
 
     reading, items = None, cands.items
-    chosen = items if brief or len(items) <= MAX_ITEMS else items[:MAX_ITEMS] if cands.ordered else None
+    limit = cands.limit or MAX_ITEMS
+    chosen = items if brief or len(items) <= limit else items[:limit] if cands.ordered else None
     if u["type"] == "other" and items and not brief:  # a full-text hit is shown only if the model says it answers
         chosen = None
     if chosen is None:
@@ -101,7 +102,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
 
     names = names + [i.line.text for i in items]
     extra = cands.extra + ([cands.reading] if cands.reading else [])
-    if not chosen and not any(i.line.kind in ("absence", "fact") for i in extra):  # a handler's own line wins
+    if not chosen and not any(i.line.kind in ("absence", "fact", "prediction") for i in extra):  # the handler's own
         extra.append(_absence(cands.searched, lang))
     kept = []
     for it in chosen + extra:
@@ -123,7 +124,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         elif subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
     if len(named) == 1:
-        notice = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
+        read = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
+        notice = " ".join(filter(None, [read, cands.notice]))  # a handler's notice stays (Q8: the feed's disclaimer)
     elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
         notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))

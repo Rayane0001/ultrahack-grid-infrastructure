@@ -19,6 +19,10 @@ ATOM, CAP = "{http://www.w3.org/2005/Atom}", "{urn:oasis:names:tc:emergency:cap:
 LEVELS = ("Yellow", "Orange", "Red")  # rising
 TITLE = re.compile(r"(Green|Yellow|Orange|Red) (.+?) Warning issued for .+")
 FRESH = timedelta(minutes=10)
+# their terms: every redistributor publishes this sentence, unchanged (shown with any answer that holds a warning)
+DISCLAIMER = ("Time delays between this website and the www.meteoalarm.org website are possible. For the most "
+              "up-to-date awareness information as published by the participating National Meteorological and "
+              "Hydrological Services, please refer to www.meteoalarm.org.")
 COLUMNS = ("id", "source", "country", "level", "type", "area", "event", "title", "sent", "onset", "expires", "url",
            "cap_url", "first_seen", "last_seen")
 

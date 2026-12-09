@@ -11,6 +11,7 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, q1
+from onrecord.questions.when import named_day
 from onrecord.render import day, num, t, word
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
@@ -62,6 +63,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev:  # F11: one level of memory
             u = {**prev["understood"], **{k: v for k, v in u.items()
                                            if v is not None and not (k == "type" and v == "other")}}
+    if not qtype and (d := named_day(question, as_of, u["language"])):  # weekdays read by code, in Belgian time
+        u = {**u, "period_from": d[0], "period_to": d[1]}
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]

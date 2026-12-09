@@ -94,6 +94,13 @@ def _eval(conn, a) -> None:
     conn.commit()
 
 
+def repeats(first, again) -> int:
+    """Elia's novelty measure: items of the second answer already shown in the first (a named product's next unseen
+    items are new, not repeats)."""
+    shown = {f for x in first.lines for f in x.fact_ids}
+    return sum(1 for x in again.lines if x.kind != "absence" and set(x.fact_ids) & shown)
+
+
 def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = False) -> dict:
     stamp, failures, seconds, lines, traced, novelty, misses = dbm.now(), [], [], 0, 0, [], []
     results = []  # per question: its outcome, time and length (the benchmark's scorecard reads them)
@@ -111,9 +118,10 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
             seconds.append(a.receipt.seconds)  # the answer's own time, without any wait for quota
             _eval(conn, a)
             if q.get("type") == "Q1":  # novelty: the same question again at the same instant shows nothing new
-                again = ask(q["q"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])
+                again = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
+                            as_of=q["as_of"])
                 _eval(conn, again)
-                novelty.append(sum(1 for x in again.lines if x.kind != "absence"))
+                novelty.append(repeats(a, again))
         except Exception as e:
             failures.append({"id": q["id"], "q": q["q"], "wrong": [f"error: {e!r}"[:200]]})
             results.append({"id": q["id"], "outcome": "wrong", "seconds": None, "chars": 0, "lines": 0})

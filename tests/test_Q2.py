@@ -13,6 +13,7 @@ from onrecord import db as dbm
 from onrecord.ask import ask
 from onrecord.collect import energycharts
 from onrecord.facts import events
+from onrecord.questions.when import named_day
 from onrecord.render import eur, mw
 
 AS_OF = "2026-12-01T00:00:00Z"
@@ -107,3 +108,66 @@ def test_query_links_use_date_literals(q2db):  # found by `eval --bulk --online`
     dbm.add_fact(q2db, **again)
     assert tuple(q2db.execute("SELECT query, first_seen FROM fact WHERE id = ?", (fid,)).fetchone()) == (
         "new", "2024-01-01T00:00:00Z")
+
+
+@pytest.mark.parametrize("q, lo, hi", [
+    ("Prices spiked on Monday evening.", "2026-12-06T23:00:00Z", "2026-12-07T23:00:00Z"),
+    ("les prix ont flambé lundi soir", "2026-12-06T23:00:00Z", "2026-12-07T23:00:00Z"),
+    ("maandagavond schoot de prijs omhoog", "2026-12-06T23:00:00Z", "2026-12-07T23:00:00Z"),
+    ("Montagabend", "2026-12-06T23:00:00Z", "2026-12-07T23:00:00Z"),
+    ("on Tuesday", "2026-12-07T23:00:00Z", "2026-12-08T23:00:00Z"),
+    ("yesterday evening", "2026-12-07T23:00:00Z", "2026-12-08T23:00:00Z"),
+    ("wat gebeurde er gisteren?", "2026-12-07T23:00:00Z", "2026-12-08T23:00:00Z"),
+    ("avant-hier", "2026-12-06T23:00:00Z", "2026-12-07T23:00:00Z"),
+    ("today", "2026-12-08T23:00:00Z", "2026-12-09T23:00:00Z")])
+def test_named_day_asked_at_ten_past_midnight(q, lo, hi):  # Wed 9 Dec 2026, 00:10 Belgian time
+    assert named_day(q, "2026-12-08T23:10:00Z") == (lo, hi)
+
+
+def test_named_day_on_the_25_hour_day():  # Sun 25 Oct 2026, clocks go back
+    assert named_day("on Sunday", "2026-10-26T09:00:00Z") == ("2026-10-24T22:00:00Z", "2026-10-25T23:00:00Z")
+
+
+@pytest.mark.parametrize("q", ["what happened this week?", "Was ist hier passiert?", "Tuesday in 2025",
+                               "in November", "between 3 November and 5 November"])
+def test_named_day_leaves_the_rest_to_the_model(q):
+    assert named_day(q, "2026-11-12T12:00:00Z") is None
+
+
+@pytest.mark.parametrize("q", ["Monday 9 November in the evening", "le 9 novembre au soir", "lundi 09/11",
+                               "Nov 9th", "op 9 november 2026", "am 9. November"])
+def test_written_date_is_that_belgian_day(q):  # the model read "le 9 novembre au soir" as 10 November
+    assert named_day(q, "2026-11-12T12:00:00Z") == ("2026-11-08T23:00:00Z", "2026-11-09T23:00:00Z")
+
+
+def test_written_date_without_year_is_never_in_the_future():
+    assert named_day("9 December", "2026-11-12T12:00:00Z") == ("2025-12-08T23:00:00Z", "2025-12-09T23:00:00Z")
+
+
+def test_no_such_day_is_left_to_the_search():
+    assert named_day("30 February 2026", "2026-12-07T12:00:00Z") is None
+
+
+@pytest.mark.parametrize("q, lo, hi", [  # asked Sunday 20 Oct 2024 and Wednesday 5 Jun 2024
+    ("the trip last weekend", "2024-10-11T22:00:00Z", "2024-10-13T22:00:00Z"),
+    ("this weekend", "2024-10-18T22:00:00Z", "2024-10-20T22:00:00Z"),
+    ("last week", "2024-10-06T22:00:00Z", "2024-10-13T22:00:00Z")])
+def test_weekends_and_weeks(q, lo, hi):
+    assert named_day(q, "2024-10-20T12:00:00Z") == (lo, hi)
+
+
+def test_early_this_week_runs_from_monday_to_now():
+    assert named_day("the 2000 euro thing early this week", "2024-06-05T12:00:00Z") == ("2024-06-02T22:00:00Z",
+                                                                                         "2024-06-05T12:00:00Z")
+
+
+def test_hier_is_yesterday_only_in_french():
+    assert named_day("Wat is hier gebeurd?", "2026-11-12T12:00:00Z", "nl") is None
+    assert named_day("Que s'est-il passé hier ?", "2026-11-12T12:00:00Z", "fr") == ("2026-11-10T23:00:00Z",
+                                                                                    "2026-11-11T23:00:00Z")
+
+
+def test_weekday_wins_over_the_models_period(q2db, monkeypatch):  # 9 Nov 2026 was a Monday; the model said Tuesday
+    fake_llm(monkeypatch, understood() | {"period_from": "2026-11-09T23:00:00Z", "period_to": "2026-11-10T23:00:00Z"})
+    a = ask("Prices spiked on Monday evening. What happened?", conn=q2db, as_of="2026-11-11T08:00:00Z")
+    assert any("1,030 MW" in x.text for x in a.lines)

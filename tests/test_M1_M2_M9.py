@@ -164,3 +164,10 @@ def test_hand_set_and_its_holdout():  # hand.yaml: half hidden by a hash, every 
     for q in dev + held:
         assert {"id", "lang", "as_of", "q", "read"} <= set(q), q["id"]
         assert q.get("expect") or "kinds" in q or q.get("forbid") or q.get("notice"), f"{q['id']} has nothing to check"
+
+
+def test_novelty_counts_items_shown_twice_only():  # M2: the next unseen items of a named product are not repeats
+    from types import SimpleNamespace as N
+    first = N(lines=[N(kind="fact", fact_ids=["a"]), N(kind="fact", fact_ids=["b"])])
+    assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["c"]), N(kind="absence", fact_ids=[])])) == 0
+    assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["b"]), N(kind="fact", fact_ids=["d"])])) == 1

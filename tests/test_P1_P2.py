@@ -130,3 +130,63 @@ def test_grid_outlook_on_a_database_collected_before_the_latest_forecast(db):  #
                "visible_from TEXT NOT NULL, PRIMARY KEY (datetime))")
     load = figure.forecast(db, "ods002_da", "en", "2026-12-09T16:00:00Z", "2026-12-09T21:00:00Z", dbm.now())
     assert load.line.kind == "absence" and load.line.text.startswith("Total load: no forecast from Elia collected")
+
+
+def _now_rows(conn):
+    """The last hour of imbalance price and 3 hours of Elia's forecasts around now, stored live."""
+    from datetime import timedelta
+
+    from onrecord.facts.events import iso, ts
+
+    now = ts(dbm.now())
+    start = now.replace(second=0) + timedelta(minutes=-now.minute % 15)
+    past = [iso(start - timedelta(minutes=15 * i)) for i in (4, 3, 2, 1)]
+    elia.store(conn, "ods162", [{"datetime": q, "qualitystatus": "NotValidated", "systemimbalance": "-900",
+                                 "imbalanceprice": str(p)} for q, p in zip(past, [150, 180, 300, 500], strict=True)],
+               live=True)
+    quarters = [iso(start + timedelta(minutes=15 * i)) for i in range(12)]
+    elia.store(conn, "ods002_da", [{"datetime": q, "dayaheadforecast": 9000, "mostrecentforecast": 10000 + 100 * i}
+                                   for i, q in enumerate(quarters)], live=True)
+    conn.commit()
+    return past, quarters
+
+
+def test_outlook_chart_is_the_stored_rows(live, monkeypatch):  # Q7: the chart draws the rows behind the lines
+    from onrecord.ask import ask
+    from onrecord.render import local
+    from tests.fakes import fake_llm, understood
+
+    conn, risk = live
+    past, quarters = _now_rows(conn)
+    alerts.spike(conn, as_of=dbm.now())
+    fake_llm(monkeypatch, understood("figure", metric="grid_outlook"))
+    a = ask("Forecast the grid for the next 2 hours", conn=conn, as_of=dbm.now())
+    prices, forecasts = (p["layer"][-1]["data"]["values"] for p in a.chart["vconcat"])
+    assert [r["price"] for r in prices] == [150, 180, 300, 500]
+    assert [r["mw"] for r in forecasts] == [10000 + 100 * i for i in range(8)]  # 2 hours of load; wind, solar none
+    assert {r["series"] for r in forecasts} == {"Total load"}
+    [span] = a.chart["vconcat"][0]["layer"][0]["data"]["values"]  # the 90 minutes scored, from the next quarter
+    assert span["time"] == local(quarters[0]).strftime("%Y-%m-%dT%H:%M")
+
+
+def test_spike_alert_is_the_outlook_with_its_chart(live, monkeypatch):  # P1 pushed as the Q7 answer, chart signed
+    from onrecord.render import card
+    from onrecord.surfaces import digest, teams
+    from onrecord.surfaces.web import chart_url
+
+    monkeypatch.setenv("QR_SECRET", "s3cret")
+    monkeypatch.setenv("PUBLIC_URL", "https://onrecord.example")
+    conn, risk = live
+    _now_rows(conn)
+    a = alerts.spike(conn, as_of=dbm.now())
+    conn.execute("INSERT INTO user (id, channel, cadence, language) VALUES ('teams:c1', 'teams', 'daily', 'en')")
+    conn.commit()
+    pushed = []
+    monkeypatch.setattr(teams, "push", lambda conn, user, answer=None, text=None: pushed.append(answer))
+    assert digest.push_alerts(conn) == 1
+    [answer] = pushed
+    assert answer.notice == alert_text(a, "en") and answer.chart
+    spike = answer.lines[-1]
+    assert spike.kind == "prediction" and "84% of its alerts" in spike.text and "against 71%" in spike.text
+    image = [b for b in card.cards(answer, chart_url(answer.id))[-1]["body"] if b["type"] == "Image"]
+    assert image[0]["url"].startswith(f"https://onrecord.example/chart/{answer.id}/")

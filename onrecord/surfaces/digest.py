@@ -83,17 +83,25 @@ def alert_text(a: dict, lang: str) -> str:
 
 def push_alerts(conn) -> int:
     """New alerts to subscribers whose profile watches outages (P2) or prices (P1); each alert pushed once."""
+    from onrecord.ask import ask
     from onrecord.tags import profiles
 
     sent = 0
     for a in conn.execute("SELECT * FROM alert WHERE json_extract(payload, '$.pushed') IS NULL").fetchall():
         a = {**dict(a), "payload": json.loads(a["payload"])}
         rule = "outage_mw" if a["kind"] == "outage" else "price_percentile"
-        for u in conn.execute("SELECT * FROM user WHERE cadence IS NOT NULL AND channel IN ('mail', 'teams')"):
+        for u in conn.execute("SELECT * FROM user WHERE cadence IS NOT NULL AND channel IN ('mail', 'teams')"
+                              ).fetchall():
             prof = profiles().get(u["profile"] or "")
             if prof is None or rule in prof["rare"]:  # no profile: unfiltered, as everywhere else (U7)
                 lang = u["language"] or "en"
-                deliver(conn, dict(u), t(lang, "alert_subject")[0], text=alert_text(a, lang))
+                text = alert_text(a, lang)
+                if a["kind"] == "spike":  # the Q7 outlook with its chart, the alert on top; "are you sure?" works on it
+                    answer = ask(text, conn=conn, user=u["id"], channel=u["channel"], qtype="figure",
+                                 given={"metric": "grid_outlook", "alert": text})
+                    deliver(conn, dict(u), t(lang, "alert_subject")[0], answer=answer)
+                else:
+                    deliver(conn, dict(u), t(lang, "alert_subject")[0], text=text)
                 sent += 1
         conn.execute("UPDATE alert SET payload = json_set(payload, '$.pushed', ?) WHERE id = ?", (dbm.now(), a["id"]))
         conn.commit()

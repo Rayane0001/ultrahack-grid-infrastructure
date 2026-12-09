@@ -20,14 +20,16 @@ def test_question_set_shape():  # M1
     for q in qs:
         assert {"id", "lang", "as_of", "added", "q"} <= set(q), q["id"]
         assert q.get("expect") or "kinds" in q or q.get("forbid") or q.get("type"), f"{q['id']} has nothing to check"
+    extra = run.questions(dev=True)[len(qs):]  # the stretch set stays apart: dev runs only
+    assert extra and all(q["id"].startswith(("x-", "h-")) and {"lang", "as_of", "q"} <= set(q) for q in extra)
 
 
 def test_run_stores_measures_and_failures(db, monkeypatch):  # M2
     rows = fake_handler(monkeypatch, db)
     db.commit()
     monkeypatch.setattr(run, "PACE", 0)
-    monkeypatch.setattr(run, "questions", lambda: [Q | {"expect": ["Unit loss 100 MW"]},
-                                                   Q | {"id": "t2", "expect": ["not in any answer"]}])
+    monkeypatch.setattr(run, "questions", lambda *a: [Q | {"expect": ["Unit loss 100 MW"]},
+                                                       Q | {"id": "t2", "expect": ["not in any answer"]}])
     fake_llm(monkeypatch, understood(), understood(), choose=[rows[0]["id"]])
     out = run.run(db)
     m = out["measures"]
@@ -37,6 +39,36 @@ def test_run_stores_measures_and_failures(db, monkeypatch):  # M2
     stored = db.execute("SELECT measures, failures FROM eval_run").fetchone()
     assert json.loads(stored["measures"]) == m and json.loads(stored["failures"])[0]["id"] == "t2"
     assert {r[0] for r in db.execute("SELECT DISTINCT origin FROM answer_log")} == {"eval"}  # kept apart (M9)
+
+
+def test_dev_run_caches_the_model_and_stays_off_the_scoreboard(db, monkeypatch, tmp_path, capsys):
+    from onrecord import llm
+
+    rows, paid = fake_handler(monkeypatch, db), []
+    db.commit()
+    monkeypatch.setattr(run, "questions", lambda *a: [Q | {"expect": ["Unit loss 100 MW"]}])
+    monkeypatch.setattr(run, "LAST", tmp_path / "last.json")
+    monkeypatch.setattr(run, "PACE", 0)
+    monkeypatch.setattr(run, "snapshot", lambda: db)
+    monkeypatch.setenv("ONRECORD_LLM", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    monkeypatch.setenv("ONRECORD_LLM_CACHE", str(tmp_path / "cache"))
+
+    def provider(step, prompt, schema):
+        paid.append(step)
+        return (understood() if step == "understand" else {"lines": [{"fact_id": rows[0]["id"]}], "reading": None},
+                {"input_tokens": 1, "output_tokens": 1})
+
+    monkeypatch.setattr(llm, "_compatible", provider)
+    run.main(dev=True)
+    assert paid == ["understand", "choose"] and "0 wrong, 0 honest 'not found' of 1" in capsys.readouterr().out
+    monkeypatch.setattr(run, "questions", lambda *a: [Q | {"expect": ["not in any answer"]}])
+    monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-08T12:00:00Z")  # a later run: a new user, no previous question
+    run.main(["t"], dev=True)
+    assert paid == ["understand", "choose"]  # same prompts: answered from disk
+    out = capsys.readouterr().out
+    assert "BROKEN: t1" in out and "Unit loss 100 MW" in out  # a focused run shows the failing answer
+    assert db.execute("SELECT count(*) FROM eval_run").fetchone()[0] == 0
 
 
 def test_check_flags_wrong_type_kind_and_forbidden(db, monkeypatch):  # M2 accuracy
@@ -123,3 +155,12 @@ def test_over_quota_the_run_waits_and_asks_again(db, monkeypatch):  # M2
     monkeypatch.setattr(run, "ask_once", lambda *a, **k: (_ for _ in ()).throw(run.LLMBusy("429")))
     with pytest.raises(run.LLMBusy):  # still refused after the waits: the question is listed as not answered
         run.ask("Why?")
+
+
+def test_hand_set_and_its_holdout():  # hand.yaml: half hidden by a hash, every question with something to check
+    dev = [q for q in run.questions(dev=True) if q["id"].startswith("h-")]
+    held = run.questions(held=True)
+    assert dev and held and not {q["id"] for q in dev} & {q["id"] for q in held}
+    for q in dev + held:
+        assert {"id", "lang", "as_of", "q", "read"} <= set(q), q["id"]
+        assert q.get("expect") or "kinds" in q or q.get("forbid") or q.get("notice"), f"{q['id']} has nothing to check"

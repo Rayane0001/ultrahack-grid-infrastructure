@@ -64,7 +64,6 @@ def question(msg) -> str:
 
 def allowed(conn, sender: str) -> bool:
     day = dbm.now()[:10]
-    conn.execute("CREATE TABLE IF NOT EXISTS mail_in (message_id TEXT PRIMARY KEY, sender TEXT NOT NULL, at TEXT)")
     mine = conn.execute("SELECT count(*) FROM mail_in WHERE sender = ? AND at >= ?", (sender, day)).fetchone()[0]
     total = conn.execute("SELECT count(*) FROM mail_in WHERE at >= ?", (day,)).fetchone()[0]
     return mine < PER_SENDER and total < PER_DAY

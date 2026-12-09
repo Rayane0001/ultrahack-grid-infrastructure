@@ -17,3 +17,10 @@ def test_three_or_fewer_skip_the_model(db, monkeypatch):
     calls = fake_llm(monkeypatch, understood(), choose=[])
     a = ask("What happened on 9 November?", conn=db, as_of=AS_OF)
     assert len(a.lines) == 2 and not a.brief_available and calls["choose"] == 0
+
+
+def test_none_relevant_says_so_and_offers_no_brief(db, monkeypatch):  # found by `eval --bench`: an empty answer
+    fake_handler(monkeypatch, db, 5)
+    fake_llm(monkeypatch, understood("other"), choose=[])
+    a = ask("What will the imbalance price be tomorrow at 18:00?", conn=db, as_of=AS_OF)
+    assert [line.kind for line in a.lines] == ["absence"] and a.notice and not a.brief_available

@@ -55,6 +55,17 @@ def match(conn, text: str, as_of: str, where: str = "1", params=(), limit: int =
     return [fact_dict(r) for r in rows]
 
 
+def titled(conn, topic: str | None, as_of: str) -> str | None:
+    """The file whose title holds every word of the topic; the newest when several do ('LFC block operational
+    agreement' is v6 and v7: v7)."""
+    words = {w for w in re.findall(r"\w{2,}", (topic or "").lower()) if w not in STOP}
+    hits = [r["id"] for r in conn.execute("SELECT id, title FROM dossier")
+            if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).lower()))]
+    last = {d: conn.execute("SELECT max(json_extract(payload, '$.date')) FROM fact WHERE kind = 'step' AND "
+                            "dossier_id = ? AND visible_from <= ?", (d, as_of)).fetchone()[0] or "" for d in hits}
+    return max(hits, key=lambda d: (last[d], d), default=None)
+
+
 def quote_item(f: dict, lang: str) -> Item:
     """A party's position: the exact quote with its stance word; our English claim under it in another language (F6)."""
     p = f["payload"]

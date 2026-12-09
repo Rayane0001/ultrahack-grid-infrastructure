@@ -57,3 +57,23 @@ def test_links_checked(db, monkeypatch):
     monkeypatch.setattr(httpx.Client, "head", lambda self, url: httpx.Response(200 if "ok" in url else 404))
     assert worker.links(db, pause=0) == {"ok": 1, "total": 2}
     assert db.execute("SELECT ok FROM link_check WHERE url = 'https://dead.example/b'").fetchone()[0] == 0
+
+
+def test_purge_after_30_days(db):
+    """§10: real questions and mail addresses go after 30 days; the fixed question set and subscribers stay."""
+    old, recent = "2026-01-01T00:00:00Z", dbm.now()
+    for at, origin in ((old, "live"), (old, "eval"), (recent, "live")):
+        db.execute("INSERT INTO answer_log (at, question, origin) VALUES (?, 'q', ?)", (at, origin))
+    db.executemany("INSERT INTO mail_in VALUES (?,?,?)", [("m1", "gone@x.be", old), ("m2", "active@x.be", recent)])
+    db.executemany("INSERT INTO user (id, channel, cadence) VALUES (?, 'mail', ?)",
+                   [("mail:gone@x.be", None), ("mail:active@x.be", None), ("mail:subscriber@x.be", "daily")])
+    db.execute("INSERT INTO seen VALUES ('mail:gone@x.be', 'f_1')")
+    dbm.log(db, "digest", "digest sent on mail", user="mail:gone@x.be")
+    db.execute("UPDATE journal SET at = ?", (old,))
+    worker.purge(db)
+    assert [tuple(r) for r in db.execute("SELECT at, origin FROM answer_log ORDER BY id")] == [(old, "eval"),
+                                                                                                (recent, "live")]
+    assert [r[0] for r in db.execute("SELECT sender FROM mail_in")] == ["active@x.be"]
+    assert {r[0] for r in db.execute("SELECT id FROM user")} == {"mail:active@x.be", "mail:subscriber@x.be"}
+    assert not db.execute("SELECT 1 FROM seen").fetchone()
+    assert db.execute("SELECT data FROM journal WHERE kind = 'digest'").fetchone()[0] == "{}"

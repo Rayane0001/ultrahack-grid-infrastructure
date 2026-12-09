@@ -22,8 +22,10 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang = u["language"]
     hi = min(u.get("period_to") or as_of, as_of)
     lo = u.get("period_from") or shift(hi, -24 * 7)
-    cards = sorted(dbm.visible(conn, as_of, f"{EVENT} AND json_extract(payload, '$.price_at') BETWEEN ? AND ?",
-                               (shift(lo, -2), shift(hi, 2))),
+    pad = 2 if shift(lo, 12) > hi else 0  # "Tuesday evening" may end before the price peaks; a day (to 23:59:59) not
+    cards = sorted(dbm.visible(conn, as_of, f"{EVENT} AND json_extract(payload, '$.price_at') >= ? AND "
+                               "json_extract(payload, '$.price_at') < ?",  # 00:00 is the next day's first quarter
+                               (shift(lo, -pad), shift(hi, pad))),
                    key=lambda f: (LEVEL.get(f["payload"]["level"], 2), -abs(f["payload"]["price"])))
     rows = conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ?",
                         (lo, hi, as_of)).fetchone()[0]
@@ -31,12 +33,13 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     searched = Searched(["ods134", "ods202", "ods031", "ods001", solar], lo[:10], hi[:10], rows)
     if not cards:
         return Candidates([], searched)
-    main, c = cards[0], cards[0]["payload"]
-    items = [outage(conn, x, as_of, lang) for x in sorted(c["units"], key=lambda x: -x["lost_mw"])]
-    items.append(event(main, lang))
-    if c["covered"]:
-        items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
-    items += [event(f, lang) for f in cards[1:]]
+    c, items, named = cards[0]["payload"], [], set()
+    for n, f in enumerate(cards):  # each event after the units that tripped before it, a unit named once
+        units = [x for x in sorted(f["payload"]["units"], key=lambda x: -x["lost_mw"]) if x["fact_id"] not in named]
+        named |= {x["fact_id"] for x in units}
+        items += [outage(conn, x, as_of, lang) for x in units] + [event(f, lang)]
+        if n == 0 and c["covered"]:
+            items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
     return Candidates([i for i in items if i], searched, chart=chart(conn, c, as_of, lang),
                       reading=dayahead(conn, c, as_of, lang))
 

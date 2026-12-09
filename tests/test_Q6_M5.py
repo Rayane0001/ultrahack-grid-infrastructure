@@ -46,3 +46,12 @@ def test_model_output_outside_schema_rejected(monkeypatch):
 def test_replay_of_last_four_consultations(db):
     assert predictions.replay(db) == {"right": 77, "total": 125}
     assert predictions.rates(db)["replay"] == {"logged": 125, "right": 77, "graded": 125}
+
+
+def test_same_question_twice_in_one_second(db, monkeypatch):  # found by `eval --bench`: the second ask crashed
+    positions.load(db)
+    monkeypatch.setattr(predictions.dbm, "now", lambda: "2026-11-12T12:00:00Z")
+    for _ in range(2):
+        a, _ = q6(db, monkeypatch, "Febeliec", "aFRR activation strategy")
+        assert a.lines[0].kind == "prediction"
+    assert db.execute("SELECT count(*) FROM prediction").fetchone()[0] == 1

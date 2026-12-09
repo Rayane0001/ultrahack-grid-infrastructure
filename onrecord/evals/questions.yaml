@@ -10,7 +10,7 @@
 - {id: q1-en-quiet, type: Q1, lang: en, profile: clients, as_of: "2026-11-20T12:00:00Z", added: 2026-12-07, q: "What happened this week that matters for my product?", kinds: [absence], expect: ["Nothing new"]}
 - {id: q2-en-tihange, type: Q2, lang: en, as_of: "2026-11-12T12:00:00Z", added: 2026-12-07, q: "Prices spiked on Monday 9 November 2026 in the evening. What happened, and has this happened before?", expect: ["1,030 MW", "1,234.34 EUR/MWh", "29 June 2024"]}
 - {id: q2-fr-negative, type: Q2, lang: fr, as_of: "2026-04-10T12:00:00Z", added: 2026-12-07, q: "Pourquoi le prix de déséquilibre était-il si bas le 6 avril 2026 ?", expect: ["000,00 EUR/MWh", "solaire"]}
-- {id: q2-nl-notcovered, type: Q2, lang: nl, as_of: "2026-08-20T12:00:00Z", added: 2026-12-07, q: "Wat gebeurde er op 15 augustus 2026 met de onbalansprijs?", expect: ["Niet gedekt", "3.121,62 EUR/MWh"]}
+- {id: q2-nl-notcovered, type: Q2, lang: nl, as_of: "2026-08-20T12:00:00Z", added: 2026-12-07, q: "Wat gebeurde er op 15 augustus 2026 met de onbalansprijs?", expect: ["te klein om dat te verklaren", "3.121,62 EUR/MWh"]}
 - {id: q2-de-feb, type: Q2, lang: de, as_of: "2025-02-15T12:00:00Z", added: 2026-12-07, q: "Warum war der Ausgleichsenergiepreis am 8. Februar 2025 negativ?", expect: ["-450,00 EUR/MWh", "1.351 MW"]}
 - {id: q2-en-july, type: Q2, lang: en, as_of: "2025-07-15T12:00:00Z", added: 2026-12-07, q: "What happened to imbalance prices on 7 July 2025?", expect: ["-999.00 EUR/MWh"]}
 - {id: q2-en-august, type: Q2, lang: en, as_of: "2024-09-01T12:00:00Z", added: 2026-12-07, q: "What caused the shortfall on 24 August 2024, and has it happened before?", expect: ["1,398 MW", "555.00 EUR/MWh"]}

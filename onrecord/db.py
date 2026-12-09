@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS eval_run (id INTEGER PRIMARY KEY, at TEXT NOT NULL, m
   failures TEXT NOT NULL DEFAULT '[]');
 CREATE TABLE IF NOT EXISTS link_check (url TEXT PRIMARY KEY, checked_at TEXT NOT NULL, status INTEGER, ok INTEGER);
 CREATE TABLE IF NOT EXISTS teams_sent (activity_id TEXT PRIMARY KEY, answer_id INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mail_in (message_id TEXT PRIMARY KEY, sender TEXT NOT NULL, at TEXT);
 """
 
 
@@ -81,10 +82,11 @@ def fact_id(*parts) -> str:
 
 def add_fact(conn, *, kind, source_title, url, published, visible_from, payload, key, query=None, party_id=None,
              dossier_id=None, tags=(), search="", first_seen=None) -> str:
-    """Insert once: a re-run keeps the original first_seen (D1)."""
+    """Insert once: a re-run keeps the original first_seen (D1); only the query link is refreshed (a fixed link)."""
     fid = fact_id(kind, *key) if isinstance(key, tuple) else fact_id(kind, key)
-    conn.execute("INSERT OR IGNORE INTO fact (id, kind, party_id, dossier_id, tags, payload, query, source_title, url,"
-                 " published, first_seen, visible_from, search) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    conn.execute("INSERT INTO fact (id, kind, party_id, dossier_id, tags, payload, query, source_title, url,"
+                 " published, first_seen, visible_from, search) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
+                 " ON CONFLICT (id) DO UPDATE SET query = excluded.query",
                  (fid, kind, party_id, dossier_id, json.dumps(sorted(tags)), json.dumps(payload), query,
                   source_title, url, published, first_seen or now(), visible_from, search))
     return fid

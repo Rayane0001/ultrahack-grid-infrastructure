@@ -32,7 +32,8 @@ def bday(s: str) -> str:
 
 
 def api(ds: str, where: str, select: str = "*") -> str:
-    """The query behind a figure: opening it returns the same row (F3)."""
+    """The query behind a figure: opening it returns the same row (F3). Dates and times are compared as
+    date'...' literals: the API refuses a datetime compared with a quoted string."""
     return f"{API}/{ds}/records?" + urlencode({"where": where, "select": select})
 
 
@@ -135,7 +136,8 @@ def precedent(rs: list[dict], r: dict, c: dict, notices, series) -> dict:
     return {"day": bday(r["datetime"]), "at": r["datetime"], "imbalance": r["si"],
             "price": max(win) if c["sgn"] < 0 else min(win), "main_driver": main,
             "same_cause": main is not None and main == c["main_driver"],
-            "query": api("ods134", f'datetime>="{lo}" and datetime<="{up}"', "datetime,systemimbalance,imbalanceprice")}
+            "query": api("ods134", f"datetime>=date'{lo}' and datetime<=date'{up}'",
+                         "datetime,systemimbalance,imbalanceprice")}
 
 
 def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series) -> dict:
@@ -170,7 +172,7 @@ def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series
 
 def store(conn, c: dict) -> None:
     eid = f"e_{c['day']}_{c['direction']}"
-    where = f'datetime="{c["at"]}" or datetime="{c["price_at"]}"'
+    where = f"datetime=date'{c['at']}' or datetime=date'{c['price_at']}'"  # the API refuses datetime="..."
     text = (f"{c['direction']} of {abs(c['imbalance']):.0f} MW on {c['day']}, imbalance price {c['price']:.0f} EUR/MWh,"
             f" main driver {c['main_driver'] or 'none above 200 MW'}"
             + "".join(f", forced outage {u['unit']} {u['lost_mw']:.0f} MW" for u in c["units"]))
@@ -185,7 +187,7 @@ def store(conn, c: dict) -> None:
             conn, kind="measure", key=("precedents", c["day"], c["direction"]), payload={"template": "precedents"},
             source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["at"],
             visible_from=c["visible_from"], tags=tag(text, "ods134"), search=f"earlier days like the {text}",
-            query=api("ods134", " or ".join(f'datetime="{p["at"]}"' for p in c["precedents"]) or where,
+            query=api("ods134", " or ".join(f"datetime=date'{p['at']}'" for p in c["precedents"]) or where,
                       "datetime,systemimbalance,imbalanceprice"))
         conn.execute("UPDATE fact SET payload = ? WHERE id = ?",
                      (json.dumps({"template": "precedents", **prec}), c["precedents_fact_id"]))

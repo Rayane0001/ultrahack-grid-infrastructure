@@ -50,7 +50,7 @@ def units(conn) -> int:
              "change": change, "day": when, **extra}
         text = f"{change.replace('_', ' ')} {p['name']} {p['mw']:g} MW {p['fuel']} in the unit register"
         _fact(conn, ("ods179", change, unit, when), p, text, when, visible,
-              api("ods179", f'technicalunit="{unit}" and date="{r["date"][:10]}"'), owner_of_unit(unit), "ods179")
+              api("ods179", f"technicalunit=\"{unit}\" and date=date'{r['date']}'"), owner_of_unit(unit), "ods179")
     conn.commit()
     return len(found)
 

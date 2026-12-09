@@ -1,6 +1,10 @@
 """Daily evaluation (M2): the fixed set (M1) through `ask`, then Elia's measures computed by script; real questions
-re-run at their own instant (M9). One eval_run row per run; the scoreboard reads it."""
+re-run at their own instant (M9). One eval_run row per run; the scoreboard reads it.
+Dev loop (`onrecord eval --dev [id prefix ...]`): the fixed set plus stretch.yaml, model answers cached on disk,
+nothing stored for the scoreboard; prints what the change fixed or broke against the previous dev run."""
+import hashlib
 import json
+import os
 import statistics
 import time
 from pathlib import Path
@@ -8,13 +12,17 @@ from pathlib import Path
 import yaml
 
 from onrecord import db as dbm
+from onrecord import llm
 from onrecord.ask import ask as ask_once
 from onrecord.llm import LLMBusy
 from onrecord.render.text import plain
 
 QUESTIONS = Path(__file__).with_name("questions.yaml")
+STRETCH = Path(__file__).with_name("stretch.yaml")
+HAND = Path(__file__).with_name("hand.yaml")
 SOURCED = ("fact", "quote", "prediction", "reading")
-PACE = 6  # seconds between questions: the model API's per-minute quota is shared with live questions
+PACE = 6  # seconds after a question that called the model: its per-minute quota is shared with live questions
+LAST = Path("data/eval_dev.json")  # the previous dev run, question by question
 
 WAIT_BUSY = (60, 120)  # seconds
 
@@ -31,21 +39,53 @@ def ask(*args, **kw):
             time.sleep(wait)
 
 
-def questions() -> list[dict]:
-    return yaml.safe_load(QUESTIONS.read_text())
+def holdout(q: dict) -> bool:
+    """Half the hand-written set, fixed by a hash of the id, nobody's choice: never looked at while fixing the bot."""
+    return int(hashlib.sha1(q["id"].encode()).hexdigest(), 16) % 2 == 1
 
 
-def check(q: dict, a) -> list[str]:
+def questions(dev: bool = False, held: bool = False) -> list[dict]:
+    """The fixed set (M1); dev adds the stretch set and the dev half of the hand-written set, which the scoreboard
+    never counts; held: the holdout half alone."""
+    hand = yaml.safe_load(HAND.read_text())
+    if held:
+        return [q for q in hand if holdout(q)]
+    return yaml.safe_load(QUESTIONS.read_text()) + (
+        yaml.safe_load(STRETCH.read_text()) + [q for q in hand if not holdout(q)] if dev else [])
+
+
+def check(q: dict, a, brief: bool = False) -> list[str]:
     """What is wrong with one answer against its frozen expectation (empty = right)."""
-    text, wrong = plain(a), []
-    if q.get("type") and a.type != q["type"]:
+    def flat(x: str) -> str:  # French writes 2 547,85 with a narrow no-break space; a hand-typed space is the same
+        return x.replace("\u202f", " ").replace("\xa0", " ")
+
+    text, wrong = flat(plain(a)), []
+    if q.get("type") and a.type not in ([q["type"]] if isinstance(q["type"], str) else q["type"]):
         wrong.append(f"understood as {a.type}, expected {q['type']}")
-    wrong += [f"missing {s!r}" for s in q.get("expect", []) if s not in text]
-    wrong += [f"contains {s!r}" for s in q.get("forbid", []) if s in text]
+    # an expected item may be a list: any one of them will do (the same fact, said another acceptable way)
+    wrong += [f"missing {s!r}" for s in q.get("expect", [])
+              if not any(flat(x) in text for x in ([s] if isinstance(s, str) else s))]
+    wrong += [f"contains {s!r}" for s in q.get("forbid", []) if flat(s) in text]
     if "kinds" in q and any(line.kind not in q["kinds"] for line in a.lines):
         wrong.append(f"line kinds {[line.kind for line in a.lines]}, expected only {q['kinds']}")
-    if q.get("notice") and q["notice"] not in (a.notice or ""):
+    if q.get("notice") and not any(flat(x).lower() in flat(a.notice or "").lower()
+                                   for x in ([q["notice"]] if isinstance(q["notice"], str) else q["notice"])):
         wrong.append(f"notice lacks {q['notice']!r}")
+    return wrong + clean(q, a, brief)
+
+
+def clean(q: dict, a, brief: bool = False) -> list[str]:
+    """What no answer may ever show, whatever was asked: bugs a reader sees."""
+    body = [x for x in a.lines if x.kind in ("fact", "quote", "prediction")]
+    wrong = ["offers the full brief of an answer with nothing in it"] if a.brief_available and not body else []
+    if not a.lines and not a.notice:
+        wrong.append("empty answer: no line, no notice")
+    if q.get("lang") and a.language != q["lang"]:
+        wrong.append(f"answered in {a.language}, asked in {q['lang']}")
+    if len({x.text for x in a.lines}) < len(a.lines):
+        wrong.append("the same line twice")
+    if not brief and len(body) > 3:
+        wrong.append(f"{len(body)} lines before the full brief (3 at most, F1)")
     return wrong
 
 
@@ -54,15 +94,18 @@ def _eval(conn, a) -> None:
     conn.commit()
 
 
-def run(conn, only: list[str] | None = None) -> dict:
-    stamp, failures, seconds, lines, traced, novelty = dbm.now(), [], [], 0, 0, []
+def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = False) -> dict:
+    stamp, failures, seconds, lines, traced, novelty, misses = dbm.now(), [], [], 0, 0, [], []
+    results = []  # per question: its outcome, time and length (the benchmark's scorecard reads them)
     dead = {r[0] for r in conn.execute("SELECT url FROM link_check WHERE ok = 0")}
-    for q in questions():
+    for q in questions(dev, held):
         if only and q["id"] not in only:
             continue
         user = f"eval:{q['id']}:{stamp}"
-        time.sleep(PACE)
+        before = llm.paid
         try:
+            if q.get("previous"):  # a follow-up: the same reader asked this just before
+                ask(q["previous"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])
             a = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
                     as_of=q["as_of"])
             seconds.append(a.receipt.seconds)  # the answer's own time, without any wait for quota
@@ -73,24 +116,35 @@ def run(conn, only: list[str] | None = None) -> dict:
                 novelty.append(sum(1 for x in again.lines if x.kind != "absence"))
         except Exception as e:
             failures.append({"id": q["id"], "q": q["q"], "wrong": [f"error: {e!r}"[:200]]})
+            results.append({"id": q["id"], "outcome": "wrong", "seconds": None, "chars": 0, "lines": 0})
             continue
+        finally:
+            if llm.paid > before:  # a question answered from the dev cache costs no quota: no pause
+                time.sleep(PACE)
         sourced = [x for x in a.lines if x.kind in SOURCED]
         lines += len(sourced)
         traced += sum(1 for x in sourced if x.source and x.source.url and x.source.published
                       and x.source.url not in dead)
-        if wrong := check(q, a):
-            failures.append({"id": q["id"], "q": q["q"], "wrong": wrong})
+        if (wrong := check(q, a)) and q.get("ok_absent") and all(x.kind == "absence" for x in a.lines):
+            misses.append(q["id"])  # beyond what the record answers, and said so: not wrong, not right either
+        elif wrong:
+            failures.append({"id": q["id"], "q": q["q"], "wrong": wrong} | ({"answer": plain(a)} if dev else {}))
+        results.append({"id": q["id"], "outcome": "honest" if q["id"] in misses else "wrong" if wrong else "right",
+                        "seconds": a.receipt.seconds, "chars": len(plain(a)),
+                        "lines": sum(x.kind in ("fact", "quote", "prediction") for x in a.lines)})
     rated = conn.execute("SELECT sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
                          ).fetchone()
     measures = {
-        "questions": len(only or questions()), "wrong": len(failures),
+        "questions": len(only or questions(dev, held)), "wrong": len(failures), "honest_not_found": len(misses),
         "traceability": {"lines": lines, "traced": traced},
         "novelty": {"q1_asked_twice": len(novelty), "repeated_items": sum(novelty)},
         "speed": {"median": round(statistics.median(seconds), 1) if seconds else None,
                   "p95": round(sorted(seconds)[int(0.95 * (len(seconds) - 1))], 1) if seconds else None},
         "relevance": {"useful": rated[0] or 0, "rated": rated[1]},
-        "real": rerun_real(conn),
     }
+    if dev:
+        return {"measures": measures, "failures": failures, "results": results}
+    measures["real"] = rerun_real(conn)
     conn.execute("INSERT INTO eval_run (at, measures, failures) VALUES (?,?,?)",
                  (stamp, json.dumps(measures), json.dumps(failures, ensure_ascii=False)))
     conn.commit()
@@ -121,10 +175,46 @@ def rerun_real(conn) -> dict:
     return {"rerun": len(rows), "same": same, "differ": differ, "errors": errors}
 
 
-def main() -> None:
-    out = run(dbm.connect())
+def snapshot(path: str | None = None):
+    """An in-memory copy of the database: a measurement run writes its answers there, never in the real one."""
+    src, mem = dbm.connect(path), dbm.connect(":memory:")
+    src.backup(mem)
+    src.close()
+    return mem
+
+
+def diff(ran: list[str], failures: list[dict], path: Path | None = None) -> list[str]:
+    """What this dev run fixed or broke against the previous one; then it becomes the previous one."""
+    path = path or LAST
+    last = json.loads(path.read_text()) if path.exists() else {}
+    now = {i: [] for i in ran} | {f["id"]: f["wrong"] for f in failures}
+    fixed = [i for i in ran if last.get(i) and not now[i]]
+    broken = [i for i in ran if last.get(i) == [] and now[i]]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(last | now, ensure_ascii=False, indent=1))
+    return [f"{name}: {', '.join(ids)}" for name, ids in (("FIXED", fixed), ("BROKEN", broken)) if ids]
+
+
+def main(ids: list[str] = (), dev: bool = False, held: bool = False) -> None:
+    dev = dev or held
+    only = [q["id"] for q in questions(dev, held) if q["id"].startswith(tuple(ids))] if ids else None
+    if ids and not only:
+        raise SystemExit(f"no question id starts with {' or '.join(ids)}")
+    if dev:
+        os.environ.setdefault("ONRECORD_LLM_CACHE", "data/llm_cache")
+    t0 = time.monotonic()
+    out = run(snapshot() if dev else dbm.connect(), only, dev, held)  # a dev run never writes to the database
     m = out["measures"]
-    print(f"{m['wrong']} wrong of {m['questions']}; traceability {m['traceability']}; novelty {m['novelty']}; "
-          f"speed {m['speed']}")
+    if held:  # the score only: a failure read here would be fixed for this question, and the holdout would lie
+        print(f"holdout: {m['questions'] - m['wrong'] - m['honest_not_found']} right, {m['honest_not_found']} honest "
+              f"'not found', {m['wrong']} wrong of {m['questions']}; run {time.monotonic() - t0:.0f} s")
+        return
     for f in out["failures"]:
         print(f"- {f['id']}: {'; '.join(f['wrong'])}")
+        if ids and "answer" in f:  # a focused dev run shows what was answered instead
+            print(f"  Q: {f['q']}", *f["answer"].splitlines(), sep="\n    ")
+    if dev:
+        print(*diff(only or [q["id"] for q in questions(dev)], out["failures"]), sep="\n")
+    print(f"{m['wrong']} wrong, {m['honest_not_found']} honest 'not found' of {m['questions']}; "
+          f"traceability {m['traceability']}; novelty {m['novelty']}; "
+          + (f"run {time.monotonic() - t0:.0f} s" if dev else f"speed {m['speed']}"))

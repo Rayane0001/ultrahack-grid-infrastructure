@@ -1,11 +1,13 @@
 """Q2: a price event, its drivers in MW, precedents with same/different cause, through `ask`, offline."""
+import json
 import random
+import re
 import shutil
 from pathlib import Path
 
 import httpx
 import pytest
-from fakes import fake_llm
+from fakes import fake_llm, understood
 
 from onrecord import db as dbm
 from onrecord.ask import ask
@@ -77,3 +79,31 @@ def test_figures_identical_to_queries(q2db, monkeypatch):
 def test_nothing_in_period_says_where_it_looked(q2db, monkeypatch):
     a = q2(q2db, monkeypatch, "2026-11-20T00:00:00Z", "2026-11-20T03:00:00Z")
     assert [line.kind for line in a.lines] == ["absence"] and "ods134, ods202" in a.lines[0].text
+
+
+def test_a_whole_day_is_that_day_only(q2db, monkeypatch):  # found by `eval --bulk`: 29 Dec 22:15 shown for 30 Dec
+    a = q2(q2db, monkeypatch, "2024-12-29T23:00:00Z", "2024-12-30T22:59:59Z")  # how the model ends a day
+    events = [f for x in a.lines for f in q2db.execute("SELECT payload FROM fact WHERE id = ? AND json_extract("
+                                                        "payload, '$.template') = 'event'", (x.fact_ids[0],))]
+    assert events and all("2024-12-29T23:00:00Z" <= json.loads(f[0])["price_at"] < "2024-12-30T23:00:00Z"
+                          for f in events)
+
+
+def test_every_event_of_the_day_names_its_units(q2db, monkeypatch):  # found by `eval --bulk`: 2nd event unnamed
+    fake_llm(monkeypatch, understood() | {"period_from": "2024-10-11T22:00:00Z", "period_to": "2024-10-12T22:00:00Z"})
+    a = ask("What happened on 12 October 2024?", conn=q2db, as_of=AS_OF, brief=True)
+    text = " ".join(x.text for x in a.lines)
+    assert "SAINT-GHISLAIN STEG stopped" in text and "Zandvliet Power stopped" in text  # first event, then second
+
+
+def test_query_links_use_date_literals(q2db):  # found by `eval --bulk --online`: Elia's API refused 'datetime="..."'
+    links = [r[0] for r in q2db.execute("SELECT query FROM fact WHERE query LIKE '%ods134%' OR query LIKE '%ods179%'")]
+    assert links and not [u for u in links if re.search(r"date(time)?(%3D|%3E%3D|%3C%3D)%22", u)]
+    f = dict(q2db.execute("SELECT * FROM fact WHERE query LIKE '%ods134%'").fetchone())
+    again = dict(kind=f["kind"], source_title=f["source_title"], url=f["url"], published=f["published"],
+                 visible_from=f["visible_from"], payload={}, key=("event", "x"), query="new")
+    fid = dbm.add_fact(q2db, **again)  # a rebuild repairs a stored link and keeps when we first saw the fact (D1)
+    q2db.execute("UPDATE fact SET query = 'old', first_seen = '2024-01-01T00:00:00Z' WHERE id = ?", (fid,))
+    dbm.add_fact(q2db, **again)
+    assert tuple(q2db.execute("SELECT query, first_seen FROM fact WHERE id = ?", (fid,)).fetchone()) == (
+        "new", "2024-01-01T00:00:00Z")

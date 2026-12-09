@@ -9,7 +9,7 @@ from onrecord import db as dbm
 from onrecord.answer import Line, Searched
 from onrecord.facts.dossiers import timeline
 from onrecord.facts.events import api
-from onrecord.questions import HISTORY_START, Candidates, Item, item, match, quote_item
+from onrecord.questions import HISTORY_START, Candidates, Item, item, match, quote_item, titled
 from onrecord.questions.q5 import STANCES, opening
 from onrecord.render import day, eur, num, t, word
 from onrecord.render.chart import timeline_chart
@@ -19,11 +19,14 @@ FORMULA = re.compile(r"imbalance price|prix de d[ée]s[ée]quilibre|onbalansprij
 NAMED = re.compile(r"(?<!\w)\(?B\)?\s?(\d{4})\b|ACER\D{0,15}(\d{1,2})[-/](20\d\d)", re.I)
 
 
-def dossier(conn, text: str, as_of: str) -> str | None:
-    """A decision named in the question (B3047, ACER 13-2026), else the file whose steps and quotes rank best."""
+def dossier(conn, text: str, as_of: str, topic: str | None = None) -> str | None:
+    """A decision named in the question (B3047, ACER 13-2026), else the file named by its title, else the file whose
+    steps and quotes rank best."""
     if m := NAMED.search(text):
         did = f"creg_B{m.group(1)}" if m.group(1) else f"acer_{int(m.group(2)):02d}-{m.group(3)}"
         return did if conn.execute("SELECT 1 FROM dossier WHERE id = ?", (did,)).fetchone() else None
+    if did := titled(conn, topic, as_of):
+        return did
     score = Counter()
     for i, f in enumerate(match(conn, text, as_of, "f.kind IN ('step', 'quote') AND f.dossier_id IS NOT NULL")):
         score[f["dossier_id"]] += 1 / (1 + i)
@@ -36,7 +39,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     searched = Searched(["CREG decisions", "ACER decisions", "consultation letters"], HISTORY_START, as_of[:10], files)
     items, extra, chart = [], [], None
     formula = bool(FORMULA.search(text))
-    did = dossier(conn, text, as_of) if not formula or NAMED.search(text) else None
+    did = dossier(conn, text, as_of, u.get("topic")) if not formula or NAMED.search(text) else None
     if formula and not did:  # Elia's open consultation on the formula has no regulator file in the record yet
         line, allowed = t(lang, "q3_no_file", n=num(files, lang))
         extra.append(Item(Line(kind="absence", text=line), allowed, []))
@@ -108,6 +111,6 @@ def effect(conn, as_of: str, lang: str) -> Item | None:
     f = {"id": "ods212:effect", "kind": "measure", "source_title": "Elia Open Data ods212 (simulation) and ods134",
          "url": "https://opendata.elia.be/explore/dataset/ods212/", "published": rows[0]["visible_from"],
          "first_seen": rows[0]["first_seen"],
-         "query": api("ods212", f'datetime>="{rows[0]["datetime"]}" and datetime<="{rows[-1]["datetime"]}"',
+         "query": api("ods212", f"datetime>=date'{rows[0]['datetime']}' and datetime<=date'{rows[-1]['datetime']}'",
                       "datetime,imbalanceprice,systemimbalance")}
     return item(f, text, allowed, source_name="ods212")

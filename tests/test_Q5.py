@@ -59,3 +59,20 @@ def test_a_word_of_the_file_title_read_as_party_is_ignored(db, monkeypatch):
     fake_llm(monkeypatch, understood("Q5", party="T&C", topic="outage planning agent"), choose=[])
     a = ask("Qui soutient la proposition de T&C pour l'outage planning agent ?", conn=db, as_of=AS_OF)
     assert "oppose at least one point: BOP" in a.lines[-1].text
+
+
+def test_a_file_named_by_its_title_newest_first(db, monkeypatch):  # found by `eval --bulk`: v6 asked, v7 answered
+    positions.load(db)
+    for topic, did in (("LFC block operational agreement", "creg_B2992"),
+                       ("LFC block operational agreement v6", "creg_B2748")):
+        a = q5(db, monkeypatch, topic)
+        quotes = [x for x in a.lines if x.kind == "quote"]
+        assert quotes and all(db.execute("SELECT dossier_id FROM fact WHERE id = ?", (x.fact_ids[0],)).fetchone()[0]
+                              == did for x in quotes), topic
+
+
+def test_a_file_name_read_as_party_finds_the_file(db, monkeypatch):  # found by `eval --bench`: q5-nl-brp
+    positions.load(db)
+    fake_llm(monkeypatch, understood("Q5", party="outage planning agent", topic="supporters and opponents"), choose=[])
+    a = ask("Wie steunt de outage planning agent en wie is ertegen?", conn=db, as_of=AS_OF)
+    assert "oppose at least one point: BOP" in a.lines[-1].text

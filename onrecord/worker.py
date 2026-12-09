@@ -1,10 +1,11 @@
 """Worker (O1, O6, V4): every minute, collect the sources that are due, then precompute facts and alerts; at night,
-check links, run the question set, back up the database. Late sources notify the team once per outage."""
+check links, run the question set, delete questions older than 30 days, back up the database. Late sources notify
+the team once per outage."""
 import sqlite3
 import sys
 import time
 import traceback
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,7 +16,7 @@ from onrecord import db as dbm
 from onrecord.collect.elia import UA
 from onrecord.facts import events, parties, positions, predictions, registers
 
-NIGHT_HOUR, BACKUPS = 2, 3  # Belgian time; backups kept
+NIGHT_HOUR, BACKUPS, KEEP_DAYS = 2, 3, 30  # Belgian time; backups kept; days a question is kept (§10)
 
 
 def precompute(conn) -> None:
@@ -121,8 +122,22 @@ def backup(conn, folder: str = "data/backup") -> Path:
     return path
 
 
+def purge(conn) -> None:
+    """§10: real questions and mail addresses are deleted after 30 days. Kept: the fixed question set (ours) and
+    digest subscribers, who leave with 'digest off'."""
+    cutoff = (datetime.now(UTC) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    silent = "channel = 'mail' AND cadence IS NULL AND substr(id, 6) NOT IN (SELECT sender FROM mail_in)"
+    n = conn.execute("DELETE FROM answer_log WHERE origin = 'live' AND at < ?", (cutoff,)).rowcount
+    conn.execute("DELETE FROM mail_in WHERE at < ?", (cutoff,))
+    conn.execute(f"DELETE FROM seen WHERE user_id IN (SELECT id FROM user WHERE {silent})")
+    m = conn.execute(f"DELETE FROM user WHERE {silent}").rowcount
+    conn.execute("UPDATE journal SET data = json_remove(data, '$.user') WHERE at < ?", (cutoff,))
+    conn.commit()
+    dbm.log(conn, "job", f"purge: {n} questions and {m} mail addresses older than {KEEP_DAYS} days deleted")
+
+
 def nightly(conn) -> None:
-    for name, job in (("links", links), ("eval", _eval), ("backup", backup)):
+    for name, job in (("links", links), ("eval", _eval), ("purge", purge), ("backup", backup)):
         t0 = time.monotonic()
         try:
             job(conn)

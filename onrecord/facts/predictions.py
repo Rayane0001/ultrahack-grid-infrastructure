@@ -42,8 +42,8 @@ def replay(conn) -> dict:
 
 def log(conn, party_id: str, topic: str, stance: str, supporting: list[str], model: str,
         dossier_id: str | None = None) -> str:
-    pid = dbm.fact_id("prediction", party_id, topic, dossier_id, dbm.now())
-    conn.execute("INSERT INTO prediction (id, party_id, topic, dossier_id, stance, supporting, made_at) "
+    pid = dbm.fact_id("prediction", party_id, topic, dossier_id, stance, dbm.now())
+    conn.execute("INSERT OR IGNORE INTO prediction (id, party_id, topic, dossier_id, stance, supporting, made_at) "
                  "VALUES (?,?,?,?,?,?,?)", (pid, party_id, topic, dossier_id, stance,
                                             json.dumps({"facts": supporting, "model": model}), dbm.now()))
     conn.commit()

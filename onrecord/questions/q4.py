@@ -105,7 +105,7 @@ def assets_item(conn, party, as_of, lang) -> Item | None:
         return None
     f = {"id": f"ods179:{party['id']}:{snap[:10]}", "kind": "change", "source_title": "Elia Open Data ods179",
          "url": f"{PAGE}/ods179/", "published": own[0]["visible_from"], "first_seen": own[0]["first_seen"],
-         "query": api("ods179", f'date="{snap[:10]}"', "technicalunit,technicalpmax,fueltypepublication")}
+         "query": api("ods179", f"date=date'{snap}'", "technicalunit,technicalpmax,fueltypepublication")}
     largest = ", ".join(f"{label(r['technicalunit'])} {mw(r['technicalpmax'], lang)}" for r in own[:5])
     more = t(lang, "q4_more", n=num(len(own) - 5, lang)) if len(own) > 5 else ("", [])
     text, allowed = t(lang, "q4_assets", party=party["name"], n=num(len(own), lang),

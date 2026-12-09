@@ -3,9 +3,10 @@ its letter, word for word; the tally (who opposes, who did not respond) is made 
 import re
 from collections import Counter
 
+from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
 from onrecord.facts import parties
-from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item
+from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item, titled
 from onrecord.render import t, word
 from onrecord.verify import norm
 
@@ -14,7 +15,10 @@ TAKES_STANCE = {"supports", "opposes", "asks_change"}
 
 
 def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
-    """The file a topic refers to: named decision (B3047), else the file whose quotes rank best; its matching quotes."""
+    """The file a topic refers to: named decision (B3047), else named by its title (all its quotes), else the file
+    whose quotes rank best; its matching quotes."""
+    if did := titled(conn, topic, as_of):
+        return did, dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,))
     hits = match(conn, topic, as_of, "f.kind = 'quote'")
     if m := re.search(r"(?<!\w)\(?B\)?\s?(\d{4})\b", topic or "", re.I):
         did = f"creg_B{m.group(1)}"
@@ -39,10 +43,14 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     letters = conn.execute("SELECT count(*) FROM doc WHERE title LIKE '%response letter%' AND published <= ?",
                            (as_of,)).fetchone()[0]
     searched = Searched(["consultation letters (CREG annexes)"], HISTORY_START, as_of[:10], letters)
+    def title(did):
+        return did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()[0]
     did, quotes = dossier(conn, u.get("topic") or "", as_of)
     named = u.get("party")  # unknown party: nothing to quote; a word of the file title ("T&C") is not a party
-    title = did and conn.execute("SELECT title FROM dossier WHERE id = ?", (did,)).fetchone()[0]
-    if not quotes or (named and not parties.find(conn, named) and norm(named) not in norm(title)):
+    stranger = named and not parties.find(conn, named)
+    if stranger and norm(named) not in norm(title(did) or ""):
+        did, quotes = dossier(conn, named, as_of)  # the file named in the party slot ("T&C BRP")
+    if not quotes or (stranger and norm(named) not in norm(title(did) or "")):
         return Candidates([], searched)
     by_party: dict[str, list[dict]] = {}
     for f in quotes:

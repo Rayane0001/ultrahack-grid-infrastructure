@@ -91,7 +91,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
 
     names = names + [i.line.text for i in items]
     extra = cands.extra + ([cands.reading] if cands.reading else [])
-    if not items and not any(i.line.kind == "absence" for i in extra):  # a handler's own absence line wins
+    if not chosen and not any(i.line.kind == "absence" for i in extra):  # a handler's own absence line wins
         extra.append(_absence(cands.searched, lang))
     kept = []
     for it in chosen + extra:
@@ -106,7 +106,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         reading = None
 
     notice = cands.notice
-    if not items and u["type"] == "other":  # F7
+    if not chosen and u["type"] == "other":  # F7; the model may find none of the items relevant
         notice = t(lang, "not_covered")[0]
         if subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
@@ -115,7 +115,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
         notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))
-    brief_available = not brief and len(items) > len(chosen)
+    brief_available = not brief and 0 < len(chosen) < len(items)
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
                    notice=notice, reading=reading, brief_available=brief_available)
 

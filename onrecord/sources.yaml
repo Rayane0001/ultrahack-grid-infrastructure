@@ -218,6 +218,11 @@ energycharts:
   cadence: hourly  # tomorrow's prices stored by 18:30 for P9 (published about 13:00)
   terms: "CC BY 4.0, credit 'Bundesnetzagentur | SMARD.de' (license_info in every response); robots.txt 'Allow: /'. The API rate-limits hard: one call per month of data, back-off on 429."
   terms_checked: 2026-12-02
+  zones:  # O8: a market = one line: its energy-charts bidding zone and its name in EN, FR, NL, DE
+    BE: {bzn: BE, en: Belgium, fr: Belgique, nl: België, de: Belgien}
+    FR: {bzn: FR, en: France, fr: France, nl: Frankrijk, de: Frankreich}
+    NL: {bzn: NL, en: the Netherlands, fr: Pays-Bas, nl: Nederland, de: Niederlande}
+    DE: {bzn: DE-LU, en: Germany, fr: Allemagne, nl: Duitsland, de: Deutschland}
 
 # Press (§7): titles, outlet, link and date only; never the text behind the link, never behind a paywall.
 press_vrt:

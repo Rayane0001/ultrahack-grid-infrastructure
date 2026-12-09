@@ -88,6 +88,21 @@ to `data/eval_bulk.failures.json`. Without `--model`, the question type and its 
 measure search, wording and verification; only `--model` measures the understanding step. A production copy:
 `ssh onrecord@<host> 'sqlite3 app/data/onrecord.db ".backup /tmp/a.db"'`, then `scp` it to `data/prod.db`.
 
+## Add a source, a market, a topic (O8)
+
+Each is one edit of one file, pinned by a test in `tests/test_O8.py`.
+- **A source:** one entry in `onrecord/sources.yaml` with an existing collector (`rss`, `elia`, `gdelt`...), its
+  `terms` and `terms_checked` (without them it is never collected). The worker collects it at its `cadence`
+  (`test_a_source_is_one_entry`). A source we decide not to collect: `collected: false`, `why` and `reason`; `/sources`
+  lists it (D17).
+- **A market:** one line under `zones` of the `energycharts` entry in `onrecord/sources.yaml`: code, bidding zone, its
+  name in EN, FR, NL, DE. Its day-ahead prices are collected and shown in the day view with their lowest and highest
+  (`test_a_market_is_one_line`). Questions that name the country find it by the words in `onrecord/glossary.yaml`,
+  `markets`.
+- **A topic:** one word in a profile's `topics` in `onrecord/profiles.yaml` (any of the 4 languages; a word start
+  matches, `flexibilit` finds flexibility and flexibilité). Facts collected from then on carry the profile's tag
+  (`test_a_topic_is_one_word`); facts already stored keep theirs.
+
 ## Deployment
 
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com, health at `/health`.

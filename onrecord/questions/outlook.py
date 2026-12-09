@@ -181,12 +181,12 @@ def prices(conn, zone: str, lang: str, start: str, end: str, as_of: str) -> Item
     step = min((ts(b["datetime"]) - ts(a["datetime"]) for a, b in pairwise(rows)), default=timedelta(hours=1))
     last = iso(ts(rows[-1]["datetime"]) + step)  # hourly until 30 Sep 2025, quarter-hourly since
     low, high = min(rows, key=lambda r: r["price"]), max(rows, key=lambda r: r["price"])
-    parts = [t(lang, "figure_prices", zone=word(lang, f"country_{zone}"), start=when(rows[0]["datetime"], lang),
+    parts = [t(lang, "figure_prices", zone=energycharts.name(zone, lang), start=when(rows[0]["datetime"], lang),
                end=when(last, lang), low=eur(low["price"], lang), high=eur(high["price"], lang),
                peak=when(high["datetime"], lang), trough=when(low["datetime"], lang))]
     if last < end:
         parts.append(t(lang, "figure_prices_later", auction=AUCTION))
-    url = f"{energycharts.API}?bzn={energycharts.ZONES[zone]}&start={rows[0]['datetime'][:10]}&end={last[:10]}"
+    url = f"{energycharts.API}?bzn={energycharts.zones()[zone]}&start={rows[0]['datetime'][:10]}&end={last[:10]}"
     src = Source(energycharts.CREDIT, url, max(r["visible_from"] for r in rows), max(r["first_seen"] for r in rows))
     return Item(Line(kind="fact", text=" ".join(p[0] for p in parts), source=src, query=url),
                 [a for p in parts for a in p[1]], [], source_name="energycharts")
@@ -199,9 +199,9 @@ def ahead(conn, u: dict, as_of: str, start, end) -> Candidates:
     lang, lo, hi = u["language"], iso(start), iso(end)
     span = dict(start=when(lo, lang), end=when(hi, lang))
     fc = {ds: figure.forecast(conn, ds, lang, lo, hi, as_of, clock=lambda x: when(x, lang)) for ds in figure.FORECASTS}
-    px = {z: prices(conn, z, lang, lo, hi, as_of) for z in energycharts.ZONES}
+    px = {z: prices(conn, z, lang, lo, hi, as_of) for z in energycharts.zones()}
     items = [px[z] for z in ("BE",) if px[z]] + [f for f in fc.values() if f.line.kind == "fact"]
-    items += [px[z] for z in energycharts.ZONES if z != "BE" and px[z]]
+    items += [px[z] for z in energycharts.zones() if z != "BE" and px[z]]
     extra = []
     if not any(px.values()):
         text, allowed = t(lang, "figure_prices_none", **span, auction=AUCTION)

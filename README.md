@@ -113,8 +113,9 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   running step is shown under the question instead of "typing" (Teams' stream API): on 8 Dec Teams accepted the four
   status lines and the card as the stream's last message, sent by script to our chat; how it looks has not been seen
   by a person. If Teams refuses it, the answer still arrives and the journal says "teams status lines failed".
-- **CREG from the VM:** creg.be answers 403 to the VM's Azure address on its decision listing (8 Dec); not worked
-  around. New CREG decisions are collected from the laptop and copied to the VM; `/sources` shows `creg` late.
+- **CREG from the VM:** creg.be's firewall answers 403 to the VM for a paged decision listing (`&page=N`), since 7 Dec.
+  The VM reads the first page without a page number (200) and a daily run needs no other; a full backfill runs on the
+  laptop. If the first page is refused too, `/sources` shows `creg` late and the journal says why.
 - **Predictions on open consultations (P5):** blocked on the consultation texts.
 - **Guessing the points a party will raise:** 12 of 64, no better than without history. Not offered.
 - **Model-graded figures:** stance replay 77 of 125 and the reading test are graded by a model; the human check (M6)

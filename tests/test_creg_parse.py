@@ -33,3 +33,19 @@ def test_steps_kept_only_when_quote_is_verbatim(db):
     assert steps == ["consultation_opened", "proposal_to_creg", "decision"]
     assert dossiers.timeline(db, "creg_B9999", "2026-08-31T00:00:00Z") == []
     assert db.execute("SELECT count(*) FROM journal WHERE kind='rejected'").fetchone()[0] == 1
+
+
+def test_first_page_asked_without_page_number_and_a_daily_run_reads_it_alone(db, monkeypatch):
+    asked = []
+    page = gzip.decompress((FIX / "listing_0.html.gz").read_bytes()).decode()
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: asked.append(str(r.url)) or httpx.Response(200,
+                                                                                                          text=page)))
+    monkeypatch.setattr(creg, "PAUSE", 0)
+    creg.listing(0, client), creg.listing(2, client)
+    assert "page=" not in asked[0] and asked[1].endswith("&page=2")  # CREG's firewall refuses "&page=0" (403)
+    pages = []
+    monkeypatch.setattr(creg, "listing", lambda p, c: pages.append(p) or [
+        {"decision": f"B{p}{i}", "url": "u", "date": "2026-12-01T10:00:00Z", "title": "Autre"} for i in range(8)])
+    monkeypatch.setattr(creg.positions, "DECISIONS", {})
+    db.execute("INSERT INTO source (name, last_success) VALUES ('creg', '2026-12-08T21:00:00Z')")
+    assert creg.collect(db, "creg", {}) == 0 and pages == [0]  # nothing new on the page: no page 1

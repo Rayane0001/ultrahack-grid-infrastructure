@@ -77,3 +77,14 @@ def test_purge_after_30_days(db):
     assert {r[0] for r in db.execute("SELECT id FROM user")} == {"mail:active@x.be", "mail:subscriber@x.be"}
     assert not db.execute("SELECT 1 FROM seen").fetchone()
     assert db.execute("SELECT data FROM journal WHERE kind = 'digest'").fetchone()[0] == "{}"
+
+
+def test_a_site_that_refuses_us_is_asked_again_a_cadence_later(db, monkeypatch):  # CREG 403, hourly since 7 Dec
+    entry = {"collector": "fakefeed", "kind": "rss", "cadence": "daily", "terms": "ok", "terms_checked": "2026-12-07"}
+    monkeypatch.setattr(collect, "sources", lambda: {"refused": entry, "down": entry})
+    at = datetime.now(UTC) - timedelta(minutes=61)
+    for name, error in (("refused", "HTTPStatusError(\"Client error '403 Forbidden'\")"), ("down", "ConnectError()")):
+        db.execute("INSERT INTO source (name, cadence, last_success, last_error, last_error_at) VALUES (?, 'daily', ?, "
+                   "?, ?)", (name, (at - timedelta(days=2)).isoformat(), error, at.isoformat()))
+    assert collect.due(db) == ["down"]
+    assert collect.due(db, datetime.now(UTC) + timedelta(days=1)) == ["refused", "down"]

@@ -59,14 +59,15 @@ def run(conn, name: str) -> int:
 def due(conn, now: datetime | None = None) -> list[str]:
     """Sources whose cadence says they should be collected again."""
     now = now or datetime.now(UTC)
-    rows = {r["name"]: r for r in conn.execute("SELECT name, last_success, last_error_at FROM source")}
+    rows = {r["name"]: r for r in conn.execute("SELECT name, last_success, last_error_at, last_error FROM source")}
     out = []
     for name, c in sources().items():
         every, r = EVERY[c["cadence"]], rows.get(name)
-        ok, err = (r["last_success"], r["last_error_at"]) if r else (None, None)
+        ok, err, why = (r["last_success"], r["last_error_at"], r["last_error"] or "") if r else (None, None, "")
         if not every or not compliant(c):
             continue
-        if err and (not ok or err > ok) and now - datetime.fromisoformat(err) < min(every, RETRY):
+        wait = every if "403" in why else min(every, RETRY)  # a site that refused us: asked again a cadence later
+        if err and (not ok or err > ok) and now - datetime.fromisoformat(err) < wait:
             continue  # failed recently: retry after the cadence, at most an hour later, not every minute
         if not ok or now - datetime.fromisoformat(ok) >= every:
             out.append(name)

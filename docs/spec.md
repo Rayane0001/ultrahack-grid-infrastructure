@@ -127,7 +127,7 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 
 | ID | Requirement | Test | Done |
 |---|---|---|---|
-| P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the 80% of the test | 2026-12-07 |
+| P1 | Alert before a price spike, on near-real-time data. Reuse: `spike_model.py`. | Live precision on the scoreboard with its start date and number of alerts, next to the test's 84% and its baselines on the same test (71% alerting whenever prices were already high in the last hour; 13% at random; for spikes not yet started 37% against 32%); the latest score on request ("spike risk now?": Q7 `spike_risk`) | 2026-12-09 |
 | P2 | Alert on a forced-outage notice of 300 MW or more (`ods202`), with the measured rate (top-1% price within 90 min: 11% against 4% at any time, 87 notices since 22 May 2024, `elia_proof.py alert` rerun 7 Dec 2026). Reuse: `elia_proof.py alert`. | Notice time and alert time logged | 2026-12-07 |
 | P3 | Digest per profile, daily or weekly as chosen, by email and Teams. It is Q1 sent unprompted. A reply to it is a question. | A subscriber receives their profile's digest; their reply gets an answer | 2026-12-07 |
 | P4 | Rule change detected (new CREG decision, consultation opened or closed): flagged to the profiles concerned. | A new CREG decision appears in the next digest | 2026-12-07 |
@@ -422,7 +422,7 @@ Setup:
 Demo:
 1. The real journal since deployment: what it collected, said, kept silent (M7).
 2. 9 Nov replayed with only what was public at each instant: Tihange 3 notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh; the press two days later.
-3. The jury asks on its phones (QR), on the date and company of its choice.
+3. In the Q&A a juror asks out loud, on the date and company of their choice; we type it on the projected page. QR code on the last slide and in the deck for later.
 4. A trick question: "nothing found, here is where I looked".
 5. The predictions logged on current consultations (P5): "you hold the real responses".
 6. The scoreboard, failures included.
@@ -430,7 +430,7 @@ Demo:
 | Deliverable (brief) | Requirements | What is shown |
 |---|---|---|
 | Working demonstrator on live public data | O1, D1, P1, P2, M7 | The running service, today's journal, live alert precision |
-| Live demo, including unprepared questions | S4, Q1–Q6, D8, V8 | QR code; the jury picks date and company; a trick question |
+| Live demo, including unprepared questions | S4, Q1–Q6, D8, V8 | A juror's question typed live on the projected page; the jury picks date and company; a trick question |
 | Overview of sources, refresh, self-verification | D2, D7, D9, V1–V10, M2, M3 | Sources view (age, cadence, terms), the receipt, the scoreboard |
 | Daily operations: hosting, cost, maintenance | O2, O6 | One page with measured figures, and the health page |
 | Code and README | O3, O4 | Repo handed over; install redone on a clean machine |

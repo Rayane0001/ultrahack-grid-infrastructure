@@ -109,3 +109,24 @@ def test_same_facts_in_the_four_languages_and_no_figure_without_origin(db):
             assert check_line(it.line.text, kind=it.line.kind, allowed=it.allowed) == [], it.line.text
             assert check_line(it.line.text + " Prices will rise by 600%.", kind=it.line.kind,
                               allowed=it.allowed) == ["figure without origin: 600"]
+
+
+def test_the_weather_itself_is_not_a_grid_outlook(db, monkeypatch):
+    """Seen with the real model on 9 Dec 2026: the trap "Quel temps fera-t-il à Bruxelles demain ?" was read as a
+    grid outlook for tomorrow and answered with day-ahead prices. Only the warnings are in the record (Q8)."""
+    from fakes import fake_llm, understood
+
+    energycharts.load_fixture(db, Path(__file__).parent / "fixtures/dayahead.json.gz")
+    db.commit()
+    read = understood("figure", topic="weather forecast", metric="grid_outlook") | {
+        "period_from": "2026-11-09T23:00:00Z", "period_to": "2026-11-10T22:59:59Z"}
+    for question, lang in (("Quel temps fera-t-il à Bruxelles demain ?", "fr"),
+                           ("What will the weather be tomorrow?", "en"),
+                           ("Wat wordt het weer morgen in Brussel?", "nl"), ("Wie wird das Wetter morgen?", "de")):
+        fake_llm(monkeypatch, read | {"language": lang})
+        a = ask(question, conn=db, as_of="2026-11-09T07:30:00Z")
+        assert a.type == "other" and [x.kind for x in a.lines] == ["absence"], question
+    for question in ("Hoe ziet het net er morgen weer uit?", "Is there a weather warning for the grid tomorrow?"):
+        fake_llm(monkeypatch, read)  # "weer" is also "again"; a warning is Q8's business, not the weather itself
+        a = ask(question, conn=db, as_of="2026-11-09T07:30:00Z")
+        assert a.type == "figure" and "Day-ahead price, Belgium" in a.lines[0].text, question

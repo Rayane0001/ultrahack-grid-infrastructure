@@ -73,3 +73,9 @@ def test_a_forecast_of_a_past_period_is_what_happened(elia_db, monkeypatch):  # 
                            "period_from": "2025-11-20T12:00:00Z", "period_to": "2025-11-20T18:00:00Z"}, choose=[])
     assert ask("slt ya eu koi le 20/11/2025 aprem sur le desequilibre", conn=elia_db, as_of="2025-11-22T12:00:00Z"
                ).type == "Q2"
+
+
+def test_a_spike_risk_asked_now_stays_the_spike_risk(db, monkeypatch):  # the Teams button under a Q2 answer
+    now = "2026-12-09T15:35:00Z"  # the model gives the instant asked as the period, as NVIDIA did on 9 Dec 2026
+    fake_llm(monkeypatch, {**understood("figure", metric="spike_risk"), "period_from": now, "period_to": now})
+    assert ask("Is there a spike risk now?", conn=db, as_of=now).type == "figure"

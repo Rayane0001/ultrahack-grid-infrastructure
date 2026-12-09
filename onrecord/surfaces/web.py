@@ -59,17 +59,8 @@ pages.env.filters["clock"] = lambda iso: local(iso).strftime("%H:%M")
 recent: dict[str, deque] = defaultdict(deque)
 
 
-def token(secret: str) -> str:
-    return hmac.new(secret.encode(), b"onrecord-web", hashlib.sha256).hexdigest()
-
-
 def visitor(request: Request) -> str:
-    """Gate: the QR secret (query once, then cookie). Returns the anonymous visitor id."""
-    secret = os.environ.get("QR_SECRET")
-    if not secret:
-        raise HTTPException(503, "QR_SECRET is not configured")
-    if not hmac.compare_digest(request.cookies.get("or_key", ""), token(secret)):
-        raise HTTPException(403, "Open the page from its QR code link")
+    """The anonymous visitor id (U4). The page is open to anyone; questions are rate-limited per visitor."""
     return request.cookies.get("or_uid") or "anonymous"
 
 
@@ -99,18 +90,11 @@ def page(request, name, **ctx):
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request, k: str | None = None):
-    if k is not None:  # QR link: trade the secret for cookies, then drop it from the address bar
-        secret = os.environ.get("QR_SECRET")
-        if not secret or not hmac.compare_digest(k, secret):
-            raise HTTPException(403, "Unknown link")
-        r = RedirectResponse("/", 303)
-        https = request.url.scheme == "https"
-        r.set_cookie("or_key", token(secret), max_age=30 * 86400, httponly=True, samesite="lax", secure=https)
+    r = RedirectResponse("/", 303) if k is not None else page(request, "ask.html")  # an old QR link still opens
+    if "or_uid" not in request.cookies:
         r.set_cookie("or_uid", secrets.token_urlsafe(12), max_age=365 * 86400, httponly=True, samesite="lax",
-                     secure=https)
-        return r
-    visitor(request)
-    return page(request, "ask.html")
+                     secure=request.url.scheme == "https")
+    return r
 
 
 def run(question: str, uid: str, progress=None) -> Answer:

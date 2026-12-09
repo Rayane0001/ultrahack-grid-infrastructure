@@ -25,13 +25,18 @@ from onrecord import config, llm
 from onrecord import db as dbm
 from onrecord.answer import Answer
 from onrecord.ask import MAX_QUESTION, ask
+from onrecord.collect.meteoalarm import DISCLAIMER
 from onrecord.render import local
 from onrecord.render.chart import png, to_csv
 from onrecord.render.text import html_lines, note
+from onrecord.surfaces import report
+from onrecord.tags import profiles
 
 HERE = Path(__file__).parent
 RATE = (10, 60)  # questions per window of seconds, per visitor
 # The brief's six example questions with real names; each is in the fixed question set, so it is checked every night
+OUTLOOK = {"now": "Critical now", "ahead": "Next 36 hours", "hour": "Last hour"}  # S8: the views, in this order
+REPORT_OLD = 2 * 3600  # seconds after which the hourly report is said to be missing
 EXAMPLES = ["What happened this week that matters for my product?",
             "Prices spiked on Monday 9 November 2026 in the evening. What happened, and has this happened before?",
             "What is the status of the LFC block operational agreement, and what comes next?",
@@ -43,6 +48,7 @@ app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages = Jinja2Templates(HERE / "templates")
 pages.env.filters["short"] = lambda iso: (local(iso) if "T" in iso else datetime.fromisoformat(iso)).strftime("%d %b")
 pages.env.filters["year"] = lambda iso: iso[:4]
+pages.env.filters["clock"] = lambda iso: local(iso).strftime("%H:%M")
 recent: dict[str, deque] = defaultdict(deque)
 
 
@@ -152,6 +158,36 @@ async def ask_stream(request: Request, q: str, uid: Visitor):
         await task
 
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+
+
+def reader(c, uid: str) -> str | None:
+    row = c.execute("SELECT profile FROM user WHERE id = ?", (f"web:{uid}",)).fetchone()
+    return row and row[0]
+
+
+@app.get("/outlook", response_class=HTMLResponse)
+def outlook(request: Request, uid: Visitor, c: Conn):
+    """S8: the outlook views (Q8 to Q10), three lines each, read for the visitor's profile."""
+    profile, now, views = reader(c, uid), datetime.fromisoformat(dbm.now().replace("Z", "+00:00")), []
+    for name, title in OUTLOOK.items():
+        a = report.view(c, name, profile)
+        old = bool(a) and (now - datetime.fromisoformat(a.as_of.replace("Z", "+00:00"))).total_seconds() > REPORT_OLD
+        views.append({"name": name, "title": title, "answer": a, "body": a and html_lines(a, bare=True), "old": old})
+    reading = f"Read for: {profiles()[profile]['label']}." if profile else \
+        f'No profile set. Type "profile" and your product ({", ".join(profiles())}) in the ask box to read these ' \
+        "for your product."
+    warned = any(v["answer"] and DISCLAIMER in (v["answer"].notice or "") for v in views)  # their terms: once a page
+    return page(request, "outlook.html", views=views, reading=reading, disclaimer=warned and DISCLAIMER)
+
+
+@app.post("/outlook/{name}", response_class=HTMLResponse)
+def outlook_more(request: Request, name: str, uid: Visitor, c: Conn):
+    if name not in OUTLOOK:
+        raise HTTPException(404, "Unknown view")
+    if limited(uid):
+        raise HTTPException(429, f"At most {RATE[0]} questions per minute")
+    a = report.full(c, name, reader(c, uid))
+    return page(request, "ask.html", question=report.VIEWS[name][0], answer=a, body=html_lines(a), note=note(a))
 
 
 @app.post("/rate/{answer_id}")

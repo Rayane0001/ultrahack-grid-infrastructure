@@ -17,6 +17,7 @@
 <section id="answer" aria-live="polite">
 {% if answer %}{% include "_answer.html" %}{% endif %}
 </section>
+<p class="ahead"><a href="/outlook">Stay ahead of the market</a> Critical now, next 36 hours, last hour.</p>
 <form class="examples" method="post" action="/ask" aria-labelledby="examples">
   <h2 id="examples">Questions to try</h2>
   {% for q in examples %}<button name="q" value="{{ q }}">{{ q }}</button>

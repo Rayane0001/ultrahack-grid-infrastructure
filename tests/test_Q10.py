@@ -24,19 +24,19 @@ def outage(db, key, unit, at):
         "ods202", at)
 
 
-def texts(db, profile="storage", lang="en"):
-    return [x.text for x in report.latest(db, profile, lang).lines]
+def texts(db, profile="storage"):
+    return [x.text for x in report.latest(db, profile).lines]
 
 
 def test_two_reports_in_a_row_never_share_an_item(db):
     outage(db, "o1", "DOEL 4", "2026-11-10T07:30:00Z")
     add(db, "u1", {"template": "change", "change": "new_unit", "name": "Harelbeke BESS", "mw": 60, "fuel": "Storage",
                    "day": "2026-11-10"}, "new unit", "ods179", "2026-11-10T07:40:00Z")
-    assert report.latest(db, "storage", "en") is None  # no report yet
-    assert report.hourly(db, "2026-11-10T08:00:00Z") == 20  # 4 profiles and no profile, in 4 languages
+    assert report.latest(db, "storage") is None  # no report yet
+    assert report.hourly(db, "2026-11-10T08:00:00Z") == 5  # 4 profiles and no profile
     first = texts(db)
     assert len(first) == 2 and "Harelbeke BESS" in first[0] and "DOEL 4" in first[1]
-    assert "DOEL 4" in texts(db, "storage", "fr")[1] and not [x for x in texts(db, "clients") if "DOEL 4" in x]
+    assert not [x for x in texts(db, "clients") if "DOEL 4" in x]
     assert report.hourly(db, "2026-11-10T08:20:00Z") == 0  # one report an hour
     outage(db, "o2", "TIHANGE 1", "2026-11-10T08:20:00Z")
     report.hourly(db, "2026-11-10T09:00:00Z")
@@ -45,12 +45,15 @@ def test_two_reports_in_a_row_never_share_an_item(db):
     # an empty hour says so, with the time of the previous report and what was checked
     report.hourly(db, "2026-11-10T10:00:00Z")
     assert texts(db) == [f"Nothing new since 10 November 2026, 10:00 (Belgian time); {CHECKED}"]
-    assert texts(db, lang="nl")[0].startswith("Niets nieuws sinds 10 november 2026, 10:00 (Belgische tijd);")
     # reports stay out of the real questions of the scoreboard, and only the last two days are kept
     assert db.execute("SELECT count(*) FROM answer_log WHERE origin = 'live'").fetchone()[0] == 0
     report.hourly(db, "2026-11-13T10:00:00Z")
     oldest = db.execute("SELECT min(json_extract(answer, '$.as_of')) FROM answer_log").fetchone()[0]
     assert oldest == "2026-11-13T10:00:00Z"
+    hour = {"period_from": "2026-11-10T09:00:00Z", "period_to": "2026-11-10T10:00:00Z"}  # the ask box, in Dutch
+    nl = ask("Wat is er het laatste uur veranderd?", conn=db, qtype="Q1", given=hour, as_of="2026-11-10T10:00:00Z",
+             language="nl", profile="storage").lines
+    assert nl[0].text.startswith("Niets nieuws sinds 10 november 2026, 10:00 (Belgische tijd);")
 
 
 def test_a_new_warning_is_reported_once(db):
@@ -60,7 +63,7 @@ def test_a_new_warning_is_reported_once(db):
         lines = texts(db, "reserves")
         if at.startswith("2026-12-09T16"):
             assert lines[0].startswith("Germany: red weather warning in force in 3 areas.") and len(lines) == 2
-            assert report.latest(db, "reserves", "en").notice == meteoalarm.DISCLAIMER
+            assert report.latest(db, "reserves").notice == meteoalarm.DISCLAIMER
             assert texts(db, "clients")[0].startswith("Nothing new since")  # client relations follows Belgium
         else:
             assert lines == [f"Nothing new since 9 December 2026, 17:59 (Belgian time); {CHECKED}"]

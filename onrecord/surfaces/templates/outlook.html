@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% set nav = 'ask' %}
+{% block title %}Stay ahead of the market · On Record{% endblock %}
+{% block main %}
+<h1>Stay ahead of the market</h1>
+<p class="hint">{{ reading }}</p>
+{% for v in views %}
+<section class="board view" aria-labelledby="view-{{ v.name }}">
+  <h2 class="board-head" id="view-{{ v.name }}"><span>{{ v.title }}</span>
+    {% if v.answer %}As of {{ v.answer.as_of | short }}, {{ v.answer.as_of | clock }}{% endif %}</h2>
+  {% if v.answer %}
+  {% if v.old %}<p class="notice">No report has been written since {{ v.answer.as_of | short }}, {{ v.answer.as_of | clock }}. What follows is that report, not the last hour.</p>{% endif %}
+  <div class="body">{{ v.body | safe }}</div>
+  <form method="post" action="/outlook/{{ v.name }}"><button aria-describedby="view-{{ v.name }}">More</button></form>
+  {% else %}
+  <p class="notice">No hourly report has been written yet. The worker writes one an hour.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% if disclaimer %}<p class="hint">Weather warnings: {{ disclaimer }}</p>{% endif %}
+<p class="hint">Each view is an answer of the ask box: ask it there in English, French, Dutch or German. The 07:00 digest carries the next 36 hours under what is new.</p>
+{% endblock %}

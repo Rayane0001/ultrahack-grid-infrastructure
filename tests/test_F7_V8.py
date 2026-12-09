@@ -44,9 +44,11 @@ def test_whats_new_about_a_company_is_its_brief(db, monkeypatch):
 def test_whats_new_from_the_regulator_stays_whats_new(db, monkeypatch):
     parties.build(db)
     db.commit()
-    fake_llm(monkeypatch, understood("Q1", party="CREG"), understood("Q1", party="CREG", topic="regulation"), choose=[])
+    fake_llm(monkeypatch, understood("Q1", party="CREG"), understood("Q1", party="CREG", topic="regulation"),
+             understood("Q1", party="CREG", topic="CRM auctions validation"), choose=[])
     assert ask("Anything new from CREG this week?", conn=db, as_of=AS_OF).type == "Q1"
     assert ask("I follow regulation. Anything from CREG in the last week?", conn=db, as_of=AS_OF).type == "Q1"
+    assert ask("Quelles enchères CRM la CREG a-t-elle validées ?", conn=db, as_of=AS_OF).type == "Q3"  # h-c-fr-crm
 
 
 def test_whats_new_on_a_topic_outside_the_profiles_is_searched(db, monkeypatch):
@@ -54,8 +56,21 @@ def test_whats_new_on_a_topic_outside_the_profiles_is_searched(db, monkeypatch):
     assert ask("Anything on the nuclear phase-out law?", conn=db, as_of=AS_OF).type == "other"
 
 
+def test_a_plant_is_searched_and_its_outage_written_in_full(elia_db):  # x-q2-unit: no company brief
+    from onrecord.facts import events
+    from onrecord.questions import other
+    from onrecord.questions.route import route
+
+    events.build(elia_db)
+    as_of = "2026-11-12T12:00:00Z"
+    u = route(elia_db, understood("Q1", party="Tihange 3", topic="trip event"), as_of)
+    assert u["type"] == "other"
+    assert any("TIHANGE 3 stopped" in i.line.text and "1,030 MW lost" in i.line.text
+               for i in other.search(elia_db, u, as_of, None).items)
+
+
 @pytest.mark.parametrize("topic", ["market news for my product", "most impressive event", "key events 2025",
-                                   "Belgian grid events 2025", "Belgian balancing market"])
+                                   "Belgian grid events 2025", "Belgian balancing market", "weekly overview"])
 def test_whats_new_on_a_generic_topic_stays_whats_new(db, monkeypatch, topic):  # the year in review: h-y-*
     fake_llm(monkeypatch, understood("Q1", topic=topic), choose=[])
     assert ask("What happened this week that matters for my product?", conn=db, as_of=AS_OF).type == "Q1"

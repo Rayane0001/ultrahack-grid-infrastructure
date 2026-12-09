@@ -3,7 +3,7 @@ and "latest news on Luminus" to the general feed (F7)."""
 import re
 
 from onrecord.facts import parties
-from onrecord.questions import STOP
+from onrecord.questions import STOP, counts
 from onrecord.questions.q3 import NAMED
 from onrecord.tags import tag
 
@@ -12,7 +12,8 @@ HOME = ("BE", "EU")
 GENERIC = set("my our me product products market markets news update updates energy electricity power belgium belgian "
               "week this last recent recently latest thing things anything everything important matters matter "
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
-              "key main top notable impressive remarkable significant".split())
+              "key main top notable impressive remarkable significant regulation regulatory weekly daily monthly "
+              "yearly annual overview summary recap review report".split())
 
 
 def route(conn, u: dict, as_of: str, question: str = "") -> dict:
@@ -21,7 +22,7 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end."""
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
-            and u.get("metric") not in ("critical_now", "spike_risk"):  # both are about now, never over
+            and u.get("metric") not in ("critical_now", "spike_risk", *counts.METRICS):  # about now, or a past figure
         return {**u, "type": "Q2", "metric": None}
     country = u.get("country") or "BE"  # answers logged before 9 Dec 2026 have no country: they were Belgian
     keeps_party = u["type"] in ("Q4", "Q6") and u.get("party")
@@ -34,12 +35,21 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] == "other" and u.get("topic") and u.get("party") \
             and (p := parties.find(conn, u["party"])) and p["type"] == "regulator":
         return {**u, "type": "Q3"}  # "when did ACER decide on the pricing methodology?": the model said other
+    if u["type"] in ("Q1", "Q4") and u.get("party") and parties.owner_of_unit(u["party"]) \
+            and not parties.find(conn, u["party"]):
+        return {**u, "type": "other"}  # "what happened when Tihange 3 tripped?": a plant, not a company to brief on
     if u["type"] == "Q1" and u.get("party"):
         p = parties.find(conn, u["party"])
         if not p or p["type"] not in ("regulator", "TSO"):
             return {**u, "type": "Q4"}
+        if p["type"] == "regulator" and unfollowed(u.get("topic")):
+            return {**u, "type": "Q3"}  # "quelles enchères CRM la CREG a-t-elle validées ?": its file, not its feed
         return u  # what's new from the regulator, not a full-text search on its topic ("regulation"): h-w-en-reg
-    if u["type"] == "Q1" and u.get("topic") and not tag(u["topic"]) \
-            and set(re.findall(r"[^\W\d]+", u["topic"].lower())) - STOP - GENERIC:  # a year is a period
+    if u["type"] == "Q1" and unfollowed(u.get("topic")):
         return {**u, "type": "other"}
     return u
+
+
+def unfollowed(topic: str | None) -> bool:
+    """A subject no profile follows, named by more than generic words (a year is a period)."""
+    return bool(topic) and not tag(topic) and bool(set(re.findall(r"[^\W\d]+", topic.lower())) - STOP - GENERIC)

@@ -61,10 +61,13 @@ def titled(conn, topic: str | None, as_of: str) -> str | None:
     agreement' is v6 and v7: v7)."""
     words = {w for w in re.findall(r"\w{2,}", (topic or "").lower()) if w not in STOP}
     hits = [r["id"] for r in conn.execute("SELECT id, title FROM dossier")
-            if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).lower()))]
+            if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).replace(
+                "T&C", "T&C terms conditions").lower()))]  # the model writes "terms and conditions" in its topic
     last = {d: conn.execute("SELECT max(json_extract(payload, '$.date')) FROM fact WHERE kind = 'step' AND "
                             "dossier_id = ? AND visible_from <= ?", (d, as_of)).fetchone()[0] or "" for d in hits}
-    return max(hits, key=lambda d: (last[d], d), default=None)
+    public = [d for d in hits if conn.execute("SELECT 1 FROM fact WHERE dossier_id = ? AND visible_from <= ?",
+                                              (d, as_of)).fetchone()]  # a file not public yet is not answered
+    return max(public, key=lambda d: (last[d], d), default=None)
 
 
 def quote_item(f: dict, lang: str) -> Item:

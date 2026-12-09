@@ -19,6 +19,8 @@ def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict]]:
     whose quotes rank best; its matching quotes."""
     if did := titled(conn, topic, as_of):
         return did, dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,))
+    if titled(conn, topic, "9999"):  # named by its title, not public yet: not another file's quotes (h-q5-fr-early)
+        return None, []
     hits = match(conn, topic, as_of, "f.kind = 'quote'")
     if m := re.search(r"(?<!\w)\(?B\)?\s?(\d{4})\b", topic or "", re.I):
         did = f"creg_B{m.group(1)}"

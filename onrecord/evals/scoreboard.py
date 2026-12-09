@@ -89,12 +89,14 @@ def data(conn) -> dict:
                          "FROM journal WHERE kind = 'collect' AND text LIKE 'annexes of %'").fetchone()
     live = conn.execute("SELECT count(*), sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
                         ).fetchone()
+    recall = conn.execute("SELECT at, data FROM journal WHERE kind = 'eval' AND text LIKE 'M8 recall:%' "
+                          "ORDER BY id DESC LIMIT 1").fetchone()
     return {
         "now": dbm.now(), "runs": _runs(conn),
         "quotes": {"exact": quotes, "ledger": ledger, "annex": {"decisions": annex[0], "letters": annex[1] or 0,
                                                                 "kept": annex[2] or 0, "extracted": annex[3] or 0}},
         "real": {"answers": live[0], "useful": live[1] or 0, "rated": live[2]},
         "alerts": _alerts(conn), "predictions": predictions.rates(conn), "rate": predictions.RATE,
-        "backtests": BACKTESTS,
+        "backtests": BACKTESTS, "recall": recall and {"at": recall["at"], **json.loads(recall["data"])},
         "operations": _operations(conn),
     }

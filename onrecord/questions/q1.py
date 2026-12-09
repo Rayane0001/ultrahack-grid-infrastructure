@@ -50,7 +50,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     for f in facts:
         if f["kind"] == "news":
             f["party_type"] = _party_type(conn, f["party_id"])
-        reason = why_any(profile, f, lang)
+        reason = why_any(profile, f, lang, bool(u.get("named")))
         if not reason:
             silent[_kind(f)] += 1
             continue

@@ -76,3 +76,13 @@ def test_a_file_name_read_as_party_finds_the_file(db, monkeypatch):  # found by 
     fake_llm(monkeypatch, understood("Q5", party="outage planning agent", topic="supporters and opponents"), choose=[])
     a = ask("Wie steunt de outage planning agent en wie is ertegen?", conn=db, as_of=AS_OF)
     assert "oppose at least one point: BOP" in a.lines[-1].text
+
+
+def test_a_file_named_before_it_is_public_is_not_answered_with_another(db, monkeypatch):  # h-q5-fr-early
+    positions.load(db)
+    q, topic = "Qui s'oppose aux T&C du scheduling agent ?", "scheduling agent terms and conditions"
+    fake_llm(monkeypatch, *[understood("Q5", topic=topic, language="fr")] * 2, choose=[])
+    assert [line.kind for line in ask(q, conn=db, as_of="2025-06-01T12:00:00Z").lines] == ["absence"]
+    quotes = [x for x in ask(q, conn=db, as_of=AS_OF).lines if x.kind == "quote"]
+    assert quotes and {db.execute("SELECT dossier_id FROM fact WHERE id = ?", (x.fact_ids[0],)).fetchone()[0]
+                       for x in quotes} == {"creg_B3023"}

@@ -162,6 +162,7 @@ def test_product_named_in_the_question_filters_that_answer_only(db, week, monkey
     assert a.notice == ('Product read from your question: Storage and new entrants. Reply "profile" and your '
                         "product to keep it.")
     assert a.lines and all(x.why.startswith("Storage and new entrants profile") for x in a.lines)  # no new BRP
+    assert any("Tiny BESS" in x.text for x in a.lines)  # below the 25 MW rule, but storage is what was asked
     assert db.execute("SELECT profile FROM user WHERE id = 'web:v'").fetchone()[0] is None
     again = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
     assert not {x.text for x in again.lines} & {x.text for x in a.lines}  # shown once

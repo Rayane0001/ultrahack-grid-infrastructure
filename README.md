@@ -178,5 +178,5 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Free mailbox for S3, credentials in `.env`
 - [ ] ENTSO-E: token in `.env` and working (8 Dec: same day-ahead values as energy-charts, and a public page per day to link). Not collected yet: its terms page (transparencyplatform.zendesk.com/hc/en-us/articles/40921911218961) refuses scripts, so a person must read the re-use terms first
 - [ ] Human review of 50 model-graded rows (M6)
-- [ ] List of 20+ November 2026 events that mattered (M8)
+- [ ] List of 20+ November 2026 events that mattered (M8), built from public sources, not from our record: `onrecord/evals/november.yaml`, one line each, `- {date: 2026-11-09, what: "...", source: "<url>", match: ["<a unit, decision or party name that a line about it would hold>"]}`; then `uv run onrecord eval --recall` writes "X of N found" and the misses to the scoreboard
 - [ ] elia.be consultation texts from the mentors, or downloaded by hand into `data/manual/`

@@ -7,7 +7,7 @@ from datetime import timedelta
 from onrecord.answer import Line, Searched, Source
 from onrecord.collect import elia, sources
 from onrecord.facts.events import api, iso, ts
-from onrecord.questions import HISTORY_START, Candidates, Item
+from onrecord.questions import HISTORY_START, Candidates, Item, counts
 from onrecord.render import day, eur, hm, mw, num, t, when, word
 from onrecord.render.chart import outlook_chart
 
@@ -153,6 +153,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         from onrecord.questions.outlook import critical
 
         return critical(conn, u, as_of, profile)
+    if u.get("metric") in counts.METRICS:
+        return counts.search(conn, u, as_of)
     lang, limit = u["language"], ts(as_of) + timedelta(hours=HORIZON)
     if (lo := u.get("period_from")) and ts(lo) > limit:  # R4: nothing is predicted beyond what is published
         text, allowed = t(lang, "figure_beyond", hours=num(HORIZON, lang), limit=when(iso(limit), lang))

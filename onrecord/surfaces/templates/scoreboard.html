@@ -49,6 +49,9 @@ Measured on {{ o.test.notices }} notices since {{ o.test.since }}: {{ o.test.aft
 <p>Replay on the last 4 consultations: {% if p.replay.graded %}{{ pct(p.replay.right, p.replay.graded) }} stances right{% else %}<span class="flag">replay not loaded on this server</span>{% endif %} (baseline "same as usual": {{ d.rate.baseline }} of {{ d.rate.total }}). <span class="flag">graded by a model</span></p>
 <p>Live: {{ p.live.logged }} logged, {{ p.live.graded }} graded so far{% if p.live.graded %}, {{ p.live.right }} right{% endif %}.</p>
 
+<h2>Nothing important missed</h2>
+<p>{% if d.recall %}{{ pct(d.recall.found, d.recall.events) }} of the events of November 2026 that a person listed from public sources were in the replayed 07:00 digests (measured {{ d.recall.at[:10] }}).{% if d.recall.missed %} Missed: {{ d.recall.missed | join('; ') }}.{% endif %}{% else %}<span class="flag">not measured yet: needs the list of November 2026 events from a person (M8)</span>{% endif %}</p>
+
 <h2>What failed</h2>
 <ul class="fails">
 <li><b>Specific points a party will raise:</b> {{ d.rate.points_right }} of {{ d.rate.points_total }} guessed. Not offered as a feature.</li>

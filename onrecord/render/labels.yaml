@@ -35,10 +35,10 @@ not_covered_market:
   nl: "Deze vraag gaat over een markt buiten België. Voor Frankrijk, Nederland en Duitsland bevat het register day-aheadprijzen (vraag naar de hoogste, laagste of negatieve prijzen van een periode) en perskoppen; voor de EU, ACER-besluiten."
   de: "Diese Frage betrifft einen Markt außerhalb Belgiens. Für Frankreich, die Niederlande und Deutschland enthält das Register Day-Ahead-Preise (fragen Sie nach den höchsten, niedrigsten oder negativen Preisen eines Zeitraums) und Presseschlagzeilen; für die EU ACER-Entscheidungen."
 figure_none:
-  en: "I give two forecasts from market data: Elia's forecast of the grid for the coming hours (load, wind, solar) and the risk of an imbalance price spike. This question asks for neither."
-  fr: "Je donne deux prévisions à partir des données de marché : la prévision d'Elia pour le réseau dans les heures à venir (charge, éolien, solaire) et le risque de pic du prix de déséquilibre. Cette question ne demande ni l'une ni l'autre."
-  nl: "Ik geef twee prognoses uit marktdata: Elia's prognose van het net voor de komende uren (belasting, wind, zon) en het risico op een piek van de onbalansprijs. Deze vraag vraagt naar geen van beide."
-  de: "Ich gebe zwei Prognosen aus Marktdaten: Elias Prognose des Netzes für die kommenden Stunden (Last, Wind, Solar) und das Risiko einer Spitze des Ausgleichsenergiepreises. Diese Frage fragt nach keiner davon."
+  en: "From market data I give Elia's forecast of the grid for the coming hours, the risk of an imbalance price spike, imbalance price statistics over a period, forced outages per unit and installed MW per technology. This question asks for none of them."
+  fr: "À partir des données de marché, je donne la prévision d'Elia pour le réseau dans les heures à venir, le risque de pic du prix de déséquilibre, les statistiques du prix de déséquilibre sur une période, les indisponibilités forcées par unité et les MW installés par technologie. Cette question ne demande rien de cela."
+  nl: "Uit marktdata geef ik Elia's prognose van het net voor de komende uren, het risico op een piek van de onbalansprijs, statistieken van de onbalansprijs over een periode, gedwongen onbeschikbaarheden per eenheid en geïnstalleerde MW per technologie. Deze vraag vraagt naar geen daarvan."
+  de: "Aus Marktdaten gebe ich Elias Prognose des Netzes für die kommenden Stunden, das Risiko einer Spitze des Ausgleichsenergiepreises, Statistiken des Ausgleichsenergiepreises über einen Zeitraum, erzwungene Ausfälle je Einheit und installierte MW je Technologie. Diese Frage fragt nach nichts davon."
 ondemand: {en: "Collected just now for {party}: {units} entries in Elia's registers, {press} press articles (GDELT, 4 languages).", fr: "Collecté à l'instant pour {party} : {units} entrées dans les registres d'Elia, {press} articles de presse (GDELT, 4 langues).", nl: "Zonet verzameld voor {party}: {units} vermeldingen in Elia's registers, {press} persartikels (GDELT, 4 talen).", de: "Soeben für {party} gesammelt: {units} Einträge in Elias Registern, {press} Presseartikel (GDELT, 4 Sprachen)."}
 ondemand_failed: {en: "Collected just now for {party}: {units} entries in Elia's registers; the press search failed and was not retried.", fr: "Collecté à l'instant pour {party} : {units} entrées dans les registres d'Elia ; la recherche presse a échoué et n'a pas été relancée.", nl: "Zonet verzameld voor {party}: {units} vermeldingen in Elia's registers; het zoeken in de pers mislukte en werd niet herhaald.", de: "Soeben für {party} gesammelt: {units} Einträge in Elias Registern; die Pressesuche schlug fehl und wurde nicht wiederholt."}
 offer_collect: {en: "Shall I collect public sources about {topic}?", fr: "Dois-je collecter des sources publiques sur {topic} ?", nl: "Zal ik publieke bronnen over {topic} verzamelen?", de: "Soll ich öffentliche Quellen zu {topic} sammeln?"}
@@ -135,6 +135,7 @@ why_imbalance: {en: "{profile} profile: imbalance among the {n} largest since {s
 why_outage: {en: "{profile} profile: forced outage of {mw} or more", fr: "profil {profile} : arrêt forcé de {mw} ou plus", nl: "profiel {profile}: gedwongen uitval van {mw} of meer", de: "Profil {profile}: ungeplanter Ausfall ab {mw}"}
 why_new_unit: {en: "{profile} profile: new unit of {mw} or more", fr: "profil {profile} : nouvelle unité de {mw} ou plus", nl: "profiel {profile}: nieuwe eenheid van {mw} of meer", de: "Profil {profile}: neue Anlage ab {mw}"}
 why_new_brp: {en: "{profile} profile: new balance responsible party", fr: "profil {profile} : nouveau responsable d'équilibre", nl: "profiel {profile}: nieuwe evenwichtsverantwoordelijke", de: "Profil {profile}: neuer Bilanzkreisverantwortlicher"}
+why_named: {en: "{profile} profile: a change on the product you asked about", fr: "profil {profile} : changement sur le produit demandé", nl: "profiel {profile}: wijziging bij het gevraagde product", de: "Profil {profile}: Änderung beim erfragten Produkt"}
 why_step: {en: "{profile} profile: new step of a file on your product", fr: "profil {profile} : nouvelle étape d'un dossier sur votre produit", nl: "profiel {profile}: nieuwe stap in een dossier over uw product", de: "Profil {profile}: neuer Schritt eines Verfahrens zu Ihrem Produkt"}
 why_news: {en: "{profile} profile: story about a party you follow", fr: "profil {profile} : article sur un acteur suivi", nl: "profiel {profile}: bericht over een gevolgde partij", de: "Profil {profile}: Meldung über einen verfolgten Akteur"}
 q1_new_unit: {en: "{name}: new unit of {mw} ({fuel}) in Elia's unit register, listed {day}.", fr: "{name} : nouvelle unité de {mw} ({fuel}) au registre d'Elia, listée le {day}.", nl: "{name}: nieuwe eenheid van {mw} ({fuel}) in Elia's register, vermeld op {day}.", de: "{name}: neue Anlage mit {mw} ({fuel}) im Elia-Register, gelistet am {day}."}
@@ -443,6 +444,32 @@ figure_beyond:
   fr: "Ces perspectives couvrent les {hours} prochaines heures, jusqu'au {limit} : les prix day-ahead ne sont pas publiés au-delà, et nous ne prédisons rien au-delà de ce qui est publié."
   nl: "Deze vooruitblik beslaat de komende {hours} uur, tot {limit}: verder zijn de day-aheadprijzen niet gepubliceerd, en wij voorspellen niets voorbij wat gepubliceerd is."
   de: "Dieser Ausblick umfasst die nächsten {hours} Stunden, bis {limit}: weiter sind die Day-Ahead-Preise nicht veröffentlicht, und wir sagen nichts über das Veröffentlichte hinaus voraus."
+# Figures over a past period (Q7, questions/counts.py)
+count_prices:
+  en: "Imbalance price from {start} to {end} ({n} quarter-hours): average {mean}, highest {high} on {high_at}, lowest {low}."
+  fr: "Prix de déséquilibre du {start} au {end} ({n} quarts d'heure) : moyenne {mean}, maximum {high} le {high_at}, minimum {low}."
+  nl: "Onbalansprijs van {start} tot {end} ({n} kwartieren): gemiddeld {mean}, hoogst {high} op {high_at}, laagst {low}."
+  de: "Ausgleichsenergiepreis vom {start} bis {end} ({n} Viertelstunden): Durchschnitt {mean}, Höchstwert {high} am {high_at}, Tiefstwert {low}."
+count_negative:
+  en: "{neg} of the {n} quarter-hours from {start} to {end} had a negative imbalance price."
+  fr: "{neg} des {n} quarts d'heure du {start} au {end} ont eu un prix de déséquilibre négatif."
+  nl: "{neg} van de {n} kwartieren van {start} tot {end} hadden een negatieve onbalansprijs."
+  de: "{neg} der {n} Viertelstunden vom {start} bis {end} hatten einen negativen Ausgleichsenergiepreis."
+count_outages:
+  en: "Forced outages starting from {start} to {end}: {total}. Most per unit: {units}. Per owner: {owners}."
+  fr: "Indisponibilités forcées commencées du {start} au {end} : {total}. Le plus par unité : {units}. Par propriétaire : {owners}."
+  nl: "Gedwongen onbeschikbaarheden gestart van {start} tot {end}: {total}. Meeste per eenheid: {units}. Per eigenaar: {owners}."
+  de: "Erzwungene Ausfälle mit Beginn vom {start} bis {end}: {total}. Am meisten je Einheit: {units}. Je Eigentümer: {owners}."
+count_installed:
+  en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}."
+  fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0}."
+  nl: "{fuel} in Elia's eenhedenregister van {date}: {units} eenheden, {mw} in totaal, de grootste {largest} ({largest_mw}); {new} ervan ({new_mw}) stonden niet in het register van {date0}."
+  de: "{fuel} im Anlagenregister von Elia vom {date}: {units} Einheiten, {mw} insgesamt, die größte {largest} ({largest_mw}); {new} davon ({new_mw}) standen nicht im Register vom {date0}."
+count_none:
+  en: "{source} has no row for this from {start} to {end}."
+  fr: "{source} n'a aucune ligne pour cela du {start} au {end}."
+  nl: "{source} heeft hiervoor geen rij van {start} tot {end}."
+  de: "{source} hat dafür keine Zeile vom {start} bis {end}."
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}

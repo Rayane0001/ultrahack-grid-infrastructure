@@ -14,12 +14,19 @@ GENERIC = set("my our me product products market markets news update updates ene
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
               "key main top notable impressive remarkable significant".split())
 
+# the weather asked for itself, not a warning or its effect on the grid: only the warnings are in the record
+WEATHER = re.compile(r"\b(?:weather|m[ée]t[ée]o|quel temps|het weer|wetter)\b", re.I)
+OUTLOOK = re.compile(r"warn|alert|avertissement|vigilance|waarschuw|grid|r[ée]seau|\bnet\b|netz|pri[cxj]|preis", re.I)
+
 
 def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     """Another market: only what the record holds on it ("other", market set). What's new about a company: its brief
     (a regulator or TSO stays what's new). What's new on a topic no profile follows: the full-text search. A forecast
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
-    now" (Q8) is not over, even when the model gives the instant asked as the period's end."""
+    now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
+    itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
+        return {**u, "type": "other", "metric": None}
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
             and u.get("metric") not in ("critical_now", "spike_risk"):  # both are about now, never over
         return {**u, "type": "Q2", "metric": None}

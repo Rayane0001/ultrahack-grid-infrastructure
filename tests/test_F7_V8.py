@@ -11,7 +11,8 @@ def test_not_covered_says_where_it_looked(db, monkeypatch):
     a = ask("What about hydrogen valleys in Wallonia?", conn=db, as_of=AS_OF)
     assert a.notice.startswith("Not covered.") and "hydrogen valleys in Wallonia" in a.notice
     assert [line.kind for line in a.lines] == ["absence"]
-    assert "all facts (full text), 22 May 2024 to 12 November 2026 (0 documents searched)" in a.lines[0].text
+    assert a.lines[0].text == ("Nothing found from 22 May 2024 to 12 November 2026 (0 documents searched). "
+                               "Looked in: all facts (full text).")  # R12: the plain point first
 
 
 def test_question_about_a_person_refused(db, monkeypatch):

@@ -36,10 +36,10 @@ def test_F3_apostrophe_is_not_linked_as_a_figure():
     assert re.findall(r">([^<]+)</a>", text.linked(line)) == ["426.70", "436.34"]
 
 
-def test_F5_old_source_flagged():
+def test_F5_V11_old_source_flagged():
     a = answer("q5_example")
-    a.lines[0].age_months = 16
-    assert "source 16 months old" in text.plain(a)
+    a.lines[0].age_months, a.lines[0].old = 16, True
+    assert "old source · published 16 months ago" in text.plain(a)
 
 
 def test_F10_note_has_numbered_sources_with_links():

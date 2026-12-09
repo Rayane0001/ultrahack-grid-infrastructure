@@ -72,7 +72,7 @@ def allowed(conn, sender: str) -> bool:
 def reply_answer(to: str, subject: str, a: Answer, reply_to_id: str | None = None) -> str:
     from onrecord.render.chart import png
 
-    text, html = plain(a), html_lines(a)
+    text, html = plain(a), html_lines(a, web=False)
     sources = note(a)[1]
     return send(to, subject, text, f"{html}<hr>{sources}", reply_to_id, png(a.chart) if a.chart else None)
 

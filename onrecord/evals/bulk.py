@@ -27,7 +27,7 @@ from onrecord.questions import HISTORY_START
 from onrecord.questions.figure import HORIZON
 from onrecord.questions.q2 import EVENT
 from onrecord.render import BRUSSELS, LANGS, day, eur, mw, t
-from onrecord.render.text import plain
+from onrecord.render.text import first_sentence, plain
 from onrecord.tags import profiles
 from onrecord.verify import names_person, norm, quote_ok
 
@@ -218,6 +218,16 @@ def rows(conn, line) -> list[dict]:
                                                     ids)] if ids else []
 
 
+# R12: what a non-technical reader must not meet in a line's first sentence: a dataset id, "not available" as an
+# abbreviation, a formula (a regulation number such as 2019/943 is a name)
+NOT_PLAIN = re.compile(r"\bods\d+|\bn/a\b|\bn\.[db]\.|\bk\.A\.|[=×÷]|\d\s*\*\s*\d|\d\s+/\s+\d", re.I)
+
+
+def not_plain(text: str) -> str | None:
+    head = first_sentence(text)[0]
+    return f"first sentence not plain (R12): {m.group()!r} in {head[:80]!r}" if (m := NOT_PLAIN.search(head)) else None
+
+
 def audit(conn, a: Answer, names) -> list[str]:
     """What every answer must hold, whatever the question: real facts, public at as_of, their own link, quotes
     word for word in their document, no person named."""
@@ -242,6 +252,8 @@ def audit(conn, a: Answer, names) -> list[str]:
                 out.append(f"line {n}: quote not found word for word in its document (V1)")
         if names_person(x.text, names):
             out.append(f"line {n}: names a person (R7)")
+        if x.kind != "quote" and (why := not_plain(x.text)):  # a quote is the source's own words
+            out.append(f"line {n}: {why}")
     return out
 
 

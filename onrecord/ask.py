@@ -12,9 +12,10 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, q1
-from onrecord.questions.route import route
+from onrecord.questions.route import cue, route
 from onrecord.questions.when import hours_back, named_day
 from onrecord.render import day, num, t, word
+from onrecord.render.text import reading as read_back
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
 from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
@@ -23,6 +24,7 @@ MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
 DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+"
                     r"(daily|weekly|off|stop|now|maintenant|nu|jetzt)\s*$", re.I)
+CHOICE = re.compile(r"^\s*([12])\W*$")  # F15: the reading chosen after an ask back
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 # F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
 # that answer's question
@@ -35,6 +37,7 @@ ADVICE = re.compile(
     r"advies|adviseer\w*|aanbevel\w*|aanrad\w*|moeten we|wat als|als we|goed idee|wat denk\w*|(?:uw|jouw) mening|"
     r"empfehl\w*|sollten wir|was wäre,? wenn|wenn wir|gute idee|was denk\w*|einschätzung)\b", re.I)
 FOLLOW_UP_WORDS = 6
+BRIEF = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6")
 
 
 def handler(qtype: str):
@@ -66,8 +69,10 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
-    advise, only, asked = bool(ADVICE.search(question)), False, question
-    if prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
+    advise, only, asked, raw = bool(ADVICE.search(question)), False, question, None
+    if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
+        question, u = prev["question"], prev["choices"][int(m[1]) - 1]
+    elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
         question, u, brief = prev["question"], prev["understood"], True
     elif prev and advise and len(question.split()) <= FOLLOW_UP_WORDS:  # F13: the analysis of the previous question
         question, u, only, asked = prev["question"], prev["understood"], True, f"{prev['question']} {question}"
@@ -81,6 +86,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev:  # F11: one level of memory
             u = {**prev["understood"], **{k: v for k, v in u.items()
                                            if v is not None and not (k == "type" and v == "other")}}
+        else:
+            raw = u["type"]
     if bad := next((x for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None):
         text, allowed = t(u["language"], "no_such_day", day=bad[:10])  # "30 February 2026": the model wrote it as
         return _finish(conn, question, u, u["language"], as_of, [Item(Line(kind="absence", text=text), allowed, [])],
@@ -94,6 +101,13 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             u = {**u, "type": "Q1", "metric": None, "topic": None}
     if not qtype:
         u = route(conn, u, as_of, question)
+    # F15: the question's own words name another of the brief's questions than the model's reading, before and after
+    # the code's rules ("other", a figure, a person or a check are not asked back: their handlers say what they lack)
+    if raw and (c := cue(question)) and c not in (raw, u["type"]) and u["type"] in BRIEF:
+        lang = language or u["language"]
+        return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
+                       rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "clarify")[0],
+                       choices=[u, {**u, "type": c}])
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]
@@ -176,9 +190,10 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if advise and not written and deleted:
         notice = " ".join(filter(None, [notice, t(lang, "analysis_dropped")[0]]))
     brief_available = not brief and 0 < len(chosen) < len(items)
+    read = None if qtype else t(lang, "read_as", reading=read_back(u, lang, cands.searched))[0]  # F14
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
                    notice=notice, reading=reading, brief_available=brief_available, analysis=written, only=only,
-                   cited=cited)
+                   cited=cited, read=read)
 
 
 def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
@@ -256,21 +271,28 @@ def _reasons(conn, it: Item, names, lang) -> list[str]:
     return reasons
 
 
+# V11: months after which a source of this kind of fact is old; market data has none (its date is the moment it
+# describes, and D7 says when its collection stopped)
+OLD = {"news": 6, "change": 12, "step": 12, "quote": 24}
+
+
 def _months(published: str, as_of: str) -> int:
     a, b = datetime.fromisoformat(published[:10]), datetime.fromisoformat(as_of[:10])
     return (b.year - a.year) * 12 + b.month - a.month - (b.day < a.day)
 
 
 def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
-            notice=None, reading=None, brief_available=False, analysis=None, only=False, cited=()) -> Answer:
+            notice=None, reading=None, brief_available=False, analysis=None, only=False, cited=(), read=None,
+            choices=None) -> Answer:
     late = stale(conn, {i.source_name for i in kept if i.source_name})
     dead = {r[0] for r in conn.execute("SELECT url FROM link_check WHERE ok = 0")}
     for it in kept:
         if src := it.line.source:
             src.stale_since = late.get(it.source_name)
             src.dead_link = src.url in dead
-            if (m := _months(src.published, as_of)) > 12:  # F5
-                it.line.age_months = m
+            kinds = {f["kind"] for f in it.facts}
+            if kinds and "measure" not in kinds and (m := _months(src.published, as_of)) >= 1:  # V11
+                it.line.age_months, it.line.old = m, m >= min(OLD[k] for k in kinds)
     shown = list({id(i.line): i for i in [*kept, *cited]}.values())  # F13: a line under a point is a line shown
     receipt = Receipt(
         links_ok=sum(1 for i in shown if i.line.source and not i.line.source.dead_link),
@@ -279,26 +301,30 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
                                for a in i.allowed if a in i.line.text),
         lines_rejected=len(rejected), seconds=round(time.monotonic() - t0, 1),
         sources=sorted({i.line.source.title for i in shown if i.line.source}))
-    answer = Answer(type=u["type"], language=lang, as_of=as_of, lines=[i.line for i in kept], searched=cands.searched,
+    answer = Answer(type="clarify" if choices else u["type"], language=lang, as_of=as_of, lines=[i.line for i in kept],
+                    searched=cands.searched,
                     receipt=receipt, reading=reading, brief_available=brief_available,
-                    chart=None if only else cands.chart, notice=notice, analysis=analysis, left_out=cands.left_out)
+                    chart=None if only else cands.chart, notice=notice, analysis=analysis, read=read,
+                    left_out=cands.left_out, choices=choices and [read_back(c, lang) for c in choices])
     tokens = sum(m.get("input_tokens", 0) + m.get("output_tokens", 0) for m in meta)
     answer.id = conn.execute(
         "INSERT INTO answer_log (at, question, profile, channel, type, facts, rejected, timings, tokens, answer)"
         " VALUES (?,?,?,?,?,?,?,?,?,?)",
-        (dbm.now(), question, profile, channel, u["type"], json.dumps([i.line.fact_ids for i in kept]),
+        (dbm.now(), question, profile, channel, answer.type, json.dumps([i.line.fact_ids for i in kept]),
          json.dumps(rejected), json.dumps({**timings, "models": meta}), tokens, json.dumps(answer.to_dict()))).lastrowid
     for r in rejected:
         dbm.log(conn, "rejected", r["text"][:200], reasons=r["reasons"])
     if urow:
         if u["type"] != "proof":  # "are you sure?" twice checks the same answer; "yes" still opens its brief
             conn.execute("UPDATE user SET last_question = ? WHERE id = ?",
-                         (json.dumps({"question": question, "understood": u, "answer": answer.id}), urow["id"]))
+                         (json.dumps({"question": question, "understood": u, "answer": answer.id,
+                                      **({"choices": choices} if choices else {})}), urow["id"]))
         conn.execute("UPDATE user SET language = ? WHERE id = ?", (lang, urow["id"]))
-        if u["type"] == "Q1" and not only:  # U4: last update and shown facts change only with a Q1 answer or a digest
+        # U4: last update and shown facts change only with a Q1 answer or a digest
+        if u["type"] == "Q1" and not only and not choices:
             # a product named, or a look back over months: the rest stays new, so the instant does not move
             mark_seen(conn, urow["id"],
                       None if u.get("named") or q1.looking_back(u, as_of) or q1.recent(u, as_of) else as_of,
                       [f for i in kept for f in i.line.fact_ids])
-    dbm.log(conn, "said", f"{u['type']} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
+    dbm.log(conn, "said", f"{answer.type} answer on {channel}: {len(kept)} lines, {len(rejected)} rejected")
     return answer

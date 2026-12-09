@@ -5,7 +5,7 @@ import json
 from onrecord.answer import Answer, Line
 from onrecord.render import analysis as block
 from onrecord.render import day, word
-from onrecord.render.text import notes, receipt
+from onrecord.render.text import notes, read, receipt
 
 COLOR = {"fact": "Accent", "tally": "Accent", "quote": "Good", "reading": "Warning", "prediction": "Warning",
          "absence": "Attention"}
@@ -42,7 +42,7 @@ def row(line: Line, lang: str) -> dict:
 def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
     """One card, or several for a long brief, each under Teams' size limit; the end (chart, receipt) on the last."""
     lang = a.language
-    head = [text(f"_{a.notice}_", isSubtle=True)] if a.notice else []
+    head = [text(f"_{x}_", isSubtle=True) for x in read(a) + ([a.notice] if a.notice else [])]
     end = []
     if a.reading:
         end.append({"type": "Container", "style": "emphasis", "spacing": "Medium", "items": [
@@ -62,7 +62,7 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
         end.append(text(a.left_out, id="left-out", isVisible=False, isSubtle=True, size="Small"))
     if a.lines:  # a command's reply ("digest daily") checked nothing: no receipt
         end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
-    bodies, plain = [head], [[a.notice] if a.notice else []]
+    bodies, plain = [head], [read(a) + ([a.notice] if a.notice else [])]
     for line in a.lines:
         r = row(line, lang)
         if bodies[-1] and len(json.dumps(bodies[-1] + [r])) > MAX_BYTES:
@@ -75,6 +75,7 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
             "msteams": {"width": "Full"}, "body": b, "fallbackText": "\n".join(p)}  # shown where a card cannot be
            for b, p in zip(bodies, plain, strict=True)]
     taps = [(word(lang, "brief_button"), "yes")] if a.brief_available else []
+    taps += [(f"{i}. {c}", str(i)) for i, c in enumerate(a.choices or [], 1)]  # F15
     if a.lines and a.type not in ("proof", "profile", "digest"):  # each tap is a question, sent as if typed
         taps.append((word(lang, "ask_sure"),) * 2)  # F12
         if a.type == "Q2":

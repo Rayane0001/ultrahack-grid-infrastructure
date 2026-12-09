@@ -7,6 +7,7 @@ import json
 import os
 import statistics
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import yaml
@@ -59,7 +60,7 @@ def check(q: dict, a, brief: bool = False) -> list[str]:
     def flat(x: str) -> str:  # French writes 2 547,85 with a narrow no-break space; a hand-typed space is the same
         return x.replace("\u202f", " ").replace("\xa0", " ")
 
-    text, wrong = flat(plain(a)), []
+    text, wrong = flat(plain(replace(a, read=None))), []  # F14: the reading repeats the question's own names
     if q.get("type") and a.type not in ([q["type"]] if isinstance(q["type"], str) else q["type"]):
         wrong.append(f"understood as {a.type}, expected {q['type']}")
     # an expected item may be a list: any one of them will do (the same fact, said another acceptable way)

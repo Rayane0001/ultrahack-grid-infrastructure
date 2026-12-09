@@ -27,3 +27,15 @@ def test_R11_history_visible_from_rules(elia_db):
     assert qh[0] == "2026-11-09T19:45:00Z"
     unit = elia_db.execute("SELECT date, visible_from FROM elia_ods179 WHERE date>='2026-11-01' LIMIT 1").fetchone()
     assert unit["visible_from"].endswith(("T23:00:00Z", "T22:00:00Z"))  # Belgian midnight in UTC
+
+
+def test_D1_forecasts_days_ahead_are_fetched_again(db, monkeypatch):  # the latest version, not only new days
+    from datetime import UTC, datetime, timedelta
+
+    now = datetime.now(UTC)
+    ahead = (now + timedelta(days=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    elia.store(db, "ods086_da", [{"datetime": ahead, "dayaheadforecast": "3312.1"}], live=True)
+    asked = []
+    monkeypatch.setattr(elia, "fetch", lambda ds, where=None, client=None: asked.append(where) or [])
+    elia.collect(db, "ods086_da", {})
+    assert asked[0] <= f'datetime>="{(now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")}"'

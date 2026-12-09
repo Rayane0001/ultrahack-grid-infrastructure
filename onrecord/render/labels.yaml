@@ -32,10 +32,10 @@ not_covered_market:
   nl: "Deze vraag gaat over een markt buiten België. Voor Frankrijk, Nederland en Duitsland bevat het register day-aheadprijzen (vraag naar de hoogste, laagste of negatieve prijzen van een periode) en perskoppen; voor de EU, ACER-besluiten."
   de: "Diese Frage betrifft einen Markt außerhalb Belgiens. Für Frankreich, die Niederlande und Deutschland enthält das Register Day-Ahead-Preise (fragen Sie nach den höchsten, niedrigsten oder negativen Preisen eines Zeitraums) und Presseschlagzeilen; für die EU ACER-Entscheidungen."
 figure_none:
-  en: "I compute these figures from market data: negative imbalance prices counted, highest and lowest imbalance prices, units that tripped most often, installed MW of a technology and its growth, balance responsible parties counted, day-ahead prices of Belgium and its neighbours, aFRR and mFRR energy activated. This question asks for none of them."
-  fr: "Je calcule ces chiffres à partir des données de marché : prix de déséquilibre négatifs comptés, prix de déséquilibre les plus hauts et les plus bas, unités tombées le plus souvent en panne, MW installés d'une technologie et leur croissance, responsables d'équilibre comptés, prix day-ahead de la Belgique et de ses voisins, énergie aFRR et mFRR activée. Cette question n'en demande aucun."
-  nl: "Ik bereken deze cijfers uit marktdata: negatieve onbalansprijzen geteld, hoogste en laagste onbalansprijzen, eenheden die het vaakst uitvielen, geïnstalleerde MW van een technologie en de groei ervan, evenwichtsverantwoordelijken geteld, day-aheadprijzen van België en zijn buren, geactiveerde aFRR- en mFRR-energie. Deze vraag vraagt naar geen ervan."
-  de: "Ich berechne diese Zahlen aus Marktdaten: negative Ausgleichsenergiepreise gezählt, höchste und niedrigste Ausgleichsenergiepreise, am häufigsten ausgefallene Einheiten, installierte MW einer Technologie und ihr Wachstum, Bilanzverantwortliche gezählt, Day-Ahead-Preise Belgiens und seiner Nachbarn, aktivierte aFRR- und mFRR-Energie. Diese Frage fragt nach keiner davon."
+  en: "I give two forecasts from market data: Elia's forecast of the grid for the coming hours (load, wind, solar) and the risk of an imbalance price spike. This question asks for neither."
+  fr: "Je donne deux prévisions à partir des données de marché : la prévision d'Elia pour le réseau dans les heures à venir (charge, éolien, solaire) et le risque de pic du prix de déséquilibre. Cette question ne demande ni l'une ni l'autre."
+  nl: "Ik geef twee prognoses uit marktdata: Elia's prognose van het net voor de komende uren (belasting, wind, zon) en het risico op een piek van de onbalansprijs. Deze vraag vraagt naar geen van beide."
+  de: "Ich gebe zwei Prognosen aus Marktdaten: Elias Prognose des Netzes für die kommenden Stunden (Last, Wind, Solar) und das Risiko einer Spitze des Ausgleichsenergiepreises. Diese Frage fragt nach keiner davon."
 ondemand: {en: "Collected just now for {party}: {units} entries in Elia's registers, {press} press articles (GDELT, 4 languages).", fr: "Collecté à l'instant pour {party} : {units} entrées dans les registres d'Elia, {press} articles de presse (GDELT, 4 langues).", nl: "Zonet verzameld voor {party}: {units} vermeldingen in Elia's registers, {press} persartikels (GDELT, 4 talen).", de: "Soeben für {party} gesammelt: {units} Einträge in Elias Registern, {press} Presseartikel (GDELT, 4 Sprachen)."}
 ondemand_failed: {en: "Collected just now for {party}: {units} entries in Elia's registers; the press search failed and was not retried.", fr: "Collecté à l'instant pour {party} : {units} entrées dans les registres d'Elia ; la recherche presse a échoué et n'a pas été relancée.", nl: "Zonet verzameld voor {party}: {units} vermeldingen in Elia's registers; het zoeken in de pers mislukte en werd niet herhaald.", de: "Soeben für {party} gesammelt: {units} Einträge in Elias Registern; die Pressesuche schlug fehl und wurde nicht wiederholt."}
 offer_collect: {en: "Shall I collect public sources about {topic}?", fr: "Dois-je collecter des sources publiques sur {topic} ?", nl: "Zal ik publieke bronnen over {topic} verzamelen?", de: "Soll ich öffentliche Quellen zu {topic} sammeln?"}
@@ -215,6 +215,19 @@ alert_spike_baseline:
   fr: "En alertant dès que les prix étaient déjà hauts dans la dernière heure, avec autant d'alertes : {baseline} %."
   nl: "Alerteren zodra de prijzen het afgelopen uur al hoog waren, met evenveel alerts: {baseline}%."
   de: "Warnen, sobald die Preise in der letzten Stunde schon hoch waren, mit gleich vielen Warnungen: {baseline} %."
+figure_outlook:
+  en: "{what}, Elia's day-ahead forecast from {start} to {end}: {low} to {high}, highest at {peak}."
+  fr: "{what}, prévision day-ahead d'Elia du {start} à {end} : de {low} à {high}, au plus haut à {peak}."
+  nl: "{what}, day-aheadprognose van Elia van {start} tot {end}: {low} tot {high}, het hoogst om {peak}."
+  de: "{what}, Day-Ahead-Prognose von Elia vom {start} bis {end}: {low} bis {high}, am höchsten um {peak}."
+figure_outlook_none:
+  en: "{what}: no day-ahead forecast from Elia collected for {start} to {end}."
+  fr: "{what} : aucune prévision day-ahead d'Elia collectée du {start} à {end}."
+  nl: "{what}: geen day-aheadprognose van Elia verzameld van {start} tot {end}."
+  de: "{what}: keine Day-Ahead-Prognose von Elia erfasst vom {start} bis {end}."
+fc_load: {en: "Total load", fr: "Charge totale", nl: "Totale belasting", de: "Gesamtlast"}
+fc_wind: {en: "Wind power", fr: "Production éolienne", nl: "Windproductie", de: "Windstrom"}
+fc_solar: {en: "Solar power", fr: "Production solaire", nl: "Zonne-energie", de: "Solarstrom"}
 figure_spike_risk:
   en: "Price spike risk for the {minutes} minutes from {quarter}: riskier than {rank}% of the quarter-hours of {test_from} to {test_to}, scored by our model on the public data of that moment; it alerts from {alert_from}%. On that test, which it never saw in training, {precision}% of its alerts were followed by an imbalance price above {threshold}, against {baseline}% for alerting whenever prices were already high in the last hour."
   fr: "Risque de pic de prix pour les {minutes} minutes à partir de {quarter} : plus risqué que {rank} % des quarts d'heure du {test_from} au {test_to}, selon notre modèle sur les données publiques de ce moment ; il alerte à partir de {alert_from} %. Sur ce test, jamais vu à l'entraînement, {precision} % de ses alertes ont été suivies d'un prix de déséquilibre au-dessus de {threshold}, contre {baseline} % en alertant dès que les prix étaient déjà hauts dans la dernière heure."

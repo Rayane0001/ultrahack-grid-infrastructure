@@ -8,6 +8,7 @@ import pytest
 from onrecord import db as dbm
 from onrecord.collect import elia
 from onrecord.facts import alerts, events
+from onrecord.render import hm
 from onrecord.surfaces.digest import alert_text
 
 
@@ -87,3 +88,34 @@ def test_spike_risk_on_request(live, monkeypatch):  # P1 asked through Q7: the l
                                 "riskier than 96% of")
     assert "84% of its alerts were followed by an imbalance price above 286.00 EUR/MWh, against 71%" in line.text
     assert line.source.url.endswith("/scoreboard")
+
+
+def test_grid_outlook_for_the_hours_asked(live, monkeypatch):  # Q7 grid_outlook: Elia's forecasts, then spike risk
+    from datetime import timedelta
+    from urllib.parse import unquote_plus
+
+    from onrecord.ask import ask
+    from onrecord.facts.events import iso, ts
+    from tests.fakes import fake_llm, understood
+
+    conn, risk = live
+    alerts.spike(conn, as_of=dbm.now())
+    now = ts(dbm.now())
+    start = now.replace(second=0) + timedelta(minutes=-now.minute % 15)
+    quarters = [iso(start + timedelta(minutes=15 * i)) for i in range(12)]  # 3 hours stored, 2 asked
+    elia.store(conn, "ods002_da", [{"datetime": q, "dayaheadforecast": 10000 + 100 * i}
+                                   for i, q in enumerate(quarters)], live=True)
+    elia.store(conn, "ods086_da", [{"datetime": q, "dayaheadforecast": 3000 - 50 * i}
+                                   for i, q in enumerate(quarters)], live=True)
+    conn.commit()
+    fake_llm(monkeypatch, understood("figure", metric="grid_outlook"))
+    a = ask("I'm a system operator, can you do a forecast for the upcoming 2 hours on the grid?", conn=conn,
+            as_of=dbm.now())
+    load, wind, solar, spike = a.lines
+    assert load.text.startswith("Total load, Elia's day-ahead forecast from ")
+    assert load.text.endswith(f": 10,000 MW to 10,700 MW, highest at {hm(quarters[7])}.")  # 8 quarter-hours
+    assert f"datetime >= date'{quarters[0]}' and datetime < date'{quarters[8]}'" in unquote_plus(load.query)
+    assert wind.text.endswith(f": 2,650 MW to 3,000 MW, highest at {hm(quarters[0])}.")
+    assert "group_by=datetime" in wind.query
+    assert solar.kind == "absence" and solar.text.startswith("Solar power: no day-ahead forecast")
+    assert spike.text.startswith("Price spike risk for the 90 minutes from ")

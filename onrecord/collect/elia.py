@@ -136,8 +136,10 @@ def collect(conn, name: str, cfg: dict) -> int:
     if tcol is None:
         return store(conn, ds, fetch(ds), live=True)
     last = conn.execute(f"SELECT max({tcol}) FROM {tbl}").fetchone()[0]
-    since = (datetime.fromisoformat(last) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return store(conn, ds, fetch(ds, f'{tcol}>="{since}"'), live=True)
+    since = datetime.fromisoformat(last) - timedelta(days=1)
+    if "api" in DATASETS[ds]:  # forecasts run days ahead and are revised: from a day ago, not from the last row
+        since = min(since, datetime.now(UTC) - timedelta(days=1))
+    return store(conn, ds, fetch(ds, f'{tcol}>="{since.strftime("%Y-%m-%dT%H:%M:%SZ")}"'), live=True)
 
 
 def load_fixture(conn, ds: str, path) -> int:

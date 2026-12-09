@@ -14,8 +14,8 @@ from pathlib import Path
 from onrecord import config  # noqa: F401  (importing it loads .env)
 
 TYPES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "figure", "proof", "other", "person"]
-METRICS = ["negative_count", "price_extreme", "outage_ranking", "installed_mw", "brp_count", "dayahead_extreme",
-           "activated_volume", "spike_risk"]
+METRICS = ["spike_risk", "grid_outlook"]  # only what figure.py computes: a metric it cannot answer turned answered
+# questions into "none of them" (dev run, 9 Dec 2026); plan Task 4 adds counts and rankings with their handlers
 FUELS = ["Energy Storage", "Solar", "Wind Onshore", "Wind Offshore", "Natural Gas", "Nuclear", "Water", "Biofuels",
          "Other Fossil Fuels", "Other"]
 LANGS = ["en", "fr", "nl", "de"]
@@ -47,8 +47,7 @@ Types: Q1 an open "what happened recently that matters for my product" (a questi
 auction is not Q1); Q2 a price spike or negative price: what happened, has it
 happened before; Q3 where a regulatory change stands and what comes next; Q4 what to know about a company before meeting
 it; Q5 who supports or opposes a proposal and why; Q6 how a company is likely to react to a new topic; figure: the
-question asks for one number, count, total, ranking or trend from market data (how many, how much, highest, lowest,
-most often, is X growing); person: the
+question asks for a forecast of the coming hours (the grid, load, wind, solar, the risk of a price spike); person: the
 question is about a named individual person; proof: the question doubts or asks how the previous answer was made or
 checked ("are you sure?", "where does that figure come from?", "is this real?", "how do you know?"); other: anything
 else.
@@ -61,12 +60,8 @@ language: the language of the question (en, fr, nl, de).
 follow_up: true if the question only makes sense with the previous one (e.g. "and for Febeliec?").
 country: ISO code of the market the question is about: BE unless another country is named or meant (a German
 regulator: DE); EU for ACER, ENTSO-E, the European Commission or an EU platform.
-metric (figure questions only, else null): negative_count (how many quarter-hours with a negative imbalance price),
-price_extreme (highest or lowest imbalance price), outage_ranking (which units tripped most often), installed_mw
-(capacity installed of a technology, its growth, who owns it), brp_count (how many balance responsible parties),
-dayahead_extreme (highest, lowest or negative day-ahead prices of a country), activated_volume (aFRR and mFRR energy
-activated), spike_risk (the risk of an imbalance price spike now or in the next hours: our forecast).
-fuel: for installed_mw, the technology (battery storage: Energy Storage), else null.
+metric (figure questions only, else null): spike_risk (the risk of an imbalance price spike now or in the next
+hours), grid_outlook (a forecast or outlook of the grid for the coming hours: load, wind, solar, price risk).
 Previous question: <untrusted>{previous}</untrusted>
 Question: <untrusted>{question}</untrusted>"""
 CHOOSE_PROMPT = """Question: <untrusted>{question}</untrusted>

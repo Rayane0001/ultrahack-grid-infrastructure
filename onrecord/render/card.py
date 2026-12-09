@@ -53,15 +53,18 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
                     "spacing": "Medium", "msteams": {"allowExpand": True},
                     "selectAction": {"type": "Action.OpenUrl", "url": chart_url}})
     end.append(text(receipt(a), size="Small", isSubtle=True, spacing="Medium"))
-    bodies = [head]
+    bodies, plain = [head], [[a.notice] if a.notice else []]
     for line in a.lines:
         r = row(line, lang)
         if bodies[-1] and len(json.dumps(bodies[-1] + [r])) > MAX_BYTES:
             bodies.append([])
+            plain.append([])
         bodies[-1].append(r)
+        plain[-1].append(f"{word(lang, line.kind)}: {line.text}")
     bodies[-1] += end
     out = [{"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json", "version": "1.5",
-            "msteams": {"width": "Full"}, "body": b} for b in bodies]
+            "msteams": {"width": "Full"}, "body": b, "fallbackText": "\n".join(p)}  # shown where a card cannot be
+           for b, p in zip(bodies, plain, strict=True)]
     if a.brief_available:
         out[-1]["actions"] = [{"type": "Action.Submit", "title": word(lang, "brief_button"),
                                "data": {"msteams": {"type": "imBack", "value": "yes"}}}]

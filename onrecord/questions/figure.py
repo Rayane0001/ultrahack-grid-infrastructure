@@ -1,10 +1,17 @@
 """Question type "figure" (Q7): one number, count, ranking or trend from market data, computed by code."""
 import bisect
 import os
+import re
+from datetime import timedelta
 
 from onrecord.answer import Line, Searched, Source
+from onrecord.collect import elia, sources
+from onrecord.facts.events import api, iso, ts
 from onrecord.questions import HISTORY_START, Candidates, Item
-from onrecord.render import day, eur, num, t, when
+from onrecord.render import day, eur, hm, mw, num, t, when, word
+
+HOURS = re.compile(r"(\d{1,2})\s*(?:h\b|hours?|heures?|uur|stunden?)", re.I)
+OUTLOOK_HOURS, FORECASTS = 6, {"ods002_da": "fc_load", "ods086_da": "fc_wind", "ods210_da": "fc_solar"}
 
 
 def spike_risk(conn, lang: str, as_of: str) -> Item:
@@ -29,7 +36,41 @@ def spike_risk(conn, lang: str, as_of: str) -> Item:
     return Item(Line(kind="fact", text=text, source=src), allowed, [], source_name="ods162")
 
 
+def forecast(conn, ds: str, lang: str, start: str, end: str, as_of: str) -> Item:
+    """One series of Elia's day-ahead forecast over the window, as known at as_of, with the query that returns it."""
+    cfg, what = elia.DATASETS[ds], word(lang, FORECASTS[ds])
+    has = conn.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (f"elia_{ds}",)).fetchone()
+    rows = has and conn.execute(f"SELECT datetime, dayaheadforecast v, first_seen FROM elia_{ds} WHERE datetime >= ? "
+                                "AND datetime < ? AND first_seen <= ? ORDER BY datetime",
+                                (start, end, as_of)).fetchall()
+    span = dict(what=what, start=when(start, lang), end=hm(end))
+    if not rows:
+        text, allowed = t(lang, "figure_outlook_none", **span)
+        return Item(Line(kind="absence", text=text), allowed, [], source_name=ds)
+    peak = max(rows, key=lambda r: r["v"])
+    text, allowed = t(lang, "figure_outlook", **span, low=mw(min(r["v"] for r in rows), lang),
+                      high=mw(peak["v"], lang), peak=hm(peak["datetime"]))
+    where = " and ".join([f"datetime >= date'{start}' and datetime < date'{end}'"] + [cfg["where"]] * ("where" in cfg))
+    query = api(cfg["api"], where, cfg["select"]) + "&limit=100" + "&group_by=datetime" * ("group_by" in cfg)
+    seen = max(r["first_seen"] for r in rows)
+    src = Source(sources()[ds]["title"], f"{elia.PAGE}/{cfg['api']}/", seen, seen)
+    return Item(Line(kind="fact", text=text, source=src, query=query), allowed, [], source_name=ds)
+
+
+def outlook(conn, u: dict, as_of: str) -> list[Item]:
+    """The next hours asked (6 if none), from the next quarter-hour: Elia's forecasts, then our spike risk."""
+    hours = int(m[1]) if (m := HOURS.search(u.get("question") or "")) else OUTLOOK_HOURS
+    now = ts(as_of)
+    start = now.replace(second=0, microsecond=0) + timedelta(minutes=-now.minute % 15)
+    end = iso(start + timedelta(hours=min(hours, 24)))
+    return [forecast(conn, ds, u["language"], iso(start), end, as_of) for ds in FORECASTS] + [
+        spike_risk(conn, u["language"], as_of)]
+
+
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
+    if u.get("metric") == "grid_outlook":
+        return Candidates([], Searched(["Elia day-ahead forecasts", "spike model scores"], as_of[:10], as_of[:10],
+                                       len(FORECASTS) + 1), extra=outlook(conn, u, as_of))
     if u.get("metric") == "spike_risk":
         return Candidates([], Searched(["spike model scores"], as_of[:10], as_of[:10], 1),
                           extra=[spike_risk(conn, u["language"], as_of)])

@@ -50,6 +50,7 @@ def test_a_line_without_source_leaves_no_empty_column():
 
     [c] = card.cards(a)
     assert not empty(c) and "Nothing new." in json.dumps(c)
+    assert c["fallbackText"] == "No profile set.\nNOT FOUND: Nothing new."  # where Teams cannot show the card
 
 
 def test_thumbs_become_ratings(db, monkeypatch):

@@ -17,8 +17,7 @@ def route(conn, u: dict) -> dict:
     (a regulator or TSO stays what's new). What's new on a topic no profile follows: the full-text search."""
     country = u.get("country") or "BE"  # answers logged before 9 Dec 2026 have no country: they were Belgian
     keeps_party = u["type"] in ("Q4", "Q6") and u.get("party")
-    neighbour_prices = u["type"] == "figure" and u.get("metric") == "dayahead_extreme"
-    if country not in HOME and not keeps_party and not neighbour_prices:
+    if country not in HOME and not keeps_party:
         return {**u, "type": "other", "market": country}
     if u["type"] == "Q1" and u.get("party"):
         p = parties.find(conn, u["party"])

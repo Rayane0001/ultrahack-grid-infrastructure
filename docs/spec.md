@@ -123,6 +123,10 @@ Each must work on any date since 22 May 2024 and any party in the registers.
 - Answer: the likely stance, marked "prediction", with the closest past quotes and the measured rate (62% against 38% for "same as usual"), or "no prior position found". Specific points are not predicted, or else marked as a guess (19% hit rate). No role play. Every prediction goes into the prediction ledger (M5).
 - Test: a topic with no precedent returns "no prior position found".
 
+**Q7. "Can you forecast the grid for the next 5 hours?" / "Is there a spike risk now?"** Done: 2026-12-09
+- Answer, written by code: Elia's day-ahead forecast of load, wind and solar over the hours asked (6 if none), each line with the Elia query that returns it, or "no forecast collected" per series; then the latest live spike-risk score (P1), ranked against its 2026 test, with the test's hit rate and baseline. The model only picks the type and metric (`grid_outlook`, `spike_risk`); counts and rankings from market data come with their own handlers, not before.
+- Test: `test_grid_outlook_for_the_hours_asked`, `test_spike_risk_on_request` (P1_P2).
+
 ### 5.3 What the tool says without being asked
 
 | ID | Requirement | Test | Done |

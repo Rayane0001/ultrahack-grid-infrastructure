@@ -62,10 +62,15 @@ class Answer:
     chart: dict | None = None
     notice: str | None = None  # e.g. "no profile: unfiltered" (U7), "not covered" (F7), refusal (V10)
     id: int | None = None  # answer_log row, for ratings (S5)
+    # F13: the model's own reasoning, apart from the lines: position, points (kind, text, basis), confidence,
+    # least_sure, model, read (record lines given), deleted (sentences removed by code)
+    analysis: dict | None = None
 
     def to_dict(self) -> dict:
         d = asdict(self)
         d["searched"]["from"], d["searched"]["to"] = d["searched"].pop("start"), d["searched"].pop("end")
+        if d["analysis"] is None:  # present only when asked for: every other answer keeps its shape
+            del d["analysis"]
         return d
 
     @classmethod

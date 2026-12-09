@@ -5,6 +5,7 @@ import re
 import time
 from datetime import datetime
 
+from onrecord import analysis as analysism
 from onrecord import db as dbm
 from onrecord import llm, profiles
 from onrecord.answer import Answer, Line, Receipt, Searched
@@ -23,6 +24,17 @@ MAX_ITEMS = llm.MAX_ITEMS
 DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung)\s+"
                     r"(daily|weekly|off|stop|now|maintenant|nu|jetzt)\s*$", re.I)
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
+# F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
+# that answer's question
+ADVICE = re.compile(
+    r"\b(?:advi[cs]e|recommend\w*|should (?:we|elia)|what should i (?:do|say|ask|raise|expect|propose)|what if|if we|"
+    r"good idea|pros and cons|what do you think|(?:your|our) (?:view|take|opinion|analysis|reading)|"
+    r"would be the impact|analysis|"
+    r"conseil\w*|recommand\w*|devrions|devrait-on|faut-il|et si|si (?:on|nous)|bonne idée|qu'en pense\w*|"
+    r"(?:ton|votre) (?:avis|analyse)|quel serait l'impact|analyse|"
+    r"advies|adviseer\w*|aanbevel\w*|aanrad\w*|moeten we|wat als|als we|goed idee|wat denk\w*|(?:uw|jouw) mening|"
+    r"empfehl\w*|sollten wir|was wäre,? wenn|wenn wir|gute idee|was denk\w*|einschätzung)\b", re.I)
+FOLLOW_UP_WORDS = 6
 
 
 def handler(qtype: str):
@@ -54,8 +66,11 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
+    advise, only, asked = bool(ADVICE.search(question)), False, question
     if prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
         question, u, brief = prev["question"], prev["understood"], True
+    elif prev and advise and len(question.split()) <= FOLLOW_UP_WORDS:  # F13: the analysis of the previous question
+        question, u, only, asked = prev["question"], prev["understood"], True, f"{prev['question']} {question}"
     elif qtype:
         u = {"type": qtype, "party": None, "topic": None, "period_from": None, "period_to": None,
              "language": language or (urow and urow["language"]) or "en", "follow_up": False, "country": "BE",
@@ -88,12 +103,15 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if len(named) == 1:  # "what matters for mFRR?": the question names the product, for this answer only
         profile, u = named[0], {**u, "named": True}
     cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
+    if only and u["type"] == "Q1":  # what was new then is no longer new now: the lines that answer showed
+        cands = analysism.logged(conn, prev.get("answer")) or cands
     step("search")
 
     reading, items = None, cands.items
     limit = cands.limit or MAX_ITEMS
-    chosen = items if brief or len(items) <= limit else items[:limit] if cands.ordered else None
-    if u["type"] == "other" and items and not brief:  # a full-text hit is shown only if the model says it answers
+    chosen = [] if only else items if brief or len(items) <= limit else items[:limit] if cands.ordered else None
+    # a full-text hit is shown only if the model says it answers
+    if u["type"] == "other" and items and not brief and not only:
         chosen = None
     if chosen is None:
         out = llm.choose(question, [{"id": i.key, "text": i.line.text} for i in items])
@@ -105,8 +123,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     step("choose")
 
     names = names + [i.line.text for i in items]
-    extra = cands.extra + ([cands.reading] if cands.reading else [])
-    if not chosen and not any(i.line.kind in ("absence", "fact", "prediction") for i in extra):  # the handler's own
+    extra = [] if only else cands.extra + ([cands.reading] if cands.reading else [])
+    # unless the handler wrote its own
+    if not only and not chosen and not any(i.line.kind in ("absence", "fact", "prediction") for i in extra):
         extra.append(_absence(cands.searched, lang))
     kept = []
     for it in chosen + extra:
@@ -119,6 +138,17 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if reading and (reasons := check_line(reading, kind="reading", names=names, language=lang)):
         rejected.append({"fact_ids": [], "text": reading, "reasons": reasons})
         reading = None
+    written, cited = None, []
+    if advise and u["type"] != "proof":  # F13: asked for, so the answer waits for it
+        written, deleted, m, cited = analysism.write(conn, asked, u, cands, names, lang, as_of,
+                                              lambda it: not _reasons(conn, it, names, lang))
+        meta += m
+        rejected += deleted
+        if cited and all(i.line.kind == "absence" for i in kept):  # "nothing found" is no longer true as shown
+            kept = []
+        if only and not written and not deleted:  # nothing in the record to reason on: said, with where it looked
+            kept.append(_absence(cands.searched, lang))
+        step("analysis")
 
     notice = cands.notice
     if not chosen and u["type"] == "other":  # F7; the model may find none of the items relevant
@@ -133,9 +163,14 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
         notice = " ".join(filter(None, [t(lang, "first_contact")[0] if first else None, hint, notice]))
+    if only:
+        notice = t(lang, "analysis_of", question=question)[0]
+    if advise and not written and deleted:
+        notice = " ".join(filter(None, [notice, t(lang, "analysis_dropped")[0]]))
     brief_available = not brief and 0 < len(chosen) < len(items)
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
-                   notice=notice, reading=reading, brief_available=brief_available)
+                   notice=notice, reading=reading, brief_available=brief_available, analysis=written, only=only,
+                   cited=cited)
 
 
 def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
@@ -212,7 +247,7 @@ def _months(published: str, as_of: str) -> int:
 
 
 def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
-            notice=None, reading=None, brief_available=False) -> Answer:
+            notice=None, reading=None, brief_available=False, analysis=None, only=False, cited=()) -> Answer:
     late = stale(conn, {i.source_name for i in kept if i.source_name})
     dead = {r[0] for r in conn.execute("SELECT url FROM link_check WHERE ok = 0")}
     for it in kept:
@@ -221,16 +256,17 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
             src.dead_link = src.url in dead
             if (m := _months(src.published, as_of)) > 12:  # F5
                 it.line.age_months = m
+    shown = list({id(i.line): i for i in [*kept, *cited]}.values())  # F13: a line under a point is a line shown
     receipt = Receipt(
-        links_ok=sum(1 for i in kept if i.line.source and not i.line.source.dead_link),
-        quotes_verified=sum(1 for i in kept for f in i.facts if f["kind"] == "quote"),
-        figures_recomputed=sum(len(NUMBER.findall(a)) for i in kept if i.line.kind != "quote"
+        links_ok=sum(1 for i in shown if i.line.source and not i.line.source.dead_link),
+        quotes_verified=sum(1 for i in shown for f in i.facts if f["kind"] == "quote"),
+        figures_recomputed=sum(len(NUMBER.findall(a)) for i in shown if i.line.kind != "quote"
                                for a in i.allowed if a in i.line.text),
         lines_rejected=len(rejected), seconds=round(time.monotonic() - t0, 1),
-        sources=sorted({i.line.source.title for i in kept if i.line.source}))
+        sources=sorted({i.line.source.title for i in shown if i.line.source}))
     answer = Answer(type=u["type"], language=lang, as_of=as_of, lines=[i.line for i in kept], searched=cands.searched,
-                    receipt=receipt, reading=reading, brief_available=brief_available, chart=cands.chart,
-                    notice=notice)
+                    receipt=receipt, reading=reading, brief_available=brief_available,
+                    chart=None if only else cands.chart, notice=notice, analysis=analysis)
     tokens = sum(m.get("input_tokens", 0) + m.get("output_tokens", 0) for m in meta)
     answer.id = conn.execute(
         "INSERT INTO answer_log (at, question, profile, channel, type, facts, rejected, timings, tokens, answer)"
@@ -244,7 +280,7 @@ def _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings
             conn.execute("UPDATE user SET last_question = ? WHERE id = ?",
                          (json.dumps({"question": question, "understood": u, "answer": answer.id}), urow["id"]))
         conn.execute("UPDATE user SET language = ? WHERE id = ?", (lang, urow["id"]))
-        if u["type"] == "Q1":  # U4: last update and shown facts change only with a Q1 answer or a digest
+        if u["type"] == "Q1" and not only:  # U4: last update and shown facts change only with a Q1 answer or a digest
             # a product named, or a look back over months: the rest stays new, so the instant does not move
             mark_seen(conn, urow["id"],
                       None if u.get("named") or q1.looking_back(u, as_of) or q1.recent(u, as_of) else as_of,

@@ -91,6 +91,15 @@ a.fig { color: inherit; font-weight: 700; text-decoration-color: var(--blue); te
 .flag { color: var(--ink); border: 1px dashed var(--ink); display: inline-block; padding: 0 .35rem; margin-right: .3rem; }
 p.reading { padding: .8rem .1rem; margin: 0; border-bottom: 1px solid var(--rule); }
 .brief-offer { font-weight: 700; margin: .9rem 0 .3rem; }
+/* the analysis: ours, so dashed like a reading, and set apart from the sourced lines */
+.analysis { border: 2px dashed var(--ink); padding: .2rem .8rem .7rem; margin: 1rem 0 .3rem; }
+.analysis h3 { margin: .6rem 0 0; font-size: 1rem; }
+.analysis .kind { border-style: dashed; }
+.analysis .position { font-weight: 600; margin: .7rem 0; }
+.analysis ul { list-style: none; margin: 0; padding: 0; }
+.analysis li { padding: .65rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.more button { background: var(--ink); color: var(--yellow); border: 2px solid var(--ink); padding: .4rem .8rem;
+  min-height: 2.75rem; font: inherit; font-weight: 700; cursor: pointer; }
 .receipt { background: var(--ink); color: var(--paper); font-size: .82rem; padding: .55rem .7rem; margin: .8rem 0 0;
   border-radius: 0 0 4px 4px; }
 .chart { margin: 1rem 0 0; }

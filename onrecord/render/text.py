@@ -5,6 +5,7 @@ from datetime import datetime
 
 from onrecord.answer import Answer, Line
 from onrecord.render import LANGS, day, local, num, t, word
+from onrecord.render import analysis as block
 from onrecord.verify import NUMBER
 
 
@@ -45,8 +46,11 @@ def plain(a: Answer) -> str:
         out += [f"   {n}" for n in notes(line, lang)]
     if a.reading:
         out.append(f"{word(lang, 'reading')}  {a.reading}")
+    out += block.plain(a)
     if a.brief_available:
         out.append(word(lang, "brief_offer"))
+    if block.offered(a):
+        out.append(word(lang, "analysis_offer"))
     return "\n".join([*out, receipt(a)])
 
 
@@ -62,8 +66,11 @@ def markdown(a: Answer) -> str:
         out += [f"   _{n}_" for n in notes(line, lang)]
     if a.reading:
         out.append(f"**{word(lang, 'reading')}** {a.reading}")
+    out += block.markdown(a)
     if a.brief_available:
         out.append(word(lang, "brief_offer"))
+    if block.offered(a):
+        out.append(word(lang, "analysis_offer"))
     return "\n\n".join([*out, f"<sub>{receipt(a)}</sub>"])
 
 
@@ -116,6 +123,7 @@ def html_lines(a: Answer, bare: bool = False) -> str:
                    f'{html.escape(a.reading)}</p>')
     if bare:
         return "\n".join(out)
+    out += block.as_html(a)
     if a.brief_available:
         out.append(f'<p class="brief-offer">{word(lang, "brief_offer")}</p>')
     out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')

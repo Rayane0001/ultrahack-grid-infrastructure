@@ -8,6 +8,9 @@
   </figure>
   {% endif %}
   <div class="actions">
+    {% if answer.lines and not answer.analysis and answer.type not in ['proof', 'profile', 'digest'] %}
+    <form method="post" action="/ask" class="more"><button name="q" value="our analysis">Our analysis</button></form>
+    {% endif %}
     <form method="post" action="/rate/{{ answer.id }}" class="rate">
       <span>Was this useful?</span>
       <button name="rating" value="useful">Useful</button>

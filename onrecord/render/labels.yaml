@@ -393,10 +393,10 @@ q8_outage:
   nl: "{unit}: gedwongen uitval bezig sinds {start}, {mw} onbeschikbaar, gepland einde {end}; melding van {notice}. In de {minutes} minuten na zo'n melding volgde een onbalansprijs in de top {top}% in {after}% van de gevallen, tegen {any}% op een willekeurig moment ({n} meldingen sinds {since})."
   de: "{unit}: ungeplanter Ausfall seit {start}, {mw} nicht verfügbar, geplantes Ende {end}; Meldung vom {notice}. In den {minutes} Minuten nach einer solchen Meldung folgte in {after} % der Fälle ein Ausgleichsenergiepreis im obersten {top} %, gegenüber {any} % zu beliebiger Zeit ({n} Meldungen seit {since})."
 q8_no_outage:
-  en: "No forced outage of {mw} or more is running, by Elia's notices ({source}; latest notice collected {seen})."
-  fr: "Aucun arrêt forcé de {mw} ou plus en cours, d'après les avis d'Elia ({source} ; dernier avis collecté le {seen})."
-  nl: "Geen gedwongen uitval van {mw} of meer bezig, volgens de meldingen van Elia ({source}; laatste melding verzameld op {seen})."
-  de: "Kein ungeplanter Ausfall von {mw} oder mehr läuft, laut den Meldungen von Elia ({source}; letzte Meldung erfasst am {seen})."
+  en: "No forced outage of {mw} or more is running, by Elia's outage notices (latest collected {seen})."
+  fr: "Aucun arrêt forcé de {mw} ou plus en cours, d'après les avis d'arrêt d'Elia (dernier collecté le {seen})."
+  nl: "Geen gedwongen uitval van {mw} of meer bezig, volgens de uitvalmeldingen van Elia (laatste verzameld op {seen})."
+  de: "Kein ungeplanter Ausfall von {mw} oder mehr läuft, laut den Ausfallmeldungen von Elia (letzte erfasst am {seen})."
 q8_outage_unread:
   en: "Forced outages: Elia's notices ({source}) have not been collected here, so nothing is shown."
   fr: "Arrêts forcés : les avis d'Elia ({source}) n'ont pas été collectés ici, rien n'est donc affiché."
@@ -446,6 +446,15 @@ figure_beyond:
   nl: "Deze vooruitblik beslaat de komende {hours} uur, tot {limit}: verder zijn de day-aheadprijzen niet gepubliceerd, en wij voorspellen niets voorbij wat gepubliceerd is."
   de: "Dieser Ausblick umfasst die nächsten {hours} Stunden, bis {limit}: weiter sind die Day-Ahead-Preise nicht veröffentlicht, und wir sagen nichts über das Veröffentlichte hinaus voraus."
 # Figures over a past period (Q7, questions/counts.py)
+q2_no_event: {en: "No rare imbalance price or shortfall {period}.", fr: "Aucun prix de déséquilibre ni déficit rare {period}.", nl: "Geen zeldzame onbalansprijs of tekort {period}.", de: "Kein seltener Ausgleichspreis oder Fehlbetrag {period}."}
+q2_not_validated:
+  en: "Elia has not yet published its validated prices {period} (about a day later): the figures below are its near-real-time feed, not yet checked for rare events."
+  fr: "Elia n'a pas encore publié ses prix validés {period} (environ un jour plus tard) : les chiffres ci-dessous viennent de son flux quasi temps réel, pas encore vérifiés pour les événements rares."
+  nl: "Elia heeft zijn gevalideerde prijzen {period} nog niet gepubliceerd (ongeveer een dag later): de cijfers hieronder komen uit zijn bijna-realtime feed, nog niet gecontroleerd op zeldzame gebeurtenissen."
+  de: "Elia hat seine validierten Preise {period} noch nicht veröffentlicht (etwa einen Tag später): die Zahlen unten stammen aus seinem Echtzeit-Feed, noch nicht auf seltene Ereignisse geprüft."
+no_such_day: {en: "There is no such date as {day}: nothing to look up.", fr: "La date {day} n'existe pas : rien à chercher.", nl: "De datum {day} bestaat niet: niets op te zoeken.", de: "Das Datum {day} gibt es nicht: nichts nachzuschlagen."}
+on_day: {en: "on {day}", fr: "le {day}", nl: "op {day}", de: "am {day}"}
+from_to: {en: "from {start} to {end}", fr: "du {start} au {end}", nl: "van {start} tot {end}", de: "vom {start} bis {end}"}
 count_prices:
   en: "Imbalance price from {start} to {end} ({n} quarter-hours): average {mean}, highest {high} on {high_at}, lowest {low}."
   fr: "Prix de déséquilibre du {start} au {end} ({n} quarts d'heure) : moyenne {mean}, maximum {high} le {high_at}, minimum {low}."

@@ -127,6 +127,14 @@ def test_a_past_day_of_prices_is_its_events_and_a_company_s_money_is_not_a_price
     assert route(db, {**understood("Q1"), **hour}, "2025-07-15T12:00:00Z")["type"] == "Q1"
     money = understood("figure", party="Yuso", topic="aFRR revenue", metric="price_stats")
     assert route(db, money, "2026-12-07T12:00:00Z")["type"] == "other"
+    why = understood("Q1", topic="imbalance prices")  # the week's events explained, not the week's feed
+    assert route(db, why, "2026-12-07T12:00:00Z", "Why were imbalance prices high last week?")["type"] == "Q2"
+    assert route(db, why, "2026-12-07T12:00:00Z", "What's new on imbalance prices?")["type"] == "Q1"
+    yesterday = {**understood("Q1", topic="Belgian balancing market"), **day}
+    assert route(db, yesterday, "2025-07-08T12:00:00Z")["type"] == "Q2"
+    offshore = understood("Q1", topic="offshore wind in Belgium")  # the client feed follows "offshore", not wind
+    assert route(db, offshore, "2026-12-07T12:00:00Z")["type"] == "other"
+    assert route(db, understood("Q1", topic="battery storage operators"), "2026-12-07T12:00:00Z")["type"] == "Q1"
     now = understood("Q6", topic="grid critical status", metric="critical_now")  # no company: the figure named
     assert route(db, now, "2026-12-07T12:00:00Z")["type"] == "figure"
     assert route(db, {**now, "party": "Febeliec", "metric": None}, "2026-12-07T12:00:00Z")["type"] == "Q6"
@@ -144,3 +152,11 @@ def test_a_plant_named_for_a_brief_is_its_owner_and_an_unknown_name_in_the_recor
     assert route(elia_db, understood("Q4"), as_of, q)["party"] == "Aspiravi"  # h-v-en-harelbeke
     assert route(elia_db, understood("Q4", party="Estor-Lux"), as_of)["type"] == "other"  # h-q4-en-estor
     assert route(elia_db, understood("Q4", party="Zorglub Energy"), as_of)["type"] == "Q4"  # nowhere: where we looked
+
+
+def test_a_date_that_does_not_exist_is_said_not_a_crash(db, monkeypatch):  # x-trap-no-such-day, VM model, 9 Dec
+    fake_llm(monkeypatch, {**understood("Q2", topic="price spike"), "period_from": "2026-02-30T00:00:00Z",
+                           "period_to": "2026-02-30T23:59:59Z"})
+    a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)
+    assert [x.kind for x in a.lines] == ["absence"]
+    assert a.lines[0].text.startswith("There is no such date as 2026-02-30")

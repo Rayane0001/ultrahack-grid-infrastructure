@@ -7,7 +7,7 @@ from onrecord.facts import parties
 from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts
 from onrecord.questions.q3 import NAMED
-from onrecord.tags import tag
+from onrecord.tags import profiles, tag
 
 HOME = ("BE", "EU")
 # words that name no subject: "the most impressive event of 2025" is what's new over that year, not a search
@@ -15,9 +15,15 @@ GENERIC = set("my our me product products market markets news update updates ene
               "week this last recent recently latest thing things anything everything important matters matter "
               "happened new developments today yesterday month year grid balancing event events most biggest big major "
               "key main top notable impressive remarkable significant regulation regulatory weekly daily monthly "
-              "yearly annual overview summary recap review report".split())
-PRICES = re.compile(r"pric|prix|prij|preis|imbalance|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
+              "yearly annual overview summary recap review report operator operators company companies player players "
+              "participant participants dernier dernière derniers dernières récent récente récents récentes laatste "
+              "recente neueste letzte aktuelle".split())
+PRICES = re.compile(r"pric|prix|prij|preis|imbalance|balanc|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
                     r"spike|shortfall|surplus|grid|r[ée]seau", re.I)
+WHY = re.compile(r"\b(?:why|pourquoi|waarom|warum)\b", re.I)
+DECIDED = set("decision decisions decide decided decides ruling rulings approved validated décision décisions décidé "
+              "décidée validé beslissing beslissingen besluit besluiten beslist entscheidung entscheidungen "
+              "entschieden".split())  # "what did the CREG decide recently?": its newest decisions, no file named
 SAID = set("consultation consultations response responses said say says position positions statement statements "
            "letter letters view views opinion opinions stance stances".split())  # what a party said, no file named
 
@@ -42,6 +48,8 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
             and ts(u["period_to"]) - ts(u["period_from"]) <= timedelta(hours=48) \
             and ts(u["period_to"]) <= ts(as_of) - timedelta(hours=12) and PRICES.search(u.get("topic") or "prices"):
         return {**u, "type": "Q2"}  # "what happened to imbalance prices on 7 July 2025?": that day's events
+    if u["type"] == "Q1" and not u.get("party") and WHY.search(question) and PRICES.search(u.get("topic") or ""):
+        return {**u, "type": "Q2"}  # "why were imbalance prices high last week?": the week's events explained
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
             and u.get("metric") not in ("critical_now", "spike_risk", *counts.METRICS):  # about now, or a past figure
         return {**u, "type": "Q2", "metric": None}
@@ -53,6 +61,10 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] in ("Q1", "other") and named and conn.execute("SELECT 1 FROM dossier WHERE id IN (?, ?)",
                                                                named).fetchone():
         return {**u, "type": "Q3"}  # "status of B3047?": the model said other
+    if u["type"] in ("Q1", "Q3", "other") and not named and (p := u.get("party") and parties.find(conn, u["party"])) \
+            and p["type"] == "regulator" and words(u.get("topic")) & DECIDED \
+            and not words(u.get("topic")) - GENERIC - DECIDED - words(u["party"]):
+        return {**u, "type": "Q3", "latest": p["name"]}  # its newest decisions, not one file the model picks
     if u["type"] == "other" and u.get("topic") and u.get("party") \
             and (p := parties.find(conn, u["party"])) and p["type"] == "regulator":
         return {**u, "type": "Q3"}  # "when did ACER decide on the pricing methodology?": the model said other
@@ -80,9 +92,15 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     return u
 
 
+def words(topic: str | None) -> set[str]:
+    return set(re.findall(r"[^\W\d]+", (topic or "").lower())) - STOP
+
+
 def unfollowed(topic: str | None) -> bool:
-    """A subject no profile follows, named by more than generic words (a year is a period)."""
-    return bool(topic) and not tag(topic) and bool(set(re.findall(r"[^\W\d]+", topic.lower())) - STOP - GENERIC)
+    """A subject no profile follows, named by more than generic words (a year is a period); or more than a profile's
+    own words ("offshore wind": the client profile follows "offshore", not wind; its feed answered with a PV plant)."""
+    covered = {w[:5] for k in tag(topic or "") for x in profiles()[k]["topics"] for w in words(x)}
+    return any(w[:5] not in covered for w in words(topic) - GENERIC if len(w) > 2)
 
 
 def plant(conn, question: str, as_of: str) -> str | None:

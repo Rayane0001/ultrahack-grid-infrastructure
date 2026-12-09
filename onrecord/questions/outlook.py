@@ -117,7 +117,7 @@ def outages(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item
                           source_name="ods202"))
     if items:
         return items, []
-    text, allowed = t(lang, "q8_no_outage", mw=mw(limit, lang), source="ods202", seen=when(seen, lang))
+    text, allowed = t(lang, "q8_no_outage", mw=mw(limit, lang), seen=when(seen, lang))
     src = Source("Elia Open Data ods202", f"{PAGE}/ods202/", seen, seen)
     return [], [Item(Line(kind="absence", text=text, source=src), allowed, [], source_name="ods202")]
 

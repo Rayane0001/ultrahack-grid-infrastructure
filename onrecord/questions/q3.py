@@ -9,7 +9,7 @@ from onrecord import llm
 from onrecord.answer import Line, Searched
 from onrecord.facts.dossiers import timeline
 from onrecord.facts.events import api
-from onrecord.questions import HISTORY_START, Candidates, Item, item, quote_item, titled
+from onrecord.questions import HISTORY_START, Candidates, Item, item, q1, quote_item, titled
 from onrecord.questions.q5 import STANCES, opening
 from onrecord.render import day, eur, num, t, word
 from onrecord.render.chart import timeline_chart
@@ -44,6 +44,12 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     files = conn.execute("SELECT count(*) FROM dossier").fetchone()[0]
     searched = Searched(["CREG decisions", "ACER decisions", "consultation letters"], HISTORY_START, as_of[:10], files)
     items, extra, chart = [], [], None
+    if u.get("latest"):  # "what did the CREG decide recently?": its newest decisions, one line per file
+        rows = dbm.visible(conn, as_of, "kind = 'step' AND json_extract(payload, '$.step') = 'decision' AND "
+                           "json_extract(payload, '$.date') <= ? AND dossier_id IN (SELECT id FROM dossier WHERE "
+                           "authority = ?)", (as_of[:10], u["latest"]))
+        rows.sort(key=lambda f: f["payload"]["date"], reverse=True)
+        return Candidates([q1.line(conn, f, lang) for f in rows[:10]], searched, ordered=True)
     formula = bool(FORMULA.search(text))
     about = u.get("topic") if u.get("follow_up") and u.get("topic") and not NAMED.search(text) else text
     did = dossier(conn, about, as_of, u.get("topic")) if not formula or NAMED.search(text) else None  # a follow-up

@@ -3,9 +3,9 @@ from datetime import datetime, timedelta
 
 from onrecord import db as dbm
 from onrecord.answer import Line, Searched, Source
-from onrecord.collect import energycharts
+from onrecord.collect import energycharts, sources
 from onrecord.facts.events import SOLAR_SWITCH
-from onrecord.questions import Candidates, Item, item
+from onrecord.questions import Candidates, Item, counts, item
 from onrecord.render import day, eur, hm, mw, t, when, word
 from onrecord.render.chart import event_chart
 
@@ -30,18 +30,26 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     rows = conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ?",
                         (lo, hi, as_of)).fetchone()[0]
     solar = "ods209" if hi >= SOLAR_SWITCH else "ods032"
-    searched = Searched(["ods134", "ods202", "ods031", "ods001", solar], lo[:10], hi[:10], rows)
-    if not cards:
-        return Candidates([], searched)
+    searched = Searched([sources()[x]["title"] for x in ("ods134", "ods202", "ods031", "ods001", solar)], lo[:10],
+                        hi[:10], rows)  # the reader sees the dataset's title, not its id
+    if not cards and not rows and not shift(as_of, -48) <= lo < hi:  # an older period with no rows: a gap, said
+        return Candidates([], searched)  # with where we looked
+    if not cards:  # "what happened on the balancing market yesterday?": no rare price or shortfall, the day's prices
+        start, end = day(lo, lang), day(shift(hi, -1 / 3600), lang)  # to 00:00 is the day before's last quarter
+        period, more = t(lang, "on_day", day=start) if start == end else t(lang, "from_to", start=start, end=end)
+        text, allowed = t(lang, "q2_no_event" if rows else "q2_not_validated", period=period)  # no rows: no events
+        stats = counts.price_stats(conn, lang, lo, hi, as_of)  # were looked for, none is claimed
+        return Candidates([Item(Line(kind="absence", text=text), allowed + more, []), *stats], searched, ordered=True)
     c, items, named = cards[0]["payload"], [], set()
     for n, f in enumerate(cards):  # each event after the units that tripped before it, a unit named once
         units = [x for x in sorted(f["payload"]["units"], key=lambda x: -x["lost_mw"]) if x["fact_id"] not in named]
         named |= {x["fact_id"] for x in units}
-        items += [outage(conn, x, as_of, lang) for x in units] + [event(f, lang)]
+        items += [outage(conn, x, as_of, lang) for x in units] + [event(f, lang, dated=len(cards) > 1)]
         if n == 0 and c["covered"]:
             items.append(precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang))
     return Candidates([i for i in items if i], searched, chart=chart(conn, c, as_of, lang),
-                      reading=dayahead(conn, c, as_of, lang))
+                      reading=dayahead(conn, c, as_of, lang), ordered=len(cards) > 1)  # a week: the largest first, not
+    # the model's pick (it left out the 14,400 EUR/MWh shortfall of "why were prices high last week?")
 
 
 def outage(conn, unit: dict, as_of: str, lang: str) -> Item | None:
@@ -57,7 +65,8 @@ def driver(name: str | None, lang: str) -> str:
     return word(lang, f"d_{name}" if name else "d_none")
 
 
-def event(f: dict, lang: str) -> Item:
+def event(f: dict, lang: str, dated: bool = False) -> Item:
+    """dated: among events of several days, each says its day."""
     c = f["payload"]
     common = dict(si=mw(abs(c["imbalance"]), lang), t=hm(c["at"]), price=eur(c["price"], lang), pt=hm(c["price_at"]))
     if c["covered"]:
@@ -71,6 +80,9 @@ def event(f: dict, lang: str) -> Item:
     if flags:  # Elia's quality status is shown with the value (spec §5.4 "Data quality")
         note, more = t(lang, "flag", flag=", ".join(flags))
         text, allowed = f"{text} ({note})", allowed + more
+    if dated:
+        text, more = t(lang, "q1_dated", day=day(c["at"], lang), text=text)
+        allowed += more
     return item(f, text, allowed, source_name="ods134")
 
 

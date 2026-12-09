@@ -72,8 +72,8 @@ def test_same_question_two_profiles(week, db, monkeypatch):  # U3, U6, R6
     fake_llm(monkeypatch, understood("Q1"), understood("Q1"))
     a = askm.ask(Q1, conn=db, profile="storage", as_of=AS_OF)
     b = askm.ask(Q1, conn=db, profile="imbalance", as_of=AS_OF)
-    assert [ln.fact_ids[0] for ln in a.lines] == [week["unit"], week["outage"]]  # registers first (R6)
-    assert [ln.fact_ids[0] for ln in b.lines] == [week["brp"], week["outage"]]
+    assert [ln.fact_ids[0] for ln in a.lines] == [week["unit"], week["outage"]]  # a units-first profile
+    assert [ln.fact_ids[0] for ln in b.lines] == [week["outage"], week["brp"]]  # what moved the market, then registers
     assert a.lines[0].why == "Storage and new entrants profile: new unit of 25 MW or more"
     assert a.lines[1].why != b.lines[1].why and "Imbalance (BRP) profile" in b.lines[1].why
 
@@ -114,10 +114,12 @@ def test_a_period_asked_beats_the_last_update(week, db):  # "most interesting of
     assert not q1.search(db, {"language": "en", "user": user}, AS_OF, None).items
     year = q1.search(db, {"language": "en", "user": user, "period_from": "2026-01-01T00:00:00Z"}, AS_OF, None)
     assert len(year.items) == 4 and year.searched.start == "2026-01-01"
+    half = {"period_from": "2026-01-01T00:00:00Z", "period_to": "2026-06-30T23:59:59Z"}  # ends before them: nothing
+    assert not q1.search(db, {"language": "en", "user": user, **half}, AS_OF, None).items  # (h-y-fr-2025 showed 2026)
     week = q1.search(db, {"language": "en", "user": user, "period_from": "2026-11-05T12:00:00Z"}, AS_OF, None)
     assert not week.items  # "this week" asked again: still only what is new since the last update
-    kinds = [q1._kind(i.facts[0]) for i in year.items]  # a long period: one of each kind first, R6 order kept
-    assert kinds[:3] == ["change", "outage", "news"] and year.items[0].facts[0]["payload"]["mw"] == 60
+    kinds = [q1._kind(i.facts[0]) for i in year.items]  # a long period: one of each kind first, the market's first,
+    assert kinds[:3] == ["outage", "change", "news"] and year.items[1].facts[0]["payload"]["mw"] == 60  # press last
 
 
 def test_quiet_day_is_logged(db):  # U5
@@ -157,12 +159,16 @@ def test_largest_first_within_a_kind(week, db):  # the 3 shown are the biggest, 
 
 def test_product_named_in_the_question_filters_that_answer_only(db, week, monkeypatch):  # U7
     fake_llm(monkeypatch, understood("Q1"), understood("Q1"), understood("Q1"), choose=[])
+    add(db, "change", "pv", {"template": "change", "change": "capacity", "name": "Jemeppe PV", "mw": 41, "old_mw": 60,
+                             "fuel": "Solar", "day": DAY}, "capacity", "ods179")  # in the storage feed's dataset
+    db.commit()
     storage = "What happened this week that matters for storage?"
     a = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
     assert a.notice == ('Product read from your question: Storage and new entrants. Reply "profile" and your '
                         "product to keep it.")
     assert a.lines and all(x.why.startswith("Storage and new entrants profile") for x in a.lines)  # no new BRP
     assert any("Tiny BESS" in x.text for x in a.lines)  # below the 25 MW rule, but storage is what was asked
+    assert not any("Jemeppe" in x.text for x in a.lines)  # a PV plant is not storage, named or not
     assert db.execute("SELECT profile FROM user WHERE id = 'web:v'").fetchone()[0] is None
     again = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
     assert not {x.text for x in again.lines} & {x.text for x in a.lines}  # shown once

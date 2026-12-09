@@ -116,15 +116,20 @@ def cases(conn, as_of: str, all_langs: bool = False) -> list[dict]:
     busy = {d for f in events for d in (f["payload"]["day"], plus(f["payload"]["day"] + "T12:00:00Z", days=1)[:10],
                                         plus(f["payload"]["day"] + "T12:00:00Z", days=-1)[:10])}
     d, quiet = HISTORY_START, []
+    prices = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods134'").fetchone()
     while d < plus(as_of, days=-2)[:10]:  # Q2 on a day with no event, nor the day before or after: nothing invented
         if d not in busy:
             quiet.append(d)
         d = plus(d + "T12:00:00Z", days=1)[:10]
     for i, d in enumerate(quiet[::max(1, len(quiet) // 40)]):
         lo, hi = belgian_day(d)
+        rows = prices and conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime >= ? AND datetime < ? AND "
+                                       "visible_from <= ?", (lo, hi, as_of)).fetchone()[0]  # none: a gap, said so
         for lang in LANGS if all_langs else [LANGS[i % 4]]:
+            said = [t(lang, "q2_no_event", period=t(lang, "on_day", day=day(d, lang))[0])[0]] if rows else []
             out.append({"id": f"trap-quiet-day:{d}:{lang}", "family": "trap-quiet-day", "type": "Q2", "lang": lang,
-                        "as_of": as_of, "given": {"period_from": lo, "period_to": hi}, "kinds": ["absence"],
+                        "as_of": as_of, "given": {"period_from": lo, "period_to": hi}, "expect": said,
+                        "kinds": ["absence", "fact"] if rows else ["absence"],  # said so, then the day's prices
                         "q": Q["q2"][lang].format(x=day(d, lang))})
 
     files = conn.execute("SELECT * FROM dossier ORDER BY id").fetchall()

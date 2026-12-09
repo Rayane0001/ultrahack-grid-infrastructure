@@ -122,3 +122,21 @@ def test_files_decided_the_same_day_with_the_same_title_come_with_it(db, monkeyp
     a = ask("Quelles enchères CRM la CREG a-t-elle validées en octobre 2026 ?", conn=db, as_of=AS_OF)
     text = " ".join(x.text for x in a.lines)
     assert all(y in text for y in ("2027-2028", "2028-2029", "2030-2031")) and "FNA" not in text
+
+
+def test_what_the_regulator_decided_recently_is_its_newest_decisions(db, monkeypatch):  # jury pass, 9 Dec: one file
+    from onrecord import db as dbm  # of February 2026 answered, while CREG decided three in October
+    from onrecord.facts import parties
+
+    parties.build(db)
+    for did, by, date in (("creg_B1", "CREG", "2026-03-01"), ("creg_B2", "CREG", "2026-10-28"),
+                          ("acer_01-2026", "ACER", "2026-11-01")):
+        db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES (?, ?, '[]', ?, ?, 'u')",
+                   (did, f"File {did}", did[-2:], by))
+        dbm.add_fact(db, kind="step", key=(did, "decision"), dossier_id=did, tags=[], source_title=did,
+                     url=f"https://x/{did}", published=date, visible_from=f"{date}T00:00:00Z",
+                     payload={"step": "decision", "date": date}, search=did)
+    db.commit()
+    fake_llm(monkeypatch, understood("Q1", party="CREG", topic="recent CREG decisions"))
+    a = ask("What did the CREG decide recently?", conn=db, as_of=AS_OF)
+    assert a.type == "Q3" and [x.text.split(":")[0] for x in a.lines] == ["File creg_B2", "File creg_B1"]

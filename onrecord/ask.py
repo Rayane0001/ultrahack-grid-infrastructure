@@ -66,6 +66,11 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev:  # F11: one level of memory
             u = {**prev["understood"], **{k: v for k, v in u.items()
                                            if v is not None and not (k == "type" and v == "other")}}
+    if bad := next((x for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None):
+        text, allowed = t(u["language"], "no_such_day", day=bad[:10])  # "30 February 2026": the model wrote it as
+        return _finish(conn, question, u, u["language"], as_of, [Item(Line(kind="absence", text=text), allowed, [])],
+                       Candidates([], Searched([], as_of[:10], as_of[:10], 0)), rejected, meta, timings, t0, channel,
+                       profile, urow)  # asked; it crashed the answer (VM model, dev run of 9 Dec)
     if not qtype and (d := named_day(question, as_of, u["language"])):  # weekdays read by code, in Belgian time
         u = {**u, "period_from": d[0], "period_to": d[1]}
     if not qtype and (h := hours_back(question, as_of)):  # "the last hour" (Q10): read by code, like the weekdays
@@ -100,8 +105,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         meta.append(out.pop("_meta"))
         by_key = {i.key: i for i in items}
         chosen, reading = [by_key[x["fact_id"]] for x in out["lines"]], out["reading"]
-        if not chosen and u["type"] == "Q4":  # every item is about the company asked: the model finding none for
-            chosen = items[:limit]  # "brief me on the owner of the Ringvaart plant" left "nothing found" (Luminus)
+        if not chosen and u["type"] in ("Q2", "Q4"):  # every item is the price events or the company asked: the model
+            chosen = items[:limit]  # finding none left "nothing found" (the Ringvaart owner's brief; "why were prices
+            # high last week?" with its 14,400 EUR/MWh shortfall)
         rejected += [{"fact_ids": [r["fact_id"]], "text": f"model chose {r['fact_id']}", "reasons": [r["reason"]]}
                      for r in out["rejected"]]
     step("choose")
@@ -189,6 +195,13 @@ def _user(conn, user, channel):
         return None
     conn.execute("INSERT OR IGNORE INTO user (id, channel) VALUES (?, ?)", (user, channel))
     return conn.execute("SELECT * FROM user WHERE id = ?", (user,)).fetchone()
+
+
+def _instant(x: str) -> bool:
+    try:
+        return bool(datetime.fromisoformat(x.replace("Z", "+00:00")))
+    except ValueError:
+        return False
 
 
 def _absence(s: Searched, lang: str) -> Item:

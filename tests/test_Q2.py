@@ -79,7 +79,11 @@ def test_figures_identical_to_queries(q2db, monkeypatch):
 
 def test_nothing_in_period_says_where_it_looked(q2db, monkeypatch):
     a = q2(q2db, monkeypatch, "2026-11-20T00:00:00Z", "2026-11-20T03:00:00Z")
-    assert [line.kind for line in a.lines] == ["absence"] and "ods134, ods202" in a.lines[0].text
+    assert [line.kind for line in a.lines] == ["absence", "fact", "fact"]  # no rare event, then the period's prices
+    assert a.lines[0].text == "No rare imbalance price or shortfall on 20 November 2026."
+    assert "Imbalance price from 20 November 2026" in a.lines[1].text and a.lines[1].query  # where it looked
+    gap = q2(q2db, monkeypatch, "2024-01-20T00:00:00Z", "2024-01-20T03:00:00Z")  # before the record: where we looked,
+    assert "Imbalance prices and system imbalance per quarter-hour (validated)" in gap.lines[0].text  # titles, not ids
 
 
 def test_a_whole_day_is_that_day_only(q2db, monkeypatch):  # found by `eval --bulk`: 29 Dec 22:15 shown for 30 Dec
@@ -171,3 +175,18 @@ def test_weekday_wins_over_the_models_period(q2db, monkeypatch):  # 9 Nov 2026 w
     fake_llm(monkeypatch, understood() | {"period_from": "2026-11-09T23:00:00Z", "period_to": "2026-11-10T23:00:00Z"})
     a = ask("Prices spiked on Monday evening. What happened?", conn=q2db, as_of="2026-11-11T08:00:00Z")
     assert any("1,030 MW" in x.text for x in a.lines)
+
+
+def test_a_day_not_validated_yet_is_read_from_the_near_real_time_feed(db, monkeypatch):  # "yesterday", 9 Dec: Elia
+    for ds in ("ods134", "ods162"):  # validates a day late, and "no rare price" was claimed on no data
+        db.execute(f"CREATE TABLE elia_{ds} (datetime TEXT, imbalanceprice REAL, systemimbalance REAL, "
+                   "visible_from TEXT)")
+    db.executemany("INSERT INTO elia_ods162 VALUES (?, ?, 0, ?)", [
+        ("2026-12-08T10:00:00Z", 1000.0, "2026-12-08T10:05:00Z"),
+        ("2026-12-08T11:00:00Z", 200.0, "2026-12-08T11:05:00Z")])
+    db.commit()
+    day = {"period_from": "2026-12-07T23:00:00Z", "period_to": "2026-12-08T23:00:00Z"}
+    fake_llm(monkeypatch, {**understood("Q2"), **day})
+    a = ask("What happened on the balancing market yesterday?", conn=db, as_of="2026-12-09T21:40:00Z")
+    assert a.lines[0].text.startswith("Elia has not yet published its validated prices on 8 December 2026")
+    assert "1,000.00 EUR/MWh" in a.lines[1].text and "ods162" in a.lines[1].query

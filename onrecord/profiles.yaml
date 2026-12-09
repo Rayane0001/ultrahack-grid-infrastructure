@@ -22,6 +22,7 @@ imbalance:
      warning: {level: Orange, countries: [BE, NL, FR, DE, LU], types: [Wind, Thunderstorm, Snow-ice, Low-temperature, High-temperature]}}
 storage:
   label: Storage and new entrants
+  units_first: true  # its "what's new" opens on the unit register; other readers on what moved the market
   topics: [battery, BESS, storage, batterij, opslag, stockage, batterie, Speicher, new entrant, aggregator]
   datasets: [ods179, ods202, ods134]
   party_kinds: [BSP, BRP, developer]
@@ -30,6 +31,7 @@ storage:
      warning: {level: Orange, countries: [BE, NL, FR, DE, LU], types: [Wind, Thunderstorm, Snow-ice, Low-temperature, High-temperature]}}
 clients:
   label: Client relations
+  units_first: true
   topics: [connection, grid user, client, raccordement, aansluiting, Netzanschluss, offshore, industrial,
            tariff, tarif, outage planning]
   datasets: [ods179, ods196]

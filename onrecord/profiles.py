@@ -2,7 +2,7 @@
 import re
 
 from onrecord.render import day, mw, num, t
-from onrecord.tags import profiles
+from onrecord.tags import profiles, tag
 
 START = "2024-05-22"
 COMMAND = re.compile(r"^\s*(?:profile|profil|profiel)\s*[:=]?\s*(.+?)\s*$", re.I)
@@ -46,7 +46,8 @@ def why(key: str, fact: dict, lang: str, named: bool = False) -> tuple[str, list
             return t(lang, "why_new_unit", profile=name, mw=mw(rare["new_unit_mw"], lang))
         if f["change"] == "new_brp" and rare.get("new_brp"):
             return t(lang, "why_new_brp", profile=name)
-        if named:  # a 24.9 MW battery is below the 25 MW rule, not below a question about batteries (h-q1-en-feluy)
+        if named and key in tag(f"{f.get('name', '')} {f.get('fuel', '')}"):  # a 24.9 MW battery is below the 25 MW
+            # rule, not below a question about batteries (h-q1-en-feluy); a PV plant is not a battery
             return t(lang, "why_named", profile=name)
     elif fact["kind"] == "step":
         return t(lang, "why_step", profile=name)

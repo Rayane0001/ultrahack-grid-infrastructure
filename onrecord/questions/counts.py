@@ -26,12 +26,15 @@ def none(lang: str, ds: str, start: str, end: str) -> Item:
     return Item(Line(kind="absence", text=text), allowed, [], source_name=ds)
 
 
-def price_stats(conn, lang: str, start: str, end: str, as_of: str) -> list[Item]:
-    rows = "FROM elia_ods134 WHERE datetime >= ? AND datetime < ? AND visible_from <= ?"
+def price_stats(conn, lang: str, start: str, end: str, as_of: str, ds: str = "ods134") -> list[Item]:
+    """Validated prices; for a day Elia has not validated yet (a day late), its near-real-time feed, named on the line.
+    """
+    rows = f"FROM elia_{ds} WHERE datetime >= ? AND datetime < ? AND visible_from <= ?"
     r = conn.execute(f"SELECT count(*) n, avg(imbalanceprice) mean, min(imbalanceprice) low, max(datetime) last, "
                      f"sum(imbalanceprice < 0) neg, max(visible_from) seen {rows}", (start, end, as_of)).fetchone()
     if not r["n"]:
-        return [none(lang, "ods134", start, end)]
+        recent = ds == "ods134" and conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'elia_ods162'").fetchone()
+        return price_stats(conn, lang, start, end, as_of, "ods162") if recent else [none(lang, "ods134", start, end)]
     high = conn.execute(f"SELECT datetime, imbalanceprice {rows} ORDER BY imbalanceprice DESC LIMIT 1",
                         (start, end, as_of)).fetchone()
     span = dict(start=day(start, lang), end=day(r["last"], lang))  # the last quarter-hour published, not the one asked
@@ -39,11 +42,11 @@ def price_stats(conn, lang: str, start: str, end: str, as_of: str) -> list[Item]
     text, allowed = t(lang, "count_prices", **span, n=num(r["n"], lang), mean=eur(r["mean"], lang),
                       high=eur(high["imbalanceprice"], lang), high_at=when(high["datetime"], lang),
                       low=eur(r["low"], lang))
-    stats = api("ods134", where, "count(*) as quarter_hours, avg(imbalanceprice) as average, "
+    stats = api(ds, where, "count(*) as quarter_hours, avg(imbalanceprice) as average, "
                                  "max(imbalanceprice) as highest, min(imbalanceprice) as lowest") + "&limit=1"
     neg, also = t(lang, "count_negative", **span, neg=num(r["neg"], lang), n=num(r["n"], lang))
-    return [fact(text, allowed, "ods134", stats, r["seen"]),
-            fact(neg, also, "ods134", api("ods134", f"imbalanceprice < 0 and {where}", "count(*) as quarter_hours")
+    return [fact(text, allowed, ds, stats, r["seen"]),
+            fact(neg, also, ds, api(ds, f"imbalanceprice < 0 and {where}", "count(*) as quarter_hours")
                  + "&limit=1", r["seen"])]
 
 

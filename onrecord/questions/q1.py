@@ -11,8 +11,12 @@ from onrecord.questions import Candidates, Item, item
 from onrecord.questions.outlook import warnings
 from onrecord.questions.q2 import event, shift
 from onrecord.render import day, mw, num, t, when, word
+from onrecord.tags import profiles
 
 ORDER = {"change": 0, "step": 1, "event": 2, "outage": 3, "news": 4}  # registers before press (R6)
+MARKET = {"event": 0, "outage": 1, "step": 2, "change": 3, "news": 4}  # what moved the market first (a new BRP led
+# a week of a 14,400 EUR/MWh shortfall); a product named ("anything new on batteries?") or a units-first profile:
+# its units first
 KINDS = "kind IN ('change', 'step', 'news') OR json_extract(payload, '$.template') IN ('event', 'outage')"
 SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202", "news": None}
 
@@ -41,11 +45,12 @@ def since(conn, user: str | None, u: dict, as_of: str) -> str:
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang, user = u["language"], u.get("user")
     start = since(conn, user, u, as_of)
-    facts = dbm.visible(conn, as_of, f"visible_from > ? AND ({KINDS}) AND id NOT IN (SELECT fact_id FROM seen WHERE "
+    end = min(u.get("period_to") or as_of, as_of) if looking_back(u, as_of) else as_of  # "in 2025": not Nov 2026
+    facts = dbm.visible(conn, end, f"visible_from > ? AND ({KINDS}) AND id NOT IN (SELECT fact_id FROM seen WHERE "
                         "user_id = ?) AND NOT (kind = 'news' AND id NOT IN (SELECT lead_fact_id FROM story))",
                         (start, user or ""))  # one story counts once: only its lead (earliest) item is shown
     searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
-                        start[:10], as_of[:10], len(facts))
+                        start[:10], end[:10], len(facts))
     items, silent = [], Counter()
     for f in facts:
         if f["kind"] == "news":
@@ -61,7 +66,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         dbm.log(conn, "silent", f"kept silent: {sum(silent.values())} items below the rarity threshold for profile "
                 f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
     items.sort(key=lambda i: i.facts[0]["visible_from"], reverse=True)  # newest first, then largest first per kind
-    items.sort(key=lambda i: (ORDER[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
+    order = ORDER if u.get("named") or (profile and profiles()[profile].get("units_first")) else MARKET
+    items.sort(key=lambda i: (order[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
     if not u.get("named"):  # the largest of each kind in turn, not three of the same kind: three price events of a
         count, turn = Counter(), []  # week hid its 559 MW forced outage (h-q1-fr-imbalance); "anything new on
         for i in items:  # batteries?" is about the units first (h-q1-en-feluy)
@@ -94,10 +100,7 @@ def _party_type(conn, pid):
 def line(conn, f: dict, lang: str) -> Item | None:
     p, kind = f["payload"], _kind(f)
     if kind == "event":  # a week holds several: each says its day
-        it = event(f, lang)
-        text, allowed = t(lang, "q1_dated", day=day(p["at"], lang), text=it.line.text)
-        it.line.text, it.allowed = text, it.allowed + allowed
-        return it
+        return event(f, lang, dated=True)
     if kind == "outage":
         text, allowed = t(lang, "q2_outage", unit=p["unit"], time=when(p["start"], lang), mw=mw(p["lost_mw"], lang),
                           notice=when(p["notice"], lang))

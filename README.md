@@ -134,6 +134,17 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   The VM reads the first page without a page number (200) and a daily run needs no other; a full backfill runs on the
   laptop. If the first page is refused too, `/sources` shows `creg` late and the journal says why.
 - **Predictions on open consultations (P5):** blocked on the consultation texts.
+- **Press history (D16, Q12), 9 Dec:** GDELT answered 429 to this laptop and to the VM, and `{}` (no article) for the
+  week of 9 November from Belgian outlets. The backfill (`gdelt_history`, 12 weeks an hour) starts on the VM after the
+  next deploy and resumes where GDELT stops it; until it finds the Tihange 3 press, the 9 November answer has no press
+  line (the laptop record holds no press item from 9 to 11 November). Its test uses an article list written in GDELT's
+  format, not a recording.
+- **EU "Have your say" (D14):** not collected: the Commission licenses only content it owns, the feedback is its
+  submitters', and the portal offers scripts no documented access. Listed on `/sources`.
+- **ACER responses (D15):** PDFs only: DOCX amendments (network code on demand response) and spreadsheets of survey
+  answers are not read. Stances of these quotes are model labels, not checked by a person.
+- **Predictions on ACER's open consultation (P8):** the method's rate (77 of 125, model-graded) was measured on Elia
+  consultations, never on ACER's; graded only once ACER publishes the responses, after 17 December.
 - **Guessing the points a party will raise:** 12 of 64, no better than without history. Not offered.
 - **Model-graded figures:** stance replay 77 of 125 and the reading test are graded by a model; the human check (M6)
   is not done. Stances of letters added from other CREG annexes (D3) are model labels; their reading check is not run.

@@ -175,7 +175,7 @@ creg:
   url: https://www.creg.be/fr/publications
   languages: [fr, nl, en]
   cadence: daily
-  terms: "robots.txt (checked 2 Dec 2026) allows publication pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents."
+  terms: "robots.txt (checked 2 Dec 2026) allows publication pages and PDFs, disallows /search/: listing pages only, never the site search. Public documents. No RSS feed (none declared, /rss.xml 404, 9 Dec 2026): the server reads the first page of the decision listing each day; creg.be refuses it the paged listing (403), which is not worked around."
   terms_checked: 2026-12-02
 
 creg_letters:

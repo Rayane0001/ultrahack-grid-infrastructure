@@ -73,7 +73,7 @@ def _operations(conn) -> dict:
 
 
 def data(conn) -> dict:
-    ledger = len(json.loads((PROOF / "ledger.json").read_text()))
+    ledger = len(json.loads((PROOF / "ledger.json").read_text(encoding="utf-8")))
     quotes = conn.execute("SELECT count(*) FROM fact WHERE kind = 'quote' AND json_extract(payload, '$.consultation') "
                           "IS NOT NULL AND json_extract(payload, '$.origin') IS NULL").fetchone()[0]
     annex = conn.execute("SELECT count(DISTINCT json_extract(data, '$.decision')), sum(json_extract(data, "

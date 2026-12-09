@@ -14,6 +14,7 @@ dependencies = [
     "pyyaml",
     "qrcode",
     "scikit-learn",
+    "tzdata>=2026.6",
     "uvicorn",
     "vl-convert-python",
 ]

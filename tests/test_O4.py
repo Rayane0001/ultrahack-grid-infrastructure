@@ -11,18 +11,20 @@ SECRET_NAME = re.compile(r"KEY|SECRET|PASSWORD|TOKEN", re.I)  # PUBLIC_URL and t
 
 
 def tracked() -> list[Path]:
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                         check=True).stdout
     return [ROOT / f for f in out.split("\0") if f and (ROOT / f).is_file()]
 
 
 def test_no_secret_in_tracked_files():
     env = ROOT / ".env"
-    pairs = [line.split("=", 1) for line in env.read_text().splitlines() if "=" in line] if env.exists() else []
+    lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
+    pairs = [line.split("=", 1) for line in lines if "=" in line]
     values = [v.strip().strip("\"'") for k, v in pairs if SECRET_NAME.search(k) and len(v.strip()) >= 8]
     found = []
     for f in tracked():
         try:
-            text = f.read_text()
+            text = f.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue  # binary: fixtures and fonts
         found += [f"{f.relative_to(ROOT)}: key pattern" for _ in PATTERNS.finditer(text)]

@@ -67,11 +67,12 @@ def listing(page: int, client) -> list[dict]:
 
 def pdf_text(url: str, client) -> str:
     r = get(client, url)
-    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+    # Closed before pdftotext opens it: Windows refuses to open a file another process still holds.
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete_on_close=False) as f:
         f.write(r.content)
-        f.flush()
-        return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True,
-                              check=True).stdout
+        f.close()
+        return subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", f.name, "-"], capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", check=True).stdout
 
 
 def download(item: dict, client) -> dict:

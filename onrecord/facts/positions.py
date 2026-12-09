@@ -60,12 +60,12 @@ def load(conn, ledger=PROOF / "ledger.json") -> dict:
                      "(?,?,?,?,?,?)", (f"creg_{dec}", label, json.dumps(tag(label)), dec, "CREG", url))
         add_doc(conn, f"doc_{dec}_report", "creg", url,
                 f"Elia consultation report, annex of CREG decision (B){dec[1:]}", date,
-                (PROOF / "txt" / report).read_text(errors="ignore"))
+                (PROOF / "txt" / report).read_text(encoding="utf-8", errors="ignore"))
         for party, f in letters.items():
             add_doc(conn, f"doc_{dec}_{party}", "creg", url,
                     f"{party} response letter, annex of CREG decision (B){dec[1:]}", date,
-                    (PROOF / "txt" / f).read_text(errors="ignore"))
-    for i, p in enumerate(json.loads(Path(ledger).read_text())):
+                    (PROOF / "txt" / f).read_text(encoding="utf-8", errors="ignore"))
+    for i, p in enumerate(json.loads(Path(ledger).read_text(encoding="utf-8"))):
         dec, doc_id = p["creg_decision"], f"doc_{p['creg_decision']}_{p['party']}"
         doc = conn.execute("SELECT * FROM doc WHERE id=?", (doc_id,)).fetchone()
         if not (doc and verify.quote_found(p["quote"], doc["text"])) or verify.names_person(p["quote"], names):

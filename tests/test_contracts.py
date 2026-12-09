@@ -12,7 +12,7 @@ FIX = Path(__file__).parent / "fixtures"
 
 @pytest.mark.parametrize("name", ["q2_example", "q5_example"])
 def test_answer_round_trip(name):
-    d = json.loads((FIX / f"{name}.json").read_text())
+    d = json.loads((FIX / f"{name}.json").read_text(encoding="utf-8"))
     assert Answer.from_dict(d).to_dict() == d
 
 

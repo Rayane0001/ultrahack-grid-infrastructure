@@ -15,7 +15,7 @@ FEATURES = {  # feature: env vars it needs
 def load_env(path: str = ".env") -> None:
     p = Path(path)
     if p.is_file():
-        for line in p.read_text().splitlines():
+        for line in p.read_text(encoding="utf-8").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))

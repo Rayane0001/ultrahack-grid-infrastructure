@@ -47,11 +47,11 @@ def holdout(q: dict) -> bool:
 def questions(dev: bool = False, held: bool = False) -> list[dict]:
     """The fixed set (M1); dev adds the stretch set and the dev half of the hand-written set, which the scoreboard
     never counts; held: the holdout half alone."""
-    hand = yaml.safe_load(HAND.read_text())
+    hand = yaml.safe_load(HAND.read_text(encoding="utf-8"))
     if held:
         return [q for q in hand if holdout(q)]
-    return yaml.safe_load(QUESTIONS.read_text()) + (
-        yaml.safe_load(STRETCH.read_text()) + [q for q in hand if not holdout(q)] if dev else [])
+    return yaml.safe_load(QUESTIONS.read_text(encoding="utf-8")) + (
+        yaml.safe_load(STRETCH.read_text(encoding="utf-8")) + [q for q in hand if not holdout(q)] if dev else [])
 
 
 def check(q: dict, a, brief: bool = False) -> list[str]:
@@ -195,12 +195,12 @@ def snapshot(path: str | None = None):
 def diff(ran: list[str], failures: list[dict], path: Path | None = None) -> list[str]:
     """What this dev run fixed or broke against the previous one; then it becomes the previous one."""
     path = path or LAST
-    last = json.loads(path.read_text()) if path.exists() else {}
+    last = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     now = {i: [] for i in ran} | {f["id"]: f["wrong"] for f in failures}
     fixed = [i for i in ran if last.get(i) and not now[i]]
     broken = [i for i in ran if last.get(i) == [] and now[i]]
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(last | now, ensure_ascii=False, indent=1))
+    path.write_text(json.dumps(last | now, ensure_ascii=False, indent=1), encoding="utf-8")
     return [f"{name}: {', '.join(ids)}" for name, ids in (("FIXED", fixed), ("BROKEN", broken)) if ids]
 
 

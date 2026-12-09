@@ -198,7 +198,7 @@ def _claude_cli(step, prompt, schema):
         ["claude", "-p", "--model", model(step), "--setting-sources", "project", "--strict-mcp-config",
          "--no-session-persistence", "--tools", "", "--system-prompt", SYSTEM, "--output-format", "json",
          "--json-schema", json.dumps(schema)],
-        input=prompt, capture_output=True, text=True, cwd=tempfile.mkdtemp(),
+        input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.mkdtemp(),
         timeout=120 if step in LIVE_STEPS else 900)
     if r.returncode:
         raise LLMError(f"claude -p failed ({r.returncode}): {r.stderr[-500:]}")
@@ -213,7 +213,7 @@ def _replay(step, prompt, schema):
     path = Path(os.environ.get("ONRECORD_LLM_REPLAY", "tests/fixtures/llm")) / f"{key(step, prompt, schema)}.json"
     if not path.exists():
         raise LLMError(f"no recorded {step} response at {path}; record it with ONRECORD_LLM_RECORD")
-    return json.loads(path.read_text()), {"input_tokens": 0, "output_tokens": 0}
+    return json.loads(path.read_text(encoding="utf-8")), {"input_tokens": 0, "output_tokens": 0}
 
 
 def call(step, prompt, schema):
@@ -223,7 +223,7 @@ def call(step, prompt, schema):
     cache = os.environ.get("ONRECORD_LLM_CACHE")
     cached = cache and Path(cache) / f"{key([name, model(step), step], prompt, schema)}.json"
     if cached and cached.exists():
-        return json.loads(cached.read_text()), {"provider": "cache", "model": model(step), "seconds": 0,
+        return json.loads(cached.read_text(encoding="utf-8")), {"provider": "cache", "model": model(step), "seconds": 0,
                                                  "input_tokens": 0, "output_tokens": 0}
     global paid
     paid += 1
@@ -231,10 +231,11 @@ def call(step, prompt, schema):
                   | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)
     if cached:
         cached.parent.mkdir(parents=True, exist_ok=True)
-        cached.write_text(json.dumps(out, ensure_ascii=False))
+        cached.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     if rec := os.environ.get("ONRECORD_LLM_RECORD"):
         Path(rec).mkdir(parents=True, exist_ok=True)
-        (Path(rec) / f"{key(step, prompt, schema)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+        (Path(rec) / f"{key(step, prompt, schema)}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False),
+                                                                 encoding="utf-8")
     return out, {"provider": name, "model": model(step), "seconds": round(time.monotonic() - t, 2), **usage}
 
 
@@ -282,11 +283,11 @@ def extract(step, prompt, schema):
         return _replay(step, prompt, schema)[0]
     path = Path(os.environ.get("ONRECORD_EXTRACT_CACHE", "data/extract")) / f"{key(step, prompt, schema)}.json"
     if path.exists():
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     out = ({"claude-cli": _claude_cli, "anthropic": _anthropic}
            | dict.fromkeys(COMPATIBLE, _compatible))[name](step, prompt, schema)[0]
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     return out
 
 

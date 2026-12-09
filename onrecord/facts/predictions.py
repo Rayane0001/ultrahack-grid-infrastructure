@@ -25,9 +25,9 @@ def replay(conn) -> dict:
     parties.build(conn)
     right = total = 0
     for d, p in CASES:
-        actual = [i.get("stance") for i in js((PROOF / f"out/ext_{d}_{p}.txt").read_text())]
-        topics = [i.get("topic") for i in js((PROOF / f"out/ext_{d}_{p}.txt").read_text())]
-        predicted = {x["i"]: x["stance"] for x in js((PROOF / f"out/st_{d}_{p}_H.txt").read_text())}
+        actual = [i.get("stance") for i in js((PROOF / f"out/ext_{d}_{p}.txt").read_text(encoding="utf-8"))]
+        topics = [i.get("topic") for i in js((PROOF / f"out/ext_{d}_{p}.txt").read_text(encoding="utf-8"))]
+        predicted = {x["i"]: x["stance"] for x in js((PROOF / f"out/st_{d}_{p}_H.txt").read_text(encoding="utf-8"))}
         pid = parties.find(conn, p)["id"]
         for i, (topic, stance) in enumerate(zip(topics, actual, strict=True)):
             ok = predicted.get(i) == stance

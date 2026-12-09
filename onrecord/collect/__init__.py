@@ -19,7 +19,7 @@ RETRY = timedelta(hours=1)
 
 @cache
 def sources() -> dict:
-    return yaml.safe_load(SOURCES_FILE.read_text())
+    return yaml.safe_load(SOURCES_FILE.read_text(encoding="utf-8"))
 
 
 def compliant(cfg: dict) -> bool:

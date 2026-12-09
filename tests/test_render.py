@@ -10,7 +10,7 @@ FIX = Path(__file__).parent / "fixtures"
 
 
 def answer(name="q2_example") -> Answer:
-    return Answer.from_dict(json.loads((FIX / f"{name}.json").read_text()))
+    return Answer.from_dict(json.loads((FIX / f"{name}.json").read_text(encoding="utf-8")))
 
 
 def test_R5_kind_is_a_word_on_every_surface():

@@ -85,3 +85,17 @@ def named_day(question: str, as_of: str, lang: str | None = None) -> tuple[str, 
         return None
     day = today - timedelta(days=back)
     return _utc(day), _utc(day + timedelta(days=1))
+
+
+# "the last hour", "past 3 hours", "depuis une heure", "laatste 3 uur", "in der letzten Stunde"
+HOURS_BACK = re.compile(r"\b(?:last|past|derni[èe]res?|depuis|laatste|afgelopen|voorbije|letzten?|vergangenen?|seit)\s+"
+                        r"(?:(\d{1,2})\s+|une?\s+|an\s+|een\s+|einer\s+)?(?:hours?|heures?|uur|uren|stunden?)\b", re.I)
+
+
+def hours_back(question: str, as_of: str) -> tuple[str, str] | None:
+    """UTC bounds [start, now) of the hours back a question writes ("the last hour", "the past 3 hours"; one hour when
+    no number is written, a day at most). The model got this hour wrong by one; a subtraction does not."""
+    if not (m := HOURS_BACK.search(question)):
+        return None
+    now = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+    return (now - timedelta(hours=min(int(m[1] or 1), 24))).strftime("%Y-%m-%dT%H:%M:%SZ"), as_of

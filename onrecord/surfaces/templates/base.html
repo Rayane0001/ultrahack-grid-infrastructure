@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffd200">
 <title>{% block title %}On Record{% endblock %}</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/style.css">
 <script src="/static/app.js" defer></script>
 </head>
@@ -13,14 +14,13 @@
   <a class="mark" href="/">On&nbsp;Record</a>
   <nav aria-label="Main">
     <a href="/" {% if nav == 'ask' %}aria-current="page"{% endif %}>Ask</a>
-    <a href="/dashboard" {% if nav == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
     <a href="/scoreboard" {% if nav == 'scoreboard' %}aria-current="page"{% endif %}>Scoreboard</a>
     <a href="/replay" {% if nav == 'replay' %}aria-current="page"{% endif %}>Replay</a>
     <a href="/journal" {% if nav == 'journal' %}aria-current="page"{% endif %}>Journal</a>
     <a href="/sources" {% if nav == 'sources' %}aria-current="page"{% endif %}>Sources</a>
   </nav>
 </header>
-<main{% if wide %} class="wide"{% endif %}>{% block main %}{% endblock %}</main>
+<main>{% block main %}{% endblock %}</main>
 <footer class="credit">Data: Elia Open Data (CC BY 4.0), CREG, ACER, public press. Organisations only.</footer>
 </body>
 </html>

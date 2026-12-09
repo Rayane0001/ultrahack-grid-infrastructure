@@ -36,7 +36,7 @@ from onrecord.collect.meteoalarm import DISCLAIMER
 from onrecord.render import local
 from onrecord.render.chart import png, to_csv
 from onrecord.render.text import html_lines, note
-from onrecord.surfaces import dashboard, report
+from onrecord.surfaces import report
 from onrecord.tags import profiles
 
 HERE = Path(__file__).parent
@@ -179,18 +179,6 @@ def outlook_more(request: Request, name: str, uid: Visitor, c: Conn):
         raise HTTPException(429, f"At most {RATE[0]} questions per minute")
     a = report.full(c, name, reader(c, uid))
     return page(request, "ask.html", question=report.VIEWS[name][0], answer=a, body=html_lines(a), note=note(a))
-
-
-@app.get("/dashboard", response_class=HTMLResponse)
-@app.get("/dashboard/{view}", response_class=HTMLResponse)
-def dashboard_page(request: Request, uid: Visitor, c: Conn, view: str = "overview"):
-    """S9: the figures of the record on load, one page per subject; no model call, so no question limit."""
-    if view not in dashboard.VIEWS:
-        raise HTTPException(404, "Unknown view")
-    now = dbm.now()
-    d = dashboard.DATA[view](c, now)
-    return page(request, "dashboard.html", view=view, views=dashboard.VIEWS, d=d, now=now,
-                charts=dashboard.charts(view, d))
 
 
 @app.post("/rate/{answer_id}")

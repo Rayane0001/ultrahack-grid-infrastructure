@@ -155,62 +155,6 @@ input[type="date"] { flex: 1; min-width: 0; font: inherit; border: 2px solid var
 .feed a { font-size: .82rem; margin-left: .25rem; }
 .credit { font-size: .78rem; color: var(--muted); padding: 1rem var(--space); border-top: 1px solid var(--rule); }
 
-/* dashboard (S9): figures on load, each with its time and source */
-main.wide { max-width: 76rem; }
-.tabs { display: flex; gap: .4rem; overflow-x: auto; margin: .5rem 0 0; padding-bottom: .3rem; }
-.tabs a { color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; padding: .45rem .8rem;
-  border: 2px solid var(--ink); border-radius: 4px; background: #fff; min-height: 2.75rem; display: inline-flex;
-  align-items: center; }
-.tabs a[aria-current] { background: var(--ink); color: var(--yellow); }
-.tiles { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .6rem;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-.tile { background: #fff; border: 2px solid var(--ink); border-top-width: 6px; border-radius: 4px;
-  padding: .6rem .75rem .65rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-.tile h3 { margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
-.tile h3 a { color: inherit; }
-.tile .value { margin: 0; line-height: 1.15; overflow-wrap: anywhere; }
-.tile .value b, .tile .value a.fig { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; }
-.tile .value span:not(.kind) { color: var(--muted); font-size: .85rem; font-weight: 600; }
-.tile .sub { margin: 0; font-size: .85rem; }
-.tile .src { margin-top: auto; padding-top: .35rem; }
-.tile.old { border-style: dashed; }
-.tile.none { border-color: var(--red); }
-.tile.prediction { border-top-style: double; }
-.absent .kind, .notice .kind { border-color: var(--red); color: var(--red); }
-.doors { list-style: none; padding: 0; margin: .6rem 0 2rem; display: grid; gap: .5rem;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); font-size: .9rem; color: var(--muted); }
-.doors a { display: block; font-weight: 800; font-size: 1rem; }
-.panels { display: grid; gap: 0 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-  align-items: start; }
-.panel { min-width: 0; }
-.panel.full { grid-column: 1 / -1; }
-.plot { width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); display: block; }
-.plot text { font: 600 11px "Archivo", system-ui, sans-serif; fill: var(--muted); }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1rem; padding: 0; margin: .4rem 0;
-  font-size: .85rem; font-weight: 600; }
-.legend li { display: inline-flex; align-items: center; gap: .35rem; }
-.legend svg { width: 28px; height: 8px; }
-.legend i { width: .8rem; height: .8rem; border: 1px solid var(--ink); display: inline-block; }
-.big { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; }
-.split { display: flex; height: 1.5rem; border: 1px solid var(--ink); min-width: 8rem; font-size: .75rem;
-  font-weight: 800; }
-.split span { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.supports { background: var(--blue); color: #fff; }
-.opposes { background: var(--red); color: #fff; }
-.asks_change { background: var(--yellow); color: var(--ink); }
-.asks_clarification { background: var(--yellow-soft); color: var(--ink); }
-.other { background: var(--rule); color: var(--ink); }
-.meter { display: block; position: relative; z-index: 0; padding: .05rem .35rem; font-weight: 700; min-width: 3rem; }
-.meter::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--yellow);
-  z-index: -1; }
-.bars { list-style: none; padding: 0; margin: .4rem 0; font-size: .9rem; }
-.bars li { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr; gap: .6rem; padding: .25rem 0;
-  border-bottom: 1px solid var(--rule); align-items: center; }
-.panel td form { margin: 0; }
-.panel td button { background: #fff; color: var(--ink); border: 2px solid var(--ink); padding: .25rem .6rem;
-  min-height: 2.75rem; white-space: nowrap; }
-.panel td.wide { min-width: 9rem; }
-
 @media (max-width: 34rem) {
   .table thead { display: none; }
   .table tr { display: block; border-bottom: 1px solid var(--rule); padding: .4rem 0; }

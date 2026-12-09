@@ -3,6 +3,7 @@ then its source and query one tap away; the chart inside the card; the receipt l
 import json
 
 from onrecord.answer import Answer, Line
+from onrecord.render import analysis as block
 from onrecord.render import day, word
 from onrecord.render.text import notes, receipt
 
@@ -46,6 +47,9 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
     if a.reading:
         end.append({"type": "Container", "style": "emphasis", "spacing": "Medium", "items": [
             text(word(lang, "reading"), weight="Bolder", size="Small", color="Warning"), text(a.reading)]})
+    if a.analysis:  # ours: one emphasised container, apart from the rows
+        end.append({"type": "Container", "style": "emphasis", "spacing": "Medium",
+                    "items": [text(m, spacing="Small") for m in block.markdown(a)]})
     if chart_url:
         title = a.chart.get("title") or ""
         alt = title.get("text") if isinstance(title, dict) else title
@@ -73,6 +77,8 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
             taps.append((word(lang, "ask_spike"),) * 2)  # Q7
         if a.type == "Q3" and any(x.kind == "quote" for x in a.lines):  # Q5, the file carried by the follow-up (F11)
             taps.append((word(lang, "ask_sides"),) * 2)
+        if block.offered(a):  # F13, last: where three taps are taken, "analysis" is still typed
+            taps.append((word(lang, "analysis_button"),) * 2)
     if taps:
         out[-1]["actions"] = [{"type": "Action.Submit", "title": title,
                                "data": {"msteams": {"type": "imBack", "value": value}}} for title, value in taps[:3]]

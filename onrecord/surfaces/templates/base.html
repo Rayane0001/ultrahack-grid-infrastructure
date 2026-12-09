@@ -13,13 +13,14 @@
   <a class="mark" href="/">On&nbsp;Record</a>
   <nav aria-label="Main">
     <a href="/" {% if nav == 'ask' %}aria-current="page"{% endif %}>Ask</a>
+    <a href="/dashboard" {% if nav == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
     <a href="/scoreboard" {% if nav == 'scoreboard' %}aria-current="page"{% endif %}>Scoreboard</a>
     <a href="/replay" {% if nav == 'replay' %}aria-current="page"{% endif %}>Replay</a>
     <a href="/journal" {% if nav == 'journal' %}aria-current="page"{% endif %}>Journal</a>
     <a href="/sources" {% if nav == 'sources' %}aria-current="page"{% endif %}>Sources</a>
   </nav>
 </header>
-<main>{% block main %}{% endblock %}</main>
+<main{% if wide %} class="wide"{% endif %}>{% block main %}{% endblock %}</main>
 <footer class="credit">Data: Elia Open Data (CC BY 4.0), CREG, ACER, public press. Organisations only.</footer>
 </body>
 </html>

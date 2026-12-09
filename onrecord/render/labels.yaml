@@ -483,3 +483,44 @@ count_none:
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}
+# F13: the analysis block, the model's own reasoning kept apart from the sourced lines
+analysis: {en: OUR ANALYSIS, fr: NOTRE ANALYSE, nl: ONZE ANALYSE, de: UNSERE ANALYSE}
+analysis_note:
+  en: "The model's reasoning ({model}) over {read} lines of the record, with its own knowledge of the market. Not a source; its quality is not measured. It writes no figure: a quantity is on the line a point rests on. Sentences deleted by code for a figure, or for a name or a date absent from the record: {deleted}."
+  fr: "Raisonnement du modèle ({model}) sur {read} lignes du registre, avec sa propre connaissance du marché. Ce n'est pas une source ; sa qualité n'est pas mesurée. Il n'écrit aucun chiffre : une quantité se lit sur la ligne sur laquelle un point s'appuie. Phrases supprimées par le code pour un chiffre, ou pour un nom ou une date absents du registre : {deleted}."
+  nl: "Redenering van het model ({model}) over {read} regels uit het register, met zijn eigen marktkennis. Geen bron; de kwaliteit is niet gemeten. Het schrijft geen cijfer: een hoeveelheid staat op de regel waarop een punt steunt. Zinnen door code geschrapt wegens een cijfer, of een naam of datum die niet in het register staat: {deleted}."
+  de: "Überlegung des Modells ({model}) zu {read} Zeilen des Registers, mit eigenem Marktwissen. Keine Quelle; die Qualität ist nicht gemessen. Es schreibt keine Zahl: Eine Größe steht auf der Zeile, auf die sich ein Punkt stützt. Vom Code gelöschte Sätze wegen einer Zahl oder wegen eines Namens oder Datums, die nicht im Register stehen: {deleted}."
+a_position: {en: POSITION, fr: AVIS, nl: STANDPUNT, de: EINSCHÄTZUNG}
+a_why: {en: WHY, fr: POURQUOI, nl: WAAROM, de: WARUM}
+a_risk: {en: RISK, fr: RISQUE, nl: RISICO, de: RISIKO}
+a_watch: {en: WATCH, fr: À SURVEILLER, nl: OPVOLGEN, de: BEOBACHTEN}
+a_ask: {en: ASK, fr: À DEMANDER, nl: VRAGEN, de: FRAGEN}
+a_rests: {en: rests on, fr: s'appuie sur, nl: steunt op, de: stützt sich auf}
+a_own: {en: "own reasoning, no line of the record", fr: "raisonnement propre, aucune ligne du registre", nl: "eigen redenering, geen regel uit het register", de: "eigene Überlegung, keine Zeile des Registers"}
+a_confidence: {en: "Confidence: {level}.", fr: "Confiance : {level}.", nl: "Vertrouwen: {level}.", de: "Konfidenz: {level}."}
+a_least_sure: {en: "Least sure of:", fr: "Le moins sûr :", nl: "Minst zeker:", de: "Am wenigsten sicher:"}
+level_low: {en: low, fr: faible, nl: laag, de: niedrig}
+level_medium: {en: medium, fr: moyenne, nl: gemiddeld, de: mittel}
+level_high: {en: high, fr: élevée, nl: hoog, de: hoch}
+analysis_button: {en: Our analysis, fr: Notre analyse, nl: Onze analyse, de: Unsere Analyse}
+analysis_offer:
+  en: "Write \"analysis\" for our reading of this, with advice."
+  fr: "Écrivez « analyse » pour notre lecture, avec des conseils."
+  nl: "Schrijf \"analyse\" voor onze lezing, met advies."
+  de: "Schreiben Sie „Analyse“ für unsere Einschätzung mit Empfehlungen."
+analysis_of: {en: "Our analysis of your question: «{question}»", fr: "Notre analyse de votre question : «{question}»", nl: "Onze analyse van uw vraag: «{question}»", de: "Unsere Analyse Ihrer Frage: «{question}»"}
+analysis_dropped:
+  en: "The analysis was dropped: every sentence of its position held a figure, or a name or a date absent from the record. Nothing is shown in its place."
+  fr: "L'analyse a été retirée : chaque phrase de son avis contenait un chiffre, ou un nom ou une date absents du registre. Rien n'est affiché à sa place."
+  nl: "De analyse is geschrapt: elke zin van het standpunt bevatte een cijfer, of een naam of datum die niet in het register staat. Er wordt niets in de plaats getoond."
+  de: "Die Analyse wurde verworfen: Jeder Satz der Einschätzung enthielt eine Zahl oder einen Namen oder ein Datum, die nicht im Register stehen. Nichts wird stattdessen gezeigt."
+trend_days:
+  en: "Market backdrop, days kept as market events (imbalance price in the top 5% or bottom 1%, or one of the 60 largest imbalances) from {start} to {end}, per year: {years}."
+  fr: "Contexte de marché, jours retenus comme événements de marché (prix de déséquilibre dans les 5 % les plus hauts ou le 1 % le plus bas, ou l'un des 60 plus grands déséquilibres) du {start} au {end}, par an : {years}."
+  nl: "Marktachtergrond, dagen bijgehouden als marktgebeurtenis (onbalansprijs in de hoogste 5% of laagste 1%, of een van de 60 grootste onbalansen) van {start} tot {end}, per jaar: {years}."
+  de: "Markthintergrund, als Marktereignis geführte Tage (Ausgleichsenergiepreis in den höchsten 5 % oder niedrigsten 1 %, oder eines der 60 größten Ungleichgewichte) vom {start} bis {end}, pro Jahr: {years}."
+trend_drivers:
+  en: "Market backdrop, main public driver of those days: {drivers}."
+  fr: "Contexte de marché, principal facteur public de ces jours : {drivers}."
+  nl: "Marktachtergrond, belangrijkste publieke oorzaak van die dagen: {drivers}."
+  de: "Markthintergrund, wichtigster öffentlicher Treiber dieser Tage: {drivers}."

@@ -31,6 +31,12 @@ if (form && window.EventSource) {
     form.requestSubmit();
     form.scrollIntoView();
   });
+  document.addEventListener("submit", (e) => {  // "Our analysis" under an answer: asked through the stream too
+    if (!e.target.closest("form.more")) return;
+    e.preventDefault();
+    form.q.value = e.submitter.value;
+    form.requestSubmit();
+  });
 }
 
 document.addEventListener("submit", async (e) => {

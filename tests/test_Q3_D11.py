@@ -26,7 +26,7 @@ STEPS = ["consultation_opened", "consultation_closed", "elia_report", "proposal_
 
 @pytest.fixture
 def files(db):
-    data = json.loads((Path(__file__).parent / "fixtures/q3_files.json").read_text())
+    data = json.loads((Path(__file__).parent / "fixtures/q3_files.json").read_text(encoding="utf-8"))
     for d in data["dossiers"]:
         db.execute(f"INSERT INTO dossier ({', '.join(d)}) VALUES ({', '.join('?' * len(d))})", list(d.values()))
     for f in data["facts"]:

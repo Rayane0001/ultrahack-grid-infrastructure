@@ -20,5 +20,5 @@ def test_organisations_not_flagged():
 
 
 def test_ledger_quotes_contain_no_person():
-    quotes = [x["quote"] for x in json.loads(Path("proof/positions/ledger.json").read_text())]
+    quotes = [x["quote"] for x in json.loads(Path("proof/positions/ledger.json").read_text(encoding="utf-8"))]
     assert not [q for q in quotes if names_person(q, PARTIES)]

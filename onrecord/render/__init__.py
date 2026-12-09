@@ -15,7 +15,7 @@ SEP = {"en": (",", "."), "fr": (" ", ","), "nl": (".", ","), "de": (".", ",")}
 
 @cache
 def labels() -> dict:
-    return yaml.safe_load(Path(__file__).with_name("labels.yaml").read_text())
+    return yaml.safe_load(Path(__file__).with_name("labels.yaml").read_text(encoding="utf-8"))
 
 
 def word(lang: str, key: str):

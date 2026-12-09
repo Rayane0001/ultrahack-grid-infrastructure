@@ -24,7 +24,7 @@ def slug(name: str) -> str:
 
 @cache
 def seed() -> dict:
-    return yaml.safe_load(SEED.read_text())
+    return yaml.safe_load(SEED.read_text(encoding="utf-8"))
 
 
 def _add(conn, name, type_, aliases, eic=None) -> str:

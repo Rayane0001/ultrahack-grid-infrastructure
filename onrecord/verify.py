@@ -51,7 +51,7 @@ def stray_figures(text: str, allowed=()) -> list[str]:
 
 @cache
 def given_names() -> frozenset[str]:
-    return frozenset(GIVEN_NAMES.read_text().split())
+    return frozenset(GIVEN_NAMES.read_text(encoding="utf-8").split())
 
 
 def _words(text: str):

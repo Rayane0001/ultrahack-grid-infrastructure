@@ -81,5 +81,5 @@ def at(conn, t: str, as_of: str) -> dict[str, dict]:
 
 def load_fixture(conn, path) -> int:
     """tests/fixtures/dayahead.json.gz: [[zone, datetime, price], ...] recorded by scripts/record_fixtures.py."""
-    with gzip.open(path, "rt") as f:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
         return store(conn, json.load(f), live=False)

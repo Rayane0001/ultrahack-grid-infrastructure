@@ -17,7 +17,7 @@ PACE = 6  # seconds between questions: the model API's per-minute quota is share
 
 
 def questions() -> list[dict]:
-    return yaml.safe_load(QUESTIONS.read_text())
+    return yaml.safe_load(QUESTIONS.read_text(encoding="utf-8"))
 
 
 def check(q: dict, a) -> list[str]:

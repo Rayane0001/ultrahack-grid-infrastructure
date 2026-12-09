@@ -67,7 +67,8 @@ def annexes(url: str, client) -> list[tuple[str, str]]:
         for n in sorted(x for x in z.namelist() if x.lower().endswith(".pdf")):
             path = Path(tmp) / "annex.pdf"  # fixed name: the archive's paths are never used on disk
             path.write_bytes(z.read(n))
-            text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True).stdout
+            text = subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(path), "-"], capture_output=True,
+                                  text=True, encoding="utf-8", errors="replace").stdout
             out.append((n, text))
     return out
 

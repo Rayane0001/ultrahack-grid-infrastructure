@@ -54,10 +54,10 @@ def test_four_profiles_load_and_filter_differently(week, db):  # U2
 
 
 def test_adding_a_profile_is_editing_the_file(week, db, tmp_path, monkeypatch):  # U1
-    data = yaml.safe_load(tags.PROFILES_FILE.read_text())
+    data = yaml.safe_load(tags.PROFILES_FILE.read_text(encoding="utf-8"))
     data["solar"] = {"label": "Solar", "topics": ["solar", "zonne"], "datasets": ["ods179"], "party_kinds": [],
                      "rare": {"new_unit_mw": 50}}
-    (tmp_path / "profiles.yaml").write_text(yaml.safe_dump(data))
+    (tmp_path / "profiles.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
     monkeypatch.setattr(tags, "PROFILES_FILE", tmp_path / "profiles.yaml")
     tags.profiles.cache_clear()
     try:

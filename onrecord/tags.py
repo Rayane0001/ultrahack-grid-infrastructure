@@ -10,7 +10,7 @@ PROFILES_FILE = Path(__file__).with_name("profiles.yaml")
 
 @cache
 def profiles() -> dict:
-    return yaml.safe_load(PROFILES_FILE.read_text())
+    return yaml.safe_load(PROFILES_FILE.read_text(encoding="utf-8"))
 
 
 def tag(text: str = "", dataset: str | None = None) -> list[str]:

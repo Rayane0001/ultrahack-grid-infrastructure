@@ -12,7 +12,7 @@ FACTS = [{"id": "f_a", "text": "Tihange 3 stopped: 1,030 MW lost."}, {"id": "f_b
 
 
 def record(tmp_path, step, prompt, schema, out):
-    (tmp_path / f"{llm.key(step, prompt, schema)}.json").write_text(json.dumps(out))
+    (tmp_path / f"{llm.key(step, prompt, schema)}.json").write_text(json.dumps(out), encoding="utf-8")
 
 
 def test_choose_keeps_only_offered_ids(tmp_path, monkeypatch):

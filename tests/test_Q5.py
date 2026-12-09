@@ -18,7 +18,7 @@ def q5(db, monkeypatch, topic, lang="en"):
 def test_worked_example_identical(db, monkeypatch):
     positions.load(db)
     a = q5(db, monkeypatch, "FRR activation strategy")
-    expected = json.loads((Path(__file__).parent / "fixtures/q5_example.json").read_text())
+    expected = json.loads((Path(__file__).parent / "fixtures/q5_example.json").read_text(encoding="utf-8"))
     assert [line.text for line in a.lines[:3]] == [line["text"] for line in expected["lines"]]
     assert all(line.kind == "quote" and "CREG decision (B)3047" in line.source.title for line in a.lines[:3])
     assert a.lines[0].source.url == "https://www.creg.be/fr/publications/decision-b3047"

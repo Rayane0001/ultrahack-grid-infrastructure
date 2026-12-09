@@ -162,6 +162,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback written (O5) — Claude. Still to do by a person: install on a clean machine (O3), rehearse the switch-over (O5)
 - [x] Write the date in the spec's "Done" column for every requirement whose test passes — Claude
 - [x] README section "what does not work" — Claude
+- [ ] Outlook, what is happening now and in the next hours, each view an answer of the ask box first: weather warnings collector (D13), critical situations now (Q8), day-ahead-horizon backtests (P6), next 24–36 h (Q9), last hour (Q10), daily outlook in the digest (P7), its evals (M10), `/outlook` page (S8), news with precedents (Q11) — Claude (Mirac)
 
 ### Data runs (real database)
 - [x] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude

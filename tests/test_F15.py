@@ -71,3 +71,12 @@ def test_this_proposal_with_no_file_named_asks_back_with_the_newest_files_for_th
     assert [c.split(" · ")[1][:5] for c in a.choices] == ["B3003", "B3001", "B3004"]
     askm.ask("3", conn=db, user="web:u9", channel="web", profile="storage", as_of=AS_OF)
     assert seen[-1]["type"] == "Q3" and seen[-1]["topic"].startswith("B3004")
+
+
+def test_two_questions_in_one_answer_one_and_name_the_other(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: the second part of a question was dropped in silence."""
+    fake_handler(monkeypatch, db, n=1)
+    fake_llm(monkeypatch, understood("Q4", party="Luminus"), choose=[])
+    a = askm.ask("Brief me on Luminus and how will they react to the new mFRR design?", conn=db, as_of=AS_OF)
+    assert a.type == "Q4" and a.notice.endswith('Not answered here: "how will they react". Ask it on its own and I '
+                                                'will look for it.')

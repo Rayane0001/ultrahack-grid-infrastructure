@@ -192,8 +192,13 @@ CUES = {
 
 def cue(question: str) -> str | None:
     """The question type its own words name, if they name exactly one."""
-    hits = [k for k, p in CUES.items() if re.search(p, question, re.I)]
-    return hits[0] if len(hits) == 1 else None
+    hits = cues(question)
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
+def cues(question: str) -> dict[str, str]:
+    """{question type: the words that name it} for each type the question's words name."""
+    return {k: m.group() for k, p in CUES.items() if (m := re.search(p, question, re.I))}
 
 
 def words(topic: str | None) -> set[str]:

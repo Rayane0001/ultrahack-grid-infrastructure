@@ -14,7 +14,7 @@ from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, counts, q1
 from onrecord.questions.figure import HORIZON
-from onrecord.questions.route import WHY, cue, gap, route, unnamed_file
+from onrecord.questions.route import WHY, cue, cues, gap, route, unnamed_file
 from onrecord.questions.when import hours_back, impossible, named_day
 from onrecord.render import day, labels, num, t, word
 from onrecord.render.text import reading as read_back
@@ -238,6 +238,9 @@ def left_out(question: str, qtype: str) -> str | None:
     year" under an event): named, never dropped in silence (jury pass, 10 Dec 2026)."""
     if qtype == "figure" and (m := WHY.search(question)):
         return m.group()
+    hits = {k: w for k, w in cues(question).items() if (qtype, k) != ("Q3", "Q5")}  # Q3 says who said what
+    if len(hits) > 1 and qtype in hits:  # "brief me on Luminus and how will they react to …"
+        return next(words for k, words in hits.items() if k != qtype)
     if qtype not in ("figure", "proof") and counts.VERSUS.search(question) and (m := counts.LAST_YEAR.search(question)):
         return m.group()
     return None

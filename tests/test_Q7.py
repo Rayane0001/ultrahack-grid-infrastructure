@@ -127,3 +127,12 @@ def test_a_second_part_not_answered_is_named(elia_db, monkeypatch):
     a = asked(elia_db, monkeypatch, "How often was the imbalance price above 1,000 EUR/MWh in 2026 and why?",
               metric="price_stats", period_from="2025-12-31T23:00:00Z")
     assert a.notice.endswith('Not answered here: "why". Ask it on its own and I will look for it.')
+
+
+def test_this_week_against_last_week(elia_db, monkeypatch):
+    """"Compare imbalance prices this week with last week" gave last week alone: both weeks, Monday to Monday."""
+    fake_llm(monkeypatch, {**understood("figure", metric="price_stats"), "period_from": "2026-11-22T23:00:00Z",
+                           "period_to": "2026-11-29T23:00:00Z"})
+    lines = ask("Compare imbalance prices this week with last week", conn=elia_db, as_of="2026-12-01T20:00:00Z").lines
+    assert [x.text[:60] for x in lines] == ["Imbalance price from 23 November 2026 to 29 November 2026 (6",
+                                            "Imbalance price from 30 November 2026 to 1 December 2026 (17"]

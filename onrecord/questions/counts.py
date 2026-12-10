@@ -140,6 +140,10 @@ DAYAHEAD = re.compile(r"day[- ]?ahead|\bspot\b|\bEPEX\b|\bJ-1\b", re.I)
 VERSUS = re.compile(r"\bvs\.?(?!\w)|\bversus\b|compar|par rapport|vergele|vergleich|tegenover|gegenüber", re.I)
 LAST_YEAR = re.compile(r"last year|previous year|year before|l'an(?:née)? (?:dernier|dernière|passée?|précédente)|"
                        r"vorig jaar|vorjahr|letzte[sn]? jahr", re.I)
+LAST_WEEK = re.compile(r"last week|previous week|week before|semaine (?:dernière|précédente)|vorige week|"
+                       r"letzte[n]? woche|vorwoche", re.I)
+LAST_MONTH = re.compile(r"last month|previous month|month before|mois (?:dernier|précédent)|vorige maand|"
+                        r"letzte[n]? monat|vormonat", re.I)
 PER_MONTH = re.compile(r"per month|each month|by month|monthly|par mois|chaque mois|mensuel|per maand|elke maand|"
                        r"maandelijks|pro monat|je monat|monatlich", re.I)
 PERIOD = re.compile(rf"\b(?:20[12]\d|{MONTH}|weeks?|weekend|months?|years?|days?|today|yesterday|since|semaines?|"
@@ -185,6 +189,13 @@ def periods(question: str, start: str, end: str, as_of: str) -> list[tuple[str, 
             out.append((max(_utc(d), start), min(_utc(nxt), end)))
             d = nxt
         return out
+    today = ts(as_of).astimezone(BRUSSELS).date()
+    if VERSUS.search(question) and LAST_WEEK.search(question):  # "this week vs last week": both, Monday to Monday
+        monday = today - timedelta(days=today.weekday())
+        return [(_utc(monday - timedelta(days=7)), _utc(monday)), (_utc(monday), as_of)]
+    if VERSUS.search(question) and LAST_MONTH.search(question):
+        first = today.replace(day=1)
+        return [(_utc((first - timedelta(days=1)).replace(day=1)), _utc(first)), (_utc(first), as_of)]
     if VERSUS.search(question) and LAST_YEAR.search(question):  # the model may read "this year vs last" as both
         return [(year_back(start), year_back(end)), (start, end)] if ts(end) - ts(start) <= YEAR else years(as_of)[-2:]
     return [(start, end)]

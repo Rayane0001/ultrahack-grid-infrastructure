@@ -254,6 +254,7 @@ def _user(conn, user, channel):
     if not user:
         return None
     conn.execute("INSERT OR IGNORE INTO user (id, channel) VALUES (?, ?)", (user, channel))
+    conn.commit()  # an open write would lock every other visitor out while the model answers
     return conn.execute("SELECT * FROM user WHERE id = ?", (user,)).fetchone()
 
 

@@ -78,3 +78,17 @@ def test_health_public(client, monkeypatch):
 def test_search_console_file_public_and_only_ours(client):
     assert client.get(f"/{web.GSC}").text == f"google-site-verification: {web.GSC}"
     assert client.get("/google0000000000000000.html").status_code == 404  # nobody else can claim the site
+
+
+def test_a_visitor_does_not_lock_the_database_while_the_model_answers(tmp_path):  # 10 Dec: 8 questions at once,
+    import sqlite3  # one failed 'database is locked': the user row's write stayed open through the model calls
+
+    from onrecord import ask as askm
+    from onrecord import db as dbm
+
+    path = str(tmp_path / "x.db")
+    first = dbm.connect(path)
+    askm._user(first, "phone-1", "web")  # then the model thinks for seconds
+    other = sqlite3.connect(path, timeout=0)
+    other.execute("INSERT INTO user (id, channel) VALUES ('phone-2', 'web')")
+    other.commit()

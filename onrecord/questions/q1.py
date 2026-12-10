@@ -76,7 +76,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     order = ORDER if u.get("named") or (profile and profiles()[profile].get("units_first")) else \
         EU if EUROPE.search(u.get("question") or "") else MARKET
     items.sort(key=lambda i: (order[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
-    if not u.get("named") and order is not EU:  # the largest of each kind in turn (an EU question: its news first), not three of the same kind: three price events of a
+    if not u.get("named") and order is not EU:  # the largest of each kind in turn, not three of the same kind
+        # (an EU question: its news first, in a row): three price events of a
         count, turn = Counter(), []  # week hid its 559 MW forced outage (h-q1-fr-imbalance); "anything new on
         for i in items:  # batteries?" is about the units first (h-q1-en-feluy)
             count[_kind(i.facts[0])] += 1

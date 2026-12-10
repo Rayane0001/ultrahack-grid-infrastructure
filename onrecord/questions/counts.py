@@ -221,6 +221,10 @@ def span(lang: str, start: str, last: str) -> str:
 FEW = 3  # quarter-hours: up to this many, each one is named
 
 
+def semi(lang: str) -> str:
+    return " ; " if lang == "fr" else "; "  # French puts a space before a semicolon
+
+
 def flag(quality: str, lang: str) -> str:
     """Elia's quality flag of one value, in words; nothing for a validated one."""
     return f", {word(lang, f'count_flag_{quality}')}" if quality in ("NotValidated", "DataIssue") else ""
@@ -244,7 +248,7 @@ def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, s
                                     f"imbalanceprice {op} ? AND datetime >= ? AND datetime < ? AND visible_from <= ? "
                                     "ORDER BY datetime", (value, start, end, as_of)).fetchall()
                 at = [f"{when(x['datetime'], lang)}: {eur(x['p'], lang)}" for x in rows]
-                said = "; ".join(w + flag(x["q"], lang) for w, x in zip(at, rows, strict=True))
+                said = semi(lang).join(w + flag(x["q"], lang) for w, x in zip(at, rows, strict=True))
                 part, a = f"{part} ({said})", a + at
             elif r["flagged"]:  # Elia's own quality flag, said (a flagged value may be wrong)
                 more, b = t(lang, "count_flagged", n=num(r["flagged"], lang))
@@ -255,7 +259,7 @@ def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, s
     if not seen:
         return none(lang, "ods134", spans[0][0], spans[-1][1])
     text, a = t(lang, "count_threshold", op=word(lang, "count_above" if op == ">" else "count_below"),
-                value=eur(value, lang), segments="; ".join(parts))
+                value=eur(value, lang), segments=semi(lang).join(parts))
     where = (f"imbalanceprice {op} {value:g} and datetime >= date'{spans[0][0]}' and datetime < date'{spans[-1][1]}'")
     local = [ts(a).astimezone(BRUSSELS) for a, _ in spans]  # the reply holds each count of the line ("are you sure?")
     group = ["year(datetime)"] if all((d.month, d.day) == (1, 1) for d in local) else \
@@ -313,7 +317,7 @@ def dayahead_stats(conn, lang: str, zones: list[str], spans: list[tuple[str, str
                                                                 end=day(spans[-1][1], lang)))[0]), x[1], [],
                             source_name="energycharts"))
             continue
-        text, a = t(lang, "count_da", zone=energycharts.name(z, lang), segments="; ".join(parts))
+        text, a = t(lang, "count_da", zone=energycharts.name(z, lang), segments=semi(lang).join(parts))
         url = f"{energycharts.API}?" + urlencode({"bzn": energycharts.zones()[z], "start": spans[0][0][:10],
                                                   "end": spans[-1][1][:10]})
         src = Source(energycharts.CREDIT, url, max(seen), max(seen))

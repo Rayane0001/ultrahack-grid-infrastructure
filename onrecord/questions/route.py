@@ -5,6 +5,7 @@ import textwrap
 from datetime import timedelta
 
 from onrecord.facts import parties
+from onrecord.facts.dossiers import english
 from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts, netpos, reserves
 from onrecord.questions.q3 import BOILERPLATE, NAMED
@@ -147,7 +148,8 @@ def unnamed_file(conn, question: str, profile: str | None, as_of: str, n: int = 
         "f.dossier_id = d.id AND f.kind = 'step' AND f.visible_from <= ? AND json_extract(f.payload, '$.date') <= ? "
         "WHERE ? IS NULL OR EXISTS (SELECT 1 FROM json_each(d.products) WHERE value = ?) GROUP BY d.id "
         "ORDER BY last DESC, d.id DESC LIMIT ?", (as_of, as_of[:10], profile, profile, n)).fetchall()
-    return [named(r["id"], textwrap.shorten(BOILERPLATE.sub("", r["title"]).strip(" ,"), 90)) for r in rows]
+    return [named(r["id"], english(r["title"]) or textwrap.shorten(BOILERPLATE.sub("", r["title"]).strip(" ,"), 90))
+            for r in rows]
 
 
 def named(did: str, title: str) -> str:

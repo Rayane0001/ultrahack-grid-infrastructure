@@ -2,6 +2,7 @@
 from fakes import AS_OF, fake_handler, fake_llm, understood
 
 from onrecord import ask as askm
+from onrecord.questions import route
 from onrecord.questions.route import cue
 from onrecord.render.card import cards
 from onrecord.render.text import plain
@@ -69,6 +70,9 @@ def test_this_proposal_with_no_file_named_asks_back_with_the_newest_files_for_th
                  as_of=AS_OF)
     assert a.type == "clarify" and not seen and a.notice.startswith("Which file do you mean?")
     assert [c.split(" · ")[1][:5] for c in a.choices] == ["B3003", "B3001", "B3004"]
+    db.execute("UPDATE dossier SET title = 'Décision relative au contrat-type de capacité' WHERE id = 'creg_B3003'")
+    assert "B3003 CRM capacity contract" in route.unnamed_file(db, "What does this proposal mean for us?", "storage",
+                                                               AS_OF)  # a known French title in English, as in Q3
     askm.ask("3", conn=db, user="web:u9", channel="web", profile="storage", as_of=AS_OF)
     assert seen[-1]["type"] == "Q3" and seen[-1]["topic"].startswith("B3004")
 

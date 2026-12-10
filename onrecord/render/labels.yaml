@@ -198,11 +198,18 @@ step_tso_report: {en: TSOs' consultation report, fr: rapport de consultation des
 q3_timeline: {en: "{file}: {steps}.", fr: "{file} : {steps}.", nl: "{file}: {steps}.", de: "{file}: {steps}."}
 q3_chart: {en: Where the file stands, fr: Où en est le dossier, nl: Waar het dossier staat, de: Stand des Verfahrens}
 q3_next: {en: "Next step, as written in {source}: \"{quote}\" ({day}).", fr: "Prochaine étape, selon {source} : « {quote} » ({day}).", nl: "Volgende stap, volgens {source}: \"{quote}\" ({day}).", de: "Nächster Schritt laut {source}: \"{quote}\" ({day})."}
-q3_next_passed:
-  en: "That date has passed; no later step is in the record."
-  fr: "Cette date est passée ; aucune étape ultérieure n'est au registre."
-  nl: "Die datum is voorbij; er staat geen latere stap in het register."
-  de: "Dieses Datum ist verstrichen; das Register enthält keinen späteren Schritt."
+q3_next_passed: {en: "Overdue since {day}: no later step is in the record.", fr: "En retard depuis le {day} : aucune étape ultérieure n'est au registre.", nl: "Achterstallig sinds {day}: er staat geen latere stap in het register.", de: "Überfällig seit {day}: das Register enthält keinen späteren Schritt."}
+q3_elia_page: {en: "To check by hand (not read by script): {url}", fr: "À vérifier à la main (non lu par script) : {url}", nl: "Met de hand na te kijken (niet per script gelezen): {url}", de: "Von Hand zu prüfen (nicht per Skript gelesen): {url}"}
+step_draft_decision: {en: regulator's draft decision, fr: projet de décision du régulateur, nl: ontwerpbeslissing van de regulator, de: Entscheidungsentwurf des Regulierers}
+q3_draft_next: {en: "Next step: the regulator's final decision on this draft; no date for it in the {n} dated steps of the file.", fr: "Prochaine étape : la décision finale du régulateur sur ce projet ; aucune date dans les {n} étapes datées du dossier.", nl: "Volgende stap: de definitieve beslissing van de regulator over dit ontwerp; geen datum in de {n} gedateerde stappen van het dossier.", de: "Nächster Schritt: die endgültige Entscheidung des Regulierers zu diesem Entwurf; kein Datum in den {n} datierten Schritten des Verfahrens."}
+q3_latest: {en: "{day}: {files}.", fr: "{day} : {files}.", nl: "{day}: {files}.", de: "{day}: {files}."}
+q3_meaning: {en: "What it means for you: {touches}; {impact}.", fr: "Ce que cela signifie pour vous : {touches} ; {impact}.", nl: "Wat het voor u betekent: {touches}; {impact}.", de: "Was es für Sie bedeutet: {touches}; {impact}."}
+q3_touches: {en: "it touches the profiles {profiles}", fr: "il touche les profils {profiles}", nl: "het raakt de profielen {profiles}", de: "es betrifft die Profile {profiles}"}
+q3_touches_none: {en: "no product profile matches its title or steps", fr: "aucun profil produit ne correspond à son titre ou à ses étapes", nl: "geen productprofiel past bij de titel of de stappen", de: "kein Produktprofil passt zu Titel oder Schritten"}
+q3_yours: {en: ", yours among them", fr: ", dont le vôtre", nl: ", ook het uwe", de: ", Ihres darunter"}
+q3_not_yours: {en: ", not yours", fr: ", pas le vôtre", nl: ", niet het uwe", de: ", nicht Ihres"}
+q3_sim: {en: "Elia's simulation above puts the gap between short and long imbalance prices at {pct}%", fr: "la simulation d'Elia ci-dessus place l'écart entre prix de déséquilibre court et long à {pct} %", nl: "Elia's simulatie hierboven zet het verschil tussen onbalansprijs kort en lang op {pct}%", de: "Elias Simulation oben setzt den Abstand zwischen Ausgleichsenergiepreis kurz und lang auf {pct} %"}
+q3_no_assessment: {en: "no impact assessment by Elia or the regulator is in the record", fr: "aucune étude d'impact d'Elia ou du régulateur n'est au registre", nl: "geen effectbeoordeling van Elia of de regulator in het register", de: "keine Folgenabschätzung von Elia oder dem Regulierer im Register"}
 q3_no_next: {en: "Next step: not found in the {n} dated steps of {file}.", fr: "Prochaine étape : non trouvée dans les {n} étapes datées de {file}.", nl: "Volgende stap: niet gevonden in de {n} gedateerde stappen van {file}.", de: "Nächster Schritt: nicht gefunden in den {n} datierten Schritten von {file}."}
 q3_effect:
   en: "Elia's simulation of the proposed imbalance price formula, {n} quarter-hours from {start} to {end}: system short {short_a} actual, {short_s} simulated; system long {long_a} actual, {long_s} simulated; gap between short and long {gap_a} actual, {gap_s} simulated ({pct}%)."

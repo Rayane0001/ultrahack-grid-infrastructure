@@ -621,6 +621,11 @@ read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de dés�
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
+which_file:
+  en: "Which file do you mean? The latest for your product, reply 1, 2 or 3, or name the file:"
+  fr: "De quel dossier parlez-vous ? Les plus récents pour votre produit, répondez 1, 2 ou 3, ou nommez le dossier :"
+  nl: "Welk dossier bedoelt u? De recentste voor uw product, antwoord 1, 2 of 3, of noem het dossier:"
+  de: "Welches Verfahren meinen Sie? Die neuesten für Ihr Produkt, antworten Sie 1, 2 oder 3, oder nennen Sie es:"
 clarify:
   en: "I can read your question two ways. Reply 1 or 2:"
   fr: "Je peux lire votre question de deux façons. Répondez 1 ou 2 :"

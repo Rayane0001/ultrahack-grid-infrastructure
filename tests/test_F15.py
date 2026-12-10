@@ -48,3 +48,26 @@ def test_cue_words_in_four_languages():
     assert cue("Où en est le contrat type ?") == "Q3"
     assert cue("What happened on 9 November?") is None
     assert cue("I meet FEBEG: who supports the proposal?") is None  # two questions named: no cue
+
+
+def test_this_proposal_with_no_file_named_asks_back_with_the_newest_files_for_the_product(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "What does this proposal mean for us?" picked an unrelated file without saying so."""
+    from onrecord import db as dbm
+
+    for did, products, d in (("creg_B3001", '["storage"]', "2026-10-01"), ("creg_B3002", '["reserves"]', "2026-11-01"),
+                             ("creg_B3003", '["storage"]', "2026-11-02"), ("creg_B3004", '["storage"]', "2026-09-01"),
+                             ("creg_B3005", '["storage"]', "2026-06-01")):
+        db.execute("INSERT INTO dossier (id, title, products, authority, url) VALUES (?, ?, ?, 'CREG', 'u')",
+                   (did, f"Décision sur le fichier {did[-2:]}", products))
+        dbm.add_fact(db, kind="step", key=(did, "decision"), dossier_id=did, source_title=did, url=f"https://x/{did}",
+                     published=d, visible_from=f"{d}T00:00:00Z", payload={"step": "decision", "date": d})
+    db.commit()
+    seen = []
+    fake_handler(monkeypatch, db, n=1, seen=seen)
+    fake_llm(monkeypatch, understood("Q3", topic="energy storage proposal"))
+    a = askm.ask("What does this proposal mean for us?", conn=db, user="web:u9", channel="web", profile="storage",
+                 as_of=AS_OF)
+    assert a.type == "clarify" and not seen and a.notice.startswith("Which file do you mean?")
+    assert [c.split(" · ")[1][:5] for c in a.choices] == ["B3003", "B3001", "B3004"]
+    askm.ask("3", conn=db, user="web:u9", channel="web", profile="storage", as_of=AS_OF)
+    assert seen[-1]["type"] == "Q3" and seen[-1]["topic"].startswith("B3004")

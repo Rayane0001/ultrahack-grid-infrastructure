@@ -66,3 +66,5 @@
 - {id: x-w5-count-years-fr, type: figure, lang: fr, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Combien de fois le prix de déséquilibre a-t-il dépassé 1 000 €/MWh en 2025 et en 2026 ?", expect: ["2025 : 20 des", "2026 : 11 des"]}
 - {id: x-w5-da-be-fr, type: figure, lang: en, as_of: "2026-11-05T12:00:00Z", added: 2026-12-10, q: "BE vs FR day-ahead last week", expect: ["Day-ahead price, Belgium", "Day-ahead price, France", "averaged"]}
 - {id: x-w5-neg-per-year, type: figure, lang: en, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "How often are imbalance prices negative?", expect: ["Imbalance price below 0.00 EUR/MWh: 22 May 2024 to 31 December 2024"]}
+- {id: x-w5-this-file, type: clarify, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What does this proposal mean for us?", kinds: [], notice: "Which file do you mean?"}
+- {id: x-w5-this-file-fr, type: clarify, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Que signifie cette proposition pour nous ?", kinds: [], notice: "De quel dossier parlez-vous ?"}

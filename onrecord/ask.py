@@ -12,7 +12,7 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, counts, q1
-from onrecord.questions.route import cue, route
+from onrecord.questions.route import cue, route, unnamed_file
 from onrecord.questions.when import hours_back, named_day
 from onrecord.render import day, num, t, word
 from onrecord.render.text import reading as read_back
@@ -28,7 +28,7 @@ DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung
 CARD = re.compile(r"^\s*(?:(?:(?:send|give) me )?(?:the )?(?:meeting )?card|(?:envoie[sz]?-moi )?(?:la )?fiche"
                   r"(?: de réunion)?|(?:stuur me )?de (?:vergader)?kaart|(?:schick mir )?die (?:Meeting-)?Karte)\W*$",
                   re.I)  # F16
-CHOICE = re.compile(r"^\s*([12])\W*$")  # F15: the reading chosen after an ask back
+CHOICE = re.compile(r"^\s*([123])\W*$")  # F15: the reading chosen after an ask back
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 # F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
 # that answer's question
@@ -82,7 +82,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return (prev and meeting.card(conn, prev["answer"], channel)) or Answer(
             type="card", language=lang, as_of=as_of, lines=[], searched=Searched([], as_of[:10], as_of[:10], 0),
             receipt=Receipt(), notice=t(lang, "card_none")[0])
-    advise, only, asked, raw = bool(ADVICE.search(question)), False, question, None
+    advise, only, asked, raw, filed = bool(ADVICE.search(question)), False, question, None, True
     if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]
     elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
@@ -99,6 +99,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         if u["follow_up"] and prev and (len(question.split()) <= CARRY_WORDS or BACK.search(question)):  # F11: one
             u = {**prev["understood"], **{k: v for k, v in u.items()  # level of memory, for a short follow-up only
                                            if v is not None and not (k == "type" and v == "other")}}
+            filed = prev["understood"]["type"] in ("Q3", "Q5", "Q6")  # "this proposal" is the file just discussed
         else:
             if prev and u.get("party") and u["party"] == prev["understood"].get("party") \
                     and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):
@@ -124,6 +125,12 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "clarify")[0],
                        choices=[u, {**u, "type": c}])
+    if (raw or not filed) and u["type"] in ("Q1", "Q3", "Q4", "Q5", "Q6", "other") and (
+            files := unnamed_file(conn, question, profile, as_of)):  # "this proposal": the reader's newest files
+        lang = language or u["language"]
+        return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
+                       rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "which_file")[0],
+                       choices=[{**u, "type": "Q3", "topic": f, "party": None} for f in files])
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]

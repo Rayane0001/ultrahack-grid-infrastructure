@@ -1,12 +1,13 @@
 """Routing by code after the model's reading: the model's type alone sent a German question to Belgian price events
 and "latest news on Luminus" to the general feed (F7)."""
 import re
+import textwrap
 from datetime import timedelta
 
 from onrecord.facts import parties
 from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts
-from onrecord.questions.q3 import NAMED
+from onrecord.questions.q3 import BOILERPLATE, NAMED
 from onrecord.tags import profiles, tag
 
 HOME = ("BE", "EU")
@@ -108,6 +109,40 @@ def stats(u: dict, question: str, as_of: str) -> bool:
     asks = counts.STATS.search(q) or counts.VERSUS.search(q)
     return bool(counts.DAYAHEAD.search(q) and (asks or u.get("period_from")) or asks and (
         counts.threshold(q) or counts.VERSUS.search(q) or len(set(re.findall(r"\b20[12]\d\b", q))) > 1))
+
+
+# "what does this proposal mean for us?" with no file named and nothing before it: which file is asked back
+THIS = re.compile(r"\b(?:this|that|the) (?:proposal|proposition|draft|decision|file|consultation|change|rule)s?\b|"
+                  r"\b(?:ce|cette|cet) (?:proposition|projet|dossier|décision|consultation|changement|règle)\b|"
+                  r"\b(?:dit|dat|deze|het) (?:voorstel|ontwerp|dossier|besluit|beslissing|consultatie|wijziging)\b|"
+                  r"\b(?:dies\w*|der|die|das) (?:Vorschlag|Entwurf|Verfahren|Entscheidung|Konsultation|Änderung)\b",
+                  re.I)
+FILLER = set("mean means meaning imply implies impact affect affects change changes do does us we our for to what how "
+             "is it que qu est ce cela ça dat dit het is wat es ist das "
+             "signifie signifient veut dire implique nous notre pour quoi quel quelle quels impact "
+             "betekent betekenen ons onze wij voor wat welke impact gevolgen "
+             "bedeutet bedeuten heißt uns unser unsere wir für was welche auswirkung auswirkungen".split())
+
+
+def unnamed_file(conn, question: str, profile: str | None, as_of: str, n: int = 3) -> list[str]:
+    """The newest files for the reader's product (all products if none is set) as topics Q3 finds by their number,
+    when the question points at a file it does not name; else []."""
+    rest = {w for w in words(THIS.sub(" ", question)) - GENERIC - FILLER if len(w) > 2}
+    if not THIS.search(question) or NAMED.search(question) or rest:
+        return []
+    rows = conn.execute(
+        "SELECT d.id, d.title, max(json_extract(f.payload, '$.date')) last FROM dossier d JOIN fact f ON "
+        "f.dossier_id = d.id AND f.kind = 'step' AND f.visible_from <= ? AND json_extract(f.payload, '$.date') <= ? "
+        "WHERE ? IS NULL OR EXISTS (SELECT 1 FROM json_each(d.products) WHERE value = ?) GROUP BY d.id "
+        "ORDER BY last DESC, d.id DESC LIMIT ?", (as_of, as_of[:10], profile, profile, n)).fetchall()
+    return [named(r["id"], textwrap.shorten(BOILERPLATE.sub("", r["title"]).strip(" ,"), 90)) for r in rows]
+
+
+def named(did: str, title: str) -> str:
+    """'B3313 Projet de décision …', 'ACER 13-2026 on the third amendment …': the number Q3 reads in a question."""
+    authority, number = did.split("_", 1)
+    return f"ACER {title}" if authority == "acer" and title.startswith(number) else \
+        f"{'ACER ' * (authority == 'acer')}{number} {title}"
 
 
 # F15: a second reading by code, from words that name one question type; the model's reading is the other

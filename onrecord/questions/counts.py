@@ -340,7 +340,7 @@ def negative(conn, u: dict, as_of: str, cands: Candidates) -> Candidates:
     When the period had none, the first line says so with its lowest prices (live, 10 Dec 2026: "why were prices
     negative last weekend?" got two positive spikes; the lowest imbalance price was 173.69 EUR/MWh)."""
     lang, q = u["language"], f"{u.get('first') or ''} {u.get('question') or ''}"
-    if not u.get("period_from") or not NEGATIVE.search(q) or dayahead(q) or u.get("metric") == "price_stats":
+    if not u.get("period_from") or not NEGATIVE.search(q) or dayahead(q) or u["type"] == "figure":
         return cands
     start, end = belgian(u["period_from"]), min(belgian(u.get("period_to")) or as_of, as_of)
     per_year = price_count(conn, lang, "<", 0.0, years(as_of), as_of)

@@ -100,7 +100,8 @@ def test_a_negative_price_that_did_not_happen_is_said_first(elia_db, monkeypatch
     low = elia_db.execute("SELECT min(imbalanceprice), sum(imbalanceprice < 0) FROM elia_ods134 WHERE datetime >= ? "
                           "AND datetime < ?", (lo, hi)).fetchone()
     assert low[1] == 0  # the fixture's weekend of 28-29 November 2026 had no negative price
-    fake_llm(monkeypatch, {**understood("Q2", topic="negative prices"), "period_from": lo, "period_to": hi})
+    fake_llm(monkeypatch, {**understood("Q2", topic="negative prices", metric="price_stats"), "period_from": lo,
+                           "period_to": hi})  # x-w5-premise-nl: the model left a metric on its event reading
     a = ask("Why were prices negative last weekend?", conn=elia_db, as_of="2026-12-01T20:00:00Z")
     first, years = a.lines
     assert first.text.startswith(f"No negative price from 28 November 2026 to 29 November 2026: the lowest imbalance "

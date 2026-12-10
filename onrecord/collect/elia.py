@@ -54,6 +54,19 @@ DATASETS = {
     "ods210_da": dict(api="ods210", key=["datetime"], time="datetime",
                       select="datetime,dayaheadforecast,mostrecentforecast",
                       where='region="Belgium" and gridconnectiontype="Total" and dayaheadforecast is not null'),
+    # balancing capacity auctions, one per delivery day: the awarded bids summed per 4-hour block and direction
+    # (pay-as-bid: eur / mw is the volume-weighted average price, pmax the highest bid awarded), in EUR/MW/h
+    "ods207": dict(key=["datetime", "capacitybiddeliveryperiod", "regulationdirection"], time="datetime",
+                   field="deliverydate", where="afrrawardedvolumemw > 0",
+                   group_by="deliverydate,tenderdate,capacitybiddeliveryperiod,regulationdirection",
+                   select="deliverydate as datetime,tenderdate,capacitybiddeliveryperiod,regulationdirection,"
+                          "sum(afrrawardedvolumemw) as mw,sum(afrrawardedvolumemw*price) as eur,max(price) as pmax"),
+    "ods206": dict(key=["datetime", "capacitybiddeliveryperiod", "regulationdirection"], time="datetime",
+                   field="deliverydate", where="mfrrstdawardedvolume > 0",
+                   group_by="deliverydate,tenderdate,capacitybiddeliveryperiod,regulationdirection",
+                   select="deliverydate as datetime,tenderdate,capacitybiddeliveryperiod,regulationdirection,"
+                          "sum(mfrrstdawardedvolume) as mw,sum(mfrrstdawardedvolume*mfrrstdcapbidprice) as eur,"
+                          "max(mfrrstdcapbidprice) as pmax"),
     "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
                    published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
 }
@@ -135,17 +148,18 @@ def _value(col: str, v):
 def collect(conn, name: str, cfg: dict) -> int:
     ds = cfg.get("dataset", name)
     tbl, tcol = table(conn, ds), DATASETS[ds]["time"]
+    field = DATASETS[ds].get("field", tcol)  # the API's name of the time column, when the table renames it
     if not conn.execute(f"SELECT 1 FROM {tbl} LIMIT 1").fetchone():
         start = HISTORY_START if "api" not in DATASETS[ds] else (datetime.now(UTC) - timedelta(days=3)).strftime(
             "%Y-%m-%dT%H:%M:%SZ")  # live inputs: no history needed
-        return store(conn, ds, fetch(ds, f'{tcol}>="{start}"' if tcol else None), live=False)
+        return store(conn, ds, fetch(ds, f'{field}>="{start}"' if tcol else None), live=False)
     if tcol is None:
         return store(conn, ds, fetch(ds), live=True)
     last = conn.execute(f"SELECT max({tcol}) FROM {tbl}").fetchone()[0]
     since = datetime.fromisoformat(last) - timedelta(days=1)
     if "api" in DATASETS[ds]:  # forecasts run days ahead and are revised: from a day ago, not from the last row
         since = min(since, datetime.now(UTC) - timedelta(days=1))
-    return store(conn, ds, fetch(ds, f'{tcol}>="{since.strftime("%Y-%m-%dT%H:%M:%SZ")}"'), live=True)
+    return store(conn, ds, fetch(ds, f'{field}>="{since.strftime("%Y-%m-%dT%H:%M:%SZ")}"'), live=True)
 
 
 def load_fixture(conn, ds: str, path) -> int:

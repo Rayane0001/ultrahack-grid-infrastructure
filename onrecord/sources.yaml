@@ -80,6 +80,26 @@ ods132:
   terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
   terms_checked: 2026-12-02
 
+ods207:
+  collector: elia
+  kind: dataset
+  title: "aFRR capacity auction results (awarded bids, anonymous)"
+  url: https://opendata.elia.be/explore/dataset/ods207/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-10
+
+ods206:
+  collector: elia
+  kind: dataset
+  title: "mFRR capacity auction results (awarded bids, anonymous)"
+  url: https://opendata.elia.be/explore/dataset/ods206/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-10
+
 ods212:
   collector: elia
   kind: dataset

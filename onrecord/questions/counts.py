@@ -117,7 +117,7 @@ def search(conn, u: dict, as_of: str) -> Candidates:
         spans = years(as_of)  # "how often are prices negative?": per year (the model read it as the last 7 days)
     if metric == "installed_mw":
         items = installed_mw(conn, lang, u.get("fuel"), since, as_of)
-    elif metric == "price_stats" and DAYAHEAD.search(q):
+    elif metric == "price_stats" and dayahead(q):
         items = dayahead_stats(conn, lang, zones_named(q), spans, as_of)
     elif metric == "price_stats" and (th := threshold(q)):
         items = [price_count(conn, lang, *th, spans, as_of)]
@@ -137,6 +137,8 @@ BELOW = (r"below|under|less than|lower than|en dessous de|au-dessous de|sous|moi
 THRESHOLD = re.compile(rf"(?:({ABOVE})|({BELOW}))\s*(-?\s?\d[\d., \xa0 ]*\d|-?\d)\s*(?:eur|€)", re.I)
 NEGATIVE = re.compile(r"\b(?:negati|négati)", re.I)
 DAYAHEAD = re.compile(r"day[- ]?ahead|\bspot\b|\bEPEX\b|\bJ-1\b", re.I)
+HOURLY = re.compile(r"\b(?:hours?|heures?|uren|uur|stunden?)\b", re.I)
+IMBALANCE = re.compile(r"imbalance|d[ée]s[ée]quilibre|onbalans|ausgleich|quarter|quart|kwartier|viertel", re.I)
 VERSUS = re.compile(r"\bvs\.?(?!\w)|\bversus\b|compar|par rapport|vergele|vergleich|tegenover|gegenüber", re.I)
 LAST_YEAR = re.compile(r"last year|previous year|year before|l'an(?:née)? (?:dernier|dernière|passée?|précédente)|"
                        r"vorig jaar|vorjahr|letzte[sn]? jahr", re.I)
@@ -151,6 +153,11 @@ PERIOD = re.compile(rf"\b(?:20[12]\d|{MONTH}|weeks?|weekend|months?|years?|days?
                     r"woche[n]?|monat(?:e|en)?|jahr(?:e|en)?|tag(?:e|en)?|heute|gestern|seit)\b", re.I)
 STATS = re.compile(r"how (?:often|many)|average|\bmean\b|combien|moyen|hoe (?:vaak|veel)|hoeveel|gemiddeld|"
                    r"wie (?:oft|viele)|durchschnitt|\bcount\b|number of|nombre de|aantal|anzahl", re.I)
+
+
+def dayahead(question: str) -> bool:
+    """Day-ahead prices named, or prices counted in hours with no imbalance word ("negative hours in 2025")."""
+    return bool(DAYAHEAD.search(question) or HOURLY.search(question) and not IMBALANCE.search(question))
 
 
 def amount(s: str) -> float:
@@ -252,6 +259,7 @@ def dayahead_stats(conn, lang: str, zones: list[str], spans: list[tuple[str, str
     from onrecord.collect import energycharts
 
     out, means = [], {}
+    energycharts.table(conn)  # a database collected before the source existed: no row, said as such
     for z in zones:
         parts, allowed, seen = [], [], []
         for start, end in spans:
@@ -305,7 +313,7 @@ def negative(conn, u: dict, as_of: str, cands: Candidates) -> Candidates:
     When the period had none, the first line says so with its lowest prices (live, 10 Dec 2026: "why were prices
     negative last weekend?" got two positive spikes; the lowest imbalance price was 173.69 EUR/MWh)."""
     lang, q = u["language"], u.get("question") or ""
-    if not u.get("period_from") or not NEGATIVE.search(q) or DAYAHEAD.search(q) or u.get("metric") == "price_stats":
+    if not u.get("period_from") or not NEGATIVE.search(q) or dayahead(q) or u.get("metric") == "price_stats":
         return cands
     start, end = belgian(u["period_from"]), min(belgian(u.get("period_to")) or as_of, as_of)
     per_year = price_count(conn, lang, "<", 0.0, years(as_of), as_of)

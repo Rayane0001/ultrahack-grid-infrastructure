@@ -108,10 +108,11 @@ def stats(u: dict, question: str, as_of: str) -> bool:
     q = question
     if u["type"] not in ("Q1", "Q2", "figure", "other") or u.get("party") or RESERVES.search(q) \
             or u.get("metric") in ("spike_risk", "grid_outlook", "critical_now") \
-            or (u.get("period_from") or "") > as_of or not (PRICES.search(q) or counts.DAYAHEAD.search(q)):
+            or (u.get("period_from") or "") > as_of \
+            or not (PRICES.search(q) or counts.DAYAHEAD.search(q) or counts.NEGATIVE.search(q)):
         return False
     asks = counts.STATS.search(q) or counts.VERSUS.search(q)
-    return bool(counts.DAYAHEAD.search(q) and (asks or u.get("period_from")) or asks and (
+    return bool(counts.dayahead(q) and (asks or u.get("period_from")) or asks and (
         counts.threshold(q) or counts.VERSUS.search(q) or len(set(re.findall(r"\b20[12]\d\b", q))) > 1))
 
 

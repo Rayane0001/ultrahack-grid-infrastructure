@@ -136,3 +136,18 @@ def test_this_week_against_last_week(elia_db, monkeypatch):
     lines = ask("Compare imbalance prices this week with last week", conn=elia_db, as_of="2026-12-01T20:00:00Z").lines
     assert [x.text[:60] for x in lines] == ["Imbalance price from 23 November 2026 to 29 November 2026 (6",
                                             "Imbalance price from 30 November 2026 to 1 December 2026 (17"]
+
+
+def test_negative_hours_are_day_ahead_hours(elia_db, monkeypatch):
+    """"How many negative hours in 2026?": hours are the day-ahead market's; the imbalance price is per quarter-hour."""
+    from pathlib import Path
+
+    from onrecord.collect import energycharts
+    from onrecord.questions.route import route
+
+    energycharts.load_fixture(elia_db, Path(__file__).parent / "fixtures/dayahead.json.gz")
+    a = asked(elia_db, monkeypatch, "How many negative hours were there in 2026?", qtype="other",
+              period_from="2025-12-31T23:00:00Z")
+    assert a.type == "figure" and a.lines[0].text.startswith("Day-ahead price, Belgium, per hour: ")
+    u = {**understood("other"), "period_from": "2025-12-31T23:00:00Z"}
+    assert route(elia_db, u, AS_OF, "How many hours was Tihange 3 down in 2026?")["type"] == "other"

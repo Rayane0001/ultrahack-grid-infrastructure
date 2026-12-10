@@ -143,6 +143,8 @@ def test_a_past_day_of_prices_is_its_events_and_a_company_s_money_is_not_a_price
     offshore = understood("Q1", topic="offshore wind in Belgium")  # the client feed follows "offshore", not wind
     assert route(db, offshore, "2026-12-07T12:00:00Z")["type"] == "other"
     assert route(db, understood("Q1", topic="battery storage operators"), "2026-12-07T12:00:00Z")["type"] == "Q1"
+    reserves = understood("Q1", topic="aFRR and mFRR balancing services")  # q1-en-reserves: the reserves feed
+    assert route(db, reserves, "2026-11-10T12:00:00Z", "Anything new this week for aFRR and mFRR?")["type"] == "Q1"
     now = understood("Q6", topic="grid critical status", metric="critical_now")  # no company: the figure named
     assert route(db, now, "2026-12-07T12:00:00Z")["type"] == "figure"
     assert route(db, {**now, "party": "Febeliec", "metric": None}, "2026-12-07T12:00:00Z")["type"] == "Q6"

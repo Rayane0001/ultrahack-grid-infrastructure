@@ -20,7 +20,7 @@ GENERIC = set("my our me product products market markets news update updates ene
               "participant participants dernier dernière derniers dernières récent récente récents récentes laatste "
               "recente neueste letzte aktuelle eu european europe europa européen européenne europees europese "
               "europäisch europäische europäischen marché markt elektriciteitsmarkt strommarkt électricité "
-              "l'électricité elektriciteit strom".split())
+              "l'électricité elektriciteit strom service services".split())
 PRICES = re.compile(r"pric|prix|prij|preis|imbalance|balanc|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
                     r"spike|shortfall|surplus|grid|r[ée]seau", re.I)
 WHY = re.compile(r"\b(?:why|pourquoi|waarom|warum)\b", re.I)

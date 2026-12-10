@@ -80,3 +80,12 @@ def test_two_questions_in_one_answer_one_and_name_the_other(db, monkeypatch):
     a = askm.ask("Brief me on Luminus and how will they react to the new mFRR design?", conn=db, as_of=AS_OF)
     assert a.type == "Q4" and a.notice.endswith('Not answered here: "how will they react". Ask it on its own and I '
                                                 'will look for it.')
+
+
+def test_a_reply_beyond_the_choices_is_a_new_question(db, monkeypatch):
+    seen = []
+    fake_handler(monkeypatch, db, n=2, seen=seen)
+    fake_llm(monkeypatch, understood("Q4", party="Luminus", topic="mFRR design"), understood("other", topic="3"),
+             choose=[])
+    askm.ask(REACT, conn=db, user="teams:u3", channel="teams", as_of=AS_OF)
+    assert askm.ask("3", conn=db, user="teams:u3", channel="teams", as_of=AS_OF).type == "other"  # 2 choices only

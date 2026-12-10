@@ -85,7 +85,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             type="card", language=lang, as_of=as_of, lines=[], searched=Searched([], as_of[:10], as_of[:10], 0),
             receipt=Receipt(), notice=t(lang, "card_none")[0])
     advise, only, asked, raw, filed = bool(ADVICE.search(question)), False, question, None, True
-    if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
+    if prev and prev.get("choices") and (m := CHOICE.match(question)) and int(m[1]) <= len(prev["choices"]):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]
     elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
         question, u, brief = prev["question"], prev["understood"], True

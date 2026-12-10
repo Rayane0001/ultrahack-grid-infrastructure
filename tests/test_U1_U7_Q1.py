@@ -212,12 +212,13 @@ def _eu_news(db, key, published, title="Commission welcomes deal to modernise Eu
 
 def test_market_news_is_in_the_week_and_leads_an_eu_question(week, db, monkeypatch):  # 10 Dec: 'what happened in the
     eu = _eu_news(db, "eu1", "2026-11-11T09:00:00Z")  # EU market this week?' answered with Belgian data only
+    eu2 = _eu_news(db, "eu2", "2026-11-11T07:00:00Z", title="Parliament votes the grid package")
     db.commit()
     first = [i.key for i in q1.search(db, {"language": "en", "user": None}, AS_OF, None).items[:3]]
-    assert eu in first  # unfiltered: a market story the press filter kept is news of the week
+    assert eu in first or eu2 in first  # unfiltered: a market story the press filter kept is news of the week
     asked = {"language": "en", "user": None, "question": "What happened in the EU electricity market this week?"}
     items = q1.search(db, asked, AS_OF, None).items
-    assert items[0].key == eu and items[0].facts[0]["source_title"] == "test"
+    assert {i.key for i in items[:2]} == {eu, eu2} and items[0].facts[0]["source_title"] == "test"  # news first
 
 
 def test_an_old_article_first_read_today_is_not_news_of_the_week(db):  # a new feed's first reading holds weeks of

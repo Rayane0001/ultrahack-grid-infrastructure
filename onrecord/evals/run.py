@@ -16,6 +16,7 @@ from onrecord import db as dbm
 from onrecord import llm
 from onrecord.ask import ask as ask_once
 from onrecord.llm import LLMBusy
+from onrecord.render import LANGS, word
 from onrecord.render.text import plain
 
 QUESTIONS = Path(__file__).with_name("questions.yaml")
@@ -98,8 +99,9 @@ def _eval(conn, a) -> None:
 def repeats(first, again) -> int:
     """Elia's novelty measure: items of the second answer already shown in the first (a named product's next unseen
     items are new, not repeats)."""
-    shown = {f for x in first.lines for f in x.fact_ids}
-    return sum(1 for x in again.lines if x.kind != "absence" and set(x.fact_ids) & shown)
+    shown, before = {f for x in first.lines for f in x.fact_ids}, {word(g, "shown_before") for g in LANGS}
+    return sum(1 for x in again.lines if x.kind != "absence" and getattr(x, "why", None) not in before
+               and set(x.fact_ids) & shown)
 
 
 def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = False) -> dict:

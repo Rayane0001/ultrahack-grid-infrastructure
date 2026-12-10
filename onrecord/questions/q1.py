@@ -95,6 +95,12 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "q10_nothing", since=when(start, lang), sources=word(lang, "q10_sources")) if hour \
             else t(lang, "nothing_new", since=when(start, lang))
+        if user and not hour and not u.get("digest") and not looking_back(u, as_of):  # asked again: the week, each
+            week = search(conn, {**u, "user": None}, as_of, profile)  # line marked as shown before, never as new
+            for i in week.items:
+                i.line.why = word(lang, "shown_before")
+            if week.items:
+                return Candidates(week.items, week.searched, ordered=True, notice=text)
         return Candidates([], searched, extra=[Item(Line(kind="absence", text=text), allowed, []), *ahead],
                           left_out=left)
     nxt = [a for a in ahead if a.facts]  # the brief's last line; in the first answer when the news leaves room

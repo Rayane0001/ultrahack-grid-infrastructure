@@ -102,7 +102,8 @@ def test_q1_twice_same_user(week, db, monkeypatch):  # U4
     assert row["last_update"] == AS_OF and row["profile"] == "storage"
     assert {r[0] for r in db.execute("SELECT fact_id FROM seen")} == {week["unit"], week["outage"]}
     second = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
-    assert [ln.kind for ln in second.lines] == ["absence"] * 2 and second.lines[0].text.startswith("Nothing new since")
+    assert second.notice.startswith("Nothing new since")  # asked again: said first, then the week, each line marked
+    assert second.lines and all(ln.why == "already shown to you: not new" for ln in second.lines)  # never as new
     fake_handler(monkeypatch, db, 1)
     askm.ask("What happened on 9 November?", conn=db, user=user, channel="web", as_of="2026-11-13T12:00:00Z")
     assert db.execute("SELECT last_update FROM user WHERE id = ?", (user,)).fetchone()[0] == AS_OF  # Q2: unchanged
@@ -111,13 +112,15 @@ def test_q1_twice_same_user(week, db, monkeypatch):  # U4
 def test_a_period_asked_beats_the_last_update(week, db):  # "most interesting of 2026", asked right after a Q1
     user = "teams:19:abc"
     db.execute("INSERT INTO user (id, channel, last_update) VALUES (?, 'teams', ?)", (user, AS_OF))
-    assert not q1.search(db, {"language": "en", "user": user}, AS_OF, None).items
+    again = q1.search(db, {"language": "en", "user": user}, AS_OF, None)
+    assert again.notice.startswith("Nothing new since") and {i.line.why for i in again.items} == {
+        "already shown to you: not new"}
     year = q1.search(db, {"language": "en", "user": user, "period_from": "2026-01-01T00:00:00Z"}, AS_OF, None)
     assert len(year.items) == 4 and year.searched.start == "2026-01-01"
     half = {"period_from": "2026-01-01T00:00:00Z", "period_to": "2026-06-30T23:59:59Z"}  # ends before them: nothing
     assert not q1.search(db, {"language": "en", "user": user, **half}, AS_OF, None).items  # (h-y-fr-2025 showed 2026)
     week = q1.search(db, {"language": "en", "user": user, "period_from": "2026-11-05T12:00:00Z"}, AS_OF, None)
-    assert not week.items  # "this week" asked again: still only what is new since the last update
+    assert week.notice and all(i.line.why == "already shown to you: not new" for i in week.items)  # "this week" again
     kinds = [q1._kind(i.facts[0]) for i in year.items]  # a long period: one of each kind first, the market's first,
     assert kinds[:3] == ["news", "outage", "change"] and year.items[2].facts[0]["payload"]["mw"] == 60  # the brief's
     # Area 1 is news first among what moved the market, after a price event (10 Dec: EU news never reached Q1)
@@ -172,7 +175,8 @@ def test_product_named_in_the_question_filters_that_answer_only(db, week, monkey
     assert not any("Jemeppe" in x.text for x in a.lines)  # a PV plant is not storage, named or not
     assert db.execute("SELECT profile FROM user WHERE id = 'web:v'").fetchone()[0] is None
     again = askm.ask(storage, conn=db, user="web:v", channel="web", as_of=AS_OF)
-    assert not {x.text for x in again.lines[:-1]} & {x.text for x in a.lines[:-1]}  # shown once
+    assert not {x.text for x in again.lines[:-1] if x.why != "already shown to you: not new"} & {
+        x.text for x in a.lines[:-1]}  # shown once as new
     rest = askm.ask(Q1, conn=db, user="web:v", channel="web", as_of=AS_OF)  # the other products' news is still new
     assert "unfiltered" in rest.notice and any("Voltra Energy BV" in x.text for x in rest.lines)
 

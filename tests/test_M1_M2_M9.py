@@ -178,6 +178,8 @@ def test_novelty_counts_items_shown_twice_only():  # M2: the next unseen items o
     first = N(lines=[N(kind="fact", fact_ids=["a"]), N(kind="fact", fact_ids=["b"])])
     assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["c"]), N(kind="absence", fact_ids=[])])) == 0
     assert run.repeats(first, N(lines=[N(kind="fact", fact_ids=["b"]), N(kind="fact", fact_ids=["d"])])) == 1
+    marked = N(kind="fact", fact_ids=["a"], why="already shown to you: not new")  # shown again, said not new
+    assert run.repeats(first, N(lines=[marked])) == 0
 
 
 def test_scoreboard_compares_the_spike_model_with_its_baselines(db, monkeypatch, tmp_path):  # M3, P1

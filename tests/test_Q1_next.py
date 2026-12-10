@@ -50,4 +50,5 @@ def test_busy_week_keeps_three_news_lines_and_a_user_sees_it_once(week, db, monk
     assert askm.ask(Q1, conn=db, as_of=AS_OF, brief=True).lines[-1].fact_ids == [soon]  # the brief ends with it
     first = askm.ask(Q1, conn=db, user="web:u", channel="web", profile="reserves", as_of=AS_OF)
     again = askm.ask(Q1, conn=db, user="web:u", channel="web", profile="reserves", as_of=AS_OF)
-    assert first.lines[-1].fact_ids == [soon] and [ln.kind for ln in again.lines] == ["absence"]  # nothing new
+    assert first.lines[-1].fact_ids == [soon] and again.notice.startswith("Nothing new since")  # nothing new: said,
+    assert all(ln.why == "already shown to you: not new" for ln in again.lines)  # the week again, each marked so

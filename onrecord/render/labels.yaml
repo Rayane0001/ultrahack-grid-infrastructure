@@ -72,6 +72,7 @@ dead_link:
   nl: "link dood, bewaarde kopie geciteerd"
   de: "Link tot, gespeicherte Kopie zitiert"
 why: {en: Why for you, fr: Pourquoi pour vous, nl: Waarom voor u, de: Warum für Sie}
+shown_before: {en: "already shown to you: not new", fr: "déjà montré : pas nouveau", nl: "al getoond: niet nieuw", de: "bereits gezeigt: nicht neu"}
 nothing_new: {en: "Nothing new since your last update ({since}).", fr: "Rien de nouveau depuis votre dernière mise à jour ({since}).", nl: "Niets nieuws sinds uw laatste update ({since}).", de: "Nichts Neues seit Ihrer letzten Aktualisierung ({since})."}
 query: {en: query, fr: requête, nl: query, de: Abfrage}
 sources: {en: Sources, fr: Sources, nl: Bronnen, de: Quellen}

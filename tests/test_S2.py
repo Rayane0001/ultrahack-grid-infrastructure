@@ -175,3 +175,22 @@ def test_follow_up_buttons_per_answer_type():  # F12 under every answer, Q7 unde
     assert buttons("digest", []) == [] and buttons("proof", [fact]) == []
     assert "Receipt" not in json.dumps(card.cards(Answer("digest", "en", "2026-12-08T16:35:00Z", [], Searched(
         [], "2026-12-08", "2026-12-08", 0), Receipt(), notice="Digest: every morning."))[0])  # a command, not an answer
+
+
+def test_every_step_ask_reports_has_a_status():  # 'our analysis' on Teams: KeyError('analysis'), answer lost (10 Dec)
+    import re
+    from pathlib import Path
+
+    assert set(re.findall(r'\bstep\("(\w+)"', Path("onrecord/ask.py").read_text())) <= set(teams.NEXT)
+
+
+def test_explain_this_error_says_what_failed(db, monkeypatch):  # it answered "not covered" (Teams, 10 Dec 2026)
+    real = teams.ask
+    monkeypatch.setattr(teams, "ask", lambda *a, **k: (_ for _ in ()).throw(KeyError("analysis")))
+    assert teams.reply("Our analysis?", "19:abc", None) == teams.FAILED
+    monkeypatch.setattr(teams, "ask", real)
+    a = teams.reply("explain this error", "19:abc", None)
+    assert a.type == "proof" and "failed in our code" in a.lines[0].text and "KeyError('analysis')" in a.lines[0].text
+    assert a.lines[0].source.url.endswith("/journal")
+    fake_llm(monkeypatch, understood("other", topic="error"))  # another conversation's failure is not theirs
+    assert teams.reply("explain this error", "19:other", None).type != "proof"

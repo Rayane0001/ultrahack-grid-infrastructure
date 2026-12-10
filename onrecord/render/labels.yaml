@@ -428,6 +428,11 @@ proof_ask_first:
   fr: "Posez d'abord une question, puis demandez « vous êtes sûr ? » : la vérification de chaque ligne est refaite sur-le-champ."
   nl: "Stel eerst een vraag en vraag dan \"weet u het zeker?\": de controle van elke regel wordt ter plekke opnieuw gedaan."
   de: "Stellen Sie zuerst eine Frage und fragen Sie dann „Sind Sie sicher?“: die Prüfung jeder Zeile wird sofort wiederholt."
+proof_failed:
+  en: "Your question at {time} failed in our code, not in the data: {error}. Nothing was answered, so there is nothing to check; the journal lists the failure. Ask it again: if it fails again, the team sees it there."
+  fr: "Votre question de {time} a échoué dans notre code, pas dans les données : {error}. Rien n'a été répondu, il n'y a donc rien à vérifier ; le journal indique l'échec. Reposez-la : si elle échoue encore, l'équipe le voit dans le journal."
+  nl: "Uw vraag van {time} mislukte in onze code, niet in de gegevens: {error}. Er werd niets geantwoord, dus er valt niets te controleren; het journaal vermeldt de fout. Stel ze opnieuw: mislukt ze weer, dan ziet het team dat daar."
+  de: "Ihre Frage von {time} ist in unserem Code gescheitert, nicht an den Daten: {error}. Es wurde nichts geantwortet, also gibt es nichts zu prüfen; das Journal führt den Fehler auf. Fragen Sie erneut: scheitert sie wieder, sieht das Team es dort."
 proof_reading:
   en: "The one sentence the model wrote, labelled as our reading, not a fact. Checked before it was shown: no figure, no name outside the record."
   fr: "La seule phrase écrite par le modèle, présentée comme notre lecture, pas comme un fait. Vérifiée avant affichage : aucun chiffre, aucun nom hors des sources."

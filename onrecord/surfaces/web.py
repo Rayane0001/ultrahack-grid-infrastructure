@@ -114,7 +114,7 @@ async def ask_form(request: Request, q: Annotated[str, Form(max_length=MAX_QUEST
     try:
         a = await run_in_threadpool(run, q, uid)
     except llm.LLMBusy as e:  # the page without JavaScript: same sentence as the stream, not a bare 500
-        dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300])
+        dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300], user=f"web:{uid}")
         return page(request, "ask.html", question=q, failed=llm.BUSY)
     return page(request, "ask.html", question=q, answer=a, body=html_lines(a), note=note(a))
 
@@ -137,7 +137,7 @@ async def ask_stream(request: Request, q: str, uid: Visitor):
         except HTTPException as e:
             await events.put(("failed", e.detail))
         except Exception as e:  # shown to the visitor and logged, never swallowed
-            dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300])
+            dbm.log(dbm.connect(), "error", f"web answer failed: {e!r}"[:300], user=f"web:{uid}")
             await events.put(("failed", llm.BUSY if isinstance(e, llm.LLMBusy) else
                                "The answer failed; the error is in the journal."))
 

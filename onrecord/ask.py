@@ -12,7 +12,7 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import sources as collect_sources
 from onrecord.collect import stale
 from onrecord.facts import parties
-from onrecord.questions import Candidates, Item, counts, q1
+from onrecord.questions import Candidates, Item, counts, proof, q1
 from onrecord.questions.figure import HORIZON
 from onrecord.questions.route import WHY, cue, cues, gap, route, unnamed_file
 from onrecord.questions.when import hours_back, impossible, named_day
@@ -77,6 +77,12 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return chosen
     profile = profile or (urow and urow["profile"])
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
+    lang = language or (urow and urow["language"]) or "en"
+    if not qtype and user and proof.ERROR.search(question) and (gone := proof.failure(conn, user, prev, as_of, lang)):
+        u = {"type": "proof", "party": None, "topic": None, "period_from": None, "period_to": None, "language": lang,
+             "follow_up": True, "country": "BE", "metric": None, "fuel": None}  # no model call: the journal says it
+        return _finish(conn, question, u, lang, as_of, [gone], Candidates([], Searched(["journal"], as_of[:10],
+                       as_of[:10], 1)), rejected, meta, timings, t0, channel, profile, urow)
     if CARD.match(question):  # F16: "send me the card" after a company brief
         from onrecord import meeting
 

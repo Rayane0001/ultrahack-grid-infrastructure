@@ -37,8 +37,8 @@ def reply(question: str, conversation: str, service_url: str | None, progress=No
                                                                          f"teams:{conversation}"))
         conn.commit()
         return a
-    except Exception as e:  # said to the user and journaled, never swallowed
-        dbm.log(conn, "error", f"teams answer failed: {e!r}"[:300])
+    except Exception as e:  # said to the user and journaled with whose it was, never swallowed
+        dbm.log(conn, "error", f"teams answer failed: {e!r}"[:300], user=f"teams:{conversation}")
         return llm.BUSY if isinstance(e, llm.LLMBusy) else FAILED
     finally:
         conn.close()

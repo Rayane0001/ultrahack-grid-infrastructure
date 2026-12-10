@@ -3,6 +3,7 @@ query re-run against the source, the quote searched again in the stored letter. 
 import json
 import os
 import re
+from datetime import datetime, timedelta
 
 import httpx
 
@@ -15,6 +16,10 @@ from onrecord.render.text import linked
 from onrecord.verify import quote_ok
 
 TIMEOUT = 10  # seconds per query: the reader waits
+RECENT = 60  # minutes: "explain this error" is about the failure the reader just saw
+ERROR = re.compile(r"\b(?:error|failure|failed|fail|crash\w*|went wrong)\b|\berreur\b|\b[ée]chec\b|[ée]chou\w*|"
+                   r"mal pass[ée]|\bfout\b|\bmislukt\w*|\bging er mis\b|\bfehler\w*|schiefgelaufen|"
+                   r"fehlgeschlagen", re.I)
 
 
 def rerun(url: str) -> list[float]:
@@ -93,6 +98,22 @@ def errors(conn, lang: str, as_of: str) -> list[Item]:
                       questions=num(m["questions"], lang))
     src = Source("Scoreboard (ours)", os.environ.get("PUBLIC_URL", "") + "/scoreboard", run["at"], run["at"])
     return [Item(Line(kind="fact", text=text, source=src), allowed, [])]
+
+
+def failure(conn, user: str, prev: dict | None, as_of: str, lang: str) -> Item | None:
+    """"Explain this error" after "the answer failed": the journal's line for this reader's failed question, since
+    their last answer and within the hour (it got "not covered" from the full-text search, Teams, 10 Dec 2026)."""
+    since = (datetime.fromisoformat(as_of.replace("Z", "+00:00")) - timedelta(minutes=RECENT)).strftime(
+        "%Y-%m-%dT%H:%M:%SZ")
+    last = prev and conn.execute("SELECT at FROM answer_log WHERE id = ?", (prev.get("answer"),)).fetchone()
+    row = conn.execute("SELECT at, text FROM journal WHERE kind = 'error' AND json_extract(data, '$.user') = ? "
+                       "AND at > ? AND at <= ? ORDER BY id DESC LIMIT 1", (user, max(since, last and last[0] or ""),
+                                                                         as_of)).fetchone()
+    if not row:
+        return None
+    text, allowed = t(lang, "proof_failed", time=hm(row["at"]), error=row["text"].split(": ", 1)[-1])
+    src = Source("Journal (ours)", os.environ.get("PUBLIC_URL", "") + "/journal", row["at"], row["at"])
+    return Item(Line(kind="fact", text=text, source=src), allowed, [])
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:

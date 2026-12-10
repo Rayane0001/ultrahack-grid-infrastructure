@@ -217,3 +217,15 @@ def test_the_newest_file_is_the_newest_decision_not_the_latest_step(db):  # h-c-
                          source_title="t", url=f"https://x/{d}", published=date, visible_from=date, dossier_id=d)
     db.commit()
     assert titled(db, "enchères capacité", "2026-12-01T00:00:00Z") == "B3310"
+
+
+def test_an_english_label_never_renames_another_file():  # B2527 (OPA, SA, FCR, mFRR, RSP) and B2538 (LFC block
+    from onrecord.facts.dossiers import english  # agreement, aFRR sizing) were labelled 'T&C BSP mFRR' / 'aFRR'
+
+    assert english("Décision relative à la proposition de la SA Elia Transmission Belgium de modifier les conditions "
+                   "générales (OPA), (SA), les services d'équilibrage FCR, les services d'équilibrage mFRR et (RSP)") \
+        != "T&C BSP mFRR"
+    assert english("modification de l'accord d'exploitation de bloc RFP Elia dans le cadre du dimensionnement "
+                   "dynamique de l'aFRR") == "LFC block operational agreement"
+    assert english("modalités et conditions applicables aux fournisseurs de services d'équilibrage ou « BSP » "
+                   "(Balancing Service Provider) pour la mFRR") == "T&C BSP mFRR"

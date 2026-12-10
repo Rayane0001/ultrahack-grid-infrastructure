@@ -9,6 +9,7 @@ from onrecord.answer import Line, Searched
 from onrecord.collect import sources
 from onrecord.collect.meteoalarm import DISCLAIMER
 from onrecord.facts import parties
+from onrecord.facts.dossiers import english
 from onrecord.llm import MAX_ITEMS
 from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
@@ -203,7 +204,7 @@ def next_step(conn, lang: str, as_of: str, profile: str | None, user: str | None
     if user and conn.execute("SELECT 1 FROM seen WHERE user_id = ? AND fact_id = ?", (user, f["id"])).fetchone():
         return []
     d = conn.execute("SELECT title, authority FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
-    text, allowed = t(lang, "q1_next", file=d["title"], source=f["source_title"],
+    text, allowed = t(lang, "q1_next", file=title(d["title"], lang), source=f["source_title"],
                       quote=" ".join(f["payload"]["quote"].split()), day=day(f["payload"]["date"], lang))
     it = item(f, text, allowed, source_name=d["authority"].lower())
     key = profile or next(iter(f["tags"]), None)
@@ -225,6 +226,11 @@ def _party_type(conn, pid):
     return row and row["type"]
 
 
+def title(text: str, lang: str) -> str:
+    """A CREG file's English label in an English answer, as in Q3; its own words in the other languages."""
+    return (lang == "en" and english(text)) or text
+
+
 def line(conn, f: dict, lang: str) -> Item | None:
     p, kind = f["payload"], _kind(f)
     if kind == "event":  # a week holds several: each says its day
@@ -241,7 +247,7 @@ def line(conn, f: dict, lang: str) -> Item | None:
         text, allowed = t(lang, f"q1_{p['change']}", **values)
     elif kind == "step":
         d = conn.execute("SELECT title, authority FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
-        text, allowed = t(lang, "q1_step", dossier=d["title"] if d else f["dossier_id"],
+        text, allowed = t(lang, "q1_step", dossier=title(d["title"], lang) if d else f["dossier_id"],
                           step=step_name(d, p["step"], lang) if d else word(lang, f"step_{p['step']}"),
                           day=day(p["date"], lang))
     else:  # news: the outlet's own headline, verbatim

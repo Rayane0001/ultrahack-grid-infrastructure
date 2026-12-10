@@ -350,3 +350,6 @@ def test_a_draft_decision_is_named_a_draft_in_the_week(db):  # W4, 10 Dec: B3313
     f = dict(db.execute("SELECT * FROM fact WHERE id = ?", (fid,)).fetchone())
     f["payload"] = {"template": "step", "step": "decision", "date": "2026-10-08"}
     assert "draft decision" in q1.line(db, f, "en").line.text
+    db.execute("UPDATE dossier SET title = 'Projet de décision relative aux besoins en flexibilité' WHERE id = 'B3313'")
+    assert q1.line(db, f, "en").line.text.startswith("flexibility needs assessment (FNA) report: regulator's draft")
+    assert q1.line(db, f, "fr").line.text.startswith("Projet de décision relative aux besoins")  # its own words in FR

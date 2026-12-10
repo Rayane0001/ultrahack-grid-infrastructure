@@ -20,8 +20,9 @@ ENGLISH = [(r"plan d.impl[ée]mentation .*flexibilit", "flexibility needs assess
            (r"puissance r[ée]active", "reactive power services contract"),
            (r"multi-NEMO", "multi-NEMO arrangements"),
            (r"transfert d.[ée]nergie", "energy transfer rules"),
-           (r"\bBSP\b.*\bmFRR\b|\bmFRR\b", "T&C BSP mFRR"),
-           (r"\baFRR\b", "T&C BSP aFRR"),
+           (r"\bBSP\b.*\bmFRR\b", "T&C BSP mFRR"),  # a bare 'mFRR' or 'aFRR' is in other files' titles too
+           (r"\bBSP\b.*\baFRR\b", "T&C BSP aFRR"),
+           (r"accord d.exploitation de bloc", "LFC block operational agreement"),
            (r"proc[ée]dures de repli", "fallback procedures (Core)"),
            (r"stabilisation de la fr[ée]quence", "frequency containment reserve (FCR) rules"),
            (r"acc[èe]s flexible.*stockage", "flexible grid access of a storage unit"),

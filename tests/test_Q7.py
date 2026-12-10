@@ -151,3 +151,13 @@ def test_negative_hours_are_day_ahead_hours(elia_db, monkeypatch):
     assert a.type == "figure" and a.lines[0].text.startswith("Day-ahead price, Belgium, per hour: ")
     u = {**understood("other"), "period_from": "2025-12-31T23:00:00Z"}
     assert route(elia_db, u, AS_OF, "How many hours was Tihange 3 down in 2026?")["type"] == "other"
+
+
+def test_a_follow_up_keeps_the_price_counted(elia_db, monkeypatch):
+    """"And in 2025?" after "above 1,000 EUR/MWh in 2026" gave 2025's average: the same count, for 2025."""
+    fake_llm(monkeypatch, {**understood("figure", metric="price_stats"), "period_from": "2025-12-31T23:00:00Z"},
+             {**understood("figure", follow_up=True), "period_from": "2024-12-31T23:00:00Z",
+              "period_to": "2025-12-31T23:00:00Z"})
+    ask("How often was the imbalance price above 1,000 EUR/MWh in 2026?", conn=elia_db, user="web:c", as_of=AS_OF)
+    [line] = ask("And in 2025?", conn=elia_db, user="web:c", as_of=AS_OF).lines
+    assert line.text.startswith("Imbalance price above 1,000.00 EUR/MWh: 1 January 2025 to 31 December 2025: ")

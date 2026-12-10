@@ -102,6 +102,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             u = {**prev["understood"], **{k: v for k, v in u.items()  # level of memory, for a short follow-up only
                                            if v is not None and not (k == "type" and v == "other")}}
             filed = prev["understood"]["type"] in ("Q3", "Q5", "Q6")  # "this proposal" is the file just discussed
+            u["first"] = prev["understood"].get("first") or prev["question"]  # its words: a price, a market
         else:
             if prev and u.get("party") and u["party"] == prev["understood"].get("party") \
                     and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):

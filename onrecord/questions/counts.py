@@ -109,17 +109,18 @@ def belgian(x: str | None) -> str | None:
 
 def search(conn, u: dict, as_of: str) -> Candidates:
     lang, metric, q = u["language"], u["metric"], u.get("question") or ""
+    what = f"{u.get('first') or ''} {q}"  # "and in 2025?": the price and market of the question it follows
     since = belgian(u.get("period_from"))
     end = min(belgian(u.get("period_to")) or as_of, as_of)
     start = since or iso(ts(end) - YEAR)  # none asked: the year before, written in the line
     spans = periods(q, start, end, as_of)
-    if metric == "price_stats" and NEGATIVE.search(q) and len(spans) == 1 and not (since and PERIOD.search(q)):
+    if metric == "price_stats" and NEGATIVE.search(what) and len(spans) == 1 and not (since and PERIOD.search(q)):
         spans = years(as_of)  # "how often are prices negative?": per year (the model read it as the last 7 days)
     if metric == "installed_mw":
         items = installed_mw(conn, lang, u.get("fuel"), since, as_of)
-    elif metric == "price_stats" and dayahead(q):
-        items = dayahead_stats(conn, lang, zones_named(q), spans, as_of)
-    elif metric == "price_stats" and (th := threshold(q)):
+    elif metric == "price_stats" and dayahead(what):
+        items = dayahead_stats(conn, lang, zones_named(what), spans, as_of)
+    elif metric == "price_stats" and (th := threshold(what)):
         items = [price_count(conn, lang, *th, spans, as_of)]
     elif metric == "price_stats" and len(spans) > 1:
         items = [x for a, b in spans for x in price_stats(conn, lang, a, b, as_of)[:1]]

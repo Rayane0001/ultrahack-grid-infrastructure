@@ -354,15 +354,26 @@ figure_outlook_chart:
   nl: "Onbalansprijs, dan prognoses van Elia"
   de: "Ausgleichsenergiepreis, dann Prognosen von Elia"
 figure_outlook_dashed:
-  en: "Dashed: Elia's forecast (prediction)."
-  fr: "Pointillés : prévision d'Elia (prédiction)."
-  nl: "Gestreept: prognose van Elia (voorspelling)."
-  de: "Gestrichelt: Prognose von Elia (Vorhersage)."
+  en: "Solid: measured. Dashed: Elia's forecast."
+  fr: "Trait plein : mesuré. Pointillés : prévision d'Elia."
+  nl: "Doorgetrokken: gemeten. Gestreept: prognose van Elia."
+  de: "Durchgezogen: gemessen. Gestrichelt: Prognose von Elia."
+figure_outlook_no_forecast:
+  en: "Solid: measured. No Elia forecast stored for these hours."
+  fr: "Trait plein : mesuré. Aucune prévision d'Elia enregistrée pour ces heures."
+  nl: "Doorgetrokken: gemeten. Geen prognose van Elia opgeslagen voor deze uren."
+  de: "Durchgezogen: gemessen. Keine Prognose von Elia für diese Stunden gespeichert."
 figure_outlook_shaded:
-  en: "Shaded: the 90 minutes our spike model scored."
-  fr: "En grisé : les 90 minutes notées par notre modèle."
-  nl: "Gearceerd: de 90 minuten die ons model scoorde."
-  de: "Schattiert: die 90 Minuten, die unser Modell bewertete."
+  en: "Shaded: the 90 minutes our spike model rates, from its last score."
+  fr: "En grisé : les 90 minutes que note notre modèle de pics, depuis son dernier calcul."
+  nl: "Gearceerd: de 90 minuten die ons piekmodel inschat, vanaf zijn laatste score."
+  de: "Schattiert: die 90 Minuten, die unser Spitzenmodell bewertet, ab seiner letzten Bewertung."
+chart_now: {en: "now {time}", fr: "maintenant {time}", nl: "nu {time}", de: "jetzt {time}"}
+chart_price: {en: "Imbalance price (EUR/MWh)", fr: "Prix de déséquilibre (EUR/MWh)", nl: "Onbalansprijs (EUR/MWh)", de: "Ausgleichsenergiepreis (EUR/MWh)"}
+chart_price_measured: {en: "Imbalance price, measured (EUR/MWh)", fr: "Prix de déséquilibre mesuré (EUR/MWh)", nl: "Onbalansprijs, gemeten (EUR/MWh)", de: "Ausgleichsenergiepreis, gemessen (EUR/MWh)"}
+chart_imbalance: {en: "System imbalance (MW)", fr: "Déséquilibre du système (MW)", nl: "Systeemonbalans (MW)", de: "Systemungleichgewicht (MW)"}
+chart_forecasts: {en: "Elia's forecasts (MW)", fr: "Prévisions d'Elia (MW)", nl: "Prognoses van Elia (MW)", de: "Prognosen von Elia (MW)"}
+chart_flagged: {en: "Elia marks it as possibly wrong", fr: "Elia la signale comme peut-être erronée", nl: "Elia markeert hem als mogelijk fout", de: "Elia markiert ihn als möglicherweise falsch"}
 figure_spike_none:
   en: "No spike risk scored yet: our model scores each quarter-hour once Elia publishes the near-real-time imbalance price, and none had been published here by then."
   fr: "Aucun risque de pic calculé pour l'instant : notre modèle note chaque quart d'heure dès qu'Elia publie le prix de déséquilibre en temps quasi réel, et aucun n'était encore publié ici."

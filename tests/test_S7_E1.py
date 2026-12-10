@@ -48,7 +48,8 @@ def test_replay_page_and_stream(nov9, monkeypatch):
     monkeypatch.setenv("QR_SECRET", "s")
     client = TestClient(web.app)
     client.get("/?k=s")
-    assert client.get("/replay").status_code == 200
+    page = client.get("/replay")
+    assert page.status_code == 200 and "measured: 00:00 (left) to 24:00 (right)" in page.text  # the line has a scale
     assert client.get("/replay/stream", params={"day": "2020-01-01"}).status_code == 422
     assert client.get("/replay/stream", params={"day": "nonsense"}).status_code == 422
     body = client.get("/replay/stream", params={"day": DAY, "pause": 0}).text

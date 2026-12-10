@@ -251,8 +251,9 @@ def dayahead(conn, c: dict, as_of: str, lang: str) -> Item | None:
 
 def chart(conn, c: dict, as_of: str, lang: str) -> dict:
     """F8: the day around the event, values straight from ods134."""
-    rows = conn.execute("SELECT datetime AS time, imbalanceprice AS price, systemimbalance AS imbalance"
-                        " FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ? ORDER BY datetime",
+    rows = conn.execute("SELECT datetime AS time, imbalanceprice AS price, systemimbalance AS imbalance, "
+                        "qualitystatus AS flag FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ? "
+                        "ORDER BY datetime",
                         (shift(c["at"], -6), shift(c["at"], 6), as_of)).fetchall()
     drivers = c["covered"] and {"title": t(lang, "q2_drivers_chart", direction=word(lang, c["direction"]),
                                            t=hm(c["at"]))[0],

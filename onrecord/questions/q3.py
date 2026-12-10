@@ -69,7 +69,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             items.append(timeline_item(d, steps, lang))
             chart = timeline_chart([{"step": step_name(d, f["payload"]["step"], lang), "date": f["payload"]["date"],
                                      "next": f["payload"]["step"] == "next_step"} for f in steps], lang,
-                                   word(lang, "q3_chart"), textwrap.wrap(d["title"], 56))
+                                   word(lang, "q3_chart"),
+                                   textwrap.wrap(f"{(lang == 'en' and english(d['title'])) or d['title']} "
+                                                 f"({d['id'].split('_', 1)[1]})", 56))
         nxt = [f for f in steps if f["payload"]["step"] == "next_step"]
         if nxt:
             f = nxt[-1]

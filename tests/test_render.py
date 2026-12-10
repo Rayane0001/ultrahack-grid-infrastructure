@@ -63,3 +63,20 @@ def test_receipt_and_brief_offer_in_four_languages():
         a = answer()
         a.language = lang
         assert offer in text.plain(a)
+
+
+def test_every_chart_says_what_is_measured_what_is_forecast_and_what_elia_flags():  # 10 Dec: a juror could not tell
+    import json  # measured from forecast on the outlook chart, nor see that 14,400 EUR/MWh is flagged by Elia
+
+    rows = [{"time": "2026-12-07T15:45:00Z", "price": 1500.0, "imbalance": -300.0, "flag": None},
+            {"time": "2026-12-07T16:00:00Z", "price": 14400.0, "imbalance": -923.0, "flag": "DataIssue"}]
+    event = json.dumps(chart.event_chart(rows, "en", "7 December 2026"))
+    assert "Elia marks it as possibly wrong" in event and "System imbalance (MW)" in event
+    spec = chart.outlook_chart([{"time": "2026-12-10T12:30:00Z", "series": "Total load", "mw": 12000}],
+                               [{"time": "2026-12-10T11:00:00Z", "price": 150}], None, "en", "2026-12-10T11:20:00Z")
+    out = json.dumps(spec)
+    assert spec["title"]["subtitle"] == ["Solid: measured. Dashed: Elia's forecast."]
+    assert "Imbalance price, measured (EUR/MWh)" in out and "Elia's forecasts (MW)" in out and "now 12:20" in out
+    assert chart.png(spec)[:8] == b"\x89PNG\r\n\x1a\n"
+    none = chart.outlook_chart([], [{"time": "2026-12-10T11:00:00Z", "price": 150}], None, "fr", "2026-12-10T11:20:00Z")
+    assert none["title"]["subtitle"] == ["Trait plein : mesuré. Aucune prévision d'Elia enregistrée pour ces heures."]

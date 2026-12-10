@@ -6,7 +6,7 @@ import textwrap
 
 import vl_convert
 
-from onrecord.render import local, mw, num, word
+from onrecord.render import local, mw, num, t, word
 
 INK, MUTED, GRID, PAPER, SHORT, LONG, GREY = "#16140f", "#554f40", "#ebe5d2", "#fffdf6", "#b0101c", "#0a55a3", "#8f8775"
 SOLAR = "#b07a00"
@@ -22,6 +22,17 @@ STYLE = {"background": PAPER, "padding": 12, "view": {"stroke": None},
 
 
 LOCALE = {"en": "en-GB", "fr": "fr-FR", "nl": "nl-NL", "de": "de-DE"}  # month names and separators on the axes
+
+
+def haloed(text_layer: dict) -> list[dict]:
+    """A label drawn twice, first as a thick paper-coloured outline, so bars and lines never cross its letters."""
+    under = {**text_layer, "mark": {**text_layer["mark"], "stroke": PAPER, "strokeWidth": 4, "strokeJoin": "round"}}
+    return [under, text_layer]
+
+
+def panel_title(lang: str, key: str) -> dict:
+    """What a panel measures, in words: the axis keeps the number only."""
+    return {"text": t(lang, key)[0], "fontSize": 13, "anchor": "start", "frame": "group", "color": INK}
 
 
 def styled(spec: dict, lang: str) -> dict:
@@ -43,26 +54,33 @@ def event_chart(rows: list[dict], lang: str, title: str, units: tuple = (), driv
         return [{"data": {"values": trips}, "mark": {"type": "rule", "color": INK, "strokeDash": [4, 3]},
                  "encoding": {"x": tx, "y": {"value": top}, "y2": {"value": bottom}}}] if trips else []
     peak = max(values, key=lambda r: abs(r["price"] or 0)) if values else None
-    price = {"width": WIDTH, "height": 140, "layer": [
+    flagged = peak and peak.get("flag") == "DataIssue"  # 7 Dec: 14,400 EUR/MWh, a value Elia marks as possibly wrong
+    peak_text = {"mark": {"type": "text", "align": "right", "dx": -8, "fontSize": 12, "fontWeight": "bold",
+                          "color": INK}, "encoding": {"text": {"field": "label"}}}
+    price = {"width": WIDTH, "height": 140, "title": panel_title(lang, "chart_price"), "layer": [
         {"mark": {"type": "line", "color": INK, "strokeWidth": 2, "interpolate": "step-after"},
-         "encoding": {"x": x, "y": {"field": "price", "type": "quantitative", "title": "EUR/MWh",
+         "encoding": {"x": x, "y": {"field": "price", "type": "quantitative", "title": None,
                                     "axis": {"format": ",.0f", "tickCount": 4}}}},
         *rule(18, 140),  # starts below the peak's label
-        *([{"data": {"values": trips}, "mark": {"type": "text", "align": "left", "dx": 5, "baseline": "bottom",
-                                                 "fontSize": 12, "fontWeight": "bold", "color": INK},
-            "encoding": {"x": tx, "y": {"value": 138}, "text": {"field": "label"}}}] if trips else []),
-        *([{"data": {"values": [{**peak, "label": f"{num(peak['price'], lang, 2)} EUR/MWh {peak['time'][11:]}"}]},
+        *(haloed({"data": {"values": trips}, "mark": {"type": "text", "align": "left", "dx": 5, "baseline": "bottom",
+                                                       "fontSize": 12, "fontWeight": "bold", "color": INK},
+                  "encoding": {"x": tx, "y": {"value": 138}, "text": {"field": "label"}}}) if trips else []),
+        *([{"data": {"values": [{**peak, "label": f"{num(peak['price'], lang, 2)} EUR/MWh {peak['time'][11:]}",
+                                 "note": t(lang, "chart_flagged")[0] if flagged else ""}]},
             "layer": [{"mark": {"type": "point", "filled": True, "size": 70, "color": SHORT, "opacity": 1}},
-                      {"mark": {"type": "text", "align": "right", "dx": -8, "fontSize": 12, "fontWeight": "bold",
-                                "color": INK}, "encoding": {"text": {"field": "label"}}}],
+                      *haloed(peak_text),
+                      *haloed({"mark": {**peak_text["mark"], "fontWeight": "normal", "dy": 15},
+                               "encoding": {"text": {"field": "note"}}})],
             "encoding": {"x": tx, "y": {"field": "price", "type": "quantitative"}}}] if peak else [])]}
-    edge = [{"mark": {"type": "text", "align": "left", "fontSize": 12, "color": MUTED, "baseline": b},
-             "encoding": {"x": {"value": 4}, "y": {"value": y}, "text": {"value": f"{arrow} {word(lang, k)}"}}}
-            for k, arrow, y, b in (("surplus", "▲", 0, "top"), ("shortfall", "▼", 100, "bottom"))]
-    imbalance = {"width": WIDTH, "height": 100, "layer": [
+    edge = [layer for k, arrow, y, b in (("surplus", "▲", 0, "top"), ("shortfall", "▼", 100, "bottom"))
+            for layer in haloed({"mark": {"type": "text", "align": "left", "fontSize": 12, "color": MUTED,
+                                          "baseline": b},
+                                 "encoding": {"x": {"value": 4}, "y": {"value": y},
+                                              "text": {"value": f"{arrow} {word(lang, k)}"}}})]
+    imbalance = {"width": WIDTH, "height": 100, "title": panel_title(lang, "chart_imbalance"), "layer": [
         {"mark": {"type": "bar", "size": 4},
          "encoding": {"x": {**x, "title": word(lang, "belgian_time")},
-                      "y": {"field": "imbalance", "type": "quantitative", "title": "MW",
+                      "y": {"field": "imbalance", "type": "quantitative", "title": None,
                             "axis": {"format": ",.0f", "tickCount": 4}},
                       "color": {"condition": {"test": "datum.imbalance < 0", "value": SHORT}, "value": LONG}}},
         *rule(0, 100), *edge]}
@@ -93,32 +111,57 @@ def event_chart(rows: list[dict], lang: str, title: str, units: tuple = (), driv
     return styled({"title": title, "data": {"values": values}, "vconcat": panels}, lang)
 
 
-def outlook_chart(series: list[dict], prices: list[dict], scored: tuple | None, lang: str, title: dict) -> dict:
+def outlook_chart(series: list[dict], prices: list[dict], scored: tuple | None, lang: str, now: str) -> dict:
     """Q7: series [{"time", "series", "mw"}] are Elia's most recent forecasts, prices [{"time", "price"}] the last
-    hours of imbalance price, scored the (start, end) our spike model scored; stored values, unchanged."""
+    hours of imbalance price, scored the (start, end) our spike model scored, now the answer's instant; stored values,
+    unchanged. Measured is solid, forecast dashed, and a grey line marks now (10 Dec: a juror could not tell them
+    apart)."""
     def at(rows):
         return [{**r, **{k: local(r[k]).strftime("%Y-%m-%dT%H:%M") for k in ("time", "end") if k in r}} for r in rows]
     axis = {"format": "%H:%M", "labelAngle": 0, "tickCount": 5, "grid": False}
     x = {"field": "time", "type": "temporal", "title": None, "axis": axis}
+    tx = {"field": "time", "type": "temporal"}
     marked = [{"mark": {"type": "rect", "color": SHORT, "opacity": 0.12},
                "data": {"values": at([{"time": scored[0], "end": scored[1]}])},
-               "encoding": {"x": {"field": "time", "type": "temporal"}, "x2": {"field": "end"}}}] if scored else []
+               "encoding": {"x": tx, "x2": {"field": "end"}}}] if scored else []
+    [mark_now] = at([{"time": now}])
+
+    def now_line(labelled: bool) -> list[dict]:
+        label = haloed({"mark": {"type": "text", "align": "left", "dx": 4, "baseline": "top", "fontSize": 12,
+                                 "fontWeight": "bold", "color": INK},
+                        "encoding": {"x": tx, "y": {"value": 0},
+                                     "text": {"value": t(lang, "chart_now", time=mark_now["time"][11:])[0]}}})
+        return [{"data": {"values": [mark_now]}, "layer": [
+            {"mark": {"type": "rule", "color": GREY, "strokeWidth": 2}, "encoding": {"x": tx}},
+            *(label if labelled else [])]}]
     panels = []
     if prices:
-        panels.append({"width": WIDTH, "height": 110, "layer": [*marked, {
-            "data": {"values": at(prices)}, "mark": {"type": "line", "color": INK, "strokeWidth": 2,
-                                                     "interpolate": "step-after"},
-            "encoding": {"x": x, "y": {"field": "price", "type": "quantitative", "title": "EUR/MWh",
-                                       "axis": {"format": ",.0f", "tickCount": 4}}}}]})
+        panels.append({"width": WIDTH, "height": 110, "title": panel_title(lang, "chart_price_measured"), "layer": [
+            *marked, *now_line(True), {
+                "data": {"values": at(prices)}, "mark": {"type": "line", "color": INK, "strokeWidth": 2,
+                                                         "interpolate": "step-after"},
+                "encoding": {"x": x, "y": {"field": "price", "type": "quantitative", "title": None,
+                                           "axis": {"format": ",.0f", "tickCount": 4}}}}]})
     if series:
         names = list(dict.fromkeys(r["series"] for r in series))
-        panels.append({"width": WIDTH, "height": 140, "layer": [*marked, {
-            "data": {"values": at(series)}, "mark": {"type": "line", "strokeWidth": 2, "strokeDash": [5, 3]},
-            "encoding": {"x": {**x, "title": word(lang, "belgian_time")},
-                         "y": {"field": "mw", "type": "quantitative", "title": "MW",
-                               "axis": {"format": ",.0f", "tickCount": 4}},
-                         "color": {"field": "series", "type": "nominal", "sort": names,
-                                   "scale": {"domain": names, "range": [INK, LONG, SOLAR]}}}}]})
+        color = {"field": "series", "type": "nominal", "sort": names, "scale": {"domain": names,
+                                                                               "range": [INK, LONG, SOLAR]},
+                 "legend": {"symbolType": "stroke", "symbolDash": [5, 3], "symbolStrokeWidth": 2}}
+        first = [next(r for r in at(series) if r["series"] == n) for n in names]  # each line named where it starts
+        panels.append({"width": WIDTH, "height": 140, "title": panel_title(lang, "chart_forecasts"), "layer": [
+            *marked, *now_line(not prices),
+            *haloed({"data": {"values": first}, "mark": {"type": "text", "align": "left", "dx": 2, "dy": -9,
+                                                         "fontSize": 12, "color": INK},
+                     "encoding": {"x": tx, "y": {"field": "mw", "type": "quantitative"},
+                                  "text": {"field": "series"}}}),
+            {"data": {"values": at(series)}, "mark": {"type": "line", "strokeWidth": 2, "strokeDash": [5, 3]},
+             "encoding": {"x": {**x, "title": word(lang, "belgian_time")},
+                          "y": {"field": "mw", "type": "quantitative", "title": None,
+                                "axis": {"format": ",.0f", "tickCount": 4}},
+                          "color": color}}]})
+    keys = ["figure_outlook_dashed" if series else "figure_outlook_no_forecast"] + ["figure_outlook_shaded"] * bool(
+        scored)
+    title = {"text": t(lang, "figure_outlook_chart")[0], "subtitle": [t(lang, k)[0] for k in keys]}
     return styled({"title": title, "vconcat": panels, "resolve": {"scale": {"x": "shared"}}}, lang)
 
 

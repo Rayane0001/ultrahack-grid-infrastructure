@@ -73,7 +73,7 @@ document.addEventListener("click", async (e) => {
 const replay = document.querySelector("form.replay");
 if (replay && window.EventSource) {
   const clock = document.querySelector("[data-clock]"), now = document.querySelector("[data-price]");
-  const peak = document.querySelector("[data-peak]");
+  const peak = document.querySelector("[data-peak]"), scale = document.querySelector("[data-scale]");
   const feed = document.querySelector(".feed"), line = document.querySelector(".spark polyline");
   const failed = document.querySelector(".failed");
   let es;
@@ -94,6 +94,7 @@ if (replay && window.EventSource) {
         pts.push(p.price); now.textContent = `quarter-hour of ${p.time}: ${p.text}`;
       }
       const max = Math.max(500, ...pts), min = Math.min(0, ...pts);
+      scale.textContent = `Imbalance price, measured: 00:00 (left) to 24:00 (right), Belgian time; bottom ${Math.round(min).toLocaleString("en")} EUR/MWh, top ${Math.round(max).toLocaleString("en")} EUR/MWh.`;
       line.setAttribute("points", pts.map((v, i) => `${i * 10},${150 - (140 * (v - min)) / (max - min)}`).join(" "));
       for (const it of f.items) {
         const li = document.createElement("li");

@@ -145,9 +145,7 @@ def chart(conn, lang: str, as_of: str, start, end) -> dict | None:
     scored = s and (s["at"], iso(ts(s["at"]) + timedelta(minutes=15 * alerts.proof().AHEAD)))
     if not series and not prices:
         return None
-    title = {"text": t(lang, "figure_outlook_chart")[0], "subtitle": [t(lang, k)[0] for k in (
-        "figure_outlook_dashed", "figure_outlook_shaded")[:1 + bool(scored)]]}
-    return outlook_chart(series, prices, scored or None, lang, title)
+    return outlook_chart(series, prices, scored or None, lang, as_of)
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:

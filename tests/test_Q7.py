@@ -172,3 +172,12 @@ def test_a_follow_up_on_negative_prices_stays_on_negative_prices(elia_db, monkey
     neg = elia_db.execute("SELECT count(*) FROM elia_ods134 WHERE imbalanceprice < 0 AND datetime >= ? AND "
                           "datetime < ?", (lo, hi)).fetchone()[0]
     assert a.lines[0].text.startswith("Imbalance price below 0.00 EUR/MWh: " if neg else "No negative price from 21 ")
+
+
+def test_two_zones_last_week_is_one_week_and_a_spike_ahead_is_not_a_forecast(db):
+    from onrecord.questions import counts
+    from onrecord.questions.route import route
+
+    assert counts.periods("BE vs FR day-ahead last week", "a", "b", AS_OF) == [("a", "b")]  # x-w5-da-be-fr
+    u = {**understood("Q2"), "period_from": "2026-11-08T23:00:00Z"}  # x-trap-future: not public yet, said so
+    assert route(db, u, "2026-11-08T12:00:00Z", "Why did prices spike on 9 November 2026?")["type"] == "Q2"

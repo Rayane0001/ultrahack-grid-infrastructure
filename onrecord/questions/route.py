@@ -39,6 +39,10 @@ RELIABLE = re.compile(r"\bhow often\b.{0,25}\b(?:wrong|mistakes?|errors?)\b|\ber
                       r"\birrst\b|\bfehlerquote\b|\bzuverlässig\w*|\berfinde\w*|\bwie oft\b.{0,25}\bfalsch", re.I)
 RULE = re.compile(r"formula|formule|formel|m[ée]thodolog|methodiek|methodik", re.I)  # with FORMULA: the new formula
 
+# with a battery word: the storage on Elia's unit register, not its earnings
+REGISTER = re.compile(r"regist|install|geïnstalleerd|\bparc\b|fleet|\bpark\b|connected|raccord|aangesloten|"
+                      r"angeschlossen", re.I)
+
 # the weather asked for itself, not a warning or its effect on the grid: only the warnings are in the record
 WEATHER = re.compile(r"\b(?:weather|m[ée]t[ée]o|quel temps|het weer|wetter)\b", re.I)
 OUTLOOK = re.compile(r"warn|alert|avertissement|vigilance|waarschuw|grid|r[ée]seau|\bnet\b|netz|pri[cxj]|preis", re.I)
@@ -52,6 +56,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
     if (u["type"], u.get("metric")) == ("figure", "capacity_prices") or not u.get("party") and reserves.asked(question):
         return {**u, "type": "figure", "metric": "capacity_prices"}  # D18: the model read them as other or Q1
+    if u["type"] in ("other", "figure") and "elia" in (u.get("party") or "elia").lower() and \
+            reserves.BATTERIES.search(question) and REGISTER.search(question):  # Elia's register, no one else's
+        return {**u, "type": "figure", "metric": "installed_mw", "fuel": "Energy Storage"}  # NVIDIA said other
     if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
         return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
     if u["type"] == "other" and not u.get("party") and not u.get("topic") and RELIABLE.search(question):

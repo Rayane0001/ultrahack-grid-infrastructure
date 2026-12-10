@@ -51,7 +51,7 @@ the same commands under systemd (`deploy/`).
 ## Fast loop: did my change make the answers better?
 
 ```
-uv run onrecord eval --dev            # 42 fixed questions + the stretch set (onrecord/evals/stretch.yaml)
+uv run onrecord eval --dev            # 100 fixed questions + the stretch set (onrecord/evals/stretch.yaml)
 uv run onrecord eval --dev q5 x-trap  # only the ids starting with these; prints each failing answer
 ```
 

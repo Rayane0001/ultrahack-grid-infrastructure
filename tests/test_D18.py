@@ -84,6 +84,8 @@ def test_D18_batteries_beside_the_price_is_a_reading_never_a_cause(elia_db, monk
 @pytest.mark.parametrize("q,expected", [
     ("What were aFRR capacity prices this week?", True), ("Prix des enchères mFRR ?", True),
     ("Was kostet die Regelleistung?", True), ("How much does Elia pay for balancing capacity?", True),
+    ("What was the highest aFRR capacity bid awarded in October 2026?", True),  # 100-question run, 10 Dec
+    ("Wat was het hoogste toegekende mFRR-capaciteitsbod in september 2026?", True),
     ("aFRR activation energy prices yesterday", False),
     ("What matters for mFRR?", False), ("Why was the imbalance price high?", False)])
 def test_D18_only_capacity_price_questions_are_taken(q, expected):
@@ -119,9 +121,22 @@ def test_D18_importing_right_now_is_the_week_and_the_current_quarter_hour(elia_d
 
 
 @pytest.mark.parametrize("q,expected", [("Is Belgium importing right now?", True), ("Exportations belges ?", True),
+                                        ("La Belgique a-t-elle importé ou exporté en août 2025 ?", True),
                                         ("Nettopositie van België deze week", True),
                                         ("Why did imports rise on Monday?", False), ("What is important now?", False)])
 def test_D18_only_net_position_questions_are_taken(q, expected):
     from onrecord.questions import netpos
 
     assert netpos.asked(q) is expected
+
+
+@pytest.mark.parametrize("q,metric", [("How much battery storage is in Elia's unit register?", "installed_mw"),
+                                      ("Combien de batteries sont raccordées au réseau ?", "installed_mw"),
+                                      ("Do batteries affect aFRR prices?", "capacity_prices")])
+def test_D18_storage_on_the_register_is_counted_not_priced(elia_db, q, metric):  # 100-question run, 10 Dec: "other"
+    from onrecord.questions.route import route
+
+    party = "Elia" if metric == "installed_mw" else None  # NVIDIA named Elia, owner of the register
+    u = route(elia_db, understood("other", party=party), AS_OF, q)
+    assert (u["type"], u["metric"]) == ("figure", metric)
+    assert metric != "installed_mw" or u["fuel"] == "Energy Storage"

@@ -17,7 +17,7 @@ CAPACITY = re.compile(r"\b[am]frr\b|\bfrr\b|balancing capacit|reserve capacit|ca
                       r"capacit[ée]s? de r[ée]serve|regelvermogen|reservecapaciteit|regelleistung|regelreserve", re.I)
 PRICED = re.compile(r"pri[cxj]|preis|cost|co[uû]t|kost|auction|ench[eè]r|veiling|auktion|ausschreibung|tarif|"
                     r"\beur\b|€|\bpa(?:y|id)\b|pay[ée]|betaal|bezahl|expensive|\bcher\b|\bduur\b|teuer|batter|storage|stockage|"
-                    r"opslag|speicher", re.I)
+                    r"opslag|speicher|\bbids?\b|bod\b|gebot|\boffres?\b", re.I)
 ENERGY = re.compile(r"energ|activat|activé|geactiveerd|aktiviert|imbalance|d[ée]s[ée]quilibre|onbalans", re.I)
 BATTERIES = re.compile(r"batter|storage|stockage|opslag|speicher", re.I)
 PRODUCTS = {"aFRR": ("ods207", "afrrawardedvolumemw", "price"),

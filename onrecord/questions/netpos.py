@@ -13,7 +13,7 @@ from onrecord.render import day, mw, num, t, when, word
 
 DS = "ods023"
 NET = re.compile(r"net ?position|\bimport(?:s|ed|ing|er|ateur|ations?)?\b|\bexport(?:s|ed|ing|er|ateur|ations?)?\b|"
-                 r"\bimporte|\bexporte|position nette|netto ?positie|\binvoer|\buitvoer|nettoposition|\beinfuhr|"
+                 r"\bimport[eé]|\bexport[eé]|position nette|netto ?positie|\binvoer|\buitvoer|nettoposition|\beinfuhr|"
                  r"\bausfuhr", re.I)
 WHY = re.compile(r"\b(?:why|pourquoi|waarom|warum|cause)", re.I)
 DAYS = 7  # none asked: the week up to now

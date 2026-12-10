@@ -24,6 +24,14 @@ SENTENCE = re.compile(r"(?<=[.!?])\s+")
 DATE, YEAR = re.compile(rf"\d{{1,2}}\.? (?:{MONTHS}) \d{{4}}"), re.compile(r"\b(?:19|20)\d\d\b")
 WORD = re.compile(r"[\w&'-]+")
 ARTICLE = re.compile(r"\b[IVX]+(?:\.\d+)+")  # "Section II.13.4" names a place in a text: no quantity
+# a trend is a fact: stated only on a point resting on a line code counted (backdrop), else deleted (live, 10 Dec)
+TREND = re.compile(r"\b(?:trend\w*|tendan\w*|tendenz\w*|increasingly|decreasingly|more and more|fewer and fewer|"
+                   r"(?:each|every) year|year after year|year[- ]on[- ]year|steadily|on the rise|rising|falling|"
+                   r"growing|declining|(?:has|have) (?:fallen|risen|grown|dropped|declined|increased|decreased)|"
+                   r"de plus en plus|de moins en moins|chaque année|d'année en année|en hausse|en baisse|"
+                   r"steeds (?:meer|minder)|elk jaar|jaar na jaar|toenemend\w*|afnemend\w*|stijgend\w*|dalend\w*|"
+                   r"immer (?:mehr|weniger)|jedes Jahr|von Jahr zu Jahr|zunehmend\w*|abnehmend\w*|steigend\w*|"
+                   r"sinkend\w*)\b", re.I)
 
 
 def backdrop(conn, lang: str, as_of: str) -> list[Item]:
@@ -113,8 +121,9 @@ def write(conn, question: str, u: dict, cands: Candidates, names: list[str], lan
     absent = [n for n in parties.names(conn) if n not in VOCAB and n.lower() not in text.lower()]
     deleted, metas = [], []
 
-    def keep(passage: str) -> str:
-        """The passage without the sentences that hold a fact the record does not."""
+    def keep(passage: str, counted: bool = False) -> str:
+        """The passage without the sentences that hold a fact the record does not. counted: it rests on a trend line
+        written by code."""
         good = []
         for s in filter(None, (x.strip() for x in SENTENCE.split(passage))):
             bare = ARTICLE.sub(" ", NOT_FIGURE.sub(" ", s))  # without dates, years, unit names, identifiers
@@ -130,6 +139,8 @@ def write(conn, question: str, u: dict, cands: Candidates, names: list[str], lan
             reasons += [f"name not in the record: {w}" for w in dict.fromkeys(strays)]
             if names_person(s, names):
                 reasons.append("names a person (R7)")
+            if not counted and (m := TREND.search(s)):
+                reasons.append(f"trend not on a line counted by code: {m[0]}")
             if reasons:
                 deleted.append({"fact_ids": [], "text": f"analysis: {s}", "reasons": reasons})
             else:
@@ -145,7 +156,7 @@ def write(conn, question: str, u: dict, cands: Candidates, names: list[str], lan
         return None, deleted, metas, []
     points, cited = [], {}
     for p in out["points"]:
-        if kept := keep(p["text"]):
+        if kept := keep(p["text"], any(k.startswith("trend_") for k in p["based_on"])):
             under = {k: rec[k] for k in p["based_on"] if ok(rec[k])}
             cited |= under
             points.append({"kind": p["kind"], "text": kept, "basis": [basis(it) for it in under.values()]})

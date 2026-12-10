@@ -147,7 +147,7 @@ def named(did: str, title: str) -> str:
 
 # Data the record does not hold, asked live (jury pass, 10 Dec 2026: answered with other data, or with the next 36
 # hours for "winter"): (words, label, the sources.yaml entries that would hold it; once one exists, it is answered)
-GAPS = [(re.compile(r"capacit\w* (?:price|bid|auction|cost)|(?:a?FRR|mFRR|balancing) capacity|prix de (?:la )?capacit|"
+GAPS = [(re.compile(r"capacit\w* (?:price|bid|cost|award)|prix de (?:la )?capacit|"
                     r"capacit[ée] (?:a?FRR|mFRR)|capaciteitsprij|capaciteitsveiling|capaciteitsbiedingen|"
                     r"kapazitätspreis|regelleistungspreis|leistungspreis", re.I), "gap_capacity", ("ods206", "ods207")),
         (re.compile(r"\b(?:winter|hiver|seasonal|saisonni\w*|seizoens?\w*|saison\w*)\b.{0,40}\b(?:outlook|adequacy|"

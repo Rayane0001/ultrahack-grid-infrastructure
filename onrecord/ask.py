@@ -127,7 +127,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "clarify")[0],
                        choices=[u, {**u, "type": c}])
-    if not qtype and (missing := gap(question)):  # data we do not collect: said, with where we looked, nothing else
+    # data we do not collect: said, with where we looked, and nothing else in its place
+    if not qtype and u["type"] in ("Q1", "Q2", "figure", "other") and (missing := gap(question)):
         lang = language or u["language"]
         text, allowed = t(lang, missing, sources=num(len(collect_sources()), lang), hours=num(HORIZON, lang))
         return _finish(conn, question, u, lang, as_of, [Item(Line(kind="absence", text=text), allowed, [])],

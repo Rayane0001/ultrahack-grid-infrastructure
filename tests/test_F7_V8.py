@@ -185,6 +185,7 @@ def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
         [line] = ask(q, conn=db, as_of=AS_OF).lines
         assert line.kind == "absence" and f" {len(sources())} " in line.text and not seen
         assert line.text.startswith(("Not collected", "Niet verzameld"))
+    assert route.gap("Who opposed the aFRR capacity auction design?") is None  # a consultation, not the prices
     monkeypatch.setattr(route, "GAPS", [(route.GAPS[0][0], "gap_capacity", ("ods134",))])  # a source now holds it
     fake_llm(monkeypatch, understood("figure", metric="price_stats"))
     ask("What were aFRR capacity prices last week?", conn=db, as_of=AS_OF)

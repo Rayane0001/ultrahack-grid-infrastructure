@@ -199,3 +199,12 @@ def test_a_count_says_how_many_values_elia_has_not_validated(elia_db, monkeypatc
     [line] = asked(elia_db, monkeypatch, "How often was the imbalance price above 0 EUR on 1 December 2026?",
                    metric="price_stats", period_from="2026-11-30T23:00:00Z", period_to="2026-12-01T23:00:00Z").lines
     assert n > 3 and line.text.endswith(f"({n} of them not validated by Elia or marked as possibly wrong).")
+
+
+def test_the_highest_price_and_why_is_its_event_explained(db):
+    from onrecord.questions.route import route
+
+    u = {**understood("figure", metric="price_stats"), "period_from": "2026-11-29T23:00:00Z",
+         "period_to": "2026-12-06T23:00:00Z"}
+    assert route(db, u, AS_OF, "What was the highest imbalance price last week and why?")["type"] == "Q2"
+    assert route(db, u, AS_OF, "How often was it above 1,000 EUR/MWh last week and why?")["type"] == "figure"

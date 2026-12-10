@@ -57,6 +57,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
             and ts(u["period_to"]) - ts(u["period_from"]) <= timedelta(hours=48) \
             and ts(u["period_to"]) <= ts(as_of) - timedelta(hours=12) and PRICES.search(u.get("topic") or "prices"):
         return {**u, "type": "Q2"}  # "what happened to imbalance prices on 7 July 2025?": that day's events
+    if u["type"] == "figure" and u.get("metric") == "price_stats" and WHY.search(question) \
+            and not counts.STATS.search(question) and not counts.dayahead(question):
+        return {**u, "type": "Q2", "metric": None}  # "the highest price last week and why?": its event explained
     if u["type"] == "Q1" and not u.get("party") and WHY.search(question) and PRICES.search(u.get("topic") or ""):
         return {**u, "type": "Q2"}  # "why were imbalance prices high last week?": the week's events explained
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \

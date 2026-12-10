@@ -23,8 +23,11 @@ WIND = "datetime,sum(measured) as measured,sum(mostrecentforecast) as mostrecent
 
 # dataset: key columns, time column for the incremental window, select, where, group_by
 DATASETS = {
-    "ods134": dict(key=["datetime"], time="datetime",
-                   select="datetime,qualitystatus,systemimbalance,imbalanceprice"),
+    # alpha and the marginal prices of the activations (MIP, MDP): added 10 Dec 2026, `added` refills stored rows
+    "ods134": dict(key=["datetime"], time="datetime", added=["alpha", "marginalincrementalprice",
+                                                              "marginaldecrementalprice"],
+                   select="datetime,qualitystatus,systemimbalance,imbalanceprice,alpha,marginalincrementalprice,"
+                          "marginaldecrementalprice"),
     "ods162": dict(key=["datetime"], time="datetime", where="imbalanceprice is not null",
                    select="datetime,qualitystatus,systemimbalance,imbalanceprice"),
     "ods202": dict(key=["mrid", "version"], time="lastupdated", where='startdatetime>="2024-05-22T00:00:00Z"',
@@ -139,6 +142,16 @@ def store(conn, ds: str, rows: list[dict], live: bool) -> int:
     return conn.total_changes - before
 
 
+def fill(conn, ds: str, rows: list[dict], cols: list[str]) -> None:
+    """Columns added to a dataset after its backfill: their values for the rows already stored, whose first_seen and
+    visible_from stay (store() never rewrites a stored row)."""
+    key = DATASETS[ds]["key"]
+    conn.executemany(f"UPDATE elia_{ds} SET {', '.join(f'{c} = ?' for c in cols)} WHERE "
+                     f"{' AND '.join(f'{k} = ?' for k in key)}",
+                     [[_value(c, r.get(c)) for c in (*cols, *key)] for r in rows])
+    conn.commit()
+
+
 def _value(col: str, v):
     if v in (None, ""):
         return None
@@ -174,6 +187,10 @@ def collect(conn, name: str, cfg: dict) -> int:
         return store(conn, ds, fetch(ds, f'{field}>="{start}"' if tcol else None), live=False)
     if tcol is None:
         return store(conn, ds, fetch(ds), live=True)
+    # before the new rows bring their own values: while no stored row holds one, the whole history is read again
+    if empty := [c for c in DATASETS[ds].get("added", ()) if not conn.execute(
+            f"SELECT 1 FROM {tbl} WHERE {c} IS NOT NULL LIMIT 1").fetchone()]:
+        fill(conn, ds, fetch(ds, f'{field}>="{HISTORY_START}"'), empty)
     last = conn.execute(f"SELECT max({tcol}) FROM {tbl}").fetchone()[0]
     since = datetime.fromisoformat(last) - timedelta(days=1)
     if "api" in DATASETS[ds]:  # forecasts run days ahead and are revised: from a day ago, not from the last row

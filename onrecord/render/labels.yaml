@@ -648,6 +648,26 @@ cap_batteries_none:
 # Belgium's day-ahead net position (D18)
 np_import: {en: an import, fr: une importation, nl: invoer, de: Import}
 np_export: {en: an export, fr: une exportation, nl: uitvoer, de: Export}
+bal_alpha:
+  en: "Alpha, the component added to the imbalance price at high system imbalance, from {start} to {end} ({n} quarter-hours): not zero in {nz} of them; highest {high} on {high_at}."
+  fr: "Alpha, la composante ajoutée au prix de déséquilibre en cas de fort déséquilibre du système, du {start} au {end} ({n} quarts d'heure) : non nul dans {nz} d'entre eux ; maximum {high} le {high_at}."
+  nl: "Alpha, de component die bij een grote systeemonbalans aan de onbalansprijs wordt toegevoegd, van {start} tot {end} ({n} kwartieren): niet nul in {nz} ervan; hoogst {high} op {high_at}."
+  de: "Alpha, die Komponente, die bei hohem Systemungleichgewicht zum Ausgleichsenergiepreis hinzukommt, vom {start} bis {end} ({n} Viertelstunden): in {nz} davon nicht null; Höchstwert {high} am {high_at}."
+bal_alpha_zero:
+  en: "Alpha, the component added to the imbalance price at high system imbalance, was zero in each of the {n} quarter-hours from {start} to {end}."
+  fr: "Alpha, la composante ajoutée au prix de déséquilibre en cas de fort déséquilibre du système, était nul dans chacun des {n} quarts d'heure du {start} au {end}."
+  nl: "Alpha, de component die bij een grote systeemonbalans aan de onbalansprijs wordt toegevoegd, was nul in elk van de {n} kwartieren van {start} tot {end}."
+  de: "Alpha, die Komponente, die bei hohem Systemungleichgewicht zum Ausgleichsenergiepreis hinzukommt, war in jeder der {n} Viertelstunden vom {start} bis {end} null."
+bal_marginal:
+  en: "Marginal prices of the activations from {start} to {end} ({n} quarter-hours): upward (MIP) average {mip}, highest {mip_high} on {mip_at}; downward (MDP) average {mdp}, lowest {mdp_low} on {mdp_at}."
+  fr: "Prix marginaux des activations du {start} au {end} ({n} quarts d'heure) : à la hausse (MIP) moyenne {mip}, maximum {mip_high} le {mip_at} ; à la baisse (MDP) moyenne {mdp}, minimum {mdp_low} le {mdp_at}."
+  nl: "Marginale prijzen van de activeringen van {start} tot {end} ({n} kwartieren): opwaarts (MIP) gemiddeld {mip}, hoogst {mip_high} op {mip_at}; neerwaarts (MDP) gemiddeld {mdp}, laagst {mdp_low} op {mdp_at}."
+  de: "Grenzpreise der Aktivierungen vom {start} bis {end} ({n} Viertelstunden): aufwärts (MIP) Durchschnitt {mip}, Höchstwert {mip_high} am {mip_at}; abwärts (MDP) Durchschnitt {mdp}, Tiefstwert {mdp_low} am {mdp_at}."
+bal_activated:
+  en: "Balancing energy activated in Belgium from {start} to {end} ({n} quarter-hours), average per quarter-hour: upward aFRR {aup}, mFRR {mup} (highest {mup_high} on {mup_at}); downward aFRR {adn}, mFRR {mdn} (highest {mdn_high} on {mdn_at}). mFRR: scheduled plus direct activations."
+  fr: "Énergie d'équilibrage activée en Belgique du {start} au {end} ({n} quarts d'heure), moyenne par quart d'heure : aFRR à la hausse {aup}, mFRR {mup} (maximum {mup_high} le {mup_at}) ; aFRR à la baisse {adn}, mFRR {mdn} (maximum {mdn_high} le {mdn_at}). mFRR : activations programmées plus directes."
+  nl: "Geactiveerde balanceringsenergie in België van {start} tot {end} ({n} kwartieren), gemiddeld per kwartier: opwaarts aFRR {aup}, mFRR {mup} (hoogst {mup_high} op {mup_at}); neerwaarts aFRR {adn}, mFRR {mdn} (hoogst {mdn_high} op {mdn_at}). mFRR: geplande plus directe activeringen."
+  de: "Aktivierte Regelenergie in Belgien vom {start} bis {end} ({n} Viertelstunden), Durchschnitt je Viertelstunde: aufwärts aFRR {aup}, mFRR {mup} (Höchstwert {mup_high} am {mup_at}); abwärts aFRR {adn}, mFRR {mdn} (Höchstwert {mdn_high} am {mdn_at}). mFRR: geplante plus direkte Aktivierungen."
 np_period:
   en: "Belgium's day-ahead net position from {start} to {end} ({n} quarter-hours; negative is an import): average {mean}, {side}; lowest {low} on {low_at}, highest {high} on {high_at}."
   fr: "Position nette day-ahead de la Belgique du {start} au {end} ({n} quarts d'heure ; négatif = importation) : moyenne {mean}, {side} ; minimum {low} le {low_at}, maximum {high} le {high_at}."
@@ -771,6 +791,7 @@ read_critical_now: {en: "what is critical now", fr: "ce qui est critique mainten
 read_price_stats: {en: "price figures (imbalance or day-ahead)", fr: "chiffres de prix (déséquilibre ou day-ahead)", nl: "prijscijfers (onbalans of day-ahead)", de: "Preiszahlen (Ausgleichsenergie oder Day-Ahead)"}
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
+read_balancing: {en: "balancing figures (alpha, marginal prices, activated volumes)", fr: "chiffres d'équilibrage (alpha, prix marginaux, volumes activés)", nl: "balanceringscijfers (alpha, marginale prijzen, geactiveerde volumes)", de: "Regelenergiezahlen (Alpha, Grenzpreise, aktivierte Mengen)"}
 read_net_position: {en: "Belgium's net position (imports, exports)", fr: "position nette de la Belgique (importations, exportations)", nl: "nettopositie van België (invoer, uitvoer)", de: "Nettoposition Belgiens (Import, Export)"}
 read_capacity_prices: {en: "balancing capacity auction prices", fr: "prix des enchères de capacité d'équilibrage", nl: "prijzen van de veilingen van balanceringscapaciteit", de: "Preise der Regelleistungsauktionen"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}

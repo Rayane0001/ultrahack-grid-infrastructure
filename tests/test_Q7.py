@@ -236,3 +236,35 @@ def test_hours_written_in_a_question(q, want):
     from onrecord.questions.when import window
 
     assert window(q, "2026-11-08T23:00:00Z") == want
+
+
+def test_alpha_marginal_prices_and_activated_volumes_are_answered_from_the_record(elia_db, monkeypatch):
+    """Tester 2, 10 Dec 2026: "the record lacks SI, MIP and alpha"; activated volumes (ods132) had no answer."""
+    day = ("2026-11-08T23:00:00Z", "2026-11-09T23:00:00Z")
+    elia_db.execute("UPDATE elia_ods134 SET alpha = 0, marginalincrementalprice = 100, marginaldecrementalprice = 20 "
+                    "WHERE datetime >= ? AND datetime < ?", day)
+    elia_db.execute("UPDATE elia_ods134 SET alpha = 12.5, marginalincrementalprice = 1200 WHERE datetime IN "
+                    "('2026-11-09T18:15:00Z', '2026-11-09T18:30:00Z')")
+    elia_db.commit()
+    nov9 = {"period_from": day[0], "period_to": day[1]}
+    [line] = asked(elia_db, monkeypatch, "How many quarter-hours had a non-zero alpha on 9 November 2026?",
+                   qtype="other", **nov9).lines
+    assert "(96 quarter-hours): not zero in 2 of them; highest 12.50 EUR/MWh on 9 November 2026, 19:15" in line.text
+    assert "alpha != 0 and datetime >= date'2026-11-08T23:00:00Z'" in unquote_plus(line.query)
+    [line] = asked(elia_db, monkeypatch, "What was the MIP on 9 November 2026 between 19:00 and 20:30?",
+                   qtype="other", **nov9).lines
+    assert "(6 quarter-hours): upward (MIP) average 466.67 EUR/MWh, highest 1,200.00 EUR/MWh" in line.text
+    want = elia_db.execute("SELECT avg(afrrbeup), max(mfrrbesaup + mfrrbedaup) FROM elia_ods132 WHERE datetime >= ? "
+                           "AND datetime < ?", day).fetchone()
+    [line] = asked(elia_db, monkeypatch, "How much aFRR and mFRR was activated on 9 November 2026?", qtype="Q1",
+                   **nov9).lines
+    assert f"upward aFRR {want[0]:,.0f} MW" in line.text and f"(highest {want[1]:,.0f} MW on 9 November" in line.text
+    assert "ods132" in line.query and line.source.title == "Activated aFRR and mFRR volumes per quarter-hour"
+
+
+@pytest.mark.parametrize("q", ["Who supports the new FRR activation strategy?", "Why was alpha so high on 9 November?",
+                               "What do the T&C say about mFRR activation volumes?"])
+def test_a_rule_a_view_or_a_why_is_not_a_balancing_figure(q):
+    from onrecord.questions import balancing
+
+    assert balancing.asked(q) == []

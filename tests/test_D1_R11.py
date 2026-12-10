@@ -47,3 +47,20 @@ def test_D1_a_column_added_to_a_dataset_is_added_to_its_table(db, monkeypatch):
     elia.store(db, "ods002_da", [{"datetime": "2026-12-09T16:00:00Z", "dayaheadforecast": "1",
                                   "mostrecentforecast": "2"}], live=True)
     assert db.execute("SELECT mostrecentforecast FROM elia_ods002_da").fetchone()[0] == 2
+
+
+def test_D1_columns_added_after_the_backfill_are_filled_for_the_rows_already_stored(elia_db, monkeypatch):
+    """alpha, MIP, MDP (10 Dec 2026): store() never rewrites a stored row, so the history is read once more."""
+    first = elia_db.execute("SELECT datetime, first_seen, visible_from FROM elia_ods134 ORDER BY datetime LIMIT 1"
+                            ).fetchone()
+    assert elia_db.execute("SELECT count(alpha) FROM elia_ods134").fetchone()[0] == 0  # the fixture predates them
+    asked = []
+    monkeypatch.setattr(elia, "fetch", lambda ds, where=None, client=None: asked.append(where) or [
+        {"datetime": first[0], "alpha": "12.5", "marginalincrementalprice": "300", "marginaldecrementalprice": "-10"}])
+    elia.collect(elia_db, "ods134", {})
+    assert asked[0] == f'datetime>="{elia.HISTORY_START}"' and len(asked) == 2  # the history, then the recent days
+    assert tuple(elia_db.execute("SELECT alpha, marginalincrementalprice, marginaldecrementalprice, first_seen, "
+                                 "visible_from FROM elia_ods134 WHERE datetime = ?", (first[0],)).fetchone()) == (
+        12.5, 300, -10, first[1], first[2])
+    elia.collect(elia_db, "ods134", {})
+    assert len(asked) == 3  # a stored value: the history is not read again

@@ -100,3 +100,6 @@
 - {id: x-w5-premise-de, type: Q2, lang: de, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Warum waren die Preise letztes Wochenende negativ?", expect: ["Kein negativer Preis vom 28 November 2026 bis 29 November 2026"]}
 - {id: x-outage-hours, type: figure, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Was there a forced outage on 9 November 2026 between 19:00 and 20:30?", expect: ["TIHANGE 3", "1,030 MW"]}
 - {id: x-outage-hours-fr, type: figure, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Y a-t-il eu une indisponibilité forcée le 9 novembre 2026 entre 19h et 20h30 ?", expect: ["TIHANGE 3", "1 030 MW"]}
+- {id: x-bal-alpha, type: figure, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "How many quarter-hours had a non-zero alpha in November 2026?", expect: ["817", "157.81 EUR/MWh"]}
+- {id: x-bal-mip, type: figure, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What were the MIP and alpha on 9 November 2026 between 19:00 and 20:30?", expect: ["1,234.34 EUR/MWh", "zero in each of the 6"]}
+- {id: x-bal-activated-fr, type: figure, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Quels volumes de mFRR ont été activés le 9 novembre 2026 ?", expect: ["1 035 MW"]}

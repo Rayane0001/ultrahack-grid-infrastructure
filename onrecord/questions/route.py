@@ -7,7 +7,7 @@ from datetime import timedelta
 from onrecord.facts import parties
 from onrecord.facts.dossiers import english
 from onrecord.facts.events import ts
-from onrecord.questions import STOP, counts, netpos, reserves
+from onrecord.questions import STOP, balancing, counts, netpos, reserves
 from onrecord.questions.q3 import BOILERPLATE, FORMULA, NAMED
 from onrecord.tags import profiles, tag
 
@@ -54,6 +54,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if (u["type"], u.get("metric")) == ("figure", "balancing") or u["type"] in ("other", "figure", "Q1", "Q2") \
+            and not u.get("party") and (u.get("period_from") or "") <= as_of and balancing.asked(question):
+        return {**u, "type": "figure", "metric": "balancing"}  # alpha, MIP, activated volumes: "the record lacks them"
     if (u["type"], u.get("metric")) == ("figure", "capacity_prices") or not u.get("party") and reserves.asked(question):
         return {**u, "type": "figure", "metric": "capacity_prices"}  # D18: the model read them as other or Q1
     if u["type"] in ("other", "figure") and "elia" in (u.get("party") or "elia").lower() and \

@@ -265,9 +265,21 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
   awarded prices (`ods206`, `ods207`, after checking they hold no personal field), balancing energy prices, Belgium's
   net position; each its `sources.yaml` entry (CC BY 4.0, same terms) and answered by "aFRR capacity prices" instead
   of "not covered".
+- [x] **Testers, 10 Dec, points 5, 7, 8, 9** — Claude (Mirac). 5: a forced outage asked for hours of a day ("on
+  9 November between 19:00 and 20:30") is routed by its words and lists the forced outages running then (`counts.py`).
+  7: a follow-up never gets the previous card again: the model picks among every line found, or the answer says
+  nothing in the record answers it; a detail asked of a file keeps the file (`ask.py`). Left: a follow-up the model
+  reads as a new question ("what concretely changed?" went to the week's news on NVIDIA). 8: alpha, MIP and MDP are
+  collected (`ods134`; the next collection reads the history once to fill the stored rows) and answered with the
+  activated aFRR and mFRR volumes of `ods132` (`questions/balancing.py`). 9: a precedent shows the price of its own
+  quarter-hour.
+- [ ] **Testers, 10 Dec, point 6: CREG B3034** — the collector skipped it because its title does not write "Elia";
+  fixed (`collect/creg.py`). Still to do where the full record is (not Mirac's laptop: 20 CREG files, `creg` never
+  finished there): `onrecord collect creg`, then copy `data/extract/` to the VM.
 - Not before the freeze (each needs a terms read and a collector): EUR-Lex/Cellar, regelleistung.net, neighbouring
   TSOs' feeds, companies' press pages, annual reports, ACER DOCX and spreadsheet responses, federation membership
-  ("via FEBEG"), the ods134 marginal price breakdown of a spike. Already built, not redone: press beside an event
+  ("via FEBEG"), the marginal price breakdown inside a spike's own card (alpha, MIP and MDP are answered when asked
+  for: `questions/balancing.py`). Already built, not redone: press beside an event
   (Q12), sources that disagree (F4).
 - Refused: elia.be or febeliec.be by script, EU "Have your say", LinkedIn or X, paywalled press, open web search
   without a terms check, anything about a person, guessing the points a party will raise (12 of 64).

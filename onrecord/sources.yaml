@@ -73,7 +73,7 @@ ods001:
 ods132:
   collector: elia
   kind: dataset
-  title: "Activated mFRR volumes"
+  title: "Activated aFRR and mFRR volumes per quarter-hour"
   url: https://opendata.elia.be/explore/dataset/ods132/
   languages: [en]
   cadence: daily

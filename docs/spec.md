@@ -171,7 +171,7 @@ Starting values from `proof/`. Change them here first, then in the code.
 | Main driver | The largest driver in the direction of the imbalance if 200 MW or more; otherwise "no public driver above 200 MW". |
 | Not explained | System imbalance minus the sum of the four drivers. |
 | Not covered | Absolute imbalance below 300 MW: the price came from bid prices, which we do not analyse. Said as such. |
-| Precedent | Up to 5 days with the largest imbalance at 80% or more of this one's size, same direction, since history start, each with its main driver and price extreme. |
+| Precedent | Up to 5 days with the largest imbalance at 80% or more of this one's size, same direction, since history start, each with its main driver and the price of that same quarter-hour (the deepest of its day). |
 | Outage alert (P2) | First notice (`version=1`) of a forced outage losing 300 MW or more; the same unit within 6 h counts once. |
 | Spike alert (P1) | Model of `proof/spike_model.py`: target = a top-5% price (threshold from the training period) within 90 min; alert on the 5% riskiest quarter-hours; features as in the script. Live inputs: `ods162` (price, imbalance), `ods002` (load), `ods086` (wind, field `realtime`), `ods210` (solar, field `measured`). These datasets also hold forecast rows for future quarter-hours: use rows whose measured field is not null. |
 | Data quality | Elia's `qualitystatus` is kept; a flagged value (e.g. `DataIssue`) is shown with its flag. |

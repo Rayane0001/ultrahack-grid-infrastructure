@@ -71,7 +71,9 @@ def test_a_plant_is_searched_and_its_outage_written_in_full(elia_db):  # x-q2-un
 
 
 @pytest.mark.parametrize("topic", ["market news for my product", "most impressive event", "key events 2025",
-                                   "Belgian grid events 2025", "Belgian balancing market", "weekly overview"])
+                                   "Belgian grid events 2025", "Belgian balancing market", "weekly overview",
+                                   "Europese elektriciteitsmarkt", "marché européen de l'électricité",
+                                   "europäischen Strommarkt", "European electricity market"])  # 10 Dec: NL went 'other'
 def test_whats_new_on_a_generic_topic_stays_whats_new(db, monkeypatch, topic):  # the year in review: h-y-*
     fake_llm(monkeypatch, understood("Q1", topic=topic), choose=[])
     assert ask("What happened this week that matters for my product?", conn=db, as_of=AS_OF).type == "Q1"

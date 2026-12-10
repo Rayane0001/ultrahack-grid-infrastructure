@@ -153,6 +153,18 @@ def test_no_response_lists_only_that_authoritys_respondents_merged(db, monkeypat
     assert "No response found from: CRE." in tally and "Illwerke" not in tally
 
 
+def test_a_party_whose_letter_on_the_file_has_no_quote_here_is_not_called_silent(db, monkeypatch):  # live, 10 Dec
+    positions.load(db)
+    add_file(db, "acer_PC_2024_E_04", "PC_2024_E_04 - co-optimisation", "ACER")
+    add_quote(db, "acer_PC_2024_E_04", "CRE")
+    add_file(db, "acer_PC_2024_E_01", "PC_2024_E_01 - price coupling algorithm", "ACER")
+    add_quote(db, "acer_PC_2024_E_01", "illwerke vkw AG")
+    positions.add_doc(db, "doc_PC_2024_E_01_p_cre_f_1", "acer", "https://x",
+                      "CRE response to ACER consultation PC_2024_E_01", "2025-01-10T12:00:00Z", "No comment.")
+    db.commit()
+    assert "No response found from: none found." in q5(db, monkeypatch, "PC_2024_E_01").lines[-1].text
+
+
 def test_one_line_per_party_a_mixed_one_with_its_counts(db, monkeypatch):  # live: FEBEG opposes and supports
     positions.load(db)
     a = q5(db, monkeypatch, "B3143")

@@ -183,8 +183,11 @@ def tally(conn, d, quotes: list[dict], as_of: str, lang: str, weak: bool) -> Ite
     names = [r[0] for r in conn.execute(
         "SELECT DISTINCT json_extract(f.payload, '$.party') FROM fact f JOIN dossier d ON d.id = f.dossier_id WHERE "
         "f.kind = 'quote' AND f.visible_from <= ? AND d.authority = ?", (as_of, d["authority"]))]
-    canon = merged(names + [f["payload"]["party"] for f in quotes])
-    wrote = {canon[f["payload"]["party"]] for f in quotes}
+    letters = [r[0].split(" response")[0] for r in conn.execute(  # a letter with no quote kept on this point
+        "SELECT title FROM doc WHERE id GLOB ? AND title LIKE '% response%' AND published <= ?",
+        (f"doc_{d['decision']}_*", as_of))]
+    canon = merged(names + letters + [f["payload"]["party"] for f in quotes])
+    wrote = {canon[n] for n in letters} | {canon[f["payload"]["party"]] for f in quotes}
     opposes = sorted({canon[f["payload"]["party"]] for f in quotes if f["payload"]["stance"] == "opposes"})
     silent = sorted({canon[n] for n in names} - wrote)
     none = word(lang, "none_found")

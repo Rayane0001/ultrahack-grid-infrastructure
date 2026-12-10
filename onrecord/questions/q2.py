@@ -57,6 +57,14 @@ def direction(u: dict) -> int:
     return 1 if HIGH.search(q) and not LOW.search(q) else -1 if LOW.search(q) and not HIGH.search(q) else 0
 
 
+def rank(u: dict):
+    """A direction asked orders by price alone: a surplus day's -450 EUR/MWh has no price level, yet "why negative?"
+    asks for it, not the day's top-1% spike. No direction: the rarest level, then the largest price."""
+    d = direction(u)
+    return lambda f: -d * f["payload"]["price"] if d else (LEVEL.get(f["payload"]["level"], 2),
+                                                           -abs(f["payload"]["price"]))
+
+
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     lang = u["language"]
     hi = min(u.get("period_to") or as_of, as_of)
@@ -73,8 +81,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     missed = part and not [f for f in day_of if fits(f["payload"], part)]
     if part and not missed:
         cards = [f for f in day_of if fits(f["payload"], part)]
-    cards.sort(key=lambda f: (LEVEL.get(f["payload"]["level"], 2), -direction(u) * f["payload"]["price"]
-                              if direction(u) else -abs(f["payload"]["price"])))
+    cards.sort(key=rank(u))
     rows = conn.execute("SELECT count(*) FROM elia_ods134 WHERE datetime BETWEEN ? AND ? AND visible_from <= ?",
                         (lo, hi, as_of)).fetchone()[0]
     solar = "ods209" if hi >= SOLAR_SWITCH else "ods032"

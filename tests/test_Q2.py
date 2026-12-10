@@ -210,6 +210,14 @@ def test_why_prices_were_high_starts_with_the_highest(q2db):  # not a -1,000 EUR
     assert first("Why were prices so high?") == max(prices) and first("Why were prices negative?") == min(prices)
 
 
+def test_a_direction_asked_wins_over_the_price_level():  # q2-de-feb, 8 Feb 2025: the top-1% spike led "why negative?"
+    from onrecord.questions import q2 as q2m
+
+    day = [{"payload": {"level": "top1", "price": 478.278}}, {"payload": {"level": None, "price": -450.0}}]
+    lead = sorted(day, key=q2m.rank({"question": "Warum war der Ausgleichsenergiepreis negativ?"}))[0]
+    assert lead["payload"]["price"] == -450.0
+
+
 NOV9 = {"period_from": "2026-11-08T23:00:00Z", "period_to": "2026-11-09T23:00:00Z"}
 
 

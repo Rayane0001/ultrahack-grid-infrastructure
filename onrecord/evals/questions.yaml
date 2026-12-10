@@ -24,7 +24,7 @@
 - {id: q4-fr-yuso, type: Q4, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Je rencontre Yuso jeudi. Que dois-je savoir ?", expect: ["Aucune déclaration publique de Yuso"]}
 - {id: q4-nl-febeliec, type: Q4, lang: nl, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Ik heb donderdag een afspraak met Febeliec. Wat moet ik weten?", expect: ["Febeliec"]}
 - {id: q4-de-luminus, type: Q4, lang: de, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Ich treffe Luminus am Donnerstag. Was sollte ich wissen?", expect: ["Keine Antwort von Luminus"]}
-- {id: q4-en-engie, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "I meet Engie on Thursday, what should I know?", expect: ["No response by Engie Electrabel found"]}
+- {id: q4-en-engie, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "I meet Engie on Thursday, what should I know?", expect: ["No public statement by Engie Electrabel", "24 September 2024"]}  # its ACER response PC_2024_E_01, in the record since 9 Dec
 - {id: q4-en-febeg, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Brief me on FEBEG before my meeting tomorrow.", expect: ["FEBEG"]}
 - {id: q5-en-frr, type: Q5, lang: en, as_of: "2026-11-12T12:00:00Z", added: 2026-12-07, q: "Who supports the new FRR activation strategy, who opposes it, and why?", expect: ["FEBEG, supports", "Febeliec, supports", "Yuso, asks for a change", "oppose at least one point: none found"]}
 - {id: q5-fr-opa, type: Q5, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-07, q: "Qui soutient la proposition de T&C pour l'outage planning agent, et qui s'y oppose ?", expect: ["s'opposent à au moins un point : BOP"]}

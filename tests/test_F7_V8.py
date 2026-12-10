@@ -190,15 +190,14 @@ def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
 
     seen = []
     fake_handler(monkeypatch, db, n=1, seen=seen)
-    fake_llm(monkeypatch, understood("figure", metric="price_stats"), understood("figure", metric="grid_outlook"),
-             understood("other", language="nl"), understood("other"), understood("Q2"))
-    for q in ("What were aFRR capacity prices last week?", "What is the winter outlook for the grid?",
-              "Wat waren de aFRR-capaciteitsprijzen vorige maand?", "What were intraday prices yesterday?",
+    fake_llm(monkeypatch, understood("figure", metric="grid_outlook"), understood("other"), understood("Q2"))
+    for q in ("What is the winter outlook for the grid?", "What were intraday prices yesterday?",
               "Did gas prices drive the spike?"):
         [line] = ask(q, conn=db, as_of=AS_OF).lines
         assert line.kind == "absence" and f" {len(sources())} " in line.text and not seen
-        assert line.text.startswith(("Not collected", "Niet verzameld"))
+        assert line.text.startswith("Not collected")
     assert route.gap("Who opposed the aFRR capacity auction design?") is None  # a consultation, not the prices
+    assert route.gap("Wat waren de aFRR-capaciteitsprijzen vorige maand?") is None  # D18 collects them (ods206/207)
     monkeypatch.setattr(route, "GAPS", [(route.GAPS[0][0], "gap_capacity", ("ods134",))])  # a source now holds it
     fake_llm(monkeypatch, understood("figure", metric="price_stats"))
     ask("What were aFRR capacity prices last week?", conn=db, as_of=AS_OF)

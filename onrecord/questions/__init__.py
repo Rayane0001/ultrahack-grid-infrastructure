@@ -2,6 +2,7 @@
 import re
 from dataclasses import dataclass, field
 
+from onrecord import glossary
 from onrecord.answer import Line, Searched, Source
 from onrecord.db import fact_dict
 from onrecord.render import t, word
@@ -63,9 +64,11 @@ def titled(conn, topic: str | None, as_of: str) -> str | None:
     """The file whose title holds every word of the topic; the newest when several do ('LFC block operational
     agreement' is v6 and v7: v7)."""
     words = {w for w in re.findall(r"\w{2,}", (topic or "").lower()) if w not in STOP}
-    hits = [r["id"] for r in conn.execute("SELECT id, title FROM dossier")
-            if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).replace(
-                "T&C", "T&C terms conditions").lower()))]  # the model writes "terms and conditions" in its topic
+    said = glossary.file_titles(topic)  # 'CRM' is 'Mise aux enchères … période de fourniture' in CREG's titles
+    rows = conn.execute("SELECT id, title FROM dossier").fetchall()
+    hits = [r["id"] for r in rows if said and re.search(said, r["title"], re.I)] or [
+        r["id"] for r in rows if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).replace(
+            "T&C", "T&C terms conditions").lower()))]  # the model writes "terms and conditions" in its topic
     last = {d: conn.execute("SELECT max(json_extract(payload, '$.date')) FROM fact WHERE kind = 'step' AND "
                             "dossier_id = ? AND visible_from <= ?", (d, as_of)).fetchone()[0] or "" for d in hits}
     public = [d for d in hits if conn.execute("SELECT 1 FROM fact WHERE dossier_id = ? AND visible_from <= ?",

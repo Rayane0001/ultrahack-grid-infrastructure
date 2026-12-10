@@ -8,3 +8,11 @@ markets:
   LU: [Luxembourg, Luxemburg, Creos]
   GB: [United Kingdom, Britain, British, England, Royaume-Uni, britannique, Verenigd Koninkrijk, Groot-Brittannië,
        Engeland, Großbritannien, britisch, Ofgem, National Grid]
+# files: a topic as people say it -> words of its file titles (CREG titles are in French). One line adds a topic.
+files:
+  - say: [capacity remuneration mechanism, capacity mechanism, CRM, capacity auction, mécanisme de rémunération de
+          capacité, capaciteitsvergoedingsmechanisme, capaciteitsmechanisme, Kapazitätsmechanismus]
+    title: "période de fourniture|contrat type de capacité|rémunération de capacité|\\bCRM\\b"
+  - say: [imbalance price formula, new imbalance price, onbalansprijsformule, onbalansprijs, prix de déséquilibre,
+          Ausgleichsenergiepreis, T&C BRP, BRP contract]
+    title: "T&C BRP"

@@ -140,3 +140,25 @@ def test_what_the_regulator_decided_recently_is_its_newest_decisions(db, monkeyp
     fake_llm(monkeypatch, understood("Q1", party="CREG", topic="recent CREG decisions"))
     a = ask("What did the CREG decide recently?", conn=db, as_of=AS_OF)
     assert a.type == "Q3" and [x.text.split(":")[0] for x in a.lines] == ["File creg_B2", "File creg_B1"]
+
+
+@pytest.mark.parametrize("topic,want", [("capacity remuneration mechanism", "creg_B3312"),  # jury pass, 10 Dec: the
+                                        ("CRM", "creg_B3312"),  # CRM answered with the flexibility needs file (FNA)
+                                        ("new imbalance price formula", "creg_B3143")])  # mFRR quotes of 2024
+def test_a_topic_as_people_say_it_finds_its_french_titled_file(db, topic, want):  # O8: one glossary line per topic
+    from onrecord import db as dbm
+    from onrecord.questions import titled
+
+    for did, title, date in (("creg_B3313", "Projet de décision sur le rapport sur les besoins estimés en flexibilité",
+                              "2026-10-08"),
+                             ("creg_B3312", "Décision relative à la validation des résultats de la Mise aux enchères "
+                                            "quatre ans avant la période de fourniture", "2026-06-01"),
+                             ("creg_B3143", "T&C BRP (Oct 2025)", "2026-02-05"),
+                             ("creg_B2755", "T&C BSP mFRR and balancing rules (Oct 2023)", "2024-02-29")):
+        db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES (?, ?, '[]', ?, 'CREG', "
+                   "'u')", (did, title, did[-4:]))
+        dbm.add_fact(db, kind="step", key=(did, "decision"), dossier_id=did, tags=[], source_title=did,
+                     url=f"https://x/{did}", published=date, visible_from=f"{date}T00:00:00Z",
+                     payload={"step": "decision", "date": date}, search=did)
+    db.commit()
+    assert titled(db, topic, AS_OF) == want

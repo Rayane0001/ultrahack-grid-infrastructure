@@ -17,3 +17,9 @@ def market_words(code: str) -> list[str]:
 
 def mentions_market(text: str, code: str) -> bool:
     return any(re.search(rf"\b{re.escape(w)}\b", text or "", re.I) for w in market_words(code))
+
+
+def file_titles(topic: str | None) -> str | None:
+    """The title pattern of the file a topic names as people say it (glossary 'files'), or None."""
+    return next((f["title"] for f in load().get("files", []) if any(
+        re.search(rf"(?<!\w){re.escape(w)}(?!\w)", topic or "", re.I) for w in f["say"])), None)

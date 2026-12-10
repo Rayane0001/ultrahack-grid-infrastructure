@@ -114,8 +114,9 @@ def search(conn, u: dict, as_of: str) -> Candidates:
     end = min(belgian(u.get("period_to")) or as_of, as_of)
     start = since or iso(ts(end) - YEAR)  # none asked: the year before, written in the line
     spans = periods(q, start, end, as_of)
-    if metric == "price_stats" and NEGATIVE.search(what) and len(spans) == 1 and not (since and PERIOD.search(q)):
-        spans = years(as_of)  # "how often are prices negative?": per year (the model read it as the last 7 days)
+    if metric == "price_stats" and threshold(what) and len(spans) == 1 and not (since and PERIOD.search(what)):
+        spans = years(as_of)  # "how often are prices negative?", "… above 10,000 EUR/MWh?": per year since the record
+        # starts (the model read it as the last 7 days)
     if metric == "installed_mw":
         items = installed_mw(conn, lang, u.get("fuel"), since, as_of)
     elif metric == "price_stats" and dayahead(what):
@@ -217,6 +218,9 @@ def span(lang: str, start: str, last: str) -> str:
     return a if a == b else t(lang, "read_period", start=a, end=b)[0]
 
 
+FEW = 3  # quarter-hours: up to this many, each one is named
+
+
 def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, str]], as_of: str) -> Item:
     """Quarter-hours of imbalance price above (or below) a value, per period, from Elia's ods134 as stored."""
     parts, allowed, seen = [], [], []
@@ -229,6 +233,12 @@ def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, s
         else:
             part, a = t(lang, "count_seg", period=span(lang, r["first"], r["last"]), n=num(r["n"], lang),
                         total=num(r["all_"], lang))
+            if 0 < r["n"] <= FEW:  # a rare count: when, and at what price
+                rows = conn.execute(f"SELECT datetime, imbalanceprice p FROM elia_ods134 WHERE imbalanceprice {op} ? "
+                                    "AND datetime >= ? AND datetime < ? AND visible_from <= ? ORDER BY datetime",
+                                    (value, start, end, as_of)).fetchall()
+                at = [f"{when(x['datetime'], lang)}: {eur(x['p'], lang)}" for x in rows]
+                part, a = f"{part} ({'; '.join(at)})", a + at
             seen.append(r["seen"])
         parts.append(part)
         allowed += a

@@ -181,3 +181,13 @@ def test_two_zones_last_week_is_one_week_and_a_spike_ahead_is_not_a_forecast(db)
     assert counts.periods("BE vs FR day-ahead last week", "a", "b", AS_OF) == [("a", "b")]  # x-w5-da-be-fr
     u = {**understood("Q2"), "period_from": "2026-11-08T23:00:00Z"}  # x-trap-future: not public yet, said so
     assert route(db, u, "2026-11-08T12:00:00Z", "Why did prices spike on 9 November 2026?")["type"] == "Q2"
+
+
+def test_a_rare_count_names_each_quarter_hour(elia_db, monkeypatch):
+    """"How often above 10,000 EUR/MWh?" without a period: per year since the record starts, each one named."""
+    top = elia_db.execute("SELECT datetime, imbalanceprice FROM elia_ods134 ORDER BY imbalanceprice DESC LIMIT 1"
+                          ).fetchone()
+    [line] = asked(elia_db, monkeypatch, f"How often was the imbalance price above {top[1] - 1:.0f} EUR?",
+                   metric="price_stats").lines
+    assert line.text.startswith("Imbalance price above ") and "22 May 2024 to 31 December 2024: " in line.text
+    assert line.text.count(" of the ") == 3 and f": {top[1]:,.2f} EUR/MWh)" in line.text

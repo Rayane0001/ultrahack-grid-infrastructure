@@ -112,7 +112,7 @@ def stats(u: dict, question: str, as_of: str) -> bool:
             or not (PRICES.search(q) or counts.DAYAHEAD.search(q) or counts.NEGATIVE.search(q)):
         return False
     asks = counts.STATS.search(q) or counts.VERSUS.search(q)
-    return bool(counts.dayahead(q) and (asks or u.get("period_from")) or asks and (
+    return bool(counts.DAYAHEAD.search(q) and (asks or u.get("period_from")) or asks and (counts.dayahead(q) or
         counts.threshold(q) or counts.VERSUS.search(q) or len(set(re.findall(r"\b20[12]\d\b", q))) > 1))
 
 

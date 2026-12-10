@@ -12,8 +12,9 @@ from onrecord.answer import Answer, Line, Receipt, Searched
 from onrecord.collect import sources as collect_sources
 from onrecord.collect import stale
 from onrecord.facts import parties
-from onrecord.questions import Candidates, Item, counts, proof, q1
+from onrecord.questions import Candidates, Item, counts, proof, q1, titled
 from onrecord.questions.figure import HORIZON
+from onrecord.questions.q3 import NAMED
 from onrecord.questions.route import WHY, cue, cues, gap, route, unnamed_file
 from onrecord.questions.when import hours_back, impossible, named_day
 from onrecord.render import day, labels, num, t, word
@@ -31,7 +32,8 @@ CARD = re.compile(r"^\s*(?:(?:(?:send|give) me )?(?:the )?(?:meeting )?card|(?:e
                   r"(?: de réunion)?|(?:stuur me )?de (?:vergader)?kaart|(?:schick mir )?die (?:Meeting-)?Karte)\W*$",
                   re.I)  # F16
 CHOICE = re.compile(r"^\s*([123])\W*$")  # F15: the reading chosen after an ask back
-YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
+YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief|tell me more|more details?|"
+                 r"dis-m'en plus|plus de détails|vertel me meer|meer details|erzähl mir mehr|mehr details)\W*$", re.I)
 # F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
 # that answer's question
 ADVICE = re.compile(
@@ -91,6 +93,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             type="card", language=lang, as_of=as_of, lines=[], searched=Searched([], as_of[:10], as_of[:10], 0),
             receipt=Receipt(), notice=t(lang, "card_none")[0])
     advise, only, asked, raw, filed = bool(ADVICE.search(question)), False, question, None, True
+    carried = again = False
     if prev and prev.get("choices") and (m := CHOICE.match(question)) and int(m[1]) <= len(prev["choices"]):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]
     elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
@@ -105,10 +108,14 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))
         if u["follow_up"] and prev and (len(question.split()) <= CARRY_WORDS or BACK.search(question)):  # F11: one
-            u = {**prev["understood"], **{k: v for k, v in u.items()  # level of memory, for a short follow-up only
-                                           if v is not None and not (k == "type" and v == "other")}}
             filed = prev["understood"]["type"] in ("Q3", "Q5", "Q6")  # "this proposal" is the file just discussed
+            new = {k: v for k, v in u.items() if v is not None and not (k == "type" and v == "other")}
+            if filed and prev["understood"].get("topic") and new.get("topic") and not NAMED.search(question) \
+                    and not titled(conn, new["topic"], as_of):
+                del new["topic"]  # "go-live date?" asks a detail of that file: its words name no other file
+            u = {**prev["understood"], **new}  # one level of memory, for a short follow-up only
             u["first"] = prev["understood"].get("first") or prev["question"]  # its words: a price, a market
+            carried = True
         else:
             if prev and u.get("party") and u["party"] == prev["understood"].get("party") \
                     and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):
@@ -175,19 +182,29 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     # a full-text hit is shown only if the model says it answers
     if u["type"] == "other" and items and not brief and not only:
         chosen = None
+    # F11: a follow-up whose search gives the previous card again asks something that card did not answer ("go-live
+    # date?", "what concretely changed?": 7 of 9 follow-ups got the same card, testers, 10 Dec 2026): the model picks,
+    # among every line found, those that answer it; none: said, never the same card
+    if carried and not brief and not only and u["type"] != "proof" and chosen is not None \
+            and _shown_before(conn, prev, chosen + cands.extra):
+        chosen, again = (None if items else []), True
     if chosen is None:
-        out = llm.choose(question, [{"id": i.key, "text": i.line.text} for i in items])
+        out = llm.choose(f"{question} (a follow-up to: {prev['question']})" if carried else question,
+                         [{"id": i.key, "text": i.line.text} for i in items])
         meta.append(out.pop("_meta"))
         by_key = {i.key: i for i in items}
         chosen, reading = [by_key[x["fact_id"]] for x in out["lines"]], out["reading"]
-        if not chosen:
+        if not chosen and not again:
             chosen = cands.sure[:limit]
         rejected += [{"fact_ids": [r["fact_id"]], "text": f"model chose {r['fact_id']}", "reasons": [r["reason"]]}
                      for r in out["rejected"]]
     step("choose")
 
     names = names + [i.line.text for i in items]
-    extra = [] if only else cands.extra + ([cands.reading] if cands.reading else [])
+    extra = [] if only or again else cands.extra + ([cands.reading] if cands.reading else [])
+    if again and not chosen:
+        text, allowed = t(lang, "follow_up_none", previous=prev["question"])
+        extra = [Item(Line(kind="absence", text=text), allowed, [])]
     # unless the handler wrote its own
     if not only and not chosen and not any(i.line.kind in ("absence", "fact", "prediction") for i in extra):
         extra.append(_absence(cands.searched, lang))
@@ -251,6 +268,13 @@ def left_out(question: str, qtype: str) -> str | None:
     if qtype not in ("figure", "proof") and counts.VERSUS.search(question) and (m := counts.LAST_YEAR.search(question)):
         return m.group()
     return None
+
+
+def _shown_before(conn, prev: dict, lines: list[Item]) -> bool:
+    """Every one of these lines was in the previous answer: the same card again."""
+    row = conn.execute("SELECT answer FROM answer_log WHERE id = ?", (prev.get("answer"),)).fetchone()
+    before = {x["text"] for x in json.loads(row[0])["lines"]} if row else set()
+    return bool(lines) and all(i.line.text in before for i in lines)
 
 
 def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:

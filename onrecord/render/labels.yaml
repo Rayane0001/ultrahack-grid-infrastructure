@@ -24,6 +24,11 @@ absence_line:
   fr: "Rien trouvé du {start} au {end} ({documents} documents consultés). Sources consultées : {sources}."
   nl: "Niets gevonden van {start} tot {end} ({documents} documenten doorzocht). Gezocht in: {sources}."
   de: "Nichts gefunden vom {start} bis {end} ({documents} Dokumente durchsucht). Gesucht in: {sources}."
+follow_up_none:
+  en: "Nothing in the record behind the previous answer («{previous}») answers this follow-up. Ask it as a full question, naming the file, the company or the date; reply \"yes\" for every line of the previous answer."
+  fr: "Rien, dans le registre derrière la réponse précédente (« {previous} »), ne répond à cette question de suivi. Reposez-la en entier, en nommant le dossier, l'entreprise ou la date ; répondez « oui » pour toutes les lignes de la réponse précédente."
+  nl: "Niets in het register achter het vorige antwoord («{previous}») beantwoordt deze vervolgvraag. Stel ze als volledige vraag, met het dossier, het bedrijf of de datum; antwoord \"ja\" voor alle regels van het vorige antwoord."
+  de: "Nichts im Register hinter der vorigen Antwort («{previous}») beantwortet diese Folgefrage. Stellen Sie sie als vollständige Frage, mit dem Verfahren, dem Unternehmen oder dem Datum; antworten Sie mit \"ja\" für alle Zeilen der vorigen Antwort."
 not_covered:
   en: "Not covered. The record holds Elia market data, CREG and ACER files, consultation positions and press about market parties."
   fr: "Hors du périmètre. Le registre contient les données de marché d'Elia, les dossiers CREG et ACER, les positions de consultation et la presse sur les acteurs du marché."

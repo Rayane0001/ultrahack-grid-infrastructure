@@ -3,7 +3,7 @@
 ods134:
   collector: elia
   kind: dataset
-  title: "Imbalance prices and system imbalance per quarter-hour (validated)"
+  title: "Imbalance prices and system imbalance per quarter-hour"  # not "(validated)": the last month is not (tester, 10 Dec)
   url: https://opendata.elia.be/explore/dataset/ods134/
   languages: [en]
   cadence: daily

@@ -89,7 +89,7 @@ def test_nothing_in_period_says_where_it_looked(q2db, monkeypatch):
     assert a.lines[0].text == "No rare imbalance price or shortfall on 20 November 2026."
     assert "Imbalance price from 20 November 2026" in a.lines[1].text and a.lines[1].query  # where it looked
     gap = q2(q2db, monkeypatch, "2024-01-20T00:00:00Z", "2024-01-20T03:00:00Z")  # before the record: where we looked,
-    assert "Imbalance prices and system imbalance per quarter-hour (validated)" in gap.lines[0].text  # titles, not ids
+    assert "Imbalance prices and system imbalance per quarter-hour" in gap.lines[0].text  # titles, not ids
 
 
 def test_a_whole_day_is_that_day_only(q2db, monkeypatch):  # found by `eval --bulk`: 29 Dec 22:15 shown for 30 Dec

@@ -87,7 +87,11 @@ def test_D18_batteries_beside_the_price_is_a_reading_never_a_cause(elia_db, monk
     ("What was the highest aFRR capacity bid awarded in October 2026?", True),  # 100-question run, 10 Dec
     ("Wat was het hoogste toegekende mFRR-capaciteitsbod in september 2026?", True),
     ("aFRR activation energy prices yesterday", False),
-    ("What matters for mFRR?", False), ("Why was the imbalance price high?", False)])
+    ("What matters for mFRR?", False), ("Why was the imbalance price high?", False),
+    ("How much aFRR capacity (upward and downward, MW) does Elia procure for 2026?", True),  # testers, 10 Dec
+    ("Les prix c'est bien, mais je cherchais les changements de règles : consultations, aFRR pour les BSP", False),
+    ("Si Elia impose aux batteries en aFRR une exigence d'état de charge, comment réagiraient FEBEG et Febeliec ?",
+     False), ("Qu'est-ce qui a changé pour le stockage : équilibrage, aFRR/mFRR, accès au réseau ?", False)])
 def test_D18_only_capacity_price_questions_are_taken(q, expected):
     assert reserves.asked(q) is expected
 

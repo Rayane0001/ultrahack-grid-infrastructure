@@ -76,7 +76,7 @@
 - {id: q4-nl-bop, type: Q4, lang: nl, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Ik heb morgen een vergadering met BOP. Wat moet ik weten?", expect: ["BOP"]}
 - {id: q4-de-rwe, type: Q4, lang: de, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Ich treffe RWE Supply & Trading am Freitag. Was sollte ich wissen?", expect: ["Keine öffentliche Aussage von RWE Supply & Trading", "24 September 2024"]}
 - {id: q4-en-traders, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What should I know before meeting Energy Traders Europe?", expect: ["No public statement by Energy Traders Europe", "26 May 2025"]}
-- {id: q4-fr-totalenergies, type: Q4, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Que faut-il savoir sur TotalEnergies avant notre réunion ?", expect: ["TotalEnergies"]}
+- {id: q4-fr-totalenergies, type: Q4, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Je vois TotalEnergies la semaine prochaine. Que dois-je savoir à leur sujet ?", expect: ["TotalEnergies"]}
 - {id: q4-nl-bstor, type: Q4, lang: nl, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Wat moet ik weten over BSTOR voor onze afspraak?", expect: ["BSTOR SA/NV", "19 juli 2023"]}
 - {id: q4-de-eurelectric, type: Q4, lang: de, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Ich treffe Eurelectric nächste Woche. Was sollte ich wissen?", expect: ["Keine öffentliche Aussage von Eurelectric", "26 Mai 2025"]}
 - {id: q5-en-reactive, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports Elia's reactive power contract for 2027-2029, and who opposes it?", expect: ["BOP", "FEBEG", "Febeliec"]}

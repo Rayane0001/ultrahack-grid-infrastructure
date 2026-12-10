@@ -51,8 +51,9 @@ def why(key: str, fact: dict, lang: str, named: bool = False) -> tuple[str, list
             return t(lang, "why_named", profile=name)
     elif fact["kind"] == "step":
         return t(lang, "why_step", profile=name)
-    elif fact["kind"] == "news" and fact.get("party_type") in p["party_kinds"]:
-        return t(lang, "why_news", profile=name)
+    elif fact["kind"] == "news":  # tagged with the product: a story on it, whoever it names (VRT, 9 Dec: a pumped
+        # storage hill reached no storage reader)
+        return t(lang, "why_news" if fact.get("party_type") in p["party_kinds"] else "why_news_topic", profile=name)
     return None
 
 
@@ -61,6 +62,6 @@ def why_any(profile: str | None, fact: dict, lang: str, named: bool = False):
     for key in [profile] if profile else profiles():
         if reason := why(key, fact, lang, named):
             return reason
-    if not profile and fact["kind"] == "news":  # unfiltered: a market story the press filter kept is the week's news
-        return t(lang, "why_news_any")
+    if fact["kind"] == "news" and not (profile and fact["tags"]):  # a market story the press filter kept, on no
+        return t(lang, "why_news_any")  # other product, is the week's news for every reader (Q1 ranks it after theirs)
     return None

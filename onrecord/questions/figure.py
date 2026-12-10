@@ -155,6 +155,10 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         from onrecord.questions.outlook import critical
 
         return critical(conn, u, as_of, profile)
+    if u.get("metric") == "capacity_prices":
+        from onrecord.questions import reserves
+
+        return reserves.search(conn, u, as_of)
     if u.get("metric") in counts.METRICS:
         return counts.search(conn, u, as_of)
     lang, limit = u["language"], ts(as_of) + timedelta(hours=HORIZON)

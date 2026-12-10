@@ -510,6 +510,44 @@ count_none:
   fr: "{source} n'a aucune ligne pour cela du {start} au {end}."
   nl: "{source} heeft hiervoor geen rij van {start} tot {end}."
   de: "{source} hat dafür keine Zeile vom {start} bis {end}."
+# Balancing capacity auctions (D18)
+cap_up: {en: up, fr: hausse, nl: opwaarts, de: positiv}
+cap_down: {en: down, fr: baisse, nl: neerwaarts, de: negativ}
+cap_dir:
+  en: "{dir} {mw} per 4-hour block at {avg} on average (highest bid awarded {high})"
+  fr: "{dir} {mw} par bloc de 4 heures à {avg} en moyenne (offre retenue la plus chère {high})"
+  nl: "{dir} {mw} per blok van 4 uur aan gemiddeld {avg} (duurste gegunde bod {high})"
+  de: "{dir} {mw} je 4-Stunden-Block zu durchschnittlich {avg} (teuerstes bezuschlagtes Gebot {high})"
+cap_latest:
+  en: "{product} capacity auction of {tender}, for delivery on {delivery}: {dirs}."
+  fr: "Enchère de capacité {product} du {tender}, pour livraison le {delivery} : {dirs}."
+  nl: "{product}-capaciteitsveiling van {tender}, voor levering op {delivery}: {dirs}."
+  de: "{product}-Kapazitätsauktion vom {tender}, Lieferung am {delivery}: {dirs}."
+cap_period:
+  en: "{product} capacity from {start} to {end} ({n} daily auctions): average price awarded {now}; highest bid awarded {high} ({dir}, {block} h block, delivery on {delivery})."
+  fr: "Capacité {product} du {start} au {end} ({n} enchères journalières) : prix moyen retenu {now} ; offre retenue la plus chère {high} ({dir}, bloc {block} h, livraison le {delivery})."
+  nl: "{product}-capaciteit van {start} tot {end} ({n} dagelijkse veilingen): gemiddelde gegunde prijs {now}; duurste gegunde bod {high} ({dir}, blok {block} u, levering op {delivery})."
+  de: "{product}-Kapazität vom {start} bis {end} ({n} tägliche Auktionen): durchschnittlicher Zuschlagspreis {now}; teuerstes bezuschlagtes Gebot {high} ({dir}, Block {block} Uhr, Lieferung am {delivery})."
+cap_before:
+  en: "Before, from {start0} to {end0} ({n} daily auctions): average price awarded {before}."
+  fr: "Avant, du {start0} au {end0} ({n} enchères journalières) : prix moyen retenu {before}."
+  nl: "Daarvoor, van {start0} tot {end0} ({n} dagelijkse veilingen): gemiddelde gegunde prijs {before}."
+  de: "Davor, vom {start0} bis {end0} ({n} tägliche Auktionen): durchschnittlicher Zuschlagspreis {before}."
+cap_none:
+  en: "No {product} capacity auction stored from {start} to {end}; our record of these auctions starts on {first}."
+  fr: "Aucune enchère de capacité {product} enregistrée du {start} au {end} ; notre relevé de ces enchères commence le {first}."
+  nl: "Geen {product}-capaciteitsveiling opgeslagen van {start} tot {end}; ons overzicht van deze veilingen begint op {first}."
+  de: "Keine {product}-Kapazitätsauktion gespeichert vom {start} bis {end}; unsere Aufzeichnung dieser Auktionen beginnt am {first}."
+cap_batteries:
+  en: "Two series side by side, a correlation at most, not a cause: Elia's {register} lists {mw0} of batteries on {d0} and {mw1} on {d1}; the average aFRR capacity price awarded was {p0} in {m0} and {p1} in {m1}. Demand for reserves, other technologies and bidding also move this price; these figures cannot separate them."
+  fr: "Deux séries côte à côte, au mieux une corrélation, pas une cause : le registre d'Elia « {register} » compte {mw0} de batteries le {d0} et {mw1} le {d1} ; le prix moyen retenu de la capacité aFRR était {p0} en {m0} et {p1} en {m1}. Le besoin de réserves, les autres technologies et les offres font aussi bouger ce prix ; ces chiffres ne permettent pas de les séparer."
+  nl: "Twee reeksen naast elkaar, hooguit een correlatie, geen oorzaak: Elia's register „{register}” telt {mw0} batterijen op {d0} en {mw1} op {d1}; de gemiddelde gegunde aFRR-capaciteitsprijs was {p0} in {m0} en {p1} in {m1}. Ook de reservebehoefte, andere technologieën en de biedingen bewegen deze prijs; deze cijfers kunnen ze niet scheiden."
+  de: "Zwei Reihen nebeneinander, höchstens eine Korrelation, keine Ursache: Elias Register „{register}“ führt {mw0} Batterien am {d0} und {mw1} am {d1}; der durchschnittliche aFRR-Kapazitäts-Zuschlagspreis lag bei {p0} im {m0} und {p1} im {m1}. Auch Reservebedarf, andere Technologien und Gebote bewegen diesen Preis; diese Zahlen können sie nicht trennen."
+cap_batteries_none:
+  en: "We hold fewer than two full months of aFRR auctions beside the battery register: no reading of batteries against the price."
+  fr: "Nous avons moins de deux mois complets d'enchères aFRR à côté du registre des batteries : pas de lecture des batteries face au prix."
+  nl: "We hebben minder dan twee volle maanden aFRR-veilingen naast het batterijregister: geen lezing van batterijen tegenover de prijs."
+  de: "Wir haben weniger als zwei volle Monate aFRR-Auktionen neben dem Batterieregister: keine Lesart von Batterien gegenüber dem Preis."
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}
@@ -578,6 +616,7 @@ read_critical_now: {en: "what is critical now", fr: "ce qui est critique mainten
 read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de déséquilibre", nl: "cijfers van de onbalansprijs", de: "Zahlen zum Ausgleichsenergiepreis"}
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
+read_capacity_prices: {en: "balancing capacity auction prices", fr: "prix des enchères de capacité d'équilibrage", nl: "prijzen van de veilingen van balanceringscapaciteit", de: "Preise der Regelleistungsauktionen"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
 clarify:
   en: "I can read your question two ways. Reply 1 or 2:"

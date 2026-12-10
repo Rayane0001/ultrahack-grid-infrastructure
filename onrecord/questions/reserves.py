@@ -16,12 +16,12 @@ from onrecord.render import day, local, mw, num, t, word
 CAPACITY = re.compile(r"\b[am]frr\b|\bfrr\b|balancing capacit|reserve capacit|capacit[ée]s? d'[ée]quilibrage|"
                       r"capacit[ée]s? de r[ée]serve|regelvermogen|reservecapaciteit|regelleistung|regelreserve", re.I)
 PRICED = re.compile(r"pri[cxj]|preis|cost|co[uû]t|kost|auction|ench[eè]r|veiling|auktion|ausschreibung|tarif|"
-                    r"\beur\b|€|\bpa(?:y|id)\b|pay[ée]|betaal|bezahl|expensive|\bcher\b|\bduur\b|teuer|\bbids?\b|bod\b|gebot|"
-                    r"\boffres?\b|how much|combien|hoeveel|wie viel|\bmw\b|volume|procur|contract|achet|aankoop|beschaff",
-                    re.I)  # a price, or the volume bought ("how much aFRR does Elia procure", tester 1, 10 Dec)
-RULES = re.compile(r"r[eè]gle|rule|\bregels?\b|regeling|consult|d[ée]cision|beslissing|entscheid|T&C|\bterms\b|modalit|requirement|"
-                   r"exigence|vereiste|anforderung|react|r[ée]agi|reageer|reagier|position|propos|voorstel|vorschlag|"
-                   r"changed|chang[ée]|gewijzigd|ge[äa]ndert", re.I)  # rules and reactions, not prices (tester 3, 10 Dec)
+                    r"\beur\b|€|\bpa(?:y|id)\b|pay[ée]|betaal|bezahl|expensive|\bcher\b|\bduur\b|teuer|\bbids?\b|"
+                    r"bod\b|gebot|\boffres?\b|how much|combien|hoeveel|wie viel|\bmw\b|volume|procur|contract|achet|"
+                    r"aankoop|beschaff", re.I)  # a price, or the volume bought ("how much aFRR does Elia procure")
+RULES = re.compile(r"r[eè]gle|rule|\bregels?\b|regeling|consult|d[ée]cision|beslissing|entscheid|T&C|\bterms\b|"
+                   r"modalit|requirement|exigence|vereiste|anforderung|react|r[ée]agi|reageer|reagier|position|propos|"
+                   r"voorstel|vorschlag|changed|chang[ée]|gewijzigd|ge[äa]ndert", re.I)  # rules, reactions: not prices
 ENERGY = re.compile(r"energ|activat|activé|geactiveerd|aktiviert|imbalance|d[ée]s[ée]quilibre|onbalans", re.I)
 BATTERIES = re.compile(r"batter|storage|stockage|opslag|speicher", re.I)
 PRODUCTS = {"aFRR": ("ods207", "afrrawardedvolumemw", "price"),

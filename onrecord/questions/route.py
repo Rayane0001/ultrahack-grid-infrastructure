@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from onrecord.facts import parties
 from onrecord.facts.events import ts
-from onrecord.questions import STOP, counts, reserves
+from onrecord.questions import STOP, counts, netpos, reserves
 from onrecord.questions.q3 import NAMED
 from onrecord.tags import profiles, tag
 
@@ -42,6 +42,8 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
     if (u["type"], u.get("metric")) == ("figure", "capacity_prices") or not u.get("party") and reserves.asked(question):
         return {**u, "type": "figure", "metric": "capacity_prices"}  # D18: the model read them as other or Q1
+    if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
+        return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
     if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named
         return {**u, "type": "figure"}  # (the VM's model read "what is critical on the grid right now?" as Q6)
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):

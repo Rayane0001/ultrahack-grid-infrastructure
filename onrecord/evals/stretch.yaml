@@ -51,6 +51,8 @@
 - {id: x-cap-mfrr, type: figure, lang: en, as_of: "2026-12-10T12:00:00Z", added: 2026-12-10, q: "mFRR capacity prices", kinds: [fact], expect: ["18.03 EUR/MW/h"], forbid: ["down "]}
 - {id: x-cap-afrr-fr, type: figure, lang: fr, as_of: "2026-12-10T12:00:00Z", added: 2026-12-10, q: "Quels sont les prix de capacité aFRR cette semaine ?", kinds: [fact], expect: ["11,89 EUR/MW/h"]}
 - {id: x-cap-batteries, type: figure, lang: en, as_of: "2026-12-10T12:00:00Z", added: 2026-12-10, q: "Do batteries affect aFRR prices?", kinds: [fact, reading], expect: ["not a cause", "914 MW"]}
+- {id: x-np-now, type: figure, lang: en, as_of: "2026-12-10T12:00:00Z", added: 2026-12-10, q: "Is Belgium importing right now?", kinds: [fact], expect: ["Now, quarter-hour of 10 December 2026, 13:00", "an import"]}
+- {id: x-np-fr-month, type: figure, lang: fr, as_of: "2026-12-10T12:00:00Z", added: 2026-12-10, q: "La Belgique exporte-t-elle de l'électricité en novembre 2026 ?", kinds: [fact], expect: ["moyenne -1 701 MW", "2 141 des 2 592 quarts d'heure"]}
 # The Teams follow-up buttons (T4): each tap sends its question in the reader's language after the answer it sits under.
 - {id: x-btn-sure-en, type: proof, lang: en, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, previous: "Why was the imbalance price so high on 9 November 2026?", q: "Are you sure?"}
 - {id: x-btn-sure-fr, type: proof, lang: fr, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, previous: "Pourquoi le prix de déséquilibre était-il si élevé le 9 novembre 2026 ?", q: "Vous êtes sûr ?"}

@@ -548,6 +548,25 @@ cap_batteries_none:
   fr: "Nous avons moins de deux mois complets d'enchères aFRR à côté du registre des batteries : pas de lecture des batteries face au prix."
   nl: "We hebben minder dan twee volle maanden aFRR-veilingen naast het batterijregister: geen lezing van batterijen tegenover de prijs."
   de: "Wir haben weniger als zwei volle Monate aFRR-Auktionen neben dem Batterieregister: keine Lesart von Batterien gegenüber dem Preis."
+# Belgium's day-ahead net position (D18)
+np_import: {en: an import, fr: une importation, nl: invoer, de: Import}
+np_export: {en: an export, fr: une exportation, nl: uitvoer, de: Export}
+np_period:
+  en: "Belgium's day-ahead net position from {start} to {end} ({n} quarter-hours; negative is an import): average {mean}, {side}; lowest {low} on {low_at}, highest {high} on {high_at}."
+  fr: "Position nette day-ahead de la Belgique du {start} au {end} ({n} quarts d'heure ; négatif = importation) : moyenne {mean}, {side} ; minimum {low} le {low_at}, maximum {high} le {high_at}."
+  nl: "Day-ahead nettopositie van België van {start} tot {end} ({n} kwartieren; negatief is invoer): gemiddeld {mean}, {side}; laagst {low} op {low_at}, hoogst {high} op {high_at}."
+  de: "Day-Ahead-Nettoposition Belgiens vom {start} bis {end} ({n} Viertelstunden; negativ ist Import): Durchschnitt {mean}, {side}; Tiefstwert {low} am {low_at}, Höchstwert {high} am {high_at}."
+np_share:
+  en: "Belgium imported in {imp} of the {n} quarter-hours ({share}%) and exported in {exp}, by the day-ahead market coupling's nominations (not physical flows)."
+  fr: "La Belgique a importé pendant {imp} des {n} quarts d'heure ({share} %) et exporté pendant {exp}, selon les nominations du couplage day-ahead (pas les flux physiques)."
+  nl: "België voerde in tijdens {imp} van de {n} kwartieren ({share}%) en voerde uit tijdens {exp}, volgens de nominaties van de day-ahead-marktkoppeling (geen fysieke stromen)."
+  de: "Belgien importierte in {imp} der {n} Viertelstunden ({share} %) und exportierte in {exp}, laut den Nominierungen der Day-Ahead-Marktkopplung (keine physikalischen Flüsse)."
+np_gaps: {en: "{gaps} quarter-hours have no value in Elia's data and are not counted.", fr: "{gaps} quarts d'heure n'ont pas de valeur dans les données d'Elia et ne sont pas comptés.", nl: "{gaps} kwartieren hebben geen waarde in de gegevens van Elia en tellen niet mee.", de: "{gaps} Viertelstunden haben in Elias Daten keinen Wert und werden nicht gezählt."}
+np_now:
+  en: "Now, quarter-hour of {at}: day-ahead net position {v}, {side}."
+  fr: "Maintenant, quart d'heure du {at} : position nette day-ahead {v}, {side}."
+  nl: "Nu, kwartier van {at}: day-ahead nettopositie {v}, {side}."
+  de: "Jetzt, Viertelstunde vom {at}: Day-Ahead-Nettoposition {v}, {side}."
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}
@@ -616,6 +635,7 @@ read_critical_now: {en: "what is critical now", fr: "ce qui est critique mainten
 read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de déséquilibre", nl: "cijfers van de onbalansprijs", de: "Zahlen zum Ausgleichsenergiepreis"}
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
+read_net_position: {en: "Belgium's net position (imports, exports)", fr: "position nette de la Belgique (importations, exportations)", nl: "nettopositie van België (invoer, uitvoer)", de: "Nettoposition Belgiens (Import, Export)"}
 read_capacity_prices: {en: "balancing capacity auction prices", fr: "prix des enchères de capacité d'équilibrage", nl: "prijzen van de veilingen van balanceringscapaciteit", de: "Preise der Regelleistungsauktionen"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
 clarify:

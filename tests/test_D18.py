@@ -88,3 +88,40 @@ def test_D18_batteries_beside_the_price_is_a_reading_never_a_cause(elia_db, monk
     ("What matters for mFRR?", False), ("Why was the imbalance price high?", False)])
 def test_D18_only_capacity_price_questions_are_taken(q, expected):
     assert reserves.asked(q) is expected
+
+
+NOV = {"period_from": "2026-11-01T00:00:00Z", "period_to": "2026-11-30T23:59:59Z"}
+
+
+def test_D18_net_position_of_a_month_with_its_gaps_said(elia_db, monkeypatch):
+    a = asked(elia_db, monkeypatch, "Did Belgium import or export electricity in November 2026?", **NOV)
+    period, share = a.lines
+    r = elia_db.execute("SELECT count(implicitnetposition), avg(implicitnetposition), min(implicitnetposition), "
+                        "sum(implicitnetposition < 0), count(*) - count(implicitnetposition) FROM elia_ods023 WHERE "
+                        "datetime >= '2026-10-31T23:00:00Z' AND datetime < '2026-11-30T23:00:00Z'").fetchone()
+    assert a.type == "figure" and r[0] == 2592 and r[4] == 288
+    assert period.text.startswith(f"Belgium's day-ahead net position from 1 November 2026, 00:00 (Belgian time) to "
+                                  f"30 November 2026, 23:45 (Belgian time) (2,592 quarter-hours; negative is an "
+                                  f"import): average {round(r[1]):,} MW, an import; lowest {round(r[2]):,} MW on ")
+    assert share.text.startswith(f"Belgium imported in {r[3]:,} of the 2,592 quarter-hours")
+    assert share.text.endswith("288 quarter-hours have no value in Elia's data and are not counted.")
+    assert "implicitnetposition is not null" in unquote_plus(period.query) and "ods023" in period.source.url
+
+
+def test_D18_importing_right_now_is_the_week_and_the_current_quarter_hour(elia_db, monkeypatch):
+    now = {"period_from": AS_OF, "period_to": AS_OF}  # the model reads "right now" as an instant
+    a = asked(elia_db, monkeypatch, "Is Belgium importing right now?", qtype="figure", **now)
+    assert [ln.text.split(" ")[0] for ln in a.lines] == ["Belgium's", "Belgium", "Now,"]
+    v = elia_db.execute("SELECT implicitnetposition FROM elia_ods023 WHERE datetime = '2026-12-10T12:00:00Z'"
+                        ).fetchone()[0]
+    assert a.lines[2].text == f"Now, quarter-hour of 10 December 2026, 13:00 (Belgian time): day-ahead net position " \
+                              f"{round(v):,} MW, {'an import' if v < 0 else 'an export'}."
+
+
+@pytest.mark.parametrize("q,expected", [("Is Belgium importing right now?", True), ("Exportations belges ?", True),
+                                        ("Nettopositie van België deze week", True),
+                                        ("Why did imports rise on Monday?", False), ("What is important now?", False)])
+def test_D18_only_net_position_questions_are_taken(q, expected):
+    from onrecord.questions import netpos
+
+    assert netpos.asked(q) is expected

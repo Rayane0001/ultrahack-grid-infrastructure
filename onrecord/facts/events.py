@@ -141,7 +141,7 @@ def build(conn) -> int:
     notices, series, past = list(outages(conn).values()), Series(conn), Past(rows)
     cards = {k: card(k[0], k[1], by_day[k[0]], deep, th, notices, series) for k in sorted(wanted)}
     for (d, s), c in cards.items():
-        c["precedents"] = [precedent(by_day[p], deep[c["sgn"]][p], c, notices, series) for p in c.pop("precedent_days")]
+        c["precedents"] = [precedent(deep[c["sgn"]][p], c, notices, series) for p in c.pop("precedent_days")]
         c["episodes"] = []  # by fact id: a revised price moves an episode's key, the card names the current ones
         for run in episodes(by_day[d], th, s):
             peak = max(run, key=lambda r: -s * r["p"])
@@ -206,18 +206,15 @@ class Past:
                 "ratio": float(price / self.p[prev]) if record and s < 0 and self.p[prev] > 0 else None}
 
 
-def precedent(rs: list[dict], r: dict, c: dict, notices, series) -> dict:
-    """A day with the largest imbalance at 80% or more of this one's, described at its deepest quarter-hour."""
-    t = ts(r["datetime"])
-    lo, up = iso(t - timedelta(hours=2)), iso(t + timedelta(hours=3))
-    win = [x for x in rs if lo <= x["datetime"] <= up]
-    peak = max(win, key=lambda x: x["p"]) if c["sgn"] < 0 else min(win, key=lambda x: x["p"])
+def precedent(r: dict, c: dict, notices, series) -> dict:
+    """A day with the largest imbalance at 80% or more of this one's, described at its deepest quarter-hour: its
+    imbalance, its price and its main driver are that quarter-hour's (tester, 10 Dec 2026: 29 Jun 2024 showed −1,681 MW
+    with 625 EUR/MWh, the highest price within hours of it; the price at that quarter-hour was 400)."""
     main = main_driver(drivers(r["datetime"], notices, series)[0], c["sgn"])
-    return {"day": bday(r["datetime"]), "at": r["datetime"], "imbalance": r["si"], "price": peak["p"],
-            "price_at": peak["datetime"], "main_driver": main,
+    return {"day": bday(r["datetime"]), "at": r["datetime"], "imbalance": r["si"], "price": r["p"],
+            "price_at": r["datetime"], "main_driver": main,
             "same_cause": main is not None and main == c["main_driver"],
-            "query": api("ods134", f"datetime>=date'{lo}' and datetime<=date'{up}'",
-                         "datetime,systemimbalance,imbalanceprice")}
+            "query": api("ods134", f"datetime=date'{r['datetime']}'", "datetime,systemimbalance,imbalanceprice")}
 
 
 def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series, peak: dict | None = None) -> dict:

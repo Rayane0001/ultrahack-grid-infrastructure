@@ -50,7 +50,10 @@ def test_tihange_3_through_ask(q2db, monkeypatch):
                             "(Belgian time), the deepest shortfall since 29 June 2024; main driver: forced outages. "
                             "Against forecast: forced outages -1,030 MW, wind +93 MW, load -52 MW, solar 0 MW; 451 MW "
                             "not explained.")
-    assert prec.startswith("Earlier days beyond 1,152 MW (shortfall): 29 June 2024: 1,681 MW, 625.00 EUR/MWh")
+    # the price of the shortfall's own quarter-hour (400), not the highest within hours of it (625: tester, 10 Dec)
+    assert prec.startswith("Earlier days beyond 1,152 MW (shortfall): 29 June 2024: 1,681 MW, 400.00 EUR/MWh")
+    assert all(p["price_at"] == p["at"] for p in json.loads(q2db.execute(
+        "SELECT payload FROM fact WHERE id = ?", (a.lines[2].fact_ids[0],)).fetchone()[0])["precedents"])
     days = json.loads(q2db.execute("SELECT payload FROM fact WHERE id = ?", (a.lines[2].fact_ids[0],)).fetchone()[0])
     asked = unquote_plus(a.lines[2].query)  # each day's price quarter-hour is in the query: its price is in the reply
     assert all(f"datetime=date'{p['price_at']}'" in asked and f"datetime=date'{p['at']}'" in asked

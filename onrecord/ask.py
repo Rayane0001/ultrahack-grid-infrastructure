@@ -14,9 +14,9 @@ from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, counts, q1
 from onrecord.questions.figure import HORIZON
-from onrecord.questions.route import cue, gap, route, unnamed_file
+from onrecord.questions.route import WHY, cue, gap, route, unnamed_file
 from onrecord.questions.when import hours_back, named_day
-from onrecord.render import day, num, t, word
+from onrecord.render import day, labels, num, t, word
 from onrecord.render.text import reading as read_back
 from onrecord.tags import label as tag_label
 from onrecord.tags import profiles as tag_profiles
@@ -221,11 +221,23 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         notice = t(lang, "analysis_of", question=question)[0]
     if advise and not written and deleted:
         notice = " ".join(filter(None, [notice, t(lang, "analysis_dropped")[0]]))
+    if not qtype and not only and (part := left_out(question, u["type"])):  # a second part no handler answers
+        notice = " ".join(filter(None, [notice, t(lang, "part_left", part=part)[0]]))
     brief_available = not brief and 0 < len(chosen) < len(items)
     read = None if qtype else t(lang, "read_as", reading=read_back(u, lang, cands.searched))[0]  # F14
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
                    notice=notice, reading=reading, brief_available=brief_available, analysis=written, only=only,
                    cited=cited, read=read)
+
+
+def left_out(question: str, qtype: str) -> str | None:
+    """The words of a second part the answer's type does not answer ("… and why?" under a count, "compared to last
+    year" under an event): named, never dropped in silence (jury pass, 10 Dec 2026)."""
+    if qtype == "figure" and (m := WHY.search(question)):
+        return m.group()
+    if qtype not in ("figure", "proof") and counts.VERSUS.search(question) and (m := counts.LAST_YEAR.search(question)):
+        return m.group()
+    return None
 
 
 def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
@@ -288,7 +300,9 @@ def _instant(x: str) -> bool:
 
 def _absence(s: Searched, lang: str) -> Item:
     """R4/V8: nothing found, here is where we looked."""
-    text, allowed = t(lang, "absence_line", sources=", ".join(s.sources) or "-", start=day(s.start, lang),
+    said = {v["en"]: v[lang] for k, v in labels().items() if k.startswith("src_")}  # FR, NL, DE: no English
+    text, allowed = t(lang, "absence_line", sources=", ".join(said.get(x, x) for x in s.sources) or "-",
+                      start=day(s.start, lang),
                       end=day(s.end, lang), documents=num(s.documents, lang))
     return Item(Line(kind="absence", text=text), allowed, [])
 

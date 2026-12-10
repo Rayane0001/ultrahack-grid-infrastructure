@@ -120,3 +120,10 @@ def test_compared_to_last_year_counts_both(elia_db, monkeypatch):
                    metric="price_stats", **NOV).lines
     assert line.text.startswith("Imbalance price below -100.00 EUR/MWh: 1 November 2025 to 30 November 2025: ")
     assert "; 1 November 2026 to 30 November 2026: " in line.text
+
+
+def test_a_second_part_not_answered_is_named(elia_db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "… and why?" under a count was dropped in silence."""
+    a = asked(elia_db, monkeypatch, "How often was the imbalance price above 1,000 EUR/MWh in 2026 and why?",
+              metric="price_stats", period_from="2025-12-31T23:00:00Z")
+    assert a.notice.endswith('Not answered here: "why". Ask it on its own and I will look for it.')

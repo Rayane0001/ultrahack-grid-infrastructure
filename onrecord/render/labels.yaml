@@ -631,6 +631,22 @@ gap_season:
   fr: "Non collecté : le registre ne contient aucune perspective hivernale ou saisonnière. Les prévisions d'Elia que nous collectons couvrent seulement les {hours} prochaines heures, et le rapport d'adéquation hivernale d'Elia est sur elia.be, que nous ne lisons pas par script. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
   nl: "Niet verzameld: het register bevat geen winter- of seizoensvooruitzicht. De Elia-prognoses die we verzamelen dekken enkel de komende {hours} uur, en Elia's winterrapport over bevoorradingszekerheid staat op elia.be, dat we niet via script lezen. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
   de: "Nicht erfasst: das Register enthält keinen Winter- oder Saisonausblick. Die Elia-Prognosen, die wir erfassen, decken nur die nächsten {hours} Stunden ab, und Elias Winterbericht zur Versorgungssicherheit liegt auf elia.be, das wir nicht per Skript lesen. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+part_left:
+  en: "Not answered here: \"{part}\". Ask it on its own and I will look for it."
+  fr: "Pas de réponse ici à « {part} ». Posez-la à part et je la chercherai."
+  nl: "Hier niet beantwoord: \"{part}\". Stel die vraag apart en ik zoek het op."
+  de: "Hier nicht beantwortet: \"{part}\". Stellen Sie die Frage einzeln, dann suche ich danach."
+# where an answer looked, as handlers name it (in English in their code): said in the answer's language (absence_line)
+src_full_text: {en: "all facts (full text)", fr: "tous les faits (texte intégral)", nl: "alle feiten (volledige tekst)", de: "alle Fakten (Volltext)"}
+src_responses: {en: "consultation responses (CREG annexes, ACER)", fr: "réponses aux consultations (annexes CREG, ACER)", nl: "consultatieantwoorden (CREG-bijlagen, ACER)", de: "Konsultationsantworten (CREG-Anhänge, ACER)"}
+src_creg: {en: "CREG decisions", fr: "décisions de la CREG", nl: "CREG-beslissingen", de: "CREG-Entscheidungen"}
+src_acer: {en: "ACER decisions", fr: "décisions de l'ACER", nl: "ACER-besluiten", de: "ACER-Entscheidungen"}
+src_letters: {en: "consultation letters", fr: "lettres de consultation", nl: "consultatiebrieven", de: "Konsultationsschreiben"}
+src_forecasts: {en: "Elia day-ahead forecasts", fr: "prévisions day-ahead d'Elia", nl: "day-aheadprognoses van Elia", de: "Day-Ahead-Prognosen von Elia"}
+src_dayahead: {en: "day-ahead prices", fr: "prix day-ahead", nl: "day-aheadprijzen", de: "Day-Ahead-Preise"}
+src_scores: {en: "spike model scores", fr: "scores du modèle de pics", nl: "scores van het piekmodel", de: "Werte des Spitzenmodells"}
+src_previous: {en: "your previous answer", fr: "votre réponse précédente", nl: "uw vorige antwoord", de: "Ihre vorige Antwort"}
+src_registers: {en: "Elia registers (ods179, ods196, ods202)", fr: "registres d'Elia (ods179, ods196, ods202)", nl: "registers van Elia (ods179, ods196, ods202)", de: "Register von Elia (ods179, ods196, ods202)"}
 which_file:
   en: "Which file do you mean? The latest for your product, reply 1, 2 or 3, or name the file:"
   fr: "De quel dossier parlez-vous ? Les plus récents pour votre produit, répondez 1, 2 ou 3, ou nommez le dossier :"

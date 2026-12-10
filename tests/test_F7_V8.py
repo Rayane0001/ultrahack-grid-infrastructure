@@ -189,3 +189,10 @@ def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
     fake_llm(monkeypatch, understood("figure", metric="price_stats"))
     ask("What were aFRR capacity prices last week?", conn=db, as_of=AS_OF)
     assert seen
+
+
+def test_where_we_looked_is_said_in_the_answers_language(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "Gezocht in: all facts (full text)" inside a Dutch answer."""
+    fake_llm(monkeypatch, understood("other", topic="waterstofvalleien", language="nl"))
+    [line] = ask("Wat weten we over waterstofvalleien?", conn=db, as_of=AS_OF).lines
+    assert line.text.endswith("Gezocht in: alle feiten (volledige tekst).")

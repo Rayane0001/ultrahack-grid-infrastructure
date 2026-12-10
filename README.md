@@ -256,8 +256,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
   (Q12), sources that disagree (F4).
 - Refused: elia.be or febeliec.be by script, EU "Have your say", LinkedIn or X, paywalled press, open web search
   without a terms check, anything about a person, guessing the points a party will raise (12 of 64).
-- People: the model key for the Q&A (owner's call; the free NVIDIA key answers 429 under load), plus the list under
-  "People, not code".
+- The jury's Q&A runs on the paid Gemini key; NVIDIA NIM is for tests only. People: the list under "People, not code".
 
 ### People, not code
 - [x] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`

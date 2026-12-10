@@ -20,15 +20,15 @@ def built(elia_db):
 def test_every_item_of_the_lists_is_found_or_named(built):
     m = complete.measure(built, END, days=10)
     assert (m["items"], m["found"], m["missed"]) == (10, 10, [])
-    trip = dbm.fact_id("measure", "event", "2026-11-09", "shortfall")
-    built.execute("UPDATE fact SET tags = '[]' WHERE id = ?", (trip,))  # the digest now drops the Tihange 3 day
+    day = dbm.fact_id("measure", "event", "2026-11-06", "shortfall")  # not the Tihange 3 day: the most extreme
+    built.execute("UPDATE fact SET tags = '[]' WHERE id = ?", (day,))  # price of a week is in every digest of it
     dbm.add_fact(built, kind="step", key="d", dossier_id="creg_B9999", source_title="CREG", url="https://creg/d",
                  published="2026-11-10T12:00:00Z", visible_from="2026-11-10T12:00:00Z", tags=[],
                  payload={"step": "decision", "date": "2026-11-10"})
     built.commit()
     m = complete.measure(built, END, days=10)
     assert (m["items"], m["found"]) == (10, 9) and m["missed"] == [
-        "2026-11-09: imbalance price 1234 EUR/MWh (shortfall) (not in the 2026-11-10 digest of imbalance, reserves, "
+        "2026-11-06: imbalance price 402 EUR/MWh (shortfall) (not in the 2026-11-07 digest of imbalance, reserves, "
         "storage)"]
     assert m["no_profile"] == ["2026-11-10: decision creg_B9999"]  # listed apart, not counted
 

@@ -83,7 +83,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]
     elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
-        question, u, brief = prev["question"], prev["understood"], True
+        question, u, brief = prev["question"], {**prev["understood"], "brief": True}, True  # Q1: the whole period
     elif prev and advise and len(question.split()) <= FOLLOW_UP_WORDS:  # F13: the analysis of the previous question
         question, u, only, asked = prev["question"], prev["understood"], True, f"{prev['question']} {question}"
     elif qtype:

@@ -65,3 +65,7 @@
 - {id: x-q3-recent, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What did CREG decide recently?", expect: ["28 October 2026: CRM auction results", "8 October 2026", "27 August 2026"]}
 - {id: x-q3-overdue, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What's next for the T&C BRP?", expect: ["Overdue since 30 November 2026", "elia.be"]}
 - {id: x-q3-means, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What does the new imbalance price formula mean for us?", expect: ["What it means for you", "-39%"]}
+- {id: x-q1-week-reserves, type: Q1, lang: en, profile: reserves, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What happened this week?", expect: ["14,400.00 EUR/MWh", "31 December 2026"]}
+- {id: x-q1-week-storage, type: Q1, lang: en, profile: storage, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What happened this week?", expect: ["Zutendaal", "14,400.00 EUR/MWh"]}
+- {id: x-q1-press-elia, type: Q1, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What did the press say about Elia this week?", expect: ["Op 12 plekken", "jamais importé"], forbid: ["Ykasth"]}
+- {id: x-q1-press-elia-fr, lang: fr, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Qu'a dit la presse sur Elia cette semaine ?", expect: ["jamais importé"], forbid: ["Ykasth"]}

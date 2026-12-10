@@ -285,6 +285,21 @@ press_pvmagazine_fr:
   terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
   terms_checked: 2026-12-02
 
+press_acer:
+  collector: rss
+  kind: press
+  outlet: ACER
+  title: "ACER news (English)"
+  url: https://www.acer.europa.eu/news
+  feed: https://www.acer.europa.eu/rss.xml
+  languages: [en]
+  cadence: daily
+  terms: "ACER legal notice (acer.europa.eu/legal-notice, read 10 Dec 2026): information and documents on its pages
+    are public and may be reproduced, totally or in part, for non-commercial and commercial purposes, ACER always
+    acknowledged as the source. robots.txt allows the feed (disallows /search/ and admin paths). Headline, link and
+    date only."
+  terms_checked: 2026-12-10
+
 press_ec_energy:
   collector: rss
   kind: press

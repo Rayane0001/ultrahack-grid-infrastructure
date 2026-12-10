@@ -34,7 +34,8 @@ def week(db):
     }
     for n, outlet in enumerate(["De Tijd", "L'Echo"]):  # one story, two outlets: the earliest leads
         ids[f"news{n}"] = add(db, "news", f"n{n}", {"template": "news", "outlet": outlet,
-                                                    "title": "Voltra wins mFRR contract"}, "Voltra wins mFRR contract",
+                                                    "title": "Voltra wins mFRR contract", "story": "s1"},
+                              "Voltra wins mFRR contract",
                               party="voltra", published=f"2026-11-1{n}T09:00:00Z")
     db.execute("INSERT INTO story (id, lead_fact_id, first_published, repeats) VALUES ('s1', ?, ?, 1)",
                (ids["news0"], "2026-11-10T09:00:00Z"))
@@ -61,7 +62,9 @@ def test_adding_a_profile_is_editing_the_file(week, db, tmp_path, monkeypatch): 
     monkeypatch.setattr(tags, "PROFILES_FILE", tmp_path / "profiles.yaml")
     tags.profiles.cache_clear()
     try:
-        db.execute("UPDATE fact SET tags = ?", (tags.tag("", "ods179") and '["solar"]',))  # retag as a rebuild would
+        solar = tags.tag("", "ods179") and '["solar"]'
+        db.execute("UPDATE fact SET tags = ? WHERE kind != 'news'", (solar,))  # a rebuild retags the units; a
+        # headline on mFRR is no solar story
         assert [i.key for i in shown(db, "solar").items] == [week["unit"]]
         assert "Solar profile: new unit of 50 MW or more" in shown(db, "solar").items[0].line.why
     finally:
@@ -85,6 +88,9 @@ def test_changing_profile_changes_or_removes_reason(week, db):  # U6
 
 
 def test_story_across_outlets_once(week, db):  # Q1, R6
+    add(db, "news", "n9", {"template": "news", "outlet": "L'Echo", "title": "Voltra wins mFRR contract", "story": "s1"},
+        "Voltra wins mFRR contract", party="voltra", published="2026-11-11T10:00:00Z")  # moved: same outlet, new link
+    db.commit()
     lines = [i.line.text for i in shown(db, "reserves").items]
     assert 'De Tijd: "Voltra wins mFRR contract" (also carried by 1 other outlets)' in lines
     assert sum("Voltra wins" in x for x in lines) == 1
@@ -219,6 +225,7 @@ def test_market_news_is_in_the_week_and_leads_an_eu_question(week, db, monkeypat
     asked = {"language": "en", "user": None, "question": "What happened in the EU electricity market this week?"}
     items = q1.search(db, asked, AS_OF, None).items
     assert {i.key for i in items[:2]} == {eu, eu2} and items[0].facts[0]["source_title"] == "test"  # news first
+    assert {i.key for i in q1.search(db, asked, AS_OF, "reserves").items[:2]} == {eu, eu2}  # whatever the profile
 
 
 def test_an_old_article_first_read_today_is_not_news_of_the_week(db):  # a new feed's first reading holds weeks of
@@ -237,3 +244,98 @@ def test_the_eu_week_answer_keeps_the_format(week, db, monkeypatch):  # three da
     assert a.read and len(a.lines) == 3 and a.brief_available
     assert all(x.source and x.source.url and x.source.published for x in a.lines)
     assert a.lines[0].text.startswith('European Commission: "Commission adopts grid measure')
+
+
+def _event(db, key, at, price, covered, imbalance=-100.0):
+    p = {"template": "event", "day": at[:10], "direction": "shortfall", "sgn": -1, "at": at, "imbalance": imbalance,
+         "quality": "Validated", "price": price, "price_at": at, "price_quality": "Validated",
+         "level": "top1" if price > 0 else "bottom1", "drivers": {"outages": -264.0, "wind": 0.0, "solar": None,
+                                                                   "load": None}, "units": [], "main_driver": "outages",
+         "unexplained": 0.0, "covered": covered, "rank": 24 if covered else 900, "deeper_since": "2026-11-01",
+         "precedents": []}
+    return add(db, "measure", key, p, "imbalance price event", "ods134", published=at)
+
+
+@pytest.fixture
+def spiky(week, db):
+    """10 Dec: the reserves and storage readers got the same three bid-set price lines; a 31 Dec deadline was line 8."""
+    from tests.test_Q1_next import step
+    db.execute("INSERT INTO dossier (id, title, authority) VALUES ('creg_B9999', 'T&C BSP mFRR', 'CREG')")
+    ids = {"top": _event(db, "top", "2026-11-11T16:00:00Z", 14400.0, True, -923.0),
+           "deadline": step(db, "soon", "2026-12-31", ["reserves"]),
+           "spikes": [_event(db, f"s{n}", f"2026-11-0{n + 6}T10:00:00Z", price, False)
+                      for n, price in enumerate([1000.0, 780.8, -1000.0])]}
+    db.commit()
+    return week | ids
+
+
+def test_bid_set_spikes_are_one_line_after_deadlines_and_news(spiky, db, monkeypatch):
+    keys = [i.key for i in shown(db, "reserves").items]
+    assert keys == [spiky["top"], spiky["news0"], spiky["outage"], spiky["deadline"], spiky["spikes"][0]]
+    merged = shown(db, "reserves").items[-1]
+    assert merged.line.text == ("3 other price spikes set by the activated bids, not by a large imbalance, 6 November "
+                                "2026 to 8 November 2026; the highest 1,000.00 EUR/MWh on 6 November 2026 at 11:00. "
+                                "The lowest -1,000.00 EUR/MWh on 8 November 2026 at 11:00.")
+    assert sorted(merged.line.fact_ids) == sorted(spiky["spikes"])  # all three count as shown
+    fake_llm(monkeypatch, understood("Q1"), understood("Q1"))
+    a = askm.ask(Q1, conn=db, profile="reserves", as_of=AS_OF)
+    b = askm.ask(Q1, conn=db, profile="storage", as_of=AS_OF)
+    assert [x.text for x in a.lines] != [x.text for x in b.lines]  # two products, two answers
+    assert all("-1,000.00" in x.text for x in (a, b) for x in x.lines if spiky["spikes"][0] in x.fact_ids)
+
+
+def test_the_most_extreme_price_always_shows_marked_if_seen(spiky, db):
+    user = "web:seen"
+    db.execute("INSERT INTO user (id, channel) VALUES (?, 'web')", (user,))
+    db.execute("INSERT INTO seen (user_id, fact_id) VALUES (?, ?)", (user, spiky["top"]))
+    db.commit()
+    items = q1.search(db, {"language": "en", "user": user}, AS_OF, "clients").items  # no price rule for clients
+    assert items[1].key == spiky["top"] and items[1].line.why == "already shown to you: not new"
+    fresh = q1.search(db, {"language": "en", "user": None}, AS_OF, "clients").items
+    assert fresh[1].key == spiky["top"] and fresh[1].line.why == "the most extreme price of the period"
+
+
+def test_each_profile_gets_its_news_and_the_market_news_after(week, db):  # VRT, 9 Dec: a pumped storage hill and
+    hill = _eu_news(db, "hill", "2026-11-11T09:00:00Z", "Zutendaal gets an energy hill: pumped storage like Coo")
+    grid = _eu_news(db, "grid", "2026-11-11T10:00:00Z", "At 12 places the Flemish grid runs up against its limits")
+    db.commit()  # the grid's limits reached no profile
+    storage = shown(db, "storage")
+    keys = [i.key for i in storage.items]
+    assert keys.index(hill) < keys.index(grid) and storage.items[keys.index(hill)].line.why == (
+        "Storage and new entrants profile: story on your product")
+    clients = [i.key for i in shown(db, "clients").items]
+    assert grid in clients and hill not in clients
+
+
+def test_an_empty_press_section_says_where_it_looked(db):
+    add(db, "change", "u1", {"template": "change", "change": "new_unit", "name": "Big BESS", "mw": 60,
+                             "fuel": "Storage", "day": DAY}, "new unit", "ods179")
+    db.execute("INSERT INTO source (name, kind, last_success) VALUES ('press_vrt', 'press', '2026-11-12T10:00:00Z')")
+    db.commit()
+    extra = [i.line.text for i in shown(db, "storage").extra]
+    assert extra[-1].startswith("Nothing new in the press for Storage and new entrants (checked ")
+    assert "VRT NWS" in extra[-1] and extra[-1].endswith(", 12 November 2026, 11:00 (Belgian time)).")
+
+
+def test_the_full_brief_never_opens_on_nothing_new(spiky, db, monkeypatch):  # 10 Dec: 'yes' after a Q1 began with
+    fake_llm(monkeypatch, understood("Q1"))  # 'Nothing new': the answer had just marked its three lines as seen
+    user = "web:brief"
+    db.execute("INSERT INTO user (id, channel, profile) VALUES (?, 'web', 'reserves')", (user,))
+    first = askm.ask(Q1, conn=db, user=user, channel="web", as_of=AS_OF)
+    brief = askm.ask("yes", conn=db, user=user, channel="web", as_of=AS_OF)
+    assert not (brief.notice or "").startswith("Nothing new") and len(brief.lines) > len(first.lines) == 3
+    assert brief.lines[0].text == first.lines[0].text and spiky["deadline"] in brief.lines[3].fact_ids
+
+
+def test_what_the_press_said_about_a_party_is_its_press_items(week, db):  # 10 Dec: 'What did the press say about
+    db.execute("INSERT INTO party (id, name, type) VALUES ('p_elia', 'Elia', 'TSO')")  # Elia this week?' got a BRP
+    db.execute("INSERT INTO party_alias (alias, party_id) VALUES ('elia', 'p_elia')")  # registration
+    grid = _eu_news(db, "grid", "2026-11-11T10:00:00Z", "At 12 places the Flemish grid runs up against its limits")
+    db.execute("UPDATE fact SET payload = json_set(payload, '$.parties', json('[\"p_elia\"]')) WHERE id = ?", (grid,))
+    named = _eu_news(db, "named", "2026-11-11T11:00:00Z", "Elia publishes its adequacy study")  # classifier missed it
+    db.commit()
+    asked = {"language": "en", "user": None, "question": "What did the press say about Elia this week?",
+             "party": "Elia"}
+    assert sorted(i.key for i in q1.search(db, asked, AS_OF, "imbalance").items) == sorted([grid, named])
+    none = q1.search(db, {**asked, "party": "Voltra Energy", "question": "Press on Voltra Energy?"}, AS_OF, None)
+    assert not none.items and none.extra[0].line.text.startswith("Nothing new in the press for Voltra Energy (checked")

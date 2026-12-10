@@ -111,3 +111,26 @@ def test_gdelt_articles(monkeypatch):
     refused = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="Please limit requests")))
     with pytest.raises(RuntimeError, match="refused"):
         gdelt.search("Tihange", client=refused)
+
+
+def test_an_article_moved_to_another_section_is_one_line(db, monkeypatch):  # La Libre, 9 Dec: the same headline
+    parties.build(db)  # under 'belgique/' and 'economie/' gave two lines
+    title = "La Belgique n'a jamais importé autant d'électricité qu'en 2026"
+    fake_extract(monkeypatch, {title: ([], "market event", None)})
+    one, moved = item(title, 19, "La Libre", "fr"), {**item(title, 19, "La Libre", "fr"), "url": "https://press.example/b"}
+    assert news.store(db, [one], "press_lalibre", True) == 1
+    assert news.store(db, [moved], "press_lalibre", True) == 0  # the next reading: the moved link
+    assert news.store(db, [{**moved, "url": "https://x/c"}, {**moved, "url": "https://x/d"}], "press_lalibre",
+                      True) == 0
+    assert db.execute("SELECT count(*) FROM fact WHERE kind = 'news'").fetchone()[0] == 1
+
+
+def test_acer_news_feed_keeps_its_links_and_dates():  # ACER's feed: the link is an <a> in the title, the date a
+    xml = gzip.open(Path(__file__).parent / "fixtures/press/acer.xml.gz").read()  # <time> (recorded 10 Dec 2026)
+    items = parse(xml, "ACER", "en", base="https://www.acer.europa.eu/rss.xml")
+    assert len(items) == 10 and items[0] == {
+        "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for "
+                 "Central Europe", "outlet": "ACER", "language": "en", "published": "2026-12-08T13:29:12Z",
+        "url": "https://www.acer.europa.eu/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-"
+               "methodology-central-europe"}
+    assert all(i["url"].startswith("https://www.acer.europa.eu/news/") for i in items)

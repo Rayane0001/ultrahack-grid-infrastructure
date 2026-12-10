@@ -353,7 +353,7 @@ Chain of an answer:
 4. **Verify**: V1–V5 and V10 in code. Whatever fails is dropped and logged.
 5. **Display**: templates per language and per surface, from the answer object.
 
-Answer object, the contract between the core and every surface (field names may change, content may not shrink). Line kinds: `fact`, `quote`, `reading`, `prediction`, `absence`.
+Answer object, the contract between the core and every surface (field names may change, content may not shrink). Line kinds: `fact`, `quote`, `reading`, `prediction`, `absence`. A line whose figures come from two datasets also carries `links`, its second source as `[title, url]` pairs (an outage notice of ods202 beside the ods134 price it led to); absent on every other line.
 
 ```json
 {"type": "Q2", "language": "en", "as_of": "2026-12-02T18:30:00Z",

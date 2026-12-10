@@ -154,7 +154,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if len(named) == 1:  # "what matters for mFRR?": the question names the product, for this answer only
         profile, u = named[0], {**u, "named": True}
     cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
-    if not only and u["type"] in ("Q1", "Q2", "figure", "other"):  # negative prices only, or the premise refuted
+    if not only and u["type"] in ("Q1", "Q2", "figure"):  # negative prices only, or the premise refuted
         cands = counts.negative(conn, {**u, "question": question}, as_of, cands)
     if only and u["type"] == "Q1":  # what was new then is no longer new now: the lines that answer showed
         cands = analysism.logged(conn, prev.get("answer")) or cands

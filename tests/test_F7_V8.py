@@ -168,6 +168,16 @@ def test_a_date_that_does_not_exist_is_said_not_a_crash(db, monkeypatch):  # x-t
     a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)
     assert [x.kind for x in a.lines] == ["absence"]
     assert a.lines[0].text.startswith("There is no such date as 2026-02-30")
+    fake_llm(monkeypatch, {**understood("Q2", topic="price spike"), "period_from": "2026-11-30T00:00:00Z"})
+    a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)  # the model read another week
+    assert a.lines[0].text == "There is no such date as 30 February 2026: nothing to look up."
+
+
+def test_a_price_beyond_the_horizon_is_a_forecast(db):  # x-out-beyond-en: the model said "other"
+    from onrecord.questions.route import route
+
+    u = {**understood("other", topic="day-ahead price"), "period_from": "2026-12-19T23:00:00Z"}
+    assert route(db, u, AS_OF, "What will the day-ahead price be on 20 December 2026?")["type"] == "figure"
 
 
 def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):

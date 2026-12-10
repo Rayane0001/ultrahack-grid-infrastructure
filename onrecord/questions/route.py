@@ -41,6 +41,10 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if u["type"] in ("Q2", "other") and (u.get("period_from") or "") > as_of and \
+            re.search(r"pri[cxj]|preis", question, re.I) and not words(u.get("topic")) & DECIDED:
+        return {**u, "type": "figure", "metric": "grid_outlook"}  # "the day-ahead price on 20 December": a forecast,
+    # figure.py says how far ahead it sees
     if stats(u, question, as_of):  # "above 1,000 EUR/MWh in 2026 vs 2025", "BE vs FR day-ahead last week": counted
         return {**u, "type": "figure", "metric": "price_stats", "country": "BE"}  # by code (jury pass, 10 Dec 2026)
     if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named

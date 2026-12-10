@@ -15,7 +15,7 @@ from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, counts, q1
 from onrecord.questions.figure import HORIZON
 from onrecord.questions.route import WHY, cue, gap, route, unnamed_file
-from onrecord.questions.when import hours_back, named_day
+from onrecord.questions.when import hours_back, impossible, named_day
 from onrecord.render import day, labels, num, t, word
 from onrecord.render.text import reading as read_back
 from onrecord.tags import label as tag_label
@@ -107,8 +107,9 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
                     and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):
                 u = {**u, "party": None}  # the last company leaked into a new question (Engie, jury pass 10 Dec 2026)
             raw = u["type"]
-    if bad := next((x for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None):
-        text, allowed = t(u["language"], "no_such_day", day=bad[:10])  # "30 February 2026": the model wrote it as
+    bad = next((x[:10] for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None)
+    if bad := bad or (not qtype and impossible(question)):  # or read it as another week (dev run, 10 Dec 2026)
+        text, allowed = t(u["language"], "no_such_day", day=bad)  # "30 February 2026": the model wrote it as
         return _finish(conn, question, u, u["language"], as_of, [Item(Line(kind="absence", text=text), allowed, [])],
                        Candidates([], Searched([], as_of[:10], as_of[:10], 0)), rejected, meta, timings, t0, channel,
                        profile, urow)  # asked; it crashed the answer (VM model, dev run of 9 Dec)

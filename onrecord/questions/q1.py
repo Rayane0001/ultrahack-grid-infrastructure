@@ -14,6 +14,7 @@ from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
 from onrecord.questions.outlook import warnings
 from onrecord.questions.q2 import event, shift
+from onrecord.questions.q3 import step_name
 from onrecord.render import day, eur, hm, mw, num, t, when, word
 from onrecord.tags import profiles
 
@@ -238,9 +239,10 @@ def line(conn, f: dict, lang: str) -> Item | None:
             values["old_mw"] = mw(p["old_mw"], lang)
         text, allowed = t(lang, f"q1_{p['change']}", **values)
     elif kind == "step":
-        title = conn.execute("SELECT title FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
-        text, allowed = t(lang, "q1_step", dossier=title["title"] if title else f["dossier_id"],
-                          step=word(lang, f"step_{p['step']}"), day=day(p["date"], lang))
+        d = conn.execute("SELECT title, authority FROM dossier WHERE id = ?", (f["dossier_id"],)).fetchone()
+        text, allowed = t(lang, "q1_step", dossier=d["title"] if d else f["dossier_id"],
+                          step=step_name(d, p["step"], lang) if d else word(lang, f"step_{p['step']}"),
+                          day=day(p["date"], lang))
     else:  # news: the outlet's own headline, verbatim
         others = conn.execute("SELECT count(DISTINCT json_extract(payload, '$.outlet')) FROM fact WHERE kind = 'news' "
                               "AND json_extract(payload, '$.outlet') != ? AND json_extract(payload, '$.story') = "

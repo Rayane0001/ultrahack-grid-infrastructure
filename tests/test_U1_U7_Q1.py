@@ -339,3 +339,14 @@ def test_what_the_press_said_about_a_party_is_its_press_items(week, db):  # 10 D
     assert sorted(i.key for i in q1.search(db, asked, AS_OF, "imbalance").items) == sorted([grid, named])
     none = q1.search(db, {**asked, "party": "Voltra Energy", "question": "Press on Voltra Energy?"}, AS_OF, None)
     assert not none.items and none.extra[0].line.text.startswith("Nothing new in the press for Voltra Energy (checked")
+
+
+def test_a_draft_decision_is_named_a_draft_in_the_week(db):  # W4, 10 Dec: B3313 'Projet de décision' was a 'decision'
+    db.execute("INSERT INTO dossier (id, title, authority) VALUES ('B3313', 'Projet de décision relative au rapport', "
+               "'CREG')")
+    fid = dbm.add_fact(db, kind="step", key="s1", payload={"template": "step", "step": "decision",
+                                                           "date": "2026-10-08"}, source_title="test",
+                       url="https://x/s1", published=DAY, visible_from=DAY, dossier_id="B3313", search="decision")
+    f = dict(db.execute("SELECT * FROM fact WHERE id = ?", (fid,)).fetchone())
+    f["payload"] = {"template": "step", "step": "decision", "date": "2026-10-08"}
+    assert "draft decision" in q1.line(db, f, "en").line.text

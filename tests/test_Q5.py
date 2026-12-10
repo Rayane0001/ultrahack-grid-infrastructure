@@ -4,8 +4,9 @@ from pathlib import Path
 
 from fakes import fake_llm, understood
 
+from onrecord import db as dbm
 from onrecord.ask import ask
-from onrecord.facts import positions
+from onrecord.facts import parties, positions
 
 AS_OF = "2026-11-12T12:00:00Z"
 
@@ -103,3 +104,77 @@ def test_two_parties_named_are_both_known_and_shown_first(db, monkeypatch):  # h
     fake_llm(monkeypatch, understood("Q5", party="FEBEG and Febeliec", topic="balancing rules"), choose=[])
     a = ask("Compare FEBEG and Febeliec on balancing rules", conn=db, as_of=AS_OF)
     assert [x.text.split(",")[0] for x in a.lines[:2]] == ["FEBEG", "Febeliec"]
+
+
+def add_file(db, did, title, authority="CREG", step=None):
+    db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES (?,?,?,?,?,?)",
+               (did, title, "[]", did.split("_", 1)[1], authority, f"https://x/{did}"))
+    if step:
+        dbm.add_fact(db, kind="step", source_title=title, url=f"https://x/{did}", published=step, visible_from=step,
+                     payload={"step": "decision", "date": step[:10]}, key=did, dossier_id=did)
+
+
+def add_quote(db, did, party, stance="supports", day="2025-01-10T12:00:00Z"):
+    parties.build(db)
+    db.execute("INSERT OR IGNORE INTO party (id, name, type) VALUES (?, ?, 'market party')", (f"p_{party}", party))
+    positions.add_doc(db, f"doc_{did}_{party}", "acer", "https://x", f"{party} response", day, f"{party} likes it.")
+    dbm.add_fact(db, kind="quote", source_title=f"{party} response", url="https://x", published=day, visible_from=day,
+                 key=(did, party), party_id=f"p_{party}", dossier_id=did, search="network code",
+                 payload={"party": party, "stance": stance, "quote": f"{party} likes it.", "claim": None,
+                          "doc_id": f"doc_{did}_{party}", "language": "en", "consultation": did, "topic": "x"})
+
+
+def test_a_file_named_whatever_its_date_or_code(db, monkeypatch):  # live, 10 Dec: "T&C BSP mFRR" found nothing
+    positions.load(db)
+    add_file(db, "creg_B3035", "Décision relative aux modalités et conditions BSP pour la mFRR",
+             step="2025-10-21T12:00:00Z")
+    add_file(db, "acer_PC_2024_E_07", "PC_2024_E_07 - Public consultation on the draft network code on demand response",
+             "ACER")
+    db.commit()
+    a = q5(db, monkeypatch, "T&C BSP mFRR")
+    assert a.lines[0].kind == "quote" and "CREG decision (B)2755" in a.lines[0].source.title
+    assert any(x.kind == "absence" and x.text.startswith("CREG decision (B)3035, the latest file of that name") and
+               "answered CREG decision (B)2755" in x.text for x in a.lines)
+    a = q5(db, monkeypatch, "demand response network code PC_2024_E_07")
+    assert [x.kind for x in a.lines] == ["absence"] and a.lines[0].text.startswith(
+        "File found: PC_2024_E_07 - Public consultation on the draft network code on demand response. No response")
+
+
+def test_no_response_lists_only_that_authoritys_respondents_merged(db, monkeypatch):  # live: 36 ACER names
+    positions.load(db)
+    add_file(db, "acer_PC_2024_E_04", "PC_2024_E_04 - co-optimisation", "ACER")
+    for p in ("CRE", "Illwerke", "illwerke vkw AG"):
+        add_quote(db, "acer_PC_2024_E_04", p)
+    add_file(db, "acer_PC_2024_E_01", "PC_2024_E_01 - price coupling algorithm", "ACER")
+    add_quote(db, "acer_PC_2024_E_01", "illwerke vkw AG")
+    db.commit()
+    assert "No response found from: ABOUSCO, BOP, Centrica, Fluvius." in q5(db, monkeypatch, "B3047").lines[-1].text
+    tally = q5(db, monkeypatch, "PC_2024_E_01").lines[-1].text
+    assert "No response found from: CRE." in tally and "Illwerke" not in tally
+
+
+def test_one_line_per_party_a_mixed_one_with_its_counts(db, monkeypatch):  # live: FEBEG opposes and supports
+    positions.load(db)
+    a = q5(db, monkeypatch, "B3143")
+    quotes = [x.text for x in a.lines if x.kind == "quote"]
+    assert [q.split(",")[0] for q in quotes] == ["Febeliec", "FEBEG"]  # no second FEBEG line in the first answer
+    assert quotes[1].startswith("FEBEG, opposes (mixed: 3 opposing, 1 supporting quotes on this file): ")
+    fake_llm(monkeypatch, understood("Q5", topic="B3143"), choose=[])
+    brief = ask("yes", conn=db, as_of=AS_OF, brief=True)
+    assert sum(x.text.startswith("FEBEG, opposes: ") for x in brief.lines) == 2  # each other opposing quote
+
+
+def test_a_weak_match_says_closest_file_found(db, monkeypatch):
+    positions.load(db)
+    assert q5(db, monkeypatch, "FRR activation strategy").lines[-1].text.startswith(
+        "Closest file found (your question does not name it): CREG decision (B)3047. On Balancing rules (2025)")
+    assert not q5(db, monkeypatch, "B3047").lines[-1].text.startswith("Closest")
+
+
+def test_a_party_named_without_a_letter_gets_the_files_it_could_have_answered(db, monkeypatch):
+    positions.load(db)
+    fake_llm(monkeypatch, understood("Q5", party="Yuso", topic="T&C BRP"), choose=[])
+    a = ask("Did Yuso support the T&C BRP?", conn=db, as_of=AS_OF)
+    assert ("No response by Yuso to CREG decision (B)3143 found. Files it could have answered: the 7 CREG "
+            "consultations with letters in the record (B2748, B2755, B2992, B3018, B3023, B3047, B3143); it answered "
+            "2.") in [x.text for x in a.lines]

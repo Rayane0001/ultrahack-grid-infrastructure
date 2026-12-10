@@ -134,6 +134,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
     if only and u["type"] == "Q1":  # what was new then is no longer new now: the lines that answer showed
         cands = analysism.logged(conn, prev.get("answer")) or cands
+    rejected += cands.rejected
     step("search")
 
     reading, items = None, cands.items

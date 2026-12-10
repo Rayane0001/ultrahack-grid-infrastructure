@@ -37,6 +37,7 @@ class Candidates:
     sure: list[Item] = field(default_factory=list)  # about the question by construction: shown when the model
     # picks none ("nothing found" while the record held the company, the week's prices or "offshore wind" itself)
     left_out: str | None = None  # U8: what a digest checked and left out, folded under "More"
+    rejected: list[dict] = field(default_factory=list)  # lines the handler dropped by its own checks: on the receipt
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,

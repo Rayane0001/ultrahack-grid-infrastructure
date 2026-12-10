@@ -13,8 +13,9 @@ PROOF = Path(__file__).parents[2] / "proof/positions"
 CASES = [("B3018", "FEBEG"), ("B3018", "Febeliec"), ("B3023", "FEBEG"), ("B3023", "Febeliec"), ("B3023", "BOP"),
          ("B3047", "FEBEG"), ("B3047", "Febeliec"), ("B3047", "Yuso"), ("B3143", "FEBEG"), ("B3143", "Febeliec")]
 MEASURED = "2026-11-29T00:00:00Z"
-# Measured on 29 Nov 2026 (proof/positions/README.md); stance labels came from a model, not a person.
-RATE = {"right": 77, "total": 125, "baseline": 47, "points_right": 12, "points_total": 64}
+# Measured on 29 Nov 2026 (proof/positions/README.md); stance labels came from a model, not a person. blind: the
+# same model without the party's history.
+RATE = {"right": 77, "total": 125, "baseline": 47, "blind": 69, "points_right": 12, "points_total": 64}
 
 
 def replay(conn) -> dict:

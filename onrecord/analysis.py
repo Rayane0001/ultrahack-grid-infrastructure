@@ -11,7 +11,7 @@ from onrecord import llm
 from onrecord.answer import Answer, Line, Source
 from onrecord.collect.elia import PAGE
 from onrecord.facts import parties
-from onrecord.questions import HISTORY_START, Candidates, Item, match, quote_item
+from onrecord.questions import HISTORY_START, Candidates, Item, match, q5, quote_item
 from onrecord.render import day, num, t, word
 from onrecord.render.text import MONTHS, NOT_FIGURE
 from onrecord.verify import NUMBER, VOCAB, names_person, stray_names
@@ -53,11 +53,16 @@ def record(conn, u: dict, cands: Candidates, lang: str, as_of: str) -> dict[str,
     """Everything the model reads, by id: every line the question found (with what was not found), every quote of the
     party asked about, the quotes nearest the topic, the market backdrop. The question's own lines come first; the
     whole stops at MAX_CHARS."""
-    out = {i.key: i for i in cands.items if i.line.fact_ids}
+    out = {}
+    for i in cands.items:  # Q6's prediction rests on its first quote's id: both lines are read
+        if i.line.fact_ids:
+            out[f"{i.line.kind}:{i.key}" if i.key in out else i.key] = i
     out |= {f"n{n}": i for n, i in enumerate([*cands.extra, *([cands.reading] if cands.reading else [])], 1)}
     party = u.get("party") and parties.find(conn, u["party"])
     quotes = dbm.visible(conn, as_of, "party_id = ? AND kind = 'quote'", (party["id"],)) if party else []
     quotes += match(conn, u.get("topic") or "", as_of, "f.kind = 'quote'", limit=TOPIC_QUOTES)
+    if u.get("topic"):  # a quote of another file says nothing on this one (the same test as Q5 and Q6)
+        quotes = list(filter(q5.on_topic(conn, u["topic"], as_of), quotes))
     for f in quotes:
         out.setdefault(f["id"], quote_item(f, lang))
     out |= {i.key: i for i in backdrop(conn, lang, as_of)}

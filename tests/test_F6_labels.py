@@ -35,3 +35,12 @@ def test_no_label_defined_twice():
     """YAML keeps the last of two equal keys silently: one agent's words replaced another's ("more", 9 Dec)."""
     keys = re.findall(r"^(\w+):", (Path(render.__file__).with_name("labels.yaml")).read_text("utf-8"), re.M)
     assert sorted(k for k in set(keys) if keys.count(k) > 1) == []
+
+
+def test_profile_names_in_the_answers_language():
+    """Jury pass, 10 Dec 2026: "Storage and new entrants" inside French answers."""
+    from onrecord.tags import label, profiles
+
+    for p in profiles().values():
+        assert all(label(p, lang) != p["label"] for lang in ("fr", "nl", "de"))
+    assert label(profiles()["storage"], "fr") == "Stockage et nouveaux entrants"

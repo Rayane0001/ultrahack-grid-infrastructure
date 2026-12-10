@@ -16,6 +16,7 @@ from onrecord.questions.route import cue, route
 from onrecord.questions.when import hours_back, named_day
 from onrecord.render import day, num, t, word
 from onrecord.render.text import reading as read_back
+from onrecord.tags import label as tag_label
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
 from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
@@ -189,7 +190,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         elif subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
     if len(named) == 1:
-        read = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
+        read = t(lang, "profile_read", label=tag_label(tag_profiles()[profile], lang))[0]
         notice = " ".join(filter(None, [read, cands.notice]))  # a handler's notice stays (Q8: the feed's disclaimer)
     elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
@@ -223,7 +224,7 @@ def _profile_command(conn, question, urow, language) -> Answer | None:
             return None
         conn.execute("UPDATE user SET profile = ? WHERE id = ?", (key, urow["id"]))
         conn.commit()
-        notice = t(lang, "profile_set", label=tag_profiles()[key]["label"])[0]
+        notice = t(lang, "profile_set", label=tag_label(tag_profiles()[key], lang))[0]
     dbm.log(conn, "said", f"profile command on {urow['channel']}: {key or 'unknown profile'}")
     return Answer(type="profile", language=lang, as_of=dbm.now(), lines=[],
                   searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)

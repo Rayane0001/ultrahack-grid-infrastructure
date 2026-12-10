@@ -5,9 +5,9 @@ from datetime import datetime, timedelta
 from urllib.parse import parse_qsl, urlencode
 
 from onrecord.answer import Answer, Line, Searched
-from onrecord.render import LANGS, day, local, num, t, word
+from onrecord.render import LANGS, day, local, num, t, when, word
 from onrecord.render import analysis as block
-from onrecord.tags import profiles
+from onrecord.tags import label, profiles
 from onrecord.verify import NUMBER
 
 ELIA_API = "https://opendata.elia.be/api/explore/"
@@ -250,7 +250,7 @@ def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
     if pick:
         out.append('<form class="more profile-pick" method="post" action="/ask">'
                    f'<span>{html.escape(t(lang, "first_contact")[0])}</span>' + "".join(
-                       f'<button name="q" value="profile {k}">{html.escape(p["label"])}</button>'
+                       f'<button name="q" value="profile {k}">{html.escape(label(p, lang))}</button>'
                        for k, p in profiles().items()) + "</form>")
     out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')
     return "\n".join(out)

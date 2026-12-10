@@ -4,6 +4,7 @@
 # no history of warnings exists before 9 Dec 2026. Market profiles follow the coupled neighbours, clients Belgium.
 reserves:
   label: aFRR/mFRR reserves (BSP)
+  labels: {fr: "Réserves aFRR/mFRR (BSP)", nl: "aFRR/mFRR-reserves (BSP)", de: "aFRR/mFRR-Regelreserven (BSP)"}
   topics: [aFRR, mFRR, FRR, reserve, balancing capacity, activation, BSP, réserve, reserve capaciteit, Regelleistung,
            balancing rules, LFC]
   datasets: [ods134, ods132, ods202]
@@ -13,6 +14,7 @@ reserves:
      warning: {level: Orange, countries: [BE, NL, FR, DE, LU], types: [Wind, Thunderstorm, Snow-ice, Low-temperature, High-temperature]}}
 imbalance:
   label: Imbalance (BRP)
+  labels: {fr: "Déséquilibre (BRP)", nl: "Onbalans (BRP)", de: "Ausgleichsenergie (BRP)"}
   topics: [imbalance, BRP, balance responsible, déséquilibre, onbalans, Ausgleichsenergie, Bilanzkreis,
            imbalance price, scheduling agent, T&C BRP]
   datasets: [ods134, ods162, ods202, ods196]
@@ -22,6 +24,7 @@ imbalance:
      warning: {level: Orange, countries: [BE, NL, FR, DE, LU], types: [Wind, Thunderstorm, Snow-ice, Low-temperature, High-temperature]}}
 storage:
   label: Storage and new entrants
+  labels: {fr: "Stockage et nouveaux entrants", nl: "Opslag en nieuwkomers", de: "Speicher und neue Marktteilnehmer"}
   units_first: true  # its "what's new" opens on the unit register; other readers on what moved the market
   topics: [battery, BESS, storage, batterij, opslag, stockage, batterie, Speicher, new entrant, aggregator]
   datasets: [ods179, ods202, ods134]
@@ -31,6 +34,7 @@ storage:
      warning: {level: Orange, countries: [BE, NL, FR, DE, LU], types: [Wind, Thunderstorm, Snow-ice, Low-temperature, High-temperature]}}
 clients:
   label: Client relations
+  labels: {fr: "Relations clients", nl: "Klantenrelaties", de: "Kundenbeziehungen"}
   units_first: true
   topics: [connection, grid user, client, raccordement, aansluiting, Netzanschluss, offshore, industrial,
            tariff, tarif, outage planning]

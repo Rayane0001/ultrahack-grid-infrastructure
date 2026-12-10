@@ -15,7 +15,7 @@ from onrecord.llm import MAX_ITEMS
 from onrecord.questions import Candidates, Item, figure
 from onrecord.questions import risky as risk
 from onrecord.render import day, eur, hm, mw, num, t, when, word
-from onrecord.tags import profiles
+from onrecord.tags import label, profiles
 
 CREDIT, SITE = "EUMETNET – MeteoAlarm", "https://www.meteoalarm.org/"
 AUCTION = "13:00"  # Belgian time, the day before delivery (energycharts.published)
@@ -54,7 +54,7 @@ def warnings(conn, lang: str, as_of: str, profile: str | None, since: str = "") 
             groups[w["country"], w["level"]].append(w)
     groups = {k: ws for k, ws in groups.items() if any(w["first_seen"] > since for w in ws)}
     level = word(lang, f"level_{r['level']}")
-    why = t(lang, "why_warning", profile=prof["label"], level=level, countries=", ".join(r["countries"]),
+    why = t(lang, "why_warning", profile=label(prof, lang), level=level, countries=", ".join(r["countries"]),
             types=", ".join(r["types"]))[0]
     items, extra = [], []
     for (country, lvl), ws in sorted(groups.items(), key=lambda g: (
@@ -102,7 +102,7 @@ def outages(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item
         "(SELECT max(version) FROM elia_ods202 WHERE mrid = o.mrid AND visible_from <= ?) AND type = 'Forced' AND "
         "outagestatus = 'Active' AND startdatetime <= ? AND enddatetime > ? AND lost >= ? ORDER BY lost DESC",
         (as_of, as_of, as_of, limit)).fetchall()
-    why, rate = t(lang, "why_outage", profile=prof["label"], mw=mw(limit, lang))[0], OUTAGE_RATE
+    why, rate = t(lang, "why_outage", profile=label(prof, lang), mw=mw(limit, lang))[0], OUTAGE_RATE
     items, units = [], set()
     for o in rows:
         if o["productionunitname"] in units:  # one unit, two notices: the larger loss
@@ -141,7 +141,7 @@ def spike(conn, lang: str, as_of: str, profile: str | None) -> tuple[list[Item],
     m = alerts.model()
     if s["risk"] >= m["cutoff"]:
         it = figure.spike_risk(conn, lang, as_of)
-        it.line.why = t(lang, "why_spike", profile=prof["label"])[0]
+        it.line.why = t(lang, "why_spike", profile=label(prof, lang))[0]
         return [it], []
     text, allowed = t(lang, "q8_no_spike", quarter=when(s["at"], lang), rank=num(figure.rank(m, s["risk"]), lang),
                       alert_from=num(figure.ALERT_FROM, lang))

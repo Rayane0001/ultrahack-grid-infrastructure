@@ -13,6 +13,11 @@ def profiles() -> dict:
     return yaml.safe_load(PROFILES_FILE.read_text(encoding="utf-8"))
 
 
+def label(p: dict, lang: str) -> str:
+    """A profile's name in the answer's language (FR, NL and DE answers named it in English, jury pass 10 Dec 2026)."""
+    return p["label"] if lang == "en" else p["labels"][lang]
+
+
 def tag(text: str = "", dataset: str | None = None) -> list[str]:
     low = text.lower()
     return sorted(k for k, p in profiles().items()

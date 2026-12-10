@@ -64,6 +64,12 @@ profile_read:
   de: "Produkt aus Ihrer Frage gelesen: {label}. Antworten Sie \"Profil\" und Ihr Produkt, um es zu behalten."
 collecting: {en: "Collecting public sources about {topic}; the answer will follow here.", fr: "Collecte de sources publiques sur {topic} ; la réponse suivra ici.", nl: "Publieke bronnen over {topic} worden verzameld; het antwoord volgt hier.", de: "Öffentliche Quellen zu {topic} werden gesammelt; die Antwort folgt hier."}
 stale: {en: "{source} not up to date since {since}.", fr: "{source} pas à jour depuis le {since}.", nl: "{source} niet bijgewerkt sinds {since}.", de: "{source} nicht aktuell seit {since}."}
+stale_read:  # D7 under a line: the last successful read, date and time (a bare "since 10 December" read as today)
+  en: "{source} last read {since}: rows published after that are not in this answer."
+  fr: "{source} lu pour la dernière fois le {since} : les données publiées depuis ne sont pas dans cette réponse."
+  nl: "{source} laatst gelezen op {since}: gegevens die daarna verschenen, staan niet in dit antwoord."
+  de: "{source} zuletzt gelesen am {since}: danach veröffentlichte Daten fehlen in dieser Antwort."
+stale_never: {en: "{source} has never been read successfully.", fr: "{source} n'a encore jamais été lu avec succès.", nl: "{source} is nog nooit met succes gelezen.", de: "{source} wurde noch nie erfolgreich gelesen."}
 summary_ours: {en: summary (ours), fr: résumé (le nôtre), nl: samenvatting (de onze), de: Zusammenfassung (unsere)}
 age: {en: "source {months} months old", fr: "source vieille de {months} mois", nl: "bron van {months} maanden oud", de: "Quelle {months} Monate alt"}
 dead_link:
@@ -626,6 +632,45 @@ np_now:
   fr: "Maintenant, quart d'heure du {at} : position nette day-ahead {v}, {side}."
   nl: "Nu, kwartier van {at}: day-ahead nettopositie {v}, {side}."
   de: "Jetzt, Viertelstunde vom {at}: Day-Ahead-Nettoposition {v}, {side}."
+count_flag_NotValidated: {en: not yet validated by Elia, fr: pas encore validé par Elia, nl: nog niet gevalideerd door Elia, de: von Elia noch nicht validiert}
+count_flag_DataIssue: {en: marked by Elia as possibly wrong, fr: signalé par Elia comme peut-être erroné, nl: door Elia gemarkeerd als mogelijk fout, de: von Elia als möglicherweise falsch markiert}
+count_flagged: {en: "({n} of them not validated by Elia or marked as possibly wrong)", fr: "(dont {n} non validés par Elia ou signalés comme peut-être erronés)", nl: "(waarvan {n} niet gevalideerd door Elia of gemarkeerd als mogelijk fout)", de: "(davon {n} von Elia nicht validiert oder als möglicherweise falsch markiert)"}
+count_above: {en: above, fr: au-dessus de, nl: boven, de: über}
+count_below: {en: below, fr: en dessous de, nl: onder, de: unter}
+count_seg: {en: "{period}: {n} of the {total} quarter-hours", fr: "{period} : {n} des {total} quarts d'heure", nl: "{period}: {n} van de {total} kwartieren", de: "{period}: {n} der {total} Viertelstunden"}
+count_seg_none: {en: "{period}: no row stored", fr: "{period} : aucune ligne enregistrée", nl: "{period}: geen rij opgeslagen", de: "{period}: keine Zeile gespeichert"}
+count_threshold:
+  en: "Imbalance price {op} {value}: {segments}."
+  fr: "Prix de déséquilibre {op} {value} : {segments}."
+  nl: "Onbalansprijs {op} {value}: {segments}."
+  de: "Ausgleichsenergiepreis {op} {value}: {segments}."
+count_da_seg:
+  en: "{period} ({n} hours): average {mean}, highest {high} on {high_at}, lowest {low}, {neg} hours below zero"
+  fr: "{period} ({n} heures) : moyenne {mean}, maximum {high} le {high_at}, minimum {low}, {neg} heures sous zéro"
+  nl: "{period} ({n} uren): gemiddeld {mean}, hoogst {high} op {high_at}, laagst {low}, {neg} uren onder nul"
+  de: "{period} ({n} Stunden): Durchschnitt {mean}, Höchstwert {high} am {high_at}, Tiefstwert {low}, {neg} Stunden unter null"
+count_da:
+  en: "Day-ahead price, {zone}, per hour: {segments}."
+  fr: "Prix day-ahead, {zone}, par heure : {segments}."
+  nl: "Day-aheadprijs, {zone}, per uur: {segments}."
+  de: "Day-Ahead-Preis, {zone}, je Stunde: {segments}."
+count_da_gap:
+  en: "Over these hours, {a} averaged {gap} {more} than {b}."
+  fr: "Sur ces heures, {a} a été en moyenne {gap} {more} que {b}."
+  nl: "Over deze uren lag {a} gemiddeld {gap} {more} dan {b}."
+  de: "In diesen Stunden lag {a} im Schnitt {gap} {more} als {b}."
+gap_more: {en: higher, fr: plus haut, nl: hoger, de: höher}
+gap_less: {en: lower, fr: plus bas, nl: lager, de: niedriger}
+premise_negative:
+  en: "No negative price {period}: the lowest imbalance price was {low} on {low_at}{dayahead}."
+  fr: "Aucun prix négatif {period} : le prix de déséquilibre le plus bas a été {low} le {low_at}{dayahead}."
+  nl: "Geen negatieve prijs {period}: de laagste onbalansprijs was {low} op {low_at}{dayahead}."
+  de: "Kein negativer Preis {period}: der niedrigste Ausgleichsenergiepreis war {low} am {low_at}{dayahead}."
+premise_dayahead:
+  en: ", the lowest day-ahead price in Belgium {low}"
+  fr: ", le prix day-ahead le plus bas en Belgique {low}"
+  nl: ", de laagste day-aheadprijs in België {low}"
+  de: ", der niedrigste Day-Ahead-Preis in Belgien {low}"
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}
@@ -691,12 +736,58 @@ read_proof: {en: "check of the previous answer", fr: "vérification de la répon
 read_spike_risk: {en: "spike risk now", fr: "risque de pic maintenant", nl: "risico op een prijspiek nu", de: "Risiko einer Preisspitze jetzt"}
 read_grid_outlook: {en: "grid outlook", fr: "perspectives du réseau", nl: "vooruitzicht voor het net", de: "Netzausblick"}
 read_critical_now: {en: "what is critical now", fr: "ce qui est critique maintenant", nl: "wat nu kritiek is", de: "was jetzt kritisch ist"}
-read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de déséquilibre", nl: "cijfers van de onbalansprijs", de: "Zahlen zum Ausgleichsenergiepreis"}
+read_price_stats: {en: "price figures (imbalance or day-ahead)", fr: "chiffres de prix (déséquilibre ou day-ahead)", nl: "prijscijfers (onbalans of day-ahead)", de: "Preiszahlen (Ausgleichsenergie oder Day-Ahead)"}
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
 read_net_position: {en: "Belgium's net position (imports, exports)", fr: "position nette de la Belgique (importations, exportations)", nl: "nettopositie van België (invoer, uitvoer)", de: "Nettoposition Belgiens (Import, Export)"}
 read_capacity_prices: {en: "balancing capacity auction prices", fr: "prix des enchères de capacité d'équilibrage", nl: "prijzen van de veilingen van balanceringscapaciteit", de: "Preise der Regelleistungsauktionen"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
+gap_capacity:
+  en: "Not collected: aFRR and mFRR capacity prices are not in the record (Elia publishes them as Open Data; we do not collect them yet), so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix de capacité aFRR et mFRR ne sont pas dans le registre (Elia les publie en Open Data ; nous ne les collectons pas encore), donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: aFRR- en mFRR-capaciteitsprijzen staan niet in het register (Elia publiceert ze als Open Data; wij verzamelen ze nog niet), dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: aFRR- und mFRR-Kapazitätspreise sind nicht im Register (Elia veröffentlicht sie als Open Data; wir erfassen sie noch nicht), daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_season:
+  en: "Not collected: the record holds no winter or seasonal outlook. The Elia forecasts we collect cover the next {hours} hours only, and Elia's winter adequacy report is on elia.be, which we do not read by script. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : le registre ne contient aucune perspective hivernale ou saisonnière. Les prévisions d'Elia que nous collectons couvrent seulement les {hours} prochaines heures, et le rapport d'adéquation hivernale d'Elia est sur elia.be, que nous ne lisons pas par script. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: het register bevat geen winter- of seizoensvooruitzicht. De Elia-prognoses die we verzamelen dekken enkel de komende {hours} uur, en Elia's winterrapport over bevoorradingszekerheid staat op elia.be, dat we niet via script lezen. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: das Register enthält keinen Winter- oder Saisonausblick. Die Elia-Prognosen, die wir erfassen, decken nur die nächsten {hours} Stunden ab, und Elias Winterbericht zur Versorgungssicherheit liegt auf elia.be, das wir nicht per Skript lesen. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+part_left:
+  en: "Not answered here: \"{part}\". Ask it on its own and I will look for it."
+  fr: "Pas de réponse ici à « {part} ». Posez-la à part et je la chercherai."
+  nl: "Hier niet beantwoord: \"{part}\". Stel die vraag apart en ik zoek het op."
+  de: "Hier nicht beantwortet: \"{part}\". Stellen Sie die Frage einzeln, dann suche ich danach."
+# where an answer looked, as handlers name it (in English in their code): said in the answer's language (absence_line)
+src_full_text: {en: "all facts (full text)", fr: "tous les faits (texte intégral)", nl: "alle feiten (volledige tekst)", de: "alle Fakten (Volltext)"}
+src_responses: {en: "consultation responses (CREG annexes, ACER)", fr: "réponses aux consultations (annexes CREG, ACER)", nl: "consultatieantwoorden (CREG-bijlagen, ACER)", de: "Konsultationsantworten (CREG-Anhänge, ACER)"}
+src_creg: {en: "CREG decisions", fr: "décisions de la CREG", nl: "CREG-beslissingen", de: "CREG-Entscheidungen"}
+src_acer: {en: "ACER decisions", fr: "décisions de l'ACER", nl: "ACER-besluiten", de: "ACER-Entscheidungen"}
+src_letters: {en: "consultation letters", fr: "lettres de consultation", nl: "consultatiebrieven", de: "Konsultationsschreiben"}
+src_forecasts: {en: "Elia day-ahead forecasts", fr: "prévisions day-ahead d'Elia", nl: "day-aheadprognoses van Elia", de: "Day-Ahead-Prognosen von Elia"}
+src_dayahead: {en: "day-ahead prices", fr: "prix day-ahead", nl: "day-aheadprijzen", de: "Day-Ahead-Preise"}
+src_scores: {en: "spike model scores", fr: "scores du modèle de pics", nl: "scores van het piekmodel", de: "Werte des Spitzenmodells"}
+src_previous: {en: "your previous answer", fr: "votre réponse précédente", nl: "uw vorige antwoord", de: "Ihre vorige Antwort"}
+src_registers: {en: "Elia registers (ods179, ods196, ods202)", fr: "registres d'Elia (ods179, ods196, ods202)", nl: "registers van Elia (ods179, ods196, ods202)", de: "Register von Elia (ods179, ods196, ods202)"}
+gap_intraday:
+  en: "Not collected: intraday prices are not in the record (we collect day-ahead and imbalance prices), so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix intraday ne sont pas dans le registre (nous collectons les prix day-ahead et de déséquilibre), donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: intradayprijzen staan niet in het register (wij verzamelen day-ahead- en onbalansprijzen), dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: Intraday-Preise sind nicht im Register (wir erfassen Day-Ahead- und Ausgleichsenergiepreise), daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_gas:
+  en: "Not collected: gas prices are not in the record, so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix du gaz ne sont pas dans le registre, donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: gasprijzen staan niet in het register, dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: Gaspreise sind nicht im Register, daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_carbon:
+  en: "Not collected: CO2 prices are not in the record, so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix du CO2 ne sont pas dans le registre, donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: CO2-prijzen staan niet in het register, dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: CO2-Preise sind nicht im Register, daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+which_file:
+  en: "Which file do you mean? The latest for your product, reply 1, 2 or 3, or name the file:"
+  fr: "De quel dossier parlez-vous ? Les plus récents pour votre produit, répondez 1, 2 ou 3, ou nommez le dossier :"
+  nl: "Welk dossier bedoelt u? De recentste voor uw product, antwoord 1, 2 of 3, of noem het dossier:"
+  de: "Welches Verfahren meinen Sie? Die neuesten für Ihr Produkt, antworten Sie 1, 2 oder 3, oder nennen Sie es:"
 clarify:
   en: "I can read your question two ways. Reply 1 or 2:"
   fr: "Je peux lire votre question de deux façons. Répondez 1 ou 2 :"

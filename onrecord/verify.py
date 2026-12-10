@@ -96,6 +96,17 @@ def dates_ok(fact: dict) -> bool:
     return all(iso.match(fact.get(k) or "") for k in ("published", "first_seen"))
 
 
+# a count spelled out by the model ("three forced outages"): only code writes a count (jury pass, 10 Dec 2026)
+COUNT_WORDS = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twice|dozens?|"
+                         r"deux|trois|quatre|cinq|sept|huit|neuf|dix|douze|"
+                         r"twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|"
+                         r"zwei|drei|fünf|sechs|sieben|neun|zehn|zwölf)\b", re.I)
+
+
+def model_counts(text: str) -> list[str]:
+    return [f"count written by the model: {w}" for w in COUNT_WORDS.findall(text)]
+
+
 def check_line(text: str, *, kind: str, allowed=(), names=(), language="en") -> list[str]:
     """All text checks on one displayed line; returns the reasons it must be dropped (empty = keep)."""
     reasons = [f"figure without origin: {f}" for f in stray_figures(text, allowed)]

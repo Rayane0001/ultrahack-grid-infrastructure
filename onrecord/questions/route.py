@@ -1,12 +1,13 @@
 """Routing by code after the model's reading: the model's type alone sent a German question to Belgian price events
 and "latest news on Luminus" to the general feed (F7)."""
 import re
+import textwrap
 from datetime import timedelta
 
 from onrecord.facts import parties
 from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts, netpos, reserves
-from onrecord.questions.q3 import NAMED
+from onrecord.questions.q3 import BOILERPLATE, NAMED
 from onrecord.tags import profiles, tag
 
 HOME = ("BE", "EU")
@@ -19,7 +20,7 @@ GENERIC = set("my our me product products market markets news update updates ene
               "participant participants dernier dernière derniers dernières récent récente récents récentes laatste "
               "recente neueste letzte aktuelle eu european europe europa européen européenne europees europese "
               "europäisch europäische europäischen marché markt elektriciteitsmarkt strommarkt électricité "
-              "l'électricité elektriciteit strom".split())
+              "l'électricité elektriciteit strom service services".split())
 PRICES = re.compile(r"pric|prix|prij|preis|imbalance|balanc|d[ée]s[ée]quilibre|onbalans|ausgleich|peak|pic|piek|spitze|"
                     r"spike|shortfall|surplus|grid|r[ée]seau", re.I)
 WHY = re.compile(r"\b(?:why|pourquoi|waarom|warum)\b", re.I)
@@ -44,6 +45,12 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "figure", "metric": "capacity_prices"}  # D18: the model read them as other or Q1
     if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
         return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
+    if u["type"] == "other" and (u.get("period_from") or "") > as_of and not WHY.search(question) and \
+            re.search(r"pri[cxj]|preis", question, re.I) and not words(u.get("topic")) & DECIDED:
+        return {**u, "type": "figure", "metric": "grid_outlook"}  # "the day-ahead price on 20 December": a forecast,
+    # figure.py says how far ahead it sees
+    if stats(u, question, as_of):  # "above 1,000 EUR/MWh in 2026 vs 2025", "BE vs FR day-ahead last week": counted
+        return {**u, "type": "figure", "metric": "price_stats", "country": "BE"}  # by code (jury pass, 10 Dec 2026)
     if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named
         return {**u, "type": "figure"}  # (the VM's model read "what is critical on the grid right now?" as Q6)
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
@@ -54,6 +61,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
             and ts(u["period_to"]) - ts(u["period_from"]) <= timedelta(hours=48) \
             and ts(u["period_to"]) <= ts(as_of) - timedelta(hours=12) and PRICES.search(u.get("topic") or "prices"):
         return {**u, "type": "Q2"}  # "what happened to imbalance prices on 7 July 2025?": that day's events
+    if u["type"] == "figure" and u.get("metric") == "price_stats" and WHY.search(question) \
+            and not counts.STATS.search(question) and not counts.dayahead(question):
+        return {**u, "type": "Q2", "metric": None}  # "the highest price last week and why?": its event explained
     if u["type"] == "Q1" and not u.get("party") and WHY.search(question) and PRICES.search(u.get("topic") or ""):
         return {**u, "type": "Q2"}  # "why were imbalance prices high last week?": the week's events explained
     if u["type"] == "figure" and u.get("period_to") and u["period_to"] <= as_of \
@@ -97,6 +107,80 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "other", "news_on": True}  # what's new on a subject: its facts, not a poem's
     return u
 
+RESERVES = re.compile(r"\b(?:a?FRR|mFRR|FCR|capacit\w*|r[ée]serv\w*)", re.I)  # not imbalance or day-ahead prices
+
+
+def stats(u: dict, question: str, as_of: str) -> bool:
+    """A count, average or comparison of past imbalance or day-ahead prices, which counts.py computes."""
+    q = question
+    if u["type"] not in ("Q1", "Q2", "figure", "other") or u.get("party") or RESERVES.search(q) \
+            or u.get("metric") in ("spike_risk", "grid_outlook", "critical_now") \
+            or (u.get("period_from") or "") > as_of \
+            or not (PRICES.search(q) or counts.DAYAHEAD.search(q) or counts.NEGATIVE.search(q)):
+        return False
+    asks = counts.STATS.search(q) or counts.VERSUS.search(q)
+    return bool(counts.DAYAHEAD.search(q) and (asks or u.get("period_from")) or asks and (counts.dayahead(q) or
+        counts.threshold(q) or counts.VERSUS.search(q) or len(set(re.findall(r"\b20[12]\d\b", q))) > 1))
+
+
+# "what does this proposal mean for us?" with no file named and nothing before it: which file is asked back
+THIS = re.compile(r"\b(?:this|that|the) (?:proposal|proposition|draft|decision|file|consultation|change|rule)s?\b|"
+                  r"\b(?:ce|cette|cet) (?:proposition|projet|dossier|décision|consultation|changement|règle)\b|"
+                  r"\b(?:dit|dat|deze|het) (?:voorstel|ontwerp|dossier|besluit|beslissing|consultatie|wijziging)\b|"
+                  r"\b(?:dies\w*|der|die|das) (?:Vorschlag|Entwurf|Verfahren|Entscheidung|Konsultation|Änderung)\b",
+                  re.I)
+FILLER = set("mean means meaning imply implies impact affect affects change changes do does us we our for to what how "
+             "is it que qu est ce cela ça dat dit het is wat es ist das "
+             "signifie signifient veut dire implique nous notre pour quoi quel quelle quels impact "
+             "betekent betekenen ons onze wij voor wat welke impact gevolgen "
+             "bedeutet bedeuten heißt uns unser unsere wir für was welche auswirkung auswirkungen".split())
+
+
+def unnamed_file(conn, question: str, profile: str | None, as_of: str, n: int = 3) -> list[str]:
+    """The newest files for the reader's product (all products if none is set) as topics Q3 finds by their number,
+    when the question points at a file it does not name; else []."""
+    rest = {w for w in words(THIS.sub(" ", question)) - GENERIC - FILLER if len(w) > 2}
+    if not THIS.search(question) or NAMED.search(question) or rest:
+        return []
+    rows = conn.execute(
+        "SELECT d.id, d.title, max(json_extract(f.payload, '$.date')) last FROM dossier d JOIN fact f ON "
+        "f.dossier_id = d.id AND f.kind = 'step' AND f.visible_from <= ? AND json_extract(f.payload, '$.date') <= ? "
+        "WHERE ? IS NULL OR EXISTS (SELECT 1 FROM json_each(d.products) WHERE value = ?) GROUP BY d.id "
+        "ORDER BY last DESC, d.id DESC LIMIT ?", (as_of, as_of[:10], profile, profile, n)).fetchall()
+    return [named(r["id"], textwrap.shorten(BOILERPLATE.sub("", r["title"]).strip(" ,"), 90)) for r in rows]
+
+
+def named(did: str, title: str) -> str:
+    """'B3313 Projet de décision …', 'ACER 13-2026 on the third amendment …': the number Q3 reads in a question."""
+    authority, number = did.split("_", 1)
+    return f"ACER {title}" if authority == "acer" and title.startswith(number) else \
+        f"{'ACER ' * (authority == 'acer')}{number} {title}"
+
+
+# Data the record does not hold, asked live (jury pass, 10 Dec 2026: answered with other data, or with the next 36
+# hours for "winter"): (words, label, the sources.yaml entries that would hold it; once one exists, it is answered)
+GAPS = [(re.compile(r"capacit\w* (?:price|bid|cost|award)|prix de (?:la )?capacit|"
+                    r"capacit[ée] (?:a?FRR|mFRR)|capaciteitsprij|capaciteitsveiling|capaciteitsbiedingen|"
+                    r"kapazitätspreis|regelleistungspreis|leistungspreis", re.I), "gap_capacity", ("ods206", "ods207")),
+        (re.compile(r"\b(?:winter|hiver|seasonal|saisonni\w*|seizoens?\w*|saison\w*)\b.{0,40}\b(?:outlook|adequacy|"
+                    r"forecast|perspectives?|prévisions?|adéquation|vooruitzicht\w*|prognose\w*|toereikendheid|"
+                    r"ausblick|versorgungssicherheit)|\b(?:outlook|adequacy|forecast|perspectives?|prévisions?|"
+                    r"vooruitzicht\w*|prognose\w*|ausblick)\b.{0,40}\b(?:winter|hiver|seasonal|saisonni\w*|"
+                    r"seizoen\w*|saison\w*)|\b(?:this|next|coming) winter\b|\bcet hiver\b|\bdeze winter\b|"
+                    r"\bdiesen winter\b", re.I), "gap_season", ()),
+        (re.compile(r"\bintra-?day|intrajournalier|infra-?journalier", re.I), "gap_intraday", ()),
+        (re.compile(r"\bgas ?pri[cj]|prix du gaz|\bgaspreis|\bTTF\b", re.I), "gap_gas", ()),
+        (re.compile(r"\b(?:CO2|carbon|carbone|koolstof)[- ]?(?:price|prix|prijs|preis)|\bEU ETS\b|prix du carbone",
+                    re.I), "gap_carbon", ())]
+
+
+def gap(question: str) -> str | None:
+    """The label of data the record does not collect that the question asks for, from the source registry."""
+    from onrecord.collect import sources
+
+    return next((key for rx, key, holds in GAPS if rx.search(question) and not set(holds) & set(sources())), None)
+
+
 # F15: a second reading by code, from words that name one question type; the model's reading is the other
 CUES = {
     "Q5": r"\bwho (?:supports?|opposes?|is (?:for|against))\b|\bqui (?:soutient|s'oppose|est (?:pour|contre))\b|"
@@ -112,8 +196,13 @@ CUES = {
 
 def cue(question: str) -> str | None:
     """The question type its own words name, if they name exactly one."""
-    hits = [k for k, p in CUES.items() if re.search(p, question, re.I)]
-    return hits[0] if len(hits) == 1 else None
+    hits = cues(question)
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
+def cues(question: str) -> dict[str, str]:
+    """{question type: the words that name it} for each type the question's words name."""
+    return {k: m.group() for k, p in CUES.items() if (m := re.search(p, question, re.I))}
 
 
 def words(topic: str | None) -> set[str]:

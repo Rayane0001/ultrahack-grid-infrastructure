@@ -63,6 +63,10 @@ def test_a_figure_is_in_the_reply_at_the_decimals_shown():
     assert proof.in_reply("15\u202f000,00", [-15000.0], "fr") and not proof.in_reply("1,441", [-1439.866], "en")
 
 
+def test_a_value_found_keeps_its_minus_sign():
+    assert proof.with_unit("1,000.00", "lowest -1,000.00 EUR/MWh on 4 December") == "-1,000.00 EUR/MWh"
+
+
 def test_every_kind_of_line_gets_a_check(db):
     from onrecord.answer import Line, Source
 

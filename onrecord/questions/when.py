@@ -52,6 +52,19 @@ def explicit(q: str, today) -> tuple | None:
     return (found[0], found[0] + timedelta(days=1)) if len(set(found)) == 1 else None
 
 
+def impossible(question: str) -> str | None:
+    """A day written with its month that no calendar has ("30 February 2026"), as written; the model read it as
+    another week (dev run, 10 Dec 2026)."""
+    for m in DAY_MONTH.finditer(question):
+        d, mo, y = ((m[1], _month(m[2]), m[3]) if m[1] else (m[5], _month(m[4]), m[6]) if m[4]
+                    else (m[7], int(m[8]), m[9]))
+        try:
+            date(int(y or 2024), mo, int(d))  # 2024: a leap year, 29 February without a year exists
+        except ValueError:
+            return m.group().strip()
+    return None
+
+
 def named_day(question: str, as_of: str, lang: str | None = None) -> tuple[str, str] | None:
     """UTC bounds [start, end) of the Belgian days a question names: a written date, else a weekday (its latest
     occurrence, today included; "last Monday" excludes today), yesterday, today, a weekend or a week. None when there

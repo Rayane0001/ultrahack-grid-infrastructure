@@ -2,7 +2,7 @@
 import re
 
 from onrecord.render import day, mw, num, t
-from onrecord.tags import profiles, tag
+from onrecord.tags import label, profiles, tag
 
 START = "2024-05-22"
 COMMAND = re.compile(r"^\s*(?:profile|profil|profiel)\s*[:=]?\s*(.+?)\s*$", re.I)
@@ -31,7 +31,7 @@ def why(key: str, fact: dict, lang: str, named: bool = False) -> tuple[str, list
     """The rule of profile `key` that makes this fact rare (U5), stated for the user (U6); None = keep silent. named:
     the question names this product ("anything new on batteries?"), so every change to its units counts."""
     p, f = profiles()[key], fact["payload"]
-    rare, name, kind = p["rare"], p["label"], f.get("template") or fact["kind"]
+    rare, name, kind = p["rare"], label(p, lang), f.get("template") or fact["kind"]
     if key not in fact["tags"]:
         return None
     if kind == "event":

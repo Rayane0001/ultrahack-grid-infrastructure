@@ -84,3 +84,17 @@
 - {id: x-q5-jury-brp-tally, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports and who opposes the T&C BRP?", expect: ["FEBEG, opposes (mixed: 3 opposing, 1 supporting"], forbid: ["EirGrid", "CNMC"]}
 - {id: x-q6-jury-offtopic, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "How is Centrica likely to react to the new imbalance price formula?", forbid: ["Annex 12.D"]}
 - {id: x-q6-jury-baselines, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Will Febeliec push back on a new aFRR activation strategy?", expect: ["62%", "55%", "38%"]}
+# Jury pass of 10 Dec 2026 (W5): a premise that did not happen, counts and comparisons by code
+- {id: x-w5-premise-neg, type: Q2, lang: en, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Why were prices negative last weekend?", expect: ["No negative price from 28 November 2026 to 29 November 2026", "Imbalance price below 0.00 EUR/MWh"], forbid: ["reached"]}
+- {id: x-w5-count-years, type: figure, lang: en, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "How often was the imbalance price above 1,000 EUR/MWh in 2026 vs 2025?", expect: ["2025: 20 of the", "2026: 11 of the"]}
+- {id: x-w5-count-years-fr, type: figure, lang: fr, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Combien de fois le prix de déséquilibre a-t-il dépassé 1 000 €/MWh en 2025 et en 2026 ?", expect: ["2025 : 20 des", "2026 : 11 des"]}
+- {id: x-w5-da-be-fr, type: figure, lang: en, as_of: "2026-11-05T12:00:00Z", added: 2026-12-10, q: "BE vs FR day-ahead last week", expect: ["Day-ahead price, Belgium", "Day-ahead price, France", "averaged"]}
+- {id: x-w5-neg-per-year, type: figure, lang: en, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "How often are imbalance prices negative?", expect: ["Imbalance price below 0.00 EUR/MWh: 22 May 2024 to 31 December 2024"]}
+- {id: x-w5-this-file, type: clarify, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What does this proposal mean for us?", kinds: [], notice: "Which file do you mean?"}
+- {id: x-w5-this-file-fr, type: clarify, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Que signifie cette proposition pour nous ?", kinds: [], notice: "De quel dossier parlez-vous ?"}
+- {id: x-w5-gap-afrr, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What were aFRR capacity prices last week?", kinds: [absence], expect: ["Not collected"]}
+- {id: x-w5-gap-winter, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What is the winter outlook for the Belgian grid?", kinds: [absence], expect: ["no winter or seasonal outlook"]}
+- {id: x-w5-gap-intraday-fr, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Quels étaient les prix intraday hier ?", kinds: [absence], expect: ["Non collecté"]}
+- {id: x-w5-premise-nl, type: Q2, lang: nl, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Waarom waren de prijzen negatief afgelopen weekend?", expect: ["Geen negatieve prijs van 28 november 2026 tot 29 november 2026"]}
+- {id: x-w5-premise-fr, type: Q2, lang: fr, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Pourquoi les prix étaient-ils négatifs le week-end dernier ?", expect: ["Aucun prix négatif du 28 novembre 2026 au 29 novembre 2026"]}
+- {id: x-w5-premise-de, type: Q2, lang: de, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Warum waren die Preise letztes Wochenende negativ?", expect: ["Kein negativer Preis vom 28 November 2026 bis 29 November 2026"]}

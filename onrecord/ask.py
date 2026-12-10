@@ -9,16 +9,19 @@ from onrecord import analysis as analysism
 from onrecord import db as dbm
 from onrecord import llm, profiles
 from onrecord.answer import Answer, Line, Receipt, Searched
+from onrecord.collect import sources as collect_sources
 from onrecord.collect import stale
 from onrecord.facts import parties
-from onrecord.questions import Candidates, Item, q1
-from onrecord.questions.route import cue, route
-from onrecord.questions.when import hours_back, named_day
-from onrecord.render import day, num, t, word
+from onrecord.questions import Candidates, Item, counts, q1
+from onrecord.questions.figure import HORIZON
+from onrecord.questions.route import WHY, cue, cues, gap, route, unnamed_file
+from onrecord.questions.when import hours_back, impossible, named_day
+from onrecord.render import day, labels, num, t, word
 from onrecord.render.text import reading as read_back
+from onrecord.tags import label as tag_label
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
-from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
+from onrecord.verify import NUMBER, check_line, dates_ok, model_counts, names_person, quote_ok
 
 MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
@@ -27,7 +30,7 @@ DIGEST = re.compile(r"^\s*(?:digest|résumé|resume|samenvatting|zusammenfassung
 CARD = re.compile(r"^\s*(?:(?:(?:send|give) me )?(?:the )?(?:meeting )?card|(?:envoie[sz]?-moi )?(?:la )?fiche"
                   r"(?: de réunion)?|(?:stuur me )?de (?:vergader)?kaart|(?:schick mir )?die (?:Meeting-)?Karte)\W*$",
                   re.I)  # F16
-CHOICE = re.compile(r"^\s*([12])\W*$")  # F15: the reading chosen after an ask back
+CHOICE = re.compile(r"^\s*([123])\W*$")  # F15: the reading chosen after an ask back
 YES = re.compile(r"^\s*(yes|yes please|y|oui|ja|jawel|graag|bitte|the full brief|full brief)\W*$", re.I)
 # F13: the question asks for a view, advice, an impact or a what-if; said in few words after an answer, it is about
 # that answer's question
@@ -40,6 +43,8 @@ ADVICE = re.compile(
     r"advies|adviseer\w*|aanbevel\w*|aanrad\w*|moeten we|wat als|als we|goed idee|wat denk\w*|(?:uw|jouw) mening|"
     r"empfehl\w*|sollten wir|was wäre,? wenn|wenn wir|gute idee|was denk\w*|einschätzung)\b", re.I)
 FOLLOW_UP_WORDS = 6
+CARRY_WORDS = 8  # F11: a longer question carries the previous one's company, file or period only if it points back
+BACK = re.compile(r"\b(?:they|them|their|ils|elles|leurs?|zij|hun|ihnen)\b", re.I)
 BRIEF = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6")
 
 
@@ -79,8 +84,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return (prev and meeting.card(conn, prev["answer"], channel)) or Answer(
             type="card", language=lang, as_of=as_of, lines=[], searched=Searched([], as_of[:10], as_of[:10], 0),
             receipt=Receipt(), notice=t(lang, "card_none")[0])
-    advise, only, asked, raw = bool(ADVICE.search(question)), False, question, None
-    if prev and prev.get("choices") and (m := CHOICE.match(question)):  # F15
+    advise, only, asked, raw, filed = bool(ADVICE.search(question)), False, question, None, True
+    if prev and prev.get("choices") and (m := CHOICE.match(question)) and int(m[1]) <= len(prev["choices"]):  # F15
         question, u = prev["question"], prev["choices"][int(m[1]) - 1]
     elif prev and YES.match(question):  # F2: "yes" after an answer returns the full brief
         question, u, brief = prev["question"], {**prev["understood"], "brief": True}, True  # Q1: the whole period
@@ -93,13 +98,19 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     else:
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))
-        if u["follow_up"] and prev:  # F11: one level of memory
-            u = {**prev["understood"], **{k: v for k, v in u.items()
+        if u["follow_up"] and prev and (len(question.split()) <= CARRY_WORDS or BACK.search(question)):  # F11: one
+            u = {**prev["understood"], **{k: v for k, v in u.items()  # level of memory, for a short follow-up only
                                            if v is not None and not (k == "type" and v == "other")}}
+            filed = prev["understood"]["type"] in ("Q3", "Q5", "Q6")  # "this proposal" is the file just discussed
+            u["first"] = prev["understood"].get("first") or prev["question"]  # its words: a price, a market
         else:
+            if prev and u.get("party") and u["party"] == prev["understood"].get("party") \
+                    and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):
+                u = {**u, "party": None}  # the last company leaked into a new question (Engie, jury pass 10 Dec 2026)
             raw = u["type"]
-    if bad := next((x for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None):
-        text, allowed = t(u["language"], "no_such_day", day=bad[:10])  # "30 February 2026": the model wrote it as
+    bad = next((x[:10] for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None)
+    if bad := bad or (not qtype and impossible(question)):  # or read it as another week (dev run, 10 Dec 2026)
+        text, allowed = t(u["language"], "no_such_day", day=bad)  # "30 February 2026": the model wrote it as
         return _finish(conn, question, u, u["language"], as_of, [Item(Line(kind="absence", text=text), allowed, [])],
                        Candidates([], Searched([], as_of[:10], as_of[:10], 0)), rejected, meta, timings, t0, channel,
                        profile, urow)  # asked; it crashed the answer (VM model, dev run of 9 Dec)
@@ -118,6 +129,19 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "clarify")[0],
                        choices=[u, {**u, "type": c}])
+    # data we do not collect: said, with where we looked, and nothing else in its place
+    if not qtype and u["type"] in ("Q1", "Q2", "figure", "other") and (missing := gap(question)):
+        lang = language or u["language"]
+        text, allowed = t(lang, missing, sources=num(len(collect_sources()), lang), hours=num(HORIZON, lang))
+        return _finish(conn, question, u, lang, as_of, [Item(Line(kind="absence", text=text), allowed, [])],
+                       Candidates([], Searched([], as_of[:10], as_of[:10], 0)), rejected, meta, timings, t0, channel,
+                       profile, urow, read=t(lang, "read_as", reading=read_back(u, lang))[0])
+    if (raw or not filed) and u["type"] in ("Q1", "Q3", "Q4", "Q5", "Q6", "other") and (
+            files := unnamed_file(conn, question, profile, as_of)):  # "this proposal": the reader's newest files
+        lang = language or u["language"]
+        return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
+                       rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "which_file")[0],
+                       choices=[{**u, "type": "Q3", "topic": f, "party": None} for f in files])
     if u["type"] == "proof":  # F12: the checks of the previous answer, all of them
         u, brief = {**u, "answer": prev and prev.get("answer")}, True
     lang = language or u["language"]
@@ -132,6 +156,8 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if len(named) == 1:  # "what matters for mFRR?": the question names the product, for this answer only
         profile, u = named[0], {**u, "named": True}
     cands = handler(u["type"])(conn, {**u, "user": user, "question": question}, as_of, profile)
+    if not only and u["type"] in ("Q1", "Q2", "figure"):  # negative prices only, or the premise refuted
+        cands = counts.negative(conn, {**u, "question": question}, as_of, cands)
     if only and u["type"] == "Q1":  # what was new then is no longer new now: the lines that answer showed
         cands = analysism.logged(conn, prev.get("answer")) or cands
     rejected += cands.rejected
@@ -167,7 +193,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             continue
         kept.append(it)
         step("verify", it.line)
-    if reading and (reasons := check_line(reading, kind="reading", names=names, language=lang)):
+    if reading and (reasons := check_line(reading, kind="reading", names=names, language=lang) + model_counts(reading)):
         rejected.append({"fact_ids": [], "text": reading, "reasons": reasons})
         reading = None
     written, cited = None, []
@@ -190,7 +216,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         elif subject := u.get("party") or u.get("topic"):
             notice += " " + t(lang, "offer_collect", topic=subject)[0]
     if len(named) == 1:
-        read = t(lang, "profile_read", label=tag_profiles()[profile]["label"])[0]
+        read = t(lang, "profile_read", label=tag_label(tag_profiles()[profile], lang))[0]
         notice = " ".join(filter(None, [read, cands.notice]))  # a handler's notice stays (Q8: the feed's disclaimer)
     elif urow and not profile and (first or u["type"] == "Q1"):  # U7: only Q1 is filtered by profile; said there
         hint = t(lang, "no_profile", profiles=", ".join(tag_profiles()))[0]
@@ -199,11 +225,26 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         notice = t(lang, "analysis_of", question=question)[0]
     if advise and not written and deleted:
         notice = " ".join(filter(None, [notice, t(lang, "analysis_dropped")[0]]))
+    if not qtype and not only and (part := left_out(question, u["type"])):  # a second part no handler answers
+        notice = " ".join(filter(None, [notice, t(lang, "part_left", part=part)[0]]))
     brief_available = not brief and 0 < len(chosen) < len(items)
     read = None if qtype else t(lang, "read_as", reading=read_back(u, lang, cands.searched))[0]  # F14
     return _finish(conn, question, u, lang, as_of, kept, cands, rejected, meta, timings, t0, channel, profile, urow,
                    notice=notice, reading=reading, brief_available=brief_available, analysis=written, only=only,
                    cited=cited, read=read)
+
+
+def left_out(question: str, qtype: str) -> str | None:
+    """The words of a second part the answer's type does not answer ("… and why?" under a count, "compared to last
+    year" under an event): named, never dropped in silence (jury pass, 10 Dec 2026)."""
+    if qtype == "figure" and (m := WHY.search(question)):
+        return m.group()
+    hits = {k: w for k, w in cues(question).items() if (qtype, k) != ("Q3", "Q5")}  # Q3 says who said what
+    if len(hits) > 1 and qtype in hits:  # "brief me on Luminus and how will they react to …"
+        return next(words for k, words in hits.items() if k != qtype)
+    if qtype not in ("figure", "proof") and counts.VERSUS.search(question) and (m := counts.LAST_YEAR.search(question)):
+        return m.group()
+    return None
 
 
 def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
@@ -224,7 +265,7 @@ def _profile_command(conn, question, urow, language) -> Answer | None:
             return None
         conn.execute("UPDATE user SET profile = ? WHERE id = ?", (key, urow["id"]))
         conn.commit()
-        notice = t(lang, "profile_set", label=tag_profiles()[key]["label"])[0]
+        notice = t(lang, "profile_set", label=tag_label(tag_profiles()[key], lang))[0]
     dbm.log(conn, "said", f"profile command on {urow['channel']}: {key or 'unknown profile'}")
     return Answer(type="profile", language=lang, as_of=dbm.now(), lines=[],
                   searched=Searched([], dbm.now()[:10], dbm.now()[:10], 0), receipt=Receipt(), notice=notice)
@@ -267,7 +308,9 @@ def _instant(x: str) -> bool:
 
 def _absence(s: Searched, lang: str) -> Item:
     """R4/V8: nothing found, here is where we looked."""
-    text, allowed = t(lang, "absence_line", sources=", ".join(s.sources) or "-", start=day(s.start, lang),
+    said = {v["en"]: v[lang] for k, v in labels().items() if k.startswith("src_")}  # FR, NL, DE: no English
+    text, allowed = t(lang, "absence_line", sources=", ".join(said.get(x, x) for x in s.sources) or "-",
+                      start=day(s.start, lang),
                       end=day(s.end, lang), documents=num(s.documents, lang))
     return Item(Line(kind="absence", text=text), allowed, [])
 

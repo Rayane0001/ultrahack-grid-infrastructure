@@ -16,7 +16,7 @@ from onrecord.questions.outlook import warnings
 from onrecord.questions.q2 import event, shift
 from onrecord.questions.q3 import step_name
 from onrecord.render import day, eur, hm, mw, num, t, when, word
-from onrecord.tags import profiles
+from onrecord.tags import label, profiles
 
 ORDER = {"change": 0, "step": 1, "event": 2, "outage": 3, "news": 4}  # registers before press (R6)
 MARKET = {"event": 0, "news": 1, "outage": 2, "step": 3, "change": 4}  # what moved the market first (a new BRP led
@@ -104,7 +104,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     if u.get("digest") and silent:  # U8: what the digest left out, and why
         left = t(lang, "left_out", n=num(silent.total(), lang), other=num(other, lang),
                  below=num(silent.total() - other, lang),
-                 profile=profiles()[profile]["label"] if profile else word(lang, "every_profile"))[0]
+                 profile=label(profiles()[profile], lang) if profile else word(lang, "every_profile"))[0]
     if not new + items:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "q10_nothing", since=when(start, lang), sources=word(lang, "q10_sources")) if hour \
@@ -196,7 +196,7 @@ def next_step(conn, lang: str, as_of: str, profile: str | None, user: str | None
                                     "AND json_extract(payload, '$.date') >= ?", (as_of[:10],))
              if not profile or profile in f["tags"]]
     if not steps:
-        text, allowed = t(lang, "q1_no_next", profile=profiles()[profile]["label"] if profile
+        text, allowed = t(lang, "q1_no_next", profile=label(profiles()[profile], lang) if profile
                           else word(lang, "every_profile"))
         return [Item(Line(kind="absence", text=text), allowed, [])]
     f = min(steps, key=lambda f: (f["payload"]["date"], f["id"]))
@@ -207,7 +207,8 @@ def next_step(conn, lang: str, as_of: str, profile: str | None, user: str | None
                       quote=" ".join(f["payload"]["quote"].split()), day=day(f["payload"]["date"], lang))
     it = item(f, text, allowed, source_name=d["authority"].lower())
     key = profile or next(iter(f["tags"]), None)
-    it.line.why = t(lang, "why_next", profile=profiles()[key]["label"])[0] if key else word(lang, "why_next_any")  # U6
+    it.line.why = (t(lang, "why_next", profile=label(profiles()[key], lang))[0] if key  # U6
+                   else word(lang, "why_next_any"))
     return [it]
 
 

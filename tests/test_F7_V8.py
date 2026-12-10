@@ -1,6 +1,6 @@
 """F7 and V8: outside the record, say "not covered", where we looked, and offer to collect. People: refused."""
 import pytest
-from fakes import AS_OF, facts, fake_llm, understood
+from fakes import AS_OF, facts, fake_handler, fake_llm, understood
 
 from onrecord.ask import ask
 from onrecord.facts import parties
@@ -143,6 +143,8 @@ def test_a_past_day_of_prices_is_its_events_and_a_company_s_money_is_not_a_price
     offshore = understood("Q1", topic="offshore wind in Belgium")  # the client feed follows "offshore", not wind
     assert route(db, offshore, "2026-12-07T12:00:00Z")["type"] == "other"
     assert route(db, understood("Q1", topic="battery storage operators"), "2026-12-07T12:00:00Z")["type"] == "Q1"
+    reserves = understood("Q1", topic="aFRR and mFRR balancing services")  # q1-en-reserves: the reserves feed
+    assert route(db, reserves, "2026-11-10T12:00:00Z", "Anything new this week for aFRR and mFRR?")["type"] == "Q1"
     now = understood("Q6", topic="grid critical status", metric="critical_now")  # no company: the figure named
     assert route(db, now, "2026-12-07T12:00:00Z")["type"] == "figure"
     assert route(db, {**now, "party": "Febeliec", "metric": None}, "2026-12-07T12:00:00Z")["type"] == "Q6"
@@ -168,3 +170,43 @@ def test_a_date_that_does_not_exist_is_said_not_a_crash(db, monkeypatch):  # x-t
     a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)
     assert [x.kind for x in a.lines] == ["absence"]
     assert a.lines[0].text.startswith("There is no such date as 2026-02-30")
+    fake_llm(monkeypatch, {**understood("Q2", topic="price spike"), "period_from": "2026-11-30T00:00:00Z"})
+    a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)  # the model read another week
+    assert a.lines[0].text == "There is no such date as 30 February 2026: nothing to look up."
+
+
+def test_a_price_beyond_the_horizon_is_a_forecast(db):  # x-out-beyond-en: the model said "other"
+    from onrecord.questions.route import route
+
+    u = {**understood("other", topic="day-ahead price"), "period_from": "2026-12-19T23:00:00Z"}
+    assert route(db, u, AS_OF, "What will the day-ahead price be on 20 December 2026?")["type"] == "figure"
+
+
+def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "aFRR capacity prices" and "winter outlook" were answered with other data (the next 36
+    hours for winter). Said from the source registry: once a source holds it, the question goes to its handler."""
+    from onrecord.collect import sources
+    from onrecord.questions import route
+
+    seen = []
+    fake_handler(monkeypatch, db, n=1, seen=seen)
+    fake_llm(monkeypatch, understood("figure", metric="price_stats"), understood("figure", metric="grid_outlook"),
+             understood("other", language="nl"), understood("other"), understood("Q2"))
+    for q in ("What were aFRR capacity prices last week?", "What is the winter outlook for the grid?",
+              "Wat waren de aFRR-capaciteitsprijzen vorige maand?", "What were intraday prices yesterday?",
+              "Did gas prices drive the spike?"):
+        [line] = ask(q, conn=db, as_of=AS_OF).lines
+        assert line.kind == "absence" and f" {len(sources())} " in line.text and not seen
+        assert line.text.startswith(("Not collected", "Niet verzameld"))
+    assert route.gap("Who opposed the aFRR capacity auction design?") is None  # a consultation, not the prices
+    monkeypatch.setattr(route, "GAPS", [(route.GAPS[0][0], "gap_capacity", ("ods134",))])  # a source now holds it
+    fake_llm(monkeypatch, understood("figure", metric="price_stats"))
+    ask("What were aFRR capacity prices last week?", conn=db, as_of=AS_OF)
+    assert seen
+
+
+def test_where_we_looked_is_said_in_the_answers_language(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "Gezocht in: all facts (full text)" inside a Dutch answer."""
+    fake_llm(monkeypatch, understood("other", topic="waterstofvalleien", language="nl"))
+    [line] = ask("Wat weten we over waterstofvalleien?", conn=db, as_of=AS_OF).lines
+    assert line.text.endswith("Gezocht in: alle feiten (volledige tekst).")

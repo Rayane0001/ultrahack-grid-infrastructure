@@ -55,7 +55,9 @@ def test_named_file_answer(files, monkeypatch):
     assert a.lines[0].text.startswith("Balancing rules (2025): consultation opened 5 June 2025; consultation closed "
                                       "26 June 2025; Elia's consultation report 7 July 2025")
     assert a.lines[1].text.startswith('Next step, as written in CREG decision (B)3047: "')
-    assert a.lines[1].text.endswith("(31 December 2025). That date has passed; no later step is in the record.")
+    assert a.lines[1].text.endswith("(31 December 2025). Overdue since 31 December 2025: no later step is in the "
+                                    "record. To check by hand (not read by script): "
+                                    "https://www.elia.be/en/public-consultation")  # never fetched by script
     assert {line.text.split(",")[0] for line in a.lines if line.kind == "quote"} == {"FEBEG", "Febeliec", "Yuso"}
     assert a.receipt.lines_rejected == 0
     rows = a.chart["data"]["values"]  # the timeline drawn: same dates as the line, the next step hollow
@@ -66,7 +68,8 @@ def test_named_file_answer(files, monkeypatch):
 def test_acer_file_and_no_next_step(files, monkeypatch):
     a = q3(files, monkeypatch, "Where does ACER decision 13-2026 on the mFRR platform stand?")
     assert "TSOs' consultation report" not in a.lines[0].text and "consultation opened 2 July 2025" in a.lines[0].text
-    assert a.lines[-1].kind == "absence" and a.lines[-1].text.startswith("Next step: not found in the 4 dated steps")
+    nothing = [x for x in a.lines if x.kind == "absence"]
+    assert nothing[-1].text.startswith("Next step: not found in the 4 dated steps")
 
 
 def test_formula_effect_from_the_simulation(files, elia_db_path, monkeypatch):
@@ -78,7 +81,10 @@ def test_formula_effect_from_the_simulation(files, elia_db_path, monkeypatch):
     a = q3(conn, monkeypatch, "Where does the new imbalance price formula stand, and what would it mean for us?")
     assert a.lines[0].text.startswith("Elia's simulation of the proposed imbalance price formula")
     assert a.lines[0].source.title == "Elia Open Data ods212 (simulation) and ods134"
-    assert a.lines[-1].text.startswith("No CREG or ACER decision on the proposed formula found")
+    assert a.lines[-2].text.startswith("No CREG or ACER decision on the proposed formula found")
+    assert a.lines[-1].kind == "reading" and a.lines[-1].text == (  # jury pass, 10 Dec: "what it means for us"
+        "What it means for you: it touches the profiles Imbalance (BRP); Elia's simulation above puts the gap between "
+        "short and long imbalance prices at -39%.")
     assert elia  # the simulation is a collected Elia dataset like any other
 
 
@@ -139,7 +145,8 @@ def test_what_the_regulator_decided_recently_is_its_newest_decisions(db, monkeyp
     db.commit()
     fake_llm(monkeypatch, understood("Q1", party="CREG", topic="recent CREG decisions"))
     a = ask("What did the CREG decide recently?", conn=db, as_of=AS_OF)
-    assert a.type == "Q3" and [x.text.split(":")[0] for x in a.lines] == ["File creg_B2", "File creg_B1"]
+    assert a.type == "Q3" and [x.text for x in a.lines] == ["28 October 2026: File creg_B2 (B2).",
+                                                            "1 March 2026: File creg_B1 (B1)."]
 
 
 @pytest.mark.parametrize("topic,want", [("capacity remuneration mechanism", "creg_B3312"),  # jury pass, 10 Dec: the
@@ -162,3 +169,38 @@ def test_a_topic_as_people_say_it_finds_its_french_titled_file(db, topic, want):
                      payload={"step": "decision", "date": date}, search=did)
     db.commit()
     assert titled(db, topic, AS_OF) == want
+
+
+def test_a_draft_is_said_to_be_one_its_next_step_the_final_decision_and_recent_ones_get_english_labels(db, monkeypatch):
+    from onrecord import db as dbm  # jury pass, 10 Dec: B3313, a "Projet de décision", was called a decision, and
+    from onrecord.facts import parties
+
+    crm = ("Décision relative à la validation des résultats de la Mise aux enchères {} avant la période de fourniture "
+           "de capacité {}, organisée par Elia Transmission Belgium")  # "what did CREG decide" answered French titles
+    for did, title, date in (("creg_B3310", crm.format("un an", "2027-2028"), "2026-10-28"),
+                             ("creg_B3311", crm.format("deux ans", "2028-2029"), "2026-10-28"),
+                             ("creg_B3313", "Projet de décision sur la demande d’approbation du rapport sur les "
+                                            "besoins estimés en flexibilité (FNA) introduite par Elia Transmission "
+                                            "Belgium",
+                              "2026-10-08"),
+                             ("creg_B3999", "Décision sur un sujet sans terme connu", "2026-09-01")):
+        db.execute("INSERT INTO dossier (id, title, products, decision, authority, url) VALUES (?, ?, '[]', ?, 'CREG', "
+                   "'u')", (did, title, did[-5:]))
+        for step, day in (("consultation_opened", "2026-07-24"), ("decision", date)):
+            dbm.add_fact(db, kind="step", key=(did, step), dossier_id=did, tags=[], source_title=did,
+                         url=f"https://x/{did}", published=date, visible_from=f"{date}T00:00:00Z",
+                         payload={"step": step, "date": day, "quote": day}, search=title)
+    db.commit()
+    a = q3(db, monkeypatch, "Where does CREG B3313 stand?")
+    assert "regulator's draft decision 8 October 2026" in a.lines[0].text
+    assert [x.text for x in a.lines[1:]] == [
+        "Next step: the regulator's final decision on this draft; no date for it in the 2 dated steps of the file.",
+        "What it means for you: no product profile matches its title or steps; no impact assessment by Elia or the "
+        "regulator is in the record."]
+    parties.build(db)
+    fake_llm(monkeypatch, understood("Q1", party="CREG", topic="recent CREG decisions"))
+    a = ask("What did CREG decide recently?", conn=db, as_of=AS_OF)
+    assert [x.text for x in a.lines] == [
+        "28 October 2026: CRM auction results, delivery 2027-2028 (B3310); CRM auction results, delivery 2028-2029 "
+        "(B3311).", "8 October 2026: regulator's draft decision: flexibility needs assessment (FNA) report (B3313).",
+        "1 September 2026: Décision sur un sujet sans terme connu (B3999)."]  # no known term: the title as is

@@ -60,3 +60,8 @@
 - {id: x-btn-sides-fr, type: Q5, lang: fr, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Où en est la nouvelle stratégie d'activation des FRR ?", q: "Qui le soutient et qui s'y oppose ?", expect: ["FEBEG"]}
 - {id: x-btn-sides-nl, type: Q5, lang: nl, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Hoe staat het met de nieuwe FRR-activeringsstrategie?", q: "Wie steunt het en wie is ertegen?", expect: ["FEBEG"]}
 - {id: x-btn-sides-de, type: Q5, lang: de, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Wie ist der Stand der neuen FRR-Aktivierungsstrategie?", q: "Wer unterstützt es und wer ist dagegen?", expect: ["FEBEG"]}
+- {id: x-q4-engie-event, type: Q4, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "I meet Engie on Thursday. What should I know?", expect: ["TIHANGE 3", "1,234.34 EUR/MWh"]}
+- {id: x-q3-draft, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "Where does CREG B3313 stand?", expect: ["draft decision 8 October 2026", "final decision"]}
+- {id: x-q3-recent, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What did CREG decide recently?", expect: ["28 October 2026: CRM auction results", "8 October 2026", "27 August 2026"]}
+- {id: x-q3-overdue, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What's next for the T&C BRP?", expect: ["Overdue since 30 November 2026", "elia.be"]}
+- {id: x-q3-means, type: Q3, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "What does the new imbalance price formula mean for us?", expect: ["What it means for you", "-39%"]}

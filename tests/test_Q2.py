@@ -257,3 +257,8 @@ def test_elia_flags_in_plain_words(q2db, monkeypatch):
     assert a.lines[1].text.endswith("(1\u202f234,34 EUR/MWh : Elia signale cette valeur comme peut-être erronée; "
                                     "1\u202f440 MW : Elia n'a pas encore validé cette valeur)")
     assert "DataIssue" not in " ".join(x.text for x in a.lines)
+
+
+def test_a_week_shows_its_days_before_a_price_history(q2db, monkeypatch):  # live 10 Dec: "last week" lost a day
+    a = q2(q2db, monkeypatch, "2026-11-15T23:00:00Z", "2026-11-22T23:00:00Z")
+    assert sum("reached" in x.text for x in a.lines) == 3 and not any("Before that day" in x.text for x in a.lines)

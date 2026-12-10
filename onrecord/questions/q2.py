@@ -102,7 +102,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             h = dbm.visible(conn, as_of, "id = ?", (c["history_fact_id"],))[0]
             prec = [precedents(dbm.visible(conn, as_of, "id = ?", (c["precedents_fact_id"],))[0], lang)
                     ] if c.get("precedents_fact_id") else []
-            items += [history(h, lang), *prec] if h["payload"]["record"] else [*prec, history(h, lang)]
+            told = [history(h, lang)] if day_of or h["payload"]["record"] else []  # a week: its days, a record
+            items += told + prec if h["payload"]["record"] else prec + told
             items.append(others([x for x in day_of if x["id"] not in {y["id"] for y in cards}], lang))
     items = [i for i in items if i]
     return Candidates(items, searched, chart=chart(conn, c, as_of, lang), sure=items,

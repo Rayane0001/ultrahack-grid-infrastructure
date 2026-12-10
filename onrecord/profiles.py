@@ -61,4 +61,6 @@ def why_any(profile: str | None, fact: dict, lang: str, named: bool = False):
     for key in [profile] if profile else profiles():
         if reason := why(key, fact, lang, named):
             return reason
+    if not profile and fact["kind"] == "news":  # unfiltered: a market story the press filter kept is the week's news
+        return t(lang, "why_news_any")
     return None

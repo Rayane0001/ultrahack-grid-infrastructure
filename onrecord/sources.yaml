@@ -285,6 +285,31 @@ press_pvmagazine_fr:
   terms: "Public RSS feed; robots.txt (checked 2 Dec 2026) allows it. Headline, link and date only."
   terms_checked: 2026-12-02
 
+press_ec_energy:
+  collector: rss
+  kind: press
+  outlet: European Commission
+  title: "European Commission, energy news (English)"
+  url: https://energy.ec.europa.eu/news_en
+  feed: https://energy.ec.europa.eu/node/2/rss_en
+  languages: [en]
+  cadence: daily
+  terms: "Commission legal notice (commission.europa.eu/legal-notice_en, read 10 Dec 2026): content owned by the EU is
+    licensed under CC BY 4.0 (Commission Decision 2011/833/EU). robots.txt allows the feed. Headline, link and date."
+  terms_checked: 2026-12-10
+
+press_pvmagazine_intl:
+  collector: rss
+  kind: press
+  outlet: pv magazine
+  title: "pv magazine International (English)"
+  url: https://www.pv-magazine.com/
+  feed: https://www.pv-magazine.com/feed/
+  languages: [en]
+  cadence: daily
+  terms: "Public RSS feed; robots.txt (checked 10 Dec 2026) allows it. Headline, link and date only."
+  terms_checked: 2026-12-10
+
 press_cleanenergywire:
   collector: rss
   kind: press

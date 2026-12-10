@@ -1,5 +1,6 @@
 """Q1: "What happened this week that matters for my product?" New since the user's last update, rare for the
 profile, each item with the rule that selected it; registers before press (R6); silence logged with its reason."""
+import re
 from collections import Counter
 from datetime import datetime, timedelta
 
@@ -15,9 +16,11 @@ from onrecord.render import day, mw, num, t, when, word
 from onrecord.tags import profiles
 
 ORDER = {"change": 0, "step": 1, "event": 2, "outage": 3, "news": 4}  # registers before press (R6)
-MARKET = {"event": 0, "outage": 1, "step": 2, "change": 3, "news": 4}  # what moved the market first (a new BRP led
+MARKET = {"event": 0, "news": 1, "outage": 2, "step": 3, "change": 4}  # what moved the market first (a new BRP led
 # a week of a 14,400 EUR/MWh shortfall); a product named ("anything new on batteries?") or a units-first profile:
 # its units first
+EU = {"news": 0, "step": 1, "event": 2, "outage": 3, "change": 4}  # a question on the EU: its news and files first
+EUROPE = re.compile(r"\b(?:EU|E\.U\.|UE|Europ\w*|europ\w*)\b")
 KINDS = "kind IN ('change', 'step', 'news') OR json_extract(payload, '$.template') IN ('event', 'outage')"
 SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202", "news": None}
 
@@ -49,8 +52,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     end = min(u.get("period_to") or as_of, as_of) if looking_back(u, as_of) else as_of  # "in 2025": not Nov 2026
     facts = dbm.visible(conn, end, f"visible_from > ? AND ({KINDS}) AND id NOT IN (SELECT fact_id FROM seen WHERE "
                         "user_id = ?) AND NOT (kind = 'news' AND (id NOT IN (SELECT lead_fact_id FROM story) OR "
-                        "coalesce(json_extract(payload, '$.history'), 0)))",  # press loaded as history is never new
-                        (start, user or ""))  # one story counts once: only its lead (earliest) item is shown
+                        "coalesce(json_extract(payload, '$.history'), 0) OR published <= ?))",  # press loaded as
+                        (start, user or "", start))  # history, or published before the period (a new feed), is not
+    # new; one story counts once: only its lead (earliest) item is shown
     searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
                         start[:10], end[:10], len(facts))
     items, silent, other = [], Counter(), 0
@@ -69,7 +73,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         dbm.log(conn, "silent", f"kept silent: {sum(silent.values())} items below the rarity threshold for profile "
                 f"{profile or 'none (unfiltered)'}", by_kind=dict(silent), since=start, as_of=as_of)
     items.sort(key=lambda i: i.facts[0]["visible_from"], reverse=True)  # newest first, then largest first per kind
-    order = ORDER if u.get("named") or (profile and profiles()[profile].get("units_first")) else MARKET
+    order = ORDER if u.get("named") or (profile and profiles()[profile].get("units_first")) else \
+        EU if EUROPE.search(u.get("question") or "") else MARKET
     items.sort(key=lambda i: (order[_kind(i.facts[0])], -abs(_size(i.facts[0]["payload"]))))
     if not u.get("named"):  # the largest of each kind in turn, not three of the same kind: three price events of a
         count, turn = Counter(), []  # week hid its 559 MW forced outage (h-q1-fr-imbalance); "anything new on

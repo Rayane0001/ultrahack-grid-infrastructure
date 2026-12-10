@@ -86,7 +86,7 @@ def test_changing_profile_changes_or_removes_reason(week, db):  # U6
 
 def test_story_across_outlets_once(week, db):  # Q1, R6
     lines = [i.line.text for i in shown(db, "reserves").items]
-    assert lines[-1] == 'De Tijd: "Voltra wins mFRR contract" (also carried by 1 other outlets)'
+    assert 'De Tijd: "Voltra wins mFRR contract" (also carried by 1 other outlets)' in lines
     assert sum("Voltra wins" in x for x in lines) == 1
 
 
@@ -119,7 +119,8 @@ def test_a_period_asked_beats_the_last_update(week, db):  # "most interesting of
     week = q1.search(db, {"language": "en", "user": user, "period_from": "2026-11-05T12:00:00Z"}, AS_OF, None)
     assert not week.items  # "this week" asked again: still only what is new since the last update
     kinds = [q1._kind(i.facts[0]) for i in year.items]  # a long period: one of each kind first, the market's first,
-    assert kinds[:3] == ["outage", "change", "news"] and year.items[1].facts[0]["payload"]["mw"] == 60  # press last
+    assert kinds[:3] == ["news", "outage", "change"] and year.items[2].facts[0]["payload"]["mw"] == 60  # the brief's
+    # Area 1 is news first among what moved the market, after a price event (10 Dec: EU news never reached Q1)
 
 
 def test_quiet_day_is_logged(db):  # U5
@@ -195,3 +196,39 @@ def test_on_the_page_the_product_is_asked_after_the_answer_with_one_tap_each(db,
     assert 'class="notice"' not in out
     assert out.index('class="receipt"') > out.index('profile-pick') > out.index("</ol>")
     assert 'name="q" value="profile storage"' in out
+
+
+def _eu_news(db, key, published, title="Commission welcomes deal to modernise Europe's grids"):
+    fid = add(db, "news", key, {"template": "news", "outlet": "European Commission", "title": title},
+              title, published=published)
+    db.execute("INSERT INTO story (id, lead_fact_id, first_published, repeats) VALUES (?, ?, ?, 0)",
+               (f"s_{key}", fid, published))
+    return fid
+
+
+def test_market_news_is_in_the_week_and_leads_an_eu_question(week, db, monkeypatch):  # 10 Dec: 'what happened in the
+    eu = _eu_news(db, "eu1", "2026-11-11T09:00:00Z")  # EU market this week?' answered with Belgian data only
+    db.commit()
+    first = [i.key for i in q1.search(db, {"language": "en", "user": None}, AS_OF, None).items[:3]]
+    assert eu in first  # unfiltered: a market story the press filter kept is news of the week
+    asked = {"language": "en", "user": None, "question": "What happened in the EU electricity market this week?"}
+    items = q1.search(db, asked, AS_OF, None).items
+    assert items[0].key == eu and items[0].facts[0]["source_title"] == "test"
+
+
+def test_an_old_article_first_read_today_is_not_news_of_the_week(db):  # a new feed's first reading holds weeks of
+    _eu_news(db, "old", "2026-10-01T09:00:00Z")  # headlines: published before the period, never new
+    db.execute("UPDATE fact SET visible_from = ?", (AS_OF[:10] + "T00:00:00Z",))
+    db.commit()
+    assert not q1.search(db, {"language": "en", "user": None}, AS_OF, None).items
+
+
+def test_the_eu_week_answer_keeps_the_format(week, db, monkeypatch):  # three dated, sourced lines, then the offer
+    for n in range(4):
+        _eu_news(db, f"eu{n}", f"2026-11-1{n}T08:00:00Z", title=f"Commission adopts grid measure {n}")
+    db.commit()
+    fake_llm(monkeypatch, understood("Q1"))
+    a = askm.ask("What happened in the EU electricity market this week?", conn=db, as_of=AS_OF)
+    assert a.read and len(a.lines) == 3 and a.brief_available
+    assert all(x.source and x.source.url and x.source.published for x in a.lines)
+    assert a.lines[0].text.startswith('European Commission: "Commission adopts grid measure')

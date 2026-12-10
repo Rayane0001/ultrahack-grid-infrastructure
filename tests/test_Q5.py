@@ -167,8 +167,11 @@ def test_one_line_per_party_a_mixed_one_with_its_counts(db, monkeypatch):  # liv
 def test_a_weak_match_says_closest_file_found(db, monkeypatch):
     positions.load(db)
     assert q5(db, monkeypatch, "FRR activation strategy").lines[-1].text.startswith(
-        "Closest file found (your question does not name it): CREG decision (B)3047. On Balancing rules (2025)")
-    assert not q5(db, monkeypatch, "B3047").lines[-1].text.startswith("Closest")
+        "Closest file found (its title does not hold your words): CREG decision (B)3047. On Balancing rules (2025)")
+    assert q5(db, monkeypatch, "new imbalance price formula").lines[-1].text.startswith(  # glossary: T&C BRP
+        "Closest file found (its title does not hold your words): CREG decision (B)3143.")
+    for named in ("B3047", "T&C BRP", "scheduling agent terms and conditions"):
+        assert not q5(db, monkeypatch, named).lines[-1].text.startswith("Closest"), named
 
 
 def test_a_party_named_without_a_letter_gets_the_files_it_could_have_answered(db, monkeypatch):

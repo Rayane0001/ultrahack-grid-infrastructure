@@ -31,9 +31,11 @@ def terms(topic: str | None) -> list[str]:
 
 def dossier(conn, topic: str, as_of: str) -> tuple[str | None, list[dict], bool]:
     """The file a topic refers to: named by its code (B3047, PC_2024_E_07) or its title, at any date (all its quotes),
-    else the file whose quotes rank best; its matching quotes; whether that last, weak, match was the one used."""
-    if did := coded(topic) or titled(conn, topic, as_of):
-        return did, dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,)), False
+    else the file whose quotes rank best; its matching quotes; whether the match is weak (not by code or title)."""
+    if did := coded(topic) or titled(conn, topic, as_of):  # by a glossary word only: the closest file (the
+        title = titles(conn, did).replace("T&C", "T&C terms conditions").lower()  # imbalance price formula is a part
+        weak = not coded(topic) and not all(w in title for w in terms(topic))  # of T&C BRP, not its title)
+        return did, dbm.visible(conn, as_of, "kind = 'quote' AND dossier_id = ?", (did,)), weak
     if titled(conn, topic, "9999"):  # named by its title, not public yet: not another file's quotes (h-q5-fr-early)
         return None, [], False
     hits = match(conn, topic, as_of, "f.kind = 'quote'")

@@ -60,3 +60,8 @@
 - {id: x-btn-sides-fr, type: Q5, lang: fr, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Où en est la nouvelle stratégie d'activation des FRR ?", q: "Qui le soutient et qui s'y oppose ?", expect: ["FEBEG"]}
 - {id: x-btn-sides-nl, type: Q5, lang: nl, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Hoe staat het met de nieuwe FRR-activeringsstrategie?", q: "Wie steunt het en wie is ertegen?", expect: ["FEBEG"]}
 - {id: x-btn-sides-de, type: Q5, lang: de, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Wie ist der Stand der neuen FRR-Aktivierungsstrategie?", q: "Wer unterstützt es und wer ist dagegen?", expect: ["FEBEG"]}
+- {id: x-q5-jury-bsp-mfrr, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports and who opposes the T&C BSP mFRR?", expect: ["(B)3035", "(B)2755", "Centrica"]}
+- {id: x-q5-jury-acer-code, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports the ACER demand response network code PC_2024_E_07?", expect: ["File found: PC_2024_E_07"], forbid: ["PC_2024_E_04"]}
+- {id: x-q5-jury-brp-tally, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports and who opposes the T&C BRP?", expect: ["FEBEG, opposes (mixed: 3 opposing, 1 supporting"], forbid: ["EirGrid", "CNMC"]}
+- {id: x-q6-jury-offtopic, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "How is Centrica likely to react to the new imbalance price formula?", forbid: ["Annex 12.D"]}
+- {id: x-q6-jury-baselines, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Will Febeliec push back on a new aFRR activation strategy?", expect: ["62%", "55%", "38%"]}

@@ -161,3 +161,14 @@ def test_a_follow_up_keeps_the_price_counted(elia_db, monkeypatch):
     ask("How often was the imbalance price above 1,000 EUR/MWh in 2026?", conn=elia_db, user="web:c", as_of=AS_OF)
     [line] = ask("And in 2025?", conn=elia_db, user="web:c", as_of=AS_OF).lines
     assert line.text.startswith("Imbalance price above 1,000.00 EUR/MWh: 1 January 2025 to 31 December 2025: ")
+
+
+def test_a_follow_up_on_negative_prices_stays_on_negative_prices(elia_db, monkeypatch):
+    lo, hi = "2026-11-20T23:00:00Z", "2026-11-22T23:00:00Z"
+    first = {**understood("Q2"), "period_from": "2026-11-27T23:00:00Z", "period_to": "2026-11-29T23:00:00Z"}
+    fake_llm(monkeypatch, first, {**understood("Q2", follow_up=True), "period_from": lo, "period_to": hi})
+    ask("Why were prices negative last weekend?", conn=elia_db, user="web:n", as_of="2026-12-01T20:00:00Z")
+    a = ask("And the weekend before?", conn=elia_db, user="web:n", as_of="2026-12-01T20:00:00Z")
+    neg = elia_db.execute("SELECT count(*) FROM elia_ods134 WHERE imbalanceprice < 0 AND datetime >= ? AND "
+                          "datetime < ?", (lo, hi)).fetchone()[0]
+    assert a.lines[0].text.startswith("Imbalance price below 0.00 EUR/MWh: " if neg else "No negative price from 21 ")

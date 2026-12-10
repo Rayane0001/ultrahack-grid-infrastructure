@@ -61,6 +61,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "figure", "metric": "installed_mw", "fuel": "Energy Storage"}  # NVIDIA said other
     if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
         return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
+    if u["type"] in ("other", "Q1") and not u.get("party") and counts.OUTAGE.search(question) \
+            and (u.get("period_from") or "9") <= as_of:  # a past period: counted from ods202, not "not covered"
+        return {**u, "type": "figure", "metric": "outage_ranking"}
     if u["type"] == "other" and not u.get("party") and not u.get("topic") and RELIABLE.search(question):
         return {**u, "type": "proof"}  # "how often are you wrong?", "a ChatGPT wrapper?": Gemini read them as other
     if u["type"] == "other" and FORMULA.search(question) and RULE.search(question):

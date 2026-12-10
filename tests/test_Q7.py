@@ -209,3 +209,30 @@ def test_the_highest_price_and_why_is_its_event_explained(db):
          "period_to": "2026-12-06T23:00:00Z"}
     assert route(db, u, AS_OF, "What was the highest imbalance price last week and why?")["type"] == "Q2"
     assert route(db, u, AS_OF, "How often was it above 1,000 EUR/MWh last week and why?")["type"] == "figure"
+
+
+def test_a_forced_outage_asked_for_hours_of_a_day_is_the_outages_running_then(elia_db, monkeypatch):
+    """Tester 2, 10 Dec 2026: "not covered" while ods202 holds Tihange 3. The model's reading (other) is rerouted by
+    the question's words; the hours are read by code; an outage begun before the window is in it."""
+    q = "Was there a forced outage on 9 November 2026 between 19:00 and 20:30?"
+    [line] = asked(elia_db, monkeypatch, q, qtype="other").lines
+    assert line.text.startswith("Forced outages running from 9 November 2026, 19:00 to 20:30 (Belgian time)")
+    assert "Largest: TIHANGE 3 (1,030 MW lost, since 9 November 2026, 18:54)" in line.text
+    assert "startdatetime < date'2026-11-09T19:30:00Z' and enddatetime > date'2026-11-09T18:00:00Z'" in unquote_plus(
+        line.query)
+    n = int(re.search(r"each: (\d+)\.", line.text)[1])
+    assert n == sum(r[0] != "Dismissed" for r in elia_db.execute(
+        "SELECT outagestatus, max(version) FROM elia_ods202 WHERE type = 'Forced' AND visible_from <= ? GROUP BY mrid "
+        "HAVING startdatetime < '2026-11-09T19:30:00Z' AND enddatetime > '2026-11-09T18:00:00Z'", (AS_OF,)))
+
+
+@pytest.mark.parametrize("q, want", [
+    ("entre 19h et 20h30", ("2026-11-09T18:00:00Z", "2026-11-09T19:30:00Z")),
+    ("tussen 19 uur en 20:30", ("2026-11-09T18:00:00Z", "2026-11-09T19:30:00Z")),
+    ("7pm to 8:30pm", ("2026-11-09T18:00:00Z", "2026-11-09T19:30:00Z")),
+    ("von 23:00 bis 01:00", ("2026-11-09T22:00:00Z", "2026-11-10T00:00:00Z")),
+    ("from 9 to 11 November", None), ("on 09.11 and 10.11", None)])
+def test_hours_written_in_a_question(q, want):
+    from onrecord.questions.when import window
+
+    assert window(q, "2026-11-08T23:00:00Z") == want

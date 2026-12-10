@@ -112,3 +112,25 @@ def hours_back(question: str, as_of: str) -> tuple[str, str] | None:
         return None
     now = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
     return (now - timedelta(hours=min(int(m[1] or 1), 24))).strftime("%Y-%m-%dT%H:%M:%SZ"), as_of
+
+
+# "between 19:00 and 20:30", "entre 19h et 20h30", "tussen 19 uur en 20:30", "19:00–20:30", "7pm to 8:30pm": each
+# hour written as a clock time (a bare number is a day of the month: "from 9 to 11 November")
+CLOCK = r"(\d{1,2})(?:[:h](\d{2})|\s?h\b|\s?uur\b|\s?Uhr\b|(?=\s?[ap]m\b))(?:\s?([ap])m\b)?"
+WINDOW = re.compile(rf"\b{CLOCK}\s*(?:and|to|until|et|à|en|tot|und|bis|-|–)\s*{CLOCK}", re.I)
+
+
+def window(question: str, day_start: str) -> tuple[str, str] | None:
+    """UTC bounds [start, end) of the hours a question writes, on the Belgian day that starts at day_start."""
+    if not (m := WINDOW.search(question)):
+        return None
+    d = datetime.fromisoformat(day_start.replace("Z", "+00:00")).astimezone(BRUSSELS).date()
+    out = []
+    for h, mi, ap in (m.group(1, 2, 3), m.group(4, 5, 6)):
+        h = int(h) % 12 + 12 * (ap.lower() == "p") if ap else int(h)
+        if h > 24 or int(mi or 0) > 59:
+            return None
+        out.append(datetime.combine(d, time(), BRUSSELS) + timedelta(hours=h, minutes=int(mi or 0)))
+    if out[1] <= out[0]:
+        out[1] += timedelta(days=1)  # "23:00 to 01:00"
+    return tuple(x.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") for x in out)

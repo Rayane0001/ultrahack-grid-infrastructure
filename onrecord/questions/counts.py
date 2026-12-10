@@ -10,8 +10,8 @@ from onrecord.collect import elia, sources
 from onrecord.facts import parties
 from onrecord.facts.events import api, iso, ts
 from onrecord.questions import HISTORY_START, Candidates, Item
-from onrecord.questions.when import MONTH, _utc
-from onrecord.render import BRUSSELS, day, eur, mw, num, t, when, word
+from onrecord.questions.when import MONTH, _utc, window
+from onrecord.render import BRUSSELS, day, eur, hm, mw, num, t, when, word
 
 METRICS = ("price_stats", "outage_ranking", "installed_mw")
 YEAR = timedelta(days=365)
@@ -73,6 +73,42 @@ def outage_ranking(conn, lang: str, start: str, end: str, as_of: str) -> list[It
     return [fact(text, allowed, "ods202", query, max(r["seen"] for r in rows))]
 
 
+# a forced outage asked by its own words, in the 4 languages (route.py: the model read "was there a forced outage on
+# 9 November between 19:00 and 20:30?" as other, "not covered", while ods202 holds Tihange 3: tester 2, 10 Dec 2026)
+OUTAGE = re.compile(r"\b(?:forced|unplanned) outages?\b|\bindisponibilités? (?:forcées?|fortuites?)|"
+                    r"\b(?:arrêts?|pannes?) (?:forcée?s?|fortuite?s?)\b|\bgedwongen (?:onbeschikbaarhe\w+|uitval)|"
+                    r"\bongeplande (?:onbeschikbaarhe\w+|uitval)|\b(?:erzwungene|ungeplante)[rn]? "
+                    r"(?:ausfall|ausfälle|nichtverfügbarkeit\w*)", re.I)
+MOST = 3
+
+
+def outages_running(conn, lang: str, start: str, end: str, as_of: str) -> list[Item]:
+    """Forced outages running in [start, end), each by its latest notice public then (a dismissed notice is none):
+    an outage that began hours or weeks before the window is in it, unlike in a count of outages starting then."""
+    rows = [r for r in conn.execute(
+        "SELECT productionunitname u, startdatetime s, technicalpmax - coalesce(availablepowerduringoutage, 0) lost, "
+        "outagestatus st, visible_from seen, max(version) FROM elia_ods202 WHERE type = 'Forced' AND visible_from <= ? "
+        "GROUP BY mrid HAVING startdatetime < ? AND enddatetime > ?", (as_of, end, start)) if r["st"] != "Dismissed"]
+    if not rows:
+        return [none(lang, "ods202", start, end)]
+    rows.sort(key=lambda r: -(r["lost"] or 0))
+    parts, allowed = [], []
+    for r in rows[:MOST]:
+        part, a = t(lang, "count_outage_unit", unit=r["u"], mw=mw(r["lost"] or 0, lang),
+                    since=f"{day(r['s'], lang)}, {hm(r['s'])}")
+        parts.append(part)
+        allowed += a
+    same = day(start, lang) == day(end, lang)
+    text, a = t(lang, "count_outages_running", start=f"{day(start, lang)}, {hm(start)}",
+                end=hm(end) if same else f"{day(end, lang)}, {hm(end)}", total=num(len(rows), lang),
+                units=semi(lang).join(parts))
+    where = f"type=\"Forced\" and startdatetime < date'{end}' and enddatetime > date'{start}'"
+    query = api("ods202", where, "productionunitname, mrid, version, startdatetime, enddatetime, technicalpmax, "
+                "availablepowerduringoutage, outagestatus") + "&" + urlencode({"order_by": "mrid, version",
+                                                                               "limit": 100})
+    return [fact(text, allowed + a, "ods202", query, max(r["seen"] for r in rows))]
+
+
 def installed_mw(conn, lang: str, fuel: str | None, since: str | None, as_of: str) -> list[Item]:
     """The latest unit register public then, and the units of it not on the register at `since` (a year before)."""
     def register(at: str) -> str | None:
@@ -125,8 +161,12 @@ def search(conn, u: dict, as_of: str) -> Candidates:
         items = [price_count(conn, lang, *th, spans, as_of)]
     elif metric == "price_stats" and len(spans) > 1:
         items = [x for a, b in spans for x in price_stats(conn, lang, a, b, as_of)[:1]]
+    elif metric == "price_stats":
+        items = price_stats(conn, lang, start, end, as_of)
+    elif since and ts(end) - ts(start) <= timedelta(hours=25) and (w := window(q, start)):  # hours of one day
+        items = outages_running(conn, lang, *w, as_of)
     else:
-        items = (price_stats if metric == "price_stats" else outage_ranking)(conn, lang, start, end, as_of)
+        items = outage_ranking(conn, lang, start, end, as_of)
     return Candidates([], Searched([sources()[i.source_name]["title"] for i in items[:1]], spans[0][0][:10],
                                    spans[-1][1][:10], 1), extra=items)
 

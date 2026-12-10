@@ -98,3 +98,5 @@
 - {id: x-w5-premise-nl, type: Q2, lang: nl, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Waarom waren de prijzen negatief afgelopen weekend?", expect: ["Geen negatieve prijs van 28 november 2026 tot 29 november 2026"]}
 - {id: x-w5-premise-fr, type: Q2, lang: fr, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Pourquoi les prix étaient-ils négatifs le week-end dernier ?", expect: ["Aucun prix négatif du 28 novembre 2026 au 29 novembre 2026"]}
 - {id: x-w5-premise-de, type: Q2, lang: de, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Warum waren die Preise letztes Wochenende negativ?", expect: ["Kein negativer Preis vom 28 November 2026 bis 29 November 2026"]}
+- {id: x-outage-hours, type: figure, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Was there a forced outage on 9 November 2026 between 19:00 and 20:30?", expect: ["TIHANGE 3", "1,030 MW"]}
+- {id: x-outage-hours-fr, type: figure, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Y a-t-il eu une indisponibilité forcée le 9 novembre 2026 entre 19h et 20h30 ?", expect: ["TIHANGE 3", "1 030 MW"]}

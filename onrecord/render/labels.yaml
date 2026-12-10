@@ -591,6 +591,12 @@ count_outages:
   fr: "Indisponibilités forcées commencées du {start} au {end} : {total}. Le plus par unité : {units}. Par propriétaire : {owners}."
   nl: "Gedwongen onbeschikbaarheden gestart van {start} tot {end}: {total}. Meeste per eenheid: {units}. Per eigenaar: {owners}."
   de: "Erzwungene Ausfälle mit Beginn vom {start} bis {end}: {total}. Am meisten je Einheit: {units}. Je Eigentümer: {owners}."
+count_outages_running:
+  en: "Forced outages running from {start} to {end} (Belgian time), by Elia's latest notice of each: {total}. Largest: {units}."
+  fr: "Indisponibilités forcées en cours du {start} à {end} (heure belge), selon le dernier avis d'Elia pour chacune : {total}. Les plus grandes : {units}."
+  nl: "Gedwongen onbeschikbaarheden lopend van {start} tot {end} (Belgische tijd), volgens het laatste bericht van Elia voor elk: {total}. Grootste: {units}."
+  de: "Erzwungene Ausfälle von {start} bis {end} (belgische Zeit), laut der jeweils letzten Elia-Meldung: {total}. Größte: {units}."
+count_outage_unit: {en: "{unit} ({mw} lost, since {since})", fr: "{unit} ({mw} perdus, depuis le {since})", nl: "{unit} ({mw} verloren, sinds {since})", de: "{unit} ({mw} Verlust, seit {since})"}
 count_installed:
   en: "{fuel} on Elia's unit register of {date}: {units} units, {mw} in all, the largest {largest} ({largest_mw}); {new} of them ({new_mw}) were not on the register of {date0}: {names}."
   fr: "{fuel} au registre des unités d'Elia du {date} : {units} unités, {mw} au total, la plus grande {largest} ({largest_mw}) ; {new} d'entre elles ({new_mw}) n'étaient pas au registre du {date0} : {names}."

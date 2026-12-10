@@ -617,7 +617,7 @@ read_proof: {en: "check of the previous answer", fr: "vérification de la répon
 read_spike_risk: {en: "spike risk now", fr: "risque de pic maintenant", nl: "risico op een prijspiek nu", de: "Risiko einer Preisspitze jetzt"}
 read_grid_outlook: {en: "grid outlook", fr: "perspectives du réseau", nl: "vooruitzicht voor het net", de: "Netzausblick"}
 read_critical_now: {en: "what is critical now", fr: "ce qui est critique maintenant", nl: "wat nu kritiek is", de: "was jetzt kritisch ist"}
-read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de déséquilibre", nl: "cijfers van de onbalansprijs", de: "Zahlen zum Ausgleichsenergiepreis"}
+read_price_stats: {en: "price figures (imbalance or day-ahead)", fr: "chiffres de prix (déséquilibre ou day-ahead)", nl: "prijscijfers (onbalans of day-ahead)", de: "Preiszahlen (Ausgleichsenergie oder Day-Ahead)"}
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}

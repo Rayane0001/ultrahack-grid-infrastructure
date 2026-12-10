@@ -21,7 +21,7 @@ from onrecord.render.text import reading as read_back
 from onrecord.tags import label as tag_label
 from onrecord.tags import profiles as tag_profiles
 from onrecord.tags import tag
-from onrecord.verify import NUMBER, check_line, dates_ok, names_person, quote_ok
+from onrecord.verify import NUMBER, check_line, dates_ok, model_counts, names_person, quote_ok
 
 MAX_QUESTION = 500
 MAX_ITEMS = llm.MAX_ITEMS
@@ -189,7 +189,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
             continue
         kept.append(it)
         step("verify", it.line)
-    if reading and (reasons := check_line(reading, kind="reading", names=names, language=lang)):
+    if reading and (reasons := check_line(reading, kind="reading", names=names, language=lang) + model_counts(reading)):
         rejected.append({"fact_ids": [], "text": reading, "reasons": reasons})
         reading = None
     written, cited = None, []

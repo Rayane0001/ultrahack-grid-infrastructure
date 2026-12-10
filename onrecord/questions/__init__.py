@@ -37,6 +37,7 @@ class Candidates:
     sure: list[Item] = field(default_factory=list)  # about the question by construction: shown when the model
     # picks none ("nothing found" while the record held the company, the week's prices or "offshore wind" itself)
     left_out: str | None = None  # U8: what a digest checked and left out, folded under "More"
+    rejected: list[dict] = field(default_factory=list)  # lines the handler dropped by its own checks: on the receipt
 
 
 def item(fact: dict, text: str, allowed: list[str], kind: str = "fact", source_name: str | None = None,
@@ -60,12 +61,12 @@ def match(conn, text: str, as_of: str, where: str = "1", params=(), limit: int =
     return [fact_dict(r) for r in rows]
 
 
-def titled(conn, topic: str | None, as_of: str) -> str | None:
+def titled(conn, topic: str | None, as_of: str, among: set[str] | None = None) -> str | None:
     """The file whose title holds every word of the topic; the newest when several do ('LFC block operational
-    agreement' is v6 and v7: v7)."""
+    agreement' is v6 and v7: v7). among: only these files."""
     words = {w for w in re.findall(r"\w{2,}", (topic or "").lower()) if w not in STOP}
     said = glossary.file_titles(topic)  # 'CRM' is 'Mise aux enchères … période de fourniture' in CREG's titles
-    rows = conn.execute("SELECT id, title FROM dossier").fetchall()
+    rows = [r for r in conn.execute("SELECT id, title FROM dossier") if among is None or r["id"] in among]
     hits = [r["id"] for r in rows if said and re.search(said, r["title"], re.I)] or [
         r["id"] for r in rows if words and words <= set(re.findall(r"\w+", re.sub(r"\([^)]*\)", "", r["title"]).replace(
             "T&C", "T&C terms conditions").lower()))]  # the model writes "terms and conditions" in its topic

@@ -48,7 +48,7 @@ def setup(db, monkeypatch, points=POINTS, position="Go to the meeting expecting 
         assert step == "advise", step
         calls["advise"] += 1
         calls["prompts"].append(prompt)
-        swap = {"Q": shown["id"], "H": hidden["id"], "O": out["id"]}
+        swap = {"Q": shown["id"], "H": hidden["id"], "O": out["id"], "T": "trend_days"}
         return {"position": position, "confidence": "medium", "least_sure": "Whether the data request is still open.",
                 "points": [{**p, "based_on": [swap[k] for k in p["based_on"]]} for p in points]}, meta
 
@@ -145,3 +145,20 @@ def test_no_question_of_the_fixed_set_asks_for_it():
     """The nightly run measures the sourced lines and their speed: none of its questions may start the analysis."""
     questions = yaml.safe_load(evals.QUESTIONS.read_text(encoding="utf-8"))
     assert not [q["q"] for q in questions if askm.ADVICE.search(q["q"])]
+
+
+def test_a_trend_rests_on_a_line_counted_by_code(db, monkeypatch):  # live, 10 Dec: "surplus days fell each year"
+    points = [{"kind": "watch", "based_on": ["Q"],
+               "text": "Surplus days have fallen each year. The gap is widening. They will ask."},
+              {"kind": "watch", "based_on": ["T"], "text": "Shortfall days are rising."}]
+    setup(db, monkeypatch, points, position="Expect support. Opposition is growing.")
+    db.execute("INSERT INTO event (id, day, direction, at, imbalance, drivers, visible_from) VALUES "
+               "('e1', '2026-11-09', 'shortfall', '2026-11-09T17:00:00Z', 900, '[]', '2026-11-09T18:00:00Z')")
+    db.commit()
+    ask(db, "I meet FEBEG on Thursday. What should I know?")
+    x = ask(db, "analysis").analysis
+    assert x["position"] == "Expect support." and [p["text"] for p in x["points"]] == [
+        "They will ask.", "Shortfall days are rising."]
+    reasons = [r[0] for r in db.execute("SELECT data FROM journal WHERE kind = 'rejected' ORDER BY id")]
+    assert "trend not on a line counted by code: growing" in reasons[0]
+    assert "trend not on a line counted by code: have fallen" in reasons[1] and "widening" in reasons[2]

@@ -73,3 +73,8 @@
 - {id: x-q1-week-storage, type: Q1, lang: en, profile: storage, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What happened this week?", expect: ["Zutendaal", "14,400.00 EUR/MWh"]}
 - {id: x-q1-press-elia, type: Q1, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What did the press say about Elia this week?", expect: ["Op 12 plekken", "jamais importé"], forbid: ["Ykasth"]}
 - {id: x-q1-press-elia-fr, lang: fr, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Qu'a dit la presse sur Elia cette semaine ?", expect: ["jamais importé"], forbid: ["Ykasth"]}
+- {id: x-q5-jury-bsp-mfrr, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports and who opposes the T&C BSP mFRR?", expect: ["(B)3035", "(B)2755", "Centrica"]}
+- {id: x-q5-jury-acer-code, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports the ACER demand response network code PC_2024_E_07?", expect: ["File found: PC_2024_E_07"], forbid: ["PC_2024_E_04"]}
+- {id: x-q5-jury-brp-tally, type: Q5, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Who supports and who opposes the T&C BRP?", expect: ["FEBEG, opposes (mixed: 3 opposing, 1 supporting"], forbid: ["EirGrid", "CNMC"]}
+- {id: x-q6-jury-offtopic, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "How is Centrica likely to react to the new imbalance price formula?", forbid: ["Annex 12.D"]}
+- {id: x-q6-jury-baselines, type: Q6, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Will Febeliec push back on a new aFRR activation strategy?", expect: ["62%", "55%", "38%"]}

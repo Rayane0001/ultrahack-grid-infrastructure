@@ -60,3 +60,4 @@
 - {id: x-btn-sides-fr, type: Q5, lang: fr, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Où en est la nouvelle stratégie d'activation des FRR ?", q: "Qui le soutient et qui s'y oppose ?", expect: ["FEBEG"]}
 - {id: x-btn-sides-nl, type: Q5, lang: nl, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Hoe staat het met de nieuwe FRR-activeringsstrategie?", q: "Wie steunt het en wie is ertegen?", expect: ["FEBEG"]}
 - {id: x-btn-sides-de, type: Q5, lang: de, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Wie ist der Stand der neuen FRR-Aktivierungsstrategie?", q: "Wer unterstützt es und wer ist dagegen?", expect: ["FEBEG"]}
+- {id: x-q4-engie-event, type: Q4, lang: en, as_of: "2026-12-10T10:00:00Z", added: 2026-12-10, q: "I meet Engie on Thursday. What should I know?", expect: ["TIHANGE 3", "1,234.34 EUR/MWh"]}

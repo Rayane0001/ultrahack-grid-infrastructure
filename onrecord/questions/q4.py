@@ -14,10 +14,12 @@ from onrecord.facts.registers import label
 from onrecord.questions import Candidates, Item, item, match, quote_item
 from onrecord.questions.q1 import line
 from onrecord.questions.q5 import opening
-from onrecord.render import day, mw, num, t
+from onrecord.render import day, eur, hm, mw, num, t, when, word
+from onrecord.tags import tag
 
 MW = re.compile(r"(\d+(?:[.,]\d+)?)\s?MW\b")
-OUTAGE_MW, MAX_OUTAGES = 300, 5  # the outage-alert threshold (spec §5.4); the latest few
+OUTAGE_MW, MAX_OUTAGES, MAX_EVENTS = 300, 5, 3  # the outage-alert threshold (spec §5.4); the latest few
+MIN_UNIT_MW = 25  # a smaller unit change is trivia in a meeting brief (a 3 MW wind turbine); profiles' new_unit_mw
 
 
 def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
@@ -42,30 +44,52 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                                                       (party["name"] + " %", party["id"]))]
     pid, items = json.dumps([m["id"] for m in family]), []
     mine = "party_id IN (SELECT value FROM json_each(?))"
-    changes = dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND kind = 'change'", (pid, year_ago))
-    outages = dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND json_extract(payload, '$.template') = "
-                          "'outage' AND json_extract(payload, '$.lost_mw') >= ?", (pid, year_ago, OUTAGE_MW))
-    latest = sorted(changes + outages[:MAX_OUTAGES], key=lambda f: f["visible_from"], reverse=True)  # the model
-    items += [line(conn, f, lang) for f in latest]  # read Engie's three plant removals of March, not its 1,030 MW
-    # Tihange 3 trip of November listed after them
-    items += [brp_item(conn, m, as_of, lang) for m in family]
+    changes = [f for f in dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND kind = 'change'",
+                                      (pid, year_ago)) if f["payload"].get("mw", MIN_UNIT_MW) >= MIN_UNIT_MW]
+    changes.sort(key=lambda f: profile not in tag(f"{f['payload'].get('name')} {f['payload'].get('fuel')}"))
+    hit = market_events(conn, pid, year_ago, as_of, lang)  # Tihange 3 tripped on 9 Nov (1,234 EUR/MWh): the 5 latest
+    outages = [f for f in dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND json_extract(payload, "  # trips
+               "'$.template') = 'outage' AND json_extract(payload, '$.lost_mw') >= ?", (pid, year_ago, OUTAGE_MW))
+               if f["id"] not in {x.key for x in hit}][:MAX_OUTAGES]  # of Engie were smaller ones after it
     press = dbm.visible(conn, as_of, "kind = 'news' AND visible_from >= ? AND id IN (SELECT lead_fact_id FROM story) "
                         "AND EXISTS (SELECT 1 FROM json_each(payload, '$.parties') WHERE value IN "
                         "(SELECT value FROM json_each(?)))",
                         (year_ago, pid))
-    items += [line(conn, f, lang) for f in press]
     quotes = dbm.visible(conn, as_of, f"kind = 'quote' AND {mine}", (pid,))
     by_file: dict[str, list[dict]] = {}
     for f in quotes:
         by_file.setdefault(f["dossier_id"], []).append(f)
     said = sorted((opening(conn, fs) for fs in by_file.values()), key=lambda f: f["published"], reverse=True)
-    items += [quote_item(f, lang) for f in said]
-    assets = assets_item(conn, party, as_of, lang)
-    items += [assets] if assets else []
-    items += disagreements(conn, party, press, as_of, lang)
+    # the brief's example order (docs/c1-brief.md): the asset that matters for the reader's product, the company's
+    # units in market events, its register status, press, dated positions; one of each first, then the rest
+    groups = [[line(conn, f, lang) for f in changes] + [assets_item(conn, party, as_of, lang)],
+              hit + [line(conn, f, lang) for f in outages], [brp_item(conn, m, as_of, lang) for m in family],
+              [line(conn, f, lang) for f in press], [quote_item(f, lang) for f in said],
+              disagreements(conn, party, press, as_of, lang)]
+    groups = [[i for i in g if i] for g in groups]  # every one is about the company asked
+    items = [g[0] for g in groups if g] + [i for g in groups for i in g[1:]]
     extra = [absence(conn, party, u.get("topic"), quotes, year_ago, as_of, lang)]
-    items = [i for i in items if i]  # every one is about the company asked
-    return Candidates(items, searched, extra=[e for e in extra if e], notice=notice, sure=items)
+    return Candidates(items, searched, extra=[e for e in extra if e], notice=notice, sure=items, ordered=True)
+
+
+def market_events(conn, pid: str, year_ago: str, as_of: str, lang: str) -> list[Item]:
+    """The company's units among the drivers of the market events of the last 12 months: events whose main driver
+    was an outage first (Tihange 3, not a 115 MW unit beside a solar shortfall), then the highest price."""
+    events = dbm.visible(conn, as_of, "kind = 'measure' AND json_extract(payload, '$.template') = 'event' AND "
+                         "visible_from >= ?", (year_ago,))
+    out = []
+    for e in sorted(events, key=lambda e: (e["payload"]["main_driver"] != "outages", -e["payload"]["price"])):
+        ids = [u["fact_id"] for u in e["payload"].get("units", [])]
+        for o in dbm.visible(conn, as_of, f"id IN ({','.join('?' * len(ids))}) AND party_id IN (SELECT value FROM "
+                             "json_each(?))", (*ids, pid)) if ids else []:
+            p, c = o["payload"], e["payload"]
+            outage, allowed = t(lang, "q2_outage", unit=p["unit"], time=when(p["start"], lang),
+                                mw=mw(p["lost_mw"], lang), notice=when(p["notice"], lang))
+            text, more = t(lang, "q4_event", outage=outage, direction=word(lang, c["direction"]),
+                           si=mw(abs(c["imbalance"]), lang), t=hm(c["at"]), price=eur(c["price"], lang),
+                           pt=hm(c["price_at"]))
+            out.append(item(o, text, allowed + more, facts=[o, e], source_name="ods202"))
+    return out[:MAX_EVENTS]
 
 
 def absence(conn, party, topic, quotes, year_ago, as_of, lang) -> Item | None:

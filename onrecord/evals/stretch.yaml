@@ -70,3 +70,5 @@
 - {id: x-w5-this-file-fr, type: clarify, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Que signifie cette proposition pour nous ?", kinds: [], notice: "De quel dossier parlez-vous ?"}
 - {id: x-w5-gap-afrr, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What were aFRR capacity prices last week?", kinds: [absence], expect: ["Not collected"]}
 - {id: x-w5-gap-winter, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What is the winter outlook for the Belgian grid?", kinds: [absence], expect: ["no winter or seasonal outlook"]}
+- {id: x-w5-gap-intraday-fr, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Quels étaient les prix intraday hier ?", kinds: [absence], expect: ["Non collecté"]}
+- {id: x-w5-premise-nl, type: Q2, lang: nl, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "Waarom waren de prijzen negatief afgelopen weekend?", expect: ["Geen negatieve prijs van 28 november 2026 tot 29 november 2026"]}

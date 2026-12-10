@@ -163,7 +163,11 @@ GAPS = [(re.compile(r"capacit\w* (?:price|bid|cost|award)|prix de (?:la )?capaci
                     r"ausblick|versorgungssicherheit)|\b(?:outlook|adequacy|forecast|perspectives?|prévisions?|"
                     r"vooruitzicht\w*|prognose\w*|ausblick)\b.{0,40}\b(?:winter|hiver|seasonal|saisonni\w*|"
                     r"seizoen\w*|saison\w*)|\b(?:this|next|coming) winter\b|\bcet hiver\b|\bdeze winter\b|"
-                    r"\bdiesen winter\b", re.I), "gap_season", ())]
+                    r"\bdiesen winter\b", re.I), "gap_season", ()),
+        (re.compile(r"\bintra-?day|intrajournalier|infra-?journalier", re.I), "gap_intraday", ()),
+        (re.compile(r"\bgas ?pri[cj]|prix du gaz|\bgaspreis|\bTTF\b", re.I), "gap_gas", ()),
+        (re.compile(r"\b(?:CO2|carbon|carbone|koolstof)[- ]?(?:price|prix|prijs|preis)|\bEU ETS\b|prix du carbone",
+                    re.I), "gap_carbon", ())]
 
 
 def gap(question: str) -> str | None:

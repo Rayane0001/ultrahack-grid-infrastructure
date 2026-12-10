@@ -650,6 +650,21 @@ src_dayahead: {en: "day-ahead prices", fr: "prix day-ahead", nl: "day-aheadprijz
 src_scores: {en: "spike model scores", fr: "scores du modèle de pics", nl: "scores van het piekmodel", de: "Werte des Spitzenmodells"}
 src_previous: {en: "your previous answer", fr: "votre réponse précédente", nl: "uw vorige antwoord", de: "Ihre vorige Antwort"}
 src_registers: {en: "Elia registers (ods179, ods196, ods202)", fr: "registres d'Elia (ods179, ods196, ods202)", nl: "registers van Elia (ods179, ods196, ods202)", de: "Register von Elia (ods179, ods196, ods202)"}
+gap_intraday:
+  en: "Not collected: intraday prices are not in the record (we collect day-ahead and imbalance prices), so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix intraday ne sont pas dans le registre (nous collectons les prix day-ahead et de déséquilibre), donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: intradayprijzen staan niet in het register (wij verzamelen day-ahead- en onbalansprijzen), dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: Intraday-Preise sind nicht im Register (wir erfassen Day-Ahead- und Ausgleichsenergiepreise), daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_gas:
+  en: "Not collected: gas prices are not in the record, so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix du gaz ne sont pas dans le registre, donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: gasprijzen staan niet in het register, dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: Gaspreise sind nicht im Register, daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_carbon:
+  en: "Not collected: CO2 prices are not in the record, so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix du CO2 ne sont pas dans le registre, donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: CO2-prijzen staan niet in het register, dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: CO2-Preise sind nicht im Register, daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
 which_file:
   en: "Which file do you mean? The latest for your product, reply 1, 2 or 3, or name the file:"
   fr: "De quel dossier parlez-vous ? Les plus récents pour votre produit, répondez 1, 2 ou 3, ou nommez le dossier :"

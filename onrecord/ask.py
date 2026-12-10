@@ -9,10 +9,12 @@ from onrecord import analysis as analysism
 from onrecord import db as dbm
 from onrecord import llm, profiles
 from onrecord.answer import Answer, Line, Receipt, Searched
+from onrecord.collect import sources as collect_sources
 from onrecord.collect import stale
 from onrecord.facts import parties
 from onrecord.questions import Candidates, Item, counts, q1
-from onrecord.questions.route import cue, route, unnamed_file
+from onrecord.questions.figure import HORIZON
+from onrecord.questions.route import cue, gap, route, unnamed_file
 from onrecord.questions.when import hours_back, named_day
 from onrecord.render import day, num, t, word
 from onrecord.render.text import reading as read_back
@@ -125,6 +127,12 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
         return _finish(conn, question, u, lang, as_of, [], Candidates([], Searched([], as_of[:10], as_of[:10], 0)),
                        rejected, meta, timings, t0, channel, profile, urow, notice=t(lang, "clarify")[0],
                        choices=[u, {**u, "type": c}])
+    if not qtype and (missing := gap(question)):  # data we do not collect: said, with where we looked, nothing else
+        lang = language or u["language"]
+        text, allowed = t(lang, missing, sources=num(len(collect_sources()), lang), hours=num(HORIZON, lang))
+        return _finish(conn, question, u, lang, as_of, [Item(Line(kind="absence", text=text), allowed, [])],
+                       Candidates([], Searched([], as_of[:10], as_of[:10], 0)), rejected, meta, timings, t0, channel,
+                       profile, urow, read=t(lang, "read_as", reading=read_back(u, lang))[0])
     if (raw or not filed) and u["type"] in ("Q1", "Q3", "Q4", "Q5", "Q6", "other") and (
             files := unnamed_file(conn, question, profile, as_of)):  # "this proposal": the reader's newest files
         lang = language or u["language"]

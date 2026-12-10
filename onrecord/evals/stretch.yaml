@@ -68,3 +68,5 @@
 - {id: x-w5-neg-per-year, type: figure, lang: en, as_of: "2026-12-01T20:00:00Z", added: 2026-12-10, q: "How often are imbalance prices negative?", expect: ["Imbalance price below 0.00 EUR/MWh: 22 May 2024 to 31 December 2024"]}
 - {id: x-w5-this-file, type: clarify, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What does this proposal mean for us?", kinds: [], notice: "Which file do you mean?"}
 - {id: x-w5-this-file-fr, type: clarify, lang: fr, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "Que signifie cette proposition pour nous ?", kinds: [], notice: "De quel dossier parlez-vous ?"}
+- {id: x-w5-gap-afrr, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What were aFRR capacity prices last week?", kinds: [absence], expect: ["Not collected"]}
+- {id: x-w5-gap-winter, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-10, q: "What is the winter outlook for the Belgian grid?", kinds: [absence], expect: ["no winter or seasonal outlook"]}

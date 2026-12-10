@@ -621,6 +621,16 @@ read_price_stats: {en: "imbalance price figures", fr: "chiffres du prix de dés�
 read_outage_ranking: {en: "forced outage ranking", fr: "classement des arrêts forcés", nl: "rangschikking van gedwongen uitvallen", de: "Rangliste ungeplanter Ausfälle"}
 read_installed_mw: {en: "installed capacity", fr: "capacité installée", nl: "geïnstalleerd vermogen", de: "installierte Leistung"}
 read_figure: {en: "a figure", fr: "un chiffre", nl: "een cijfer", de: "eine Zahl"}
+gap_capacity:
+  en: "Not collected: aFRR and mFRR capacity prices are not in the record (Elia publishes them as Open Data; we do not collect them yet), so no other figure is shown in their place. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : les prix de capacité aFRR et mFRR ne sont pas dans le registre (Elia les publie en Open Data ; nous ne les collectons pas encore), donc aucun autre chiffre n'est montré à leur place. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: aFRR- en mFRR-capaciteitsprijzen staan niet in het register (Elia publiceert ze als Open Data; wij verzamelen ze nog niet), dus geen ander cijfer staat in hun plaats. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: aFRR- und mFRR-Kapazitätspreise sind nicht im Register (Elia veröffentlicht sie als Open Data; wir erfassen sie noch nicht), daher wird keine andere Zahl an ihrer Stelle gezeigt. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
+gap_season:
+  en: "Not collected: the record holds no winter or seasonal outlook. The Elia forecasts we collect cover the next {hours} hours only, and Elia's winter adequacy report is on elia.be, which we do not read by script. Looked in: the {sources} sources we collect, listed on the Sources page."
+  fr: "Non collecté : le registre ne contient aucune perspective hivernale ou saisonnière. Les prévisions d'Elia que nous collectons couvrent seulement les {hours} prochaines heures, et le rapport d'adéquation hivernale d'Elia est sur elia.be, que nous ne lisons pas par script. Cherché dans : les {sources} sources que nous collectons, listées sur la page Sources."
+  nl: "Niet verzameld: het register bevat geen winter- of seizoensvooruitzicht. De Elia-prognoses die we verzamelen dekken enkel de komende {hours} uur, en Elia's winterrapport over bevoorradingszekerheid staat op elia.be, dat we niet via script lezen. Gezocht in: de {sources} bronnen die we verzamelen, opgelijst op de pagina Sources."
+  de: "Nicht erfasst: das Register enthält keinen Winter- oder Saisonausblick. Die Elia-Prognosen, die wir erfassen, decken nur die nächsten {hours} Stunden ab, und Elias Winterbericht zur Versorgungssicherheit liegt auf elia.be, das wir nicht per Skript lesen. Gesucht in: den {sources} Quellen, die wir erfassen, aufgeführt auf der Seite Sources."
 which_file:
   en: "Which file do you mean? The latest for your product, reply 1, 2 or 3, or name the file:"
   fr: "De quel dossier parlez-vous ? Les plus récents pour votre produit, répondez 1, 2 ou 3, ou nommez le dossier :"

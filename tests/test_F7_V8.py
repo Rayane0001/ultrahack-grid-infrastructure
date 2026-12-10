@@ -1,6 +1,6 @@
 """F7 and V8: outside the record, say "not covered", where we looked, and offer to collect. People: refused."""
 import pytest
-from fakes import AS_OF, facts, fake_llm, understood
+from fakes import AS_OF, facts, fake_handler, fake_llm, understood
 
 from onrecord.ask import ask
 from onrecord.facts import parties
@@ -168,3 +168,24 @@ def test_a_date_that_does_not_exist_is_said_not_a_crash(db, monkeypatch):  # x-t
     a = ask("Why did prices spike on 30 February 2026?", conn=db, as_of=AS_OF)
     assert [x.kind for x in a.lines] == ["absence"]
     assert a.lines[0].text.startswith("There is no such date as 2026-02-30")
+
+
+def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
+    """Jury pass, 10 Dec 2026: "aFRR capacity prices" and "winter outlook" were answered with other data (the next 36
+    hours for winter). Said from the source registry: once a source holds it, the question goes to its handler."""
+    from onrecord.collect import sources
+    from onrecord.questions import route
+
+    seen = []
+    fake_handler(monkeypatch, db, n=1, seen=seen)
+    fake_llm(monkeypatch, understood("figure", metric="price_stats"), understood("figure", metric="grid_outlook"),
+             understood("other", language="nl"))
+    for q in ("What were aFRR capacity prices last week?", "What is the winter outlook for the grid?",
+              "Wat waren de aFRR-capaciteitsprijzen vorige maand?"):
+        [line] = ask(q, conn=db, as_of=AS_OF).lines
+        assert line.kind == "absence" and f" {len(sources())} " in line.text and not seen
+        assert line.text.startswith(("Not collected", "Niet verzameld"))
+    monkeypatch.setattr(route, "GAPS", [(route.GAPS[0][0], "gap_capacity", ("ods134",))])  # a source now holds it
+    fake_llm(monkeypatch, understood("figure", metric="price_stats"))
+    ask("What were aFRR capacity prices last week?", conn=db, as_of=AS_OF)
+    assert seen

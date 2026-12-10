@@ -145,6 +145,26 @@ def named(did: str, title: str) -> str:
         f"{'ACER ' * (authority == 'acer')}{number} {title}"
 
 
+# Data the record does not hold, asked live (jury pass, 10 Dec 2026: answered with other data, or with the next 36
+# hours for "winter"): (words, label, the sources.yaml entries that would hold it; once one exists, it is answered)
+GAPS = [(re.compile(r"capacit\w* (?:price|bid|auction|cost)|(?:a?FRR|mFRR|balancing) capacity|prix de (?:la )?capacit|"
+                    r"capacit[ée] (?:a?FRR|mFRR)|capaciteitsprij|capaciteitsveiling|capaciteitsbiedingen|"
+                    r"kapazitätspreis|regelleistungspreis|leistungspreis", re.I), "gap_capacity", ("ods206", "ods207")),
+        (re.compile(r"\b(?:winter|hiver|seasonal|saisonni\w*|seizoens?\w*|saison\w*)\b.{0,40}\b(?:outlook|adequacy|"
+                    r"forecast|perspectives?|prévisions?|adéquation|vooruitzicht\w*|prognose\w*|toereikendheid|"
+                    r"ausblick|versorgungssicherheit)|\b(?:outlook|adequacy|forecast|perspectives?|prévisions?|"
+                    r"vooruitzicht\w*|prognose\w*|ausblick)\b.{0,40}\b(?:winter|hiver|seasonal|saisonni\w*|"
+                    r"seizoen\w*|saison\w*)|\b(?:this|next|coming) winter\b|\bcet hiver\b|\bdeze winter\b|"
+                    r"\bdiesen winter\b", re.I), "gap_season", ())]
+
+
+def gap(question: str) -> str | None:
+    """The label of data the record does not collect that the question asks for, from the source registry."""
+    from onrecord.collect import sources
+
+    return next((key for rx, key, holds in GAPS if rx.search(question) and not set(holds) & set(sources())), None)
+
+
 # F15: a second reading by code, from words that name one question type; the model's reading is the other
 CUES = {
     "Q5": r"\bwho (?:supports?|opposes?|is (?:for|against))\b|\bqui (?:soutient|s'oppose|est (?:pour|contre))\b|"

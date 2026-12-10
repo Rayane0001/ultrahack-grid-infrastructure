@@ -41,6 +41,8 @@ ADVICE = re.compile(
     r"advies|adviseer\w*|aanbevel\w*|aanrad\w*|moeten we|wat als|als we|goed idee|wat denk\w*|(?:uw|jouw) mening|"
     r"empfehl\w*|sollten wir|was wäre,? wenn|wenn wir|gute idee|was denk\w*|einschätzung)\b", re.I)
 FOLLOW_UP_WORDS = 6
+CARRY_WORDS = 8  # F11: a longer question carries the previous one's company, file or period only if it points back
+BACK = re.compile(r"\b(?:they|them|their|ils|elles|leurs?|zij|hun|ihnen)\b", re.I)
 BRIEF = ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6")
 
 
@@ -94,10 +96,13 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     else:
         u = llm.understand(question, as_of, prev and prev["question"])
         meta.append(u.pop("_meta"))
-        if u["follow_up"] and prev:  # F11: one level of memory
-            u = {**prev["understood"], **{k: v for k, v in u.items()
+        if u["follow_up"] and prev and (len(question.split()) <= CARRY_WORDS or BACK.search(question)):  # F11: one
+            u = {**prev["understood"], **{k: v for k, v in u.items()  # level of memory, for a short follow-up only
                                            if v is not None and not (k == "type" and v == "other")}}
         else:
+            if prev and u.get("party") and u["party"] == prev["understood"].get("party") \
+                    and not set(parties.norm(u["party"]).split()) & set(parties.norm(question).split()):
+                u = {**u, "party": None}  # the last company leaked into a new question (Engie, jury pass 10 Dec 2026)
             raw = u["type"]
     if bad := next((x for x in (u.get("period_from"), u.get("period_to")) if x and not _instant(x)), None):
         text, allowed = t(u["language"], "no_such_day", day=bad[:10])  # "30 February 2026": the model wrote it as

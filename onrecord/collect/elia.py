@@ -67,6 +67,8 @@ DATASETS = {
                    select="deliverydate as datetime,tenderdate,capacitybiddeliveryperiod,regulationdirection,"
                           "sum(mfrrstdawardedvolume) as mw,sum(mfrrstdawardedvolume*mfrrstdcapbidprice) as eur,"
                           "max(mfrrstdcapbidprice) as pmax"),
+    # Belgium's day-ahead net position (MW, exports positive), public the day before: visible by its day's start
+    "ods023": dict(key=["datetime"], time="datetime", select="datetime,implicitnetposition", by_day=True),
     "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
                    published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
 }
@@ -99,8 +101,8 @@ def history_visible(ds: str, row: dict) -> str:
         return cfg["published"]
     if ds == "ods202":
         return utc(row["lastupdated"])
-    if ds == "ods179":  # Belgian calendar day of listing
-        day = datetime.fromisoformat(row["date"]).astimezone(ZoneInfo("Europe/Brussels")).date()
+    if ds == "ods179" or cfg.get("by_day"):  # Belgian calendar day of listing; a day-ahead result: by its day's start
+        day = datetime.fromisoformat(row.get("date") or row["datetime"]).astimezone(ZoneInfo("Europe/Brussels")).date()
         return utc(datetime.combine(day, datetime.min.time(), ZoneInfo("Europe/Brussels")).isoformat())
     if cfg["time"] == "datetime":
         return utc((datetime.fromisoformat(row["datetime"]) + LAG).isoformat())

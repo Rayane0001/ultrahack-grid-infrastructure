@@ -100,6 +100,16 @@ ods206:
   terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
   terms_checked: 2026-12-10
 
+ods023:
+  collector: elia
+  kind: dataset
+  title: "Day-ahead implicit net position of Belgium (exports positive, imports negative)"
+  url: https://opendata.elia.be/explore/dataset/ods023/
+  languages: [en]
+  cadence: daily
+  terms: "CC BY 4.0, credit 'Elia Open Data'. API documented on the portal; robots.txt Disallow /api/ addresses crawlers, scheduled calls with a client name per decision 14.5; stop on Elia's objection."
+  terms_checked: 2026-12-10
+
 ods212:
   collector: elia
   kind: dataset

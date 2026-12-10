@@ -447,10 +447,10 @@ Setup:
 
 ## 13. Demo and deliverables
 
-Demo:
+Demo (a recorded video embedded in the `.pptx`: no team computer is projected, organisers on 10 Dec, `context.md` "Pitch"):
 1. The real journal since deployment: what it collected, said, kept silent (M7).
 2. 9 Nov replayed with only what was public at each instant: Tihange 3 notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh; the press two days later.
-3. In the Q&A a juror asks out loud, on the date and company of their choice; we type it on the projected page. QR code on the last slide and in the deck for later.
+3. A question we did not write, asked by someone outside the team (a mentor or an Elia expert, 10 Dec) and typed on the deployed service. In the Q&A a juror asks out loud, on the date and company of their choice; a teammate types it on a phone in hand and reads the three lines out. QR code on the last slide.
 4. A trick question: "nothing found, here is where I looked".
 5. The predictions logged on current consultations (P5): "you hold the real responses".
 6. The scoreboard, failures included.
@@ -458,7 +458,7 @@ Demo:
 | Deliverable (brief) | Requirements | What is shown |
 |---|---|---|
 | Working demonstrator on live public data | O1, D1, P1, P2, M7 | The running service, today's journal, live alert precision |
-| Live demo, including unprepared questions | S4, Q1–Q6, D8, V8 | A juror's question typed live on the projected page; the jury picks date and company; a trick question |
+| Live demo, including unprepared questions | S4, Q1–Q6, D8, V8 | In the video, a question asked by someone outside the team and a trick question; in the Q&A, a juror's question answered from a phone in hand, the jury picks date and company |
 | Overview of sources, refresh, self-verification | D2, D7, D9, V1–V10, M2, M3 | Sources view (age, cadence, terms), the receipt, the scoreboard |
 | Daily operations: hosting, cost, maintenance | O2, O6 | One page with measured figures, and the health page |
 | Code and README | O3, O4 | Repo handed over; install redone on a clean machine |

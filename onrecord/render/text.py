@@ -75,8 +75,8 @@ def notes(line: Line, lang: str, web: bool = False) -> list[str]:
     if line.age_months and (line.old or not web):
         out.append(age(line, lang))
     if (s := line.source) and s.stale_since:
-        since = day(s.stale_since, lang) if s.stale_since != "never" else "-"
-        out.append(t(lang, "stale", source=s.title, since=since)[0])
+        out.append(t(lang, "stale_never", source=s.title)[0] if s.stale_since == "never" else
+                   t(lang, "stale_read", source=s.title, since=when(s.stale_since, lang))[0])
     if s and s.dead_link:
         out.append(word(lang, "dead_link"))
     return out

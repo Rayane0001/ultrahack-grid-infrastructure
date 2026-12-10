@@ -64,6 +64,12 @@ profile_read:
   de: "Produkt aus Ihrer Frage gelesen: {label}. Antworten Sie \"Profil\" und Ihr Produkt, um es zu behalten."
 collecting: {en: "Collecting public sources about {topic}; the answer will follow here.", fr: "Collecte de sources publiques sur {topic} ; la réponse suivra ici.", nl: "Publieke bronnen over {topic} worden verzameld; het antwoord volgt hier.", de: "Öffentliche Quellen zu {topic} werden gesammelt; die Antwort folgt hier."}
 stale: {en: "{source} not up to date since {since}.", fr: "{source} pas à jour depuis le {since}.", nl: "{source} niet bijgewerkt sinds {since}.", de: "{source} nicht aktuell seit {since}."}
+stale_read:  # D7 under a line: the last successful read, date and time (a bare "since 10 December" read as today)
+  en: "{source} last read {since}: rows published after that are not in this answer."
+  fr: "{source} lu pour la dernière fois le {since} : les données publiées depuis ne sont pas dans cette réponse."
+  nl: "{source} laatst gelezen op {since}: gegevens die daarna verschenen, staan niet in dit antwoord."
+  de: "{source} zuletzt gelesen am {since}: danach veröffentlichte Daten fehlen in dieser Antwort."
+stale_never: {en: "{source} has never been read successfully.", fr: "{source} n'a encore jamais été lu avec succès.", nl: "{source} is nog nooit met succes gelezen.", de: "{source} wurde noch nie erfolgreich gelesen."}
 summary_ours: {en: summary (ours), fr: résumé (le nôtre), nl: samenvatting (de onze), de: Zusammenfassung (unsere)}
 age: {en: "source {months} months old", fr: "source vieille de {months} mois", nl: "bron van {months} maanden oud", de: "Quelle {months} Monate alt"}
 dead_link:

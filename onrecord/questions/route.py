@@ -40,6 +40,8 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
+    if stats(u, question, as_of):  # "above 1,000 EUR/MWh in 2026 vs 2025", "BE vs FR day-ahead last week": counted
+        return {**u, "type": "figure", "metric": "price_stats", "country": "BE"}  # by code (jury pass, 10 Dec 2026)
     if u["type"] == "Q6" and not u.get("party") and u.get("metric"):  # no company to forecast: the figure it named
         return {**u, "type": "figure"}  # (the VM's model read "what is critical on the grid right now?" as Q6)
     if u["type"] == "figure" and WEATHER.search(question) and not OUTLOOK.search(question):
@@ -92,6 +94,21 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     if u["type"] == "Q1" and unfollowed(u.get("topic")):
         return {**u, "type": "other", "news_on": True}  # what's new on a subject: its facts, not a poem's
     return u
+
+RESERVES = re.compile(r"\b(?:a?FRR|mFRR|FCR|capacit\w*|r[ée]serv\w*)", re.I)  # not imbalance or day-ahead prices
+
+
+def stats(u: dict, question: str, as_of: str) -> bool:
+    """A count, average or comparison of past imbalance or day-ahead prices, which counts.py computes."""
+    q = question
+    if u["type"] not in ("Q1", "Q2", "figure", "other") or u.get("party") or RESERVES.search(q) \
+            or u.get("metric") in ("spike_risk", "grid_outlook", "critical_now") \
+            or (u.get("period_from") or "") > as_of or not (PRICES.search(q) or counts.DAYAHEAD.search(q)):
+        return False
+    asks = counts.STATS.search(q) or counts.VERSUS.search(q)
+    return bool(counts.DAYAHEAD.search(q) and (asks or u.get("period_from")) or asks and (
+        counts.threshold(q) or counts.VERSUS.search(q) or len(set(re.findall(r"\b20[12]\d\b", q))) > 1))
+
 
 # F15: a second reading by code, from words that name one question type; the model's reading is the other
 CUES = {

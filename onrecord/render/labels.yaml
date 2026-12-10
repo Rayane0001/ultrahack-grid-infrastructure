@@ -516,6 +516,42 @@ count_none:
   fr: "{source} n'a aucune ligne pour cela du {start} au {end}."
   nl: "{source} heeft hiervoor geen rij van {start} tot {end}."
   de: "{source} hat dafür keine Zeile vom {start} bis {end}."
+count_above: {en: above, fr: au-dessus de, nl: boven, de: über}
+count_below: {en: below, fr: en dessous de, nl: onder, de: unter}
+count_seg: {en: "{period}: {n} of the {total} quarter-hours", fr: "{period} : {n} des {total} quarts d'heure", nl: "{period}: {n} van de {total} kwartieren", de: "{period}: {n} der {total} Viertelstunden"}
+count_seg_none: {en: "{period}: no row stored", fr: "{period} : aucune ligne enregistrée", nl: "{period}: geen rij opgeslagen", de: "{period}: keine Zeile gespeichert"}
+count_threshold:
+  en: "Imbalance price {op} {value}: {segments}."
+  fr: "Prix de déséquilibre {op} {value} : {segments}."
+  nl: "Onbalansprijs {op} {value}: {segments}."
+  de: "Ausgleichsenergiepreis {op} {value}: {segments}."
+count_da_seg:
+  en: "{period} ({n} hours): average {mean}, highest {high} on {high_at}, lowest {low}, {neg} hours below zero"
+  fr: "{period} ({n} heures) : moyenne {mean}, maximum {high} le {high_at}, minimum {low}, {neg} heures sous zéro"
+  nl: "{period} ({n} uren): gemiddeld {mean}, hoogst {high} op {high_at}, laagst {low}, {neg} uren onder nul"
+  de: "{period} ({n} Stunden): Durchschnitt {mean}, Höchstwert {high} am {high_at}, Tiefstwert {low}, {neg} Stunden unter null"
+count_da:
+  en: "Day-ahead price, {zone}, per hour: {segments}."
+  fr: "Prix day-ahead, {zone}, par heure : {segments}."
+  nl: "Day-aheadprijs, {zone}, per uur: {segments}."
+  de: "Day-Ahead-Preis, {zone}, je Stunde: {segments}."
+count_da_gap:
+  en: "Over these hours, {a} averaged {gap} {more} than {b}."
+  fr: "Sur ces heures, {a} a été en moyenne {gap} {more} que {b}."
+  nl: "Over deze uren lag {a} gemiddeld {gap} {more} dan {b}."
+  de: "In diesen Stunden lag {a} im Schnitt {gap} {more} als {b}."
+gap_more: {en: higher, fr: plus haut, nl: hoger, de: höher}
+gap_less: {en: lower, fr: plus bas, nl: lager, de: niedriger}
+premise_negative:
+  en: "No negative price {period}: the lowest imbalance price was {low} on {low_at}{dayahead}."
+  fr: "Aucun prix négatif {period} : le prix de déséquilibre le plus bas a été {low} le {low_at}{dayahead}."
+  nl: "Geen negatieve prijs {period}: de laagste onbalansprijs was {low} op {low_at}{dayahead}."
+  de: "Kein negativer Preis {period}: der niedrigste Ausgleichsenergiepreis war {low} am {low_at}{dayahead}."
+premise_dayahead:
+  en: ", the lowest day-ahead price in Belgium {low}"
+  fr: ", le prix day-ahead le plus bas en Belgique {low}"
+  nl: ", de laagste day-aheadprijs in België {low}"
+  de: ", der niedrigste Day-Ahead-Preis in Belgien {low}"
 # Hourly report (Q10)
 q10_nothing: {en: "Nothing new since {since}; checked: {sources}.", fr: "Rien de nouveau depuis le {since} ; vérifié : {sources}.", nl: "Niets nieuws sinds {since}; gecontroleerd: {sources}.", de: "Nichts Neues seit {since}; geprüft: {sources}."}
 q10_sources: {en: "registers, CREG and ACER files, Elia Open Data, press, weather warnings", fr: "registres, dossiers CREG et ACER, Elia Open Data, presse, avertissements météo", nl: "registers, CREG- en ACER-dossiers, Elia Open Data, pers, weerwaarschuwingen", de: "Register, CREG- und ACER-Verfahren, Elia Open Data, Presse, Wetterwarnungen"}

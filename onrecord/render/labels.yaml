@@ -582,6 +582,7 @@ clarify:
   fr: "Je peux lire votre question de deux façons. Répondez 1 ou 2 :"
   nl: "Ik kan uw vraag op twee manieren lezen. Antwoord 1 of 2:"
   de: "Ich kann Ihre Frage auf zwei Arten lesen. Antworten Sie 1 oder 2:"
+age_ago: {en: "{age} ago", fr: "il y a {age}", nl: "{age} geleden", de: "vor {age}"}
 age_words: {en: "published {age} ago", fr: "publié il y a {age}", nl: "{age} geleden gepubliceerd", de: "vor {age} veröffentlicht"}
 age_months_n: {en: "{n} months", fr: "{n} mois", nl: "{n} maanden", de: "{n} Monaten"}
 age_month_1: {en: "1 month", fr: "1 mois", nl: "1 maand", de: "1 Monat"}

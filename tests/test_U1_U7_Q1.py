@@ -183,3 +183,15 @@ def test_each_kind_in_turn_in_the_first_three(week, db):  # h-q1-fr-imbalance: 3
     db.commit()
     first = [q1._kind(i.facts[0]) for i in shown(db, "storage").items[:3]]
     assert first == ["change", "outage", "change"]
+
+
+def test_on_the_page_the_product_is_asked_after_the_answer_with_one_tap_each(db, monkeypatch):  # U7, 360 px
+    from onrecord.render.text import html_lines
+
+    db.execute("INSERT INTO user (id, channel) VALUES ('web:1', 'web')")
+    db.commit()
+    fake_llm(monkeypatch, understood("Q1"))
+    out = html_lines(askm.ask(Q1, conn=db, user="web:1", as_of=AS_OF))
+    assert 'class="notice"' not in out
+    assert out.index('class="receipt"') > out.index('profile-pick') > out.index("</ol>")
+    assert 'name="q" value="profile storage"' in out

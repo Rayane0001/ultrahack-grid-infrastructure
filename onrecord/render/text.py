@@ -7,6 +7,7 @@ from urllib.parse import parse_qsl, urlencode
 from onrecord.answer import Answer, Line, Searched
 from onrecord.render import LANGS, day, local, num, t, word
 from onrecord.render import analysis as block
+from onrecord.tags import profiles
 from onrecord.verify import NUMBER
 
 ELIA_API = "https://opendata.elia.be/api/explore/"
@@ -48,6 +49,15 @@ def age(line: Line, lang: str) -> str:
     return f"{word(lang, 'old_source')} · {said}" if line.old else said
 
 
+def fresh_age(line: Line, lang: str) -> str:
+    """V11 on the page: ' · 10 months ago' beside the publication date; an old source keeps its flag."""
+    if not line.age_months or line.old:
+        return ""
+    n = word(lang, "age_month_1") if line.age_months == 1 else t(lang, "age_months_n", n=line.age_months)[0] \
+        if line.age_months < 24 else t(lang, "age_years_n", n=line.age_months // 12)[0]
+    return f" · {t(lang, 'age_ago', age=n)[0]}"
+
+
 def read(a: Answer) -> list[str]:
     """F14 for text surfaces: how the question was read, and how to correct it."""
     return [f"{a.read} {word(a.language, 'read_fix')}"] if a.read else []
@@ -58,10 +68,11 @@ def choices(a: Answer) -> list[str]:
     return [f"{i}. {c}" for i, c in enumerate(a.choices or [], 1)]
 
 
-def notes(line: Line, lang: str) -> list[str]:
-    """Flags under a line: why for you (U6), age (V11), collection down (D7), dead link (V4)."""
+def notes(line: Line, lang: str, web: bool = False) -> list[str]:
+    """Flags under a line: why for you (U6), age (V11), collection down (D7), dead link (V4). web: a fresh source's
+    age is said beside its date instead (one row less on a phone)."""
     out = [f"{word(lang, 'why')}: {line.why}"] if line.why else []
-    if line.age_months:
+    if line.age_months and (line.old or not web):
         out.append(age(line, lang))
     if (s := line.source) and s.stale_since:
         since = day(s.stale_since, lang) if s.stale_since != "never" else "-"
@@ -196,7 +207,12 @@ def folded(line: Line, lang: str) -> str:
 def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
     """bare: the lines alone (a view of /ahead), without the notice, the offer of the brief and the receipt.
     web: on the page, where the ask box is (an email says how to correct the reading in words instead)."""
-    lang, out = a.language, [f'<p class="notice">{html.escape(a.notice)}</p>'] if a.notice and not bare else []
+    lang, notice, pick = a.language, a.notice, False
+    hint = t(lang, "no_profile", profiles=", ".join(profiles()))[0]
+    if web and notice and hint in notice:  # U7 on the page: one tap per product, under the answer, not above it
+        notice = notice.replace(hint, "").replace(t(lang, "first_contact")[0], "").strip()
+        pick = True
+    out = [f'<p class="notice">{html.escape(notice)}</p>'] if notice and not bare else []
     if a.read and not bare:  # F14: the box above still holds the question, to say it otherwise
         fix = f'<a href="#q">{word(lang, "read_fix_web")}</a>' if web else html.escape(word(lang, "read_fix"))
         out.insert(0, f'<p class="read">{html.escape(a.read)} {fix}</p>')
@@ -212,10 +228,10 @@ def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
         csv = (f' · <a href="{html.escape(rows, quote=True)}">{word(lang, "rows_csv")}</a>'
                if (rows := rows_csv(line.query)) else "")
         src = (f'<div class="src"><a href="{html.escape(s.url, quote=True)}">{html.escape(s.title)}</a> · '
-               f'{word(lang, "published")} {day(s.published, lang)}{csv}</div>') if s else ""
+               f'{word(lang, "published")} {day(s.published, lang)}{fresh_age(line, lang)}{csv}</div>') if s else ""
         summary = f'<div class="summary">{word(lang, "summary_ours")}: {html.escape(line.summary)}</div>' \
             if line.summary else ""
-        flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang))
+        flags = "".join(f'<div class="flag">{html.escape(n)}</div>' for n in notes(line, lang, web=True))
         out.append(f'<li class="line {line.kind}">{stamp(line, lang)}<div class="what">'
                    f'<span class="kind">{word(lang, line.kind)}</span> '
                    f'{folded(line, lang)}{summary}{src}{flags}</div></li>')
@@ -231,6 +247,11 @@ def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
     if a.left_out:  # U8: folded, never a fourth line
         out.append(f'<details class="left-out"><summary>{word(lang, "more")}</summary>'
                    f'{html.escape(a.left_out)}</details>')
+    if pick:
+        out.append('<form class="more profile-pick" method="post" action="/ask">'
+                   f'<span>{html.escape(t(lang, "first_contact")[0])}</span>' + "".join(
+                       f'<button name="q" value="profile {k}">{html.escape(p["label"])}</button>'
+                       for k, p in profiles().items()) + "</form>")
     out.append(f'<p class="receipt">{html.escape(receipt(a))}</p>')
     return "\n".join(out)
 

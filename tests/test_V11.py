@@ -49,3 +49,16 @@ def test_age_in_words_per_language():
     assert age(line, "fr") == "source ancienne · publié il y a 2 ans"
     assert age(Line(kind="fact", text="x", age_months=1), "de") == "vor 1 Monat veröffentlicht"
     assert age(Line(kind="fact", text="x", age_months=14), "nl") == "14 maanden geleden gepubliceerd"
+
+
+def test_on_the_page_the_age_joins_the_date_and_only_an_old_source_gets_a_box():  # 360 px: one row less per line
+    from onrecord.answer import Answer, Line, Receipt, Source
+    from onrecord.render.text import html_lines
+
+    src = Source(title="CREG", url="https://x", published="2026-02-05", first_seen="2026-02-05")
+    lines = [Line(kind="quote", text="a", source=src, age_months=10), Line(kind="fact", text="b", source=src,
+                                                                            age_months=30, old=True)]
+    out = html_lines(Answer(type="Q5", language="en", as_of=AS_OF, lines=lines, searched=SEARCHED,
+                            receipt=Receipt()))
+    assert "published 5 February 2026 · 10 months ago</div>" in out
+    assert out.count('class="flag"') == 1 and "old source · published 2 years ago" in out

@@ -260,11 +260,14 @@ def audit(conn, a: Answer, names) -> list[str]:
 def check(conn, c: dict, a: Answer, names) -> list[str]:
     expect = {k: v for k, v in c.items() if k != "type" or not c["family"].startswith("trap")}  # a trap: its outcome
     wrong = run.check(expect, a, brief=True) + audit(conn, a, names)  # asked as the full brief
+    family = {r[0] for r in conn.execute(  # Q4: a group's brief holds its entities ('Illwerke' and 'illwerke vkw AG')
+        "SELECT p.id FROM party p, party q WHERE q.id = ? AND p.name LIKE q.name || ' %'", (c["party"],))} \
+        if "party" in c else set()
     for x in a.lines:
         for f in rows(conn, x):
             if "dossier" in c and f["kind"] in ("step", "quote") and f["dossier_id"] != c["dossier"]:
                 wrong.append(f"line from another file: {f['dossier_id']}")
-            if "party" in c and f["party_id"] not in (None, c["party"]) \
+            if "party" in c and f["party_id"] not in (None, c["party"], *family) \
                     and c["party"] not in f["payload"].get("parties", []):
                 wrong.append(f"line about another party: {f['party_id']}")
             ahead = f["kind"] == "step" and f["payload"]["step"] == "next_step"  # Q1's last line: what comes next

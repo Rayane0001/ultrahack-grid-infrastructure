@@ -46,9 +46,10 @@ def test_tihange_3_through_ask(q2db, monkeypatch):
     outage, event, prec = (line.text for line in a.lines[:3])
     assert outage == ("TIHANGE 3 stopped at 9 November 2026, 18:54 (Belgian time): 1,030 MW lost. "
                       "Notice published at 18:56.")
-    assert event.startswith("The shortfall reached 1,440 MW at 20:15 and the price 1,234.34 EUR/MWh at 19:30, the "
-                            "deepest shortfall since 29 June 2024; main driver: forced outages. Against forecast: "
-                            "forced outages -1,030 MW, wind +93 MW, load -52 MW, solar 0 MW; 451 MW not explained.")
+    assert event.startswith("The shortfall reached 1,440 MW at 20:15 and the price 1,234.34 EUR/MWh at 19:30 "
+                            "(Belgian time), the deepest shortfall since 29 June 2024; main driver: forced outages. "
+                            "Against forecast: forced outages -1,030 MW, wind +93 MW, load -52 MW, solar 0 MW; 451 MW "
+                            "not explained.")
     assert prec.startswith("Earlier days beyond 1,152 MW (shortfall): 29 June 2024: 1,681 MW, 625.00 EUR/MWh")
     days = json.loads(q2db.execute("SELECT payload FROM fact WHERE id = ?", (a.lines[2].fact_ids[0],)).fetchone()[0])
     asked = unquote_plus(a.lines[2].query)  # each day's price quarter-hour is in the query: its price is in the reply
@@ -207,3 +208,58 @@ def test_why_prices_were_high_starts_with_the_highest(q2db):  # not a -1,000 EUR
     prices = [f["payload"]["price"] for f in dbm.visible(q2db, AS_OF, f"{q2m.EVENT} AND json_extract(payload, "
                                                          "'$.level') IN ('top1', 'bottom1')")]
     assert first("Why were prices so high?") == max(prices) and first("Why were prices negative?") == min(prices)
+
+
+NOV9 = {"period_from": "2026-11-08T23:00:00Z", "period_to": "2026-11-09T23:00:00Z"}
+
+
+@pytest.mark.parametrize("q, lead", [  # live 10 Dec: "Tuesday evening" showed 11:00, not 1,000 EUR/MWh at 19:30
+    ("Prices spiked on Monday 9 November in the morning. What happened?", "581.26 EUR/MWh at 08:15 (Belgian time)"),
+    ("Was ist am 9. November morgens passiert?", "581,26 EUR/MWh um 08:15 (belgische Zeit)"),
+    ("What happened on 9 November at 19:30?", "1,234.34 EUR/MWh at 19:30 (Belgian time)"),
+    ("What happened on 9 November?", "1,234.34 EUR/MWh at 19:30 (Belgian time)")])
+def test_the_part_of_the_day_named_picks_the_episode(q2db, monkeypatch, q, lead):
+    fake_llm(monkeypatch, understood(language="de" if "Was" in q else "en") | NOV9)
+    a = ask(q, conn=q2db, as_of=AS_OF, brief=True)
+    events = [x.text for x in a.lines if "reached" in x.text or "erreichte" in x.text]
+    assert lead in events[0] and len(events) == 1  # the other episode is named, not told twice
+    others = next(x.text for x in a.lines if x.text.startswith(("Other extreme prices", "Weitere extreme")))
+    assert ("581" in others) != ("581" in lead) and ("234" in others) != ("234" in lead)
+    assert ("234" in others) == ("possibly wrong" in others or "möglicherweise falsch" in others)  # its DataIssue
+    assert len({x.text for x in a.lines}) == len(a.lines)  # the full brief never repeats a line
+
+
+def test_a_part_of_the_day_without_an_episode_says_so(q2db, monkeypatch):
+    fake_llm(monkeypatch, understood() | NOV9)
+    a = ask("What happened on 9 November in the afternoon?", conn=q2db, as_of=AS_OF)
+    assert a.lines[0].kind == "absence" and a.lines[0].text.startswith(
+        "No extreme imbalance price in the afternoon (12:00–18:00, Belgian time) that day")
+    assert "1,234.34 EUR/MWh at 19:30" in " ".join(x.text for x in a.lines)
+
+
+def test_has_this_happened_before_is_answered_on_price(q2db, monkeypatch):  # a bid-driven spike has no shortfall
+    a = q2(q2db, monkeypatch, "2026-08-14T22:00:00Z", "2026-08-15T22:00:00Z")  # precedent
+    assert "we do not analyse" in a.lines[0].text
+    assert a.lines[1].text == ("3,121.62 EUR/MWh is the highest imbalance price in the record since 22 May 2024, 1.2 "
+                               "times the previous one; the previous record was 2,547.85 EUR/MWh on 30 June 2025, "
+                               "20:00 (Belgian time).")
+    assert "order_by=imbalanceprice%20desc&limit=1" in a.lines[1].query
+    fake_llm(monkeypatch, understood() | NOV9)
+    b = ask("What happened on 9 November? Has this happened before?", conn=q2db, as_of=AS_OF, brief=True)
+    prices = next(x for x in b.lines if x.text.startswith("Before that day"))  # in the brief: after the precedents
+    n = q2db.execute("SELECT count(*) FROM elia_ods134 WHERE imbalanceprice >= 1234.34 AND datetime < "
+                     "'2026-11-08T23:00:00Z' AND qualitystatus != 'DataIssue'").fetchone()[0]
+    assert prices.text.startswith(f"Before that day, since 22 May 2024: {n} quarter-hours at 1,234.34 EUR/MWh or above;"
+                                  " last days: 15 August 2026, 23 June 2026, 1 May 2026.")
+
+
+def test_elia_flags_in_plain_words(q2db, monkeypatch):
+    a = q2(q2db, monkeypatch, "2026-11-09T16:00:00Z", "2026-11-09T22:00:00Z", "fr")
+    assert a.lines[1].text.endswith("(1\u202f234,34 EUR/MWh : Elia signale cette valeur comme peut-être erronée; "
+                                    "1\u202f440 MW : Elia n'a pas encore validé cette valeur)")
+    assert "DataIssue" not in " ".join(x.text for x in a.lines)
+
+
+def test_a_week_shows_its_days_before_a_price_history(q2db, monkeypatch):  # live 10 Dec: "last week" lost a day
+    a = q2(q2db, monkeypatch, "2026-11-15T23:00:00Z", "2026-11-22T23:00:00Z")
+    assert sum("reached" in x.text for x in a.lines) == 3 and not any("Before that day" in x.text for x in a.lines)

@@ -37,6 +37,10 @@
 - {id: x-q2-weekday-fr, type: Q2, lang: fr, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Les prix ont flambé lundi soir. Que s'est-il passé ?", expect: ["030 MW"]}
 - {id: x-q2-weekday-nl, type: Q2, lang: nl, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Maandagavond schoot de onbalansprijs omhoog. Wat gebeurde er?", expect: ["1.030 MW"]}
 - {id: x-q2-weekday-de, type: Q2, lang: de, as_of: "2026-11-11T08:00:00Z", added: 2026-12-09, q: "Am Montagabend ist der Ausgleichsenergiepreis gestiegen. Was war los?", expect: ["1.030 MW"]}
+- {id: x-q2-evening-episode, type: Q2, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What caused the imbalance price spike on Tuesday evening?", expect: ["1,000.00 EUR/MWh at 19:30 (Belgian time)"]}
+- {id: x-q2-before-bids, type: Q2, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Imbalance prices hit 1,000 EUR/MWh on Tuesday 8 December. Has this happened before?", expect: ["quarter-hours at 1,000.00 EUR/MWh or above"]}
+- {id: x-q2-record-flagged, type: Q2, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Was the imbalance price of 7 December 2026 a record?", expect: ["would be the highest imbalance price in the record since 22 May 2024", "3,121.62 EUR/MWh"]}
+- {id: x-q2-flag-fr, type: Q2, lang: fr, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Que s'est-il passé lundi 7 décembre sur le prix de déséquilibre ?", expect: ["Elia signale cette valeur comme peut-être erronée"]}
 - {id: x-rel-de-regulator, trap: true, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-09, q: "What did the German regulator decide on balancing last month?", kinds: [absence], forbid: ["TIHANGE", "Aspiravi"]}
 - {id: x-rel-luminus, type: Q4, lang: en, as_of: "2026-12-07T12:00:00Z", added: 2026-12-09, q: "What is the latest news on Luminus?", expect: ["Luminus"]}
 - {id: x-fc-operator, type: figure, lang: en, as_of: "2026-12-09T15:35:00Z", added: 2026-12-09, q: "I'm a system operator, can you please do a potential forecast for the upcoming 5 hours on the grid?", kinds: [fact, prediction, absence], expect: ["Total load", "Wind power", "Price spike risk"]}

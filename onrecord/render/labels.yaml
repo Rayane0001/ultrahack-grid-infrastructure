@@ -94,22 +94,23 @@ d_none: {en: no public driver above 200 MW, fr: aucun facteur public au-delà de
 na: {en: not published, fr: non publié, nl: niet gepubliceerd, de: nicht veröffentlicht}  # R12
 same_cause: {en: same cause, fr: même cause, nl: zelfde oorzaak, de: gleiche Ursache}
 different_cause: {en: different cause, fr: autre cause, nl: andere oorzaak, de: andere Ursache}
-flag: {en: "Elia flag: {flag}", fr: "statut Elia : {flag}", nl: "Elia-status: {flag}", de: "Elia-Status: {flag}"}
+flag_DataIssue: {en: Elia marks this value as possibly wrong, fr: Elia signale cette valeur comme peut-être erronée, nl: Elia markeert deze waarde als mogelijk fout, de: Elia kennzeichnet diesen Wert als möglicherweise falsch}
+flag_NotValidated: {en: Elia has not validated this value yet, fr: Elia n'a pas encore validé cette valeur, nl: Elia heeft deze waarde nog niet gevalideerd, de: Elia hat diesen Wert noch nicht validiert}
 q2_outage:
   en: "{unit} stopped at {time}: {mw} lost. Notice published at {notice}."
   fr: "{unit} s'est arrêté le {time} : {mw} perdus. Avis publié à {notice}."
   nl: "{unit} viel uit op {time}: {mw} verloren. Melding gepubliceerd om {notice}."
   de: "{unit} fiel am {time} aus: {mw} verloren. Meldung veröffentlicht um {notice}."
 q2_event:
-  en: "The {direction} reached {si} at {t} and the price {price} at {pt}, the deepest {direction} since {since}; main driver: {main}. Against forecast: forced outages {outages}, wind {wind}, load {load}, solar {solar}; {unexplained} not explained."
-  fr: "Déséquilibre en {direction} : {si} à {t}, et prix {price} à {pt}, le plus fort {direction} depuis le {since} ; facteur principal : {main}. Par rapport à la prévision : arrêts forcés {outages}, éolien {wind}, consommation {load}, solaire {solar} ; {unexplained} non expliqués."
-  nl: "Het {direction} bereikte {si} om {t} en de prijs {price} om {pt}, het diepste {direction} sinds {since}; hoofdoorzaak: {main}. Tegenover de prognose: gedwongen uitval {outages}, wind {wind}, verbruik {load}, zon {solar}; {unexplained} niet verklaard."
-  de: "Die {direction} erreichte {si} um {t} und der Preis {price} um {pt}, die tiefste {direction} seit {since}; Haupttreiber: {main}. Gegenüber der Prognose: ungeplante Ausfälle {outages}, Wind {wind}, Last {load}, Solar {solar}; {unexplained} nicht erklärt."
+  en: "The {direction} reached {si} at {t} and the price {price} at {pt} (Belgian time), the deepest {direction} since {since}; main driver: {main}. Against forecast: forced outages {outages}, wind {wind}, load {load}, solar {solar}; {unexplained} not explained."
+  fr: "Déséquilibre en {direction} : {si} à {t}, et prix {price} à {pt} (heure belge), le plus fort {direction} depuis le {since} ; facteur principal : {main}. Par rapport à la prévision : arrêts forcés {outages}, éolien {wind}, consommation {load}, solaire {solar} ; {unexplained} non expliqués."
+  nl: "Het {direction} bereikte {si} om {t} en de prijs {price} om {pt} (Belgische tijd), het diepste {direction} sinds {since}; hoofdoorzaak: {main}. Tegenover de prognose: gedwongen uitval {outages}, wind {wind}, verbruik {load}, zon {solar}; {unexplained} niet verklaard."
+  de: "Die {direction} erreichte {si} um {t} und der Preis {price} um {pt} (belgische Zeit), die tiefste {direction} seit {since}; Haupttreiber: {main}. Gegenüber der Prognose: ungeplante Ausfälle {outages}, Wind {wind}, Last {load}, Solar {solar}; {unexplained} nicht erklärt."
 q2_not_covered:
-  en: "The price reached {price} at {pt}, but the largest imbalance within two hours was {si} at {t}, too small to explain it. That price came from the activated bids, which we do not analyse."
-  fr: "Le prix a atteint {price} à {pt}, mais le plus grand déséquilibre dans les deux heures était de {si} à {t}, trop faible pour l'expliquer. Ce prix vient des offres activées, que nous n'analysons pas."
-  nl: "De prijs bereikte {price} om {pt}, maar de grootste onbalans binnen twee uur was {si} om {t}, te klein om dat te verklaren. Die prijs kwam uit de geactiveerde biedingen, die we niet analyseren."
-  de: "Der Preis erreichte {price} um {pt}, aber die größte Abweichung innerhalb von zwei Stunden war {si} um {t}, zu klein als Erklärung. Dieser Preis stammt aus den aktivierten Geboten, die wir nicht analysieren."
+  en: "The price reached {price} at {pt}, but the largest imbalance within two hours was {si} at {t} (Belgian time), too small to explain it. That price came from the activated bids, which we do not analyse."
+  fr: "Le prix a atteint {price} à {pt}, mais le plus grand déséquilibre dans les deux heures était de {si} à {t} (heure belge), trop faible pour l'expliquer. Ce prix vient des offres activées, que nous n'analysons pas."
+  nl: "De prijs bereikte {price} om {pt}, maar de grootste onbalans binnen twee uur was {si} om {t} (Belgische tijd), te klein om dat te verklaren. Die prijs kwam uit de geactiveerde biedingen, die we niet analyseren."
+  de: "Der Preis erreichte {price} um {pt}, aber die größte Abweichung innerhalb von zwei Stunden war {si} um {t} (belgische Zeit), zu klein als Erklärung. Dieser Preis stammt aus den aktivierten Geboten, die wir nicht analysieren."
 q2_precedents:
   en: "Earlier days beyond {threshold} ({direction}): {days}."
   fr: "Jours antérieurs au-delà de {threshold} ({direction}) : {days}."
@@ -128,6 +129,44 @@ q2_dayahead:
   de: "Day-Ahead-Preise für diese Viertelstunde: {prices}."
 q2_chart: {en: "Imbalance price and system imbalance, {day}", fr: "Prix de déséquilibre et déséquilibre du système, {day}", nl: "Onbalansprijs en systeemonbalans, {day}", de: "Ausgleichsenergiepreis und Systemungleichgewicht, {day}"}
 q2_drivers_chart: {en: "What made the {direction} at {t} (MW against forecast)", fr: "Ce qui a fait le {direction} à {t} (MW par rapport à la prévision)", nl: "Wat het {direction} om {t} veroorzaakte (MW tegenover de prognose)", de: "Was die {direction} um {t} verursachte (MW gegenüber der Prognose)"}
+q2_highest: {en: highest, fr: élevé, nl: hoogste, de: höchste}
+q2_lowest: {en: lowest, fr: bas, nl: laagste, de: niedrigste}
+q2_above: {en: above, fr: plus, nl: hoger, de: höher}
+q2_below: {en: below, fr: moins, nl: lager, de: niedriger}
+q2_times: {en: ", {ratio} times the previous one", fr: ", {ratio} fois le précédent", nl: ", {ratio} keer het vorige", de: ", das {ratio}-Fache des vorherigen"}
+q2_record:
+  en: "{price} is the {extreme} imbalance price in the record since {start}{times}; the previous record was {prev} on {prev_at}."
+  fr: "{price} est le prix de déséquilibre le plus {extreme} du registre depuis le {start}{times} ; le record précédent était de {prev} le {prev_at}."
+  nl: "{price} is de {extreme} onbalansprijs in het register sinds {start}{times}; het vorige record was {prev} op {prev_at}."
+  de: "{price} ist der {extreme} Ausgleichsenergiepreis im Register seit {start}{times}; der vorherige Rekord war {prev} am {prev_at}."
+q2_record_flagged:
+  en: "{price} would be the {extreme} imbalance price in the record since {start}{times}, but Elia marks it as possibly wrong, so it is not counted as a record; the previous record, not flagged, was {prev} on {prev_at}."
+  fr: "{price} serait le prix de déséquilibre le plus {extreme} du registre depuis le {start}{times}, mais Elia signale cette valeur comme peut-être erronée : elle ne compte pas comme record ; le record précédent, non signalé, était de {prev} le {prev_at}."
+  nl: "{price} zou de {extreme} onbalansprijs in het register sinds {start} zijn{times}, maar Elia markeert die waarde als mogelijk fout: ze telt niet als record; het vorige record, niet gemarkeerd, was {prev} op {prev_at}."
+  de: "{price} wäre der {extreme} Ausgleichsenergiepreis im Register seit {start}{times}, aber Elia kennzeichnet den Wert als möglicherweise falsch: er zählt nicht als Rekord; der vorherige, nicht gekennzeichnete Rekord war {prev} am {prev_at}."
+q2_history:
+  en: "Before that day, since {start}: {n} quarter-hours at {price} or {more}; last days: {days}."
+  fr: "Avant ce jour, depuis le {start} : {n} quarts d'heure à {price} ou {more} ; derniers jours : {days}."
+  nl: "Vóór die dag, sinds {start}: {n} kwartieren op {price} of {more}; laatste dagen: {days}."
+  de: "Vor diesem Tag, seit {start}: {n} Viertelstunden bei {price} oder {more}; letzte Tage: {days}."
+q2_history_none:
+  en: "Before that day, since {start}: no quarter-hour at {price} or {more}."
+  fr: "Avant ce jour, depuis le {start} : aucun quart d'heure à {price} ou {more}."
+  nl: "Vóór die dag, sinds {start}: geen kwartier op {price} of {more}."
+  de: "Vor diesem Tag, seit {start}: keine Viertelstunde bei {price} oder {more}."
+q2_left_out: {en: " {n} values Elia marks as possibly wrong are left out.", fr: " {n} valeurs qu'Elia signale comme peut-être erronées sont exclues.", nl: " {n} waarden die Elia als mogelijk fout markeert, zijn weggelaten.", de: " {n} Werte, die Elia als möglicherweise falsch kennzeichnet, sind ausgenommen."}
+q2_at: {en: "{price} at {t}", fr: "{price} à {t}", nl: "{price} om {t}", de: "{price} um {t}"}
+q2_others: {en: "Other extreme prices that day: {items} (Belgian time).", fr: "Autres prix extrêmes ce jour-là : {items} (heure belge).", nl: "Andere extreme prijzen die dag: {items} (Belgische tijd).", de: "Weitere extreme Preise an diesem Tag: {items} (belgische Zeit)."}
+q2_no_part:
+  en: "No extreme imbalance price {part} ({span}, Belgian time) that day; the day's most extreme is below."
+  fr: "Aucun prix de déséquilibre extrême {part} ({span}, heure belge) ce jour-là ; le plus extrême de la journée est ci-dessous."
+  nl: "Geen extreme onbalansprijs {part} ({span}, Belgische tijd) die dag; de extreemste van de dag staat hieronder."
+  de: "Kein extremer Ausgleichsenergiepreis {part} ({span}, belgische Zeit) an diesem Tag; der extremste des Tages steht unten."
+part_morning: {en: in the morning, fr: le matin, nl: "'s ochtends", de: am Morgen}
+part_afternoon: {en: in the afternoon, fr: l'après-midi, nl: "'s middags", de: am Nachmittag}
+part_evening: {en: in the evening, fr: le soir, nl: "'s avonds", de: am Abend}
+part_night: {en: at night, fr: la nuit, nl: "'s nachts", de: in der Nacht}
+part_at: {en: at that time, fr: à cette heure, nl: op dat uur, de: zu dieser Zeit}
 unexplained: {en: not explained, fr: non expliqué, nl: niet verklaard, de: nicht erklärt}
 # Profiles and Q1
 profile_set: {en: "Profile set: {label}. Change it any time by writing \"profile\" and your product.", fr: "Profil choisi : {label}. Changez-le à tout moment en écrivant « profil » et votre produit.", nl: "Profiel ingesteld: {label}. Wijzig het altijd door \"profiel\" en uw product te schrijven.", de: "Profil gesetzt: {label}. Ändern Sie es jederzeit mit \"Profil\" und Ihrem Produkt."}

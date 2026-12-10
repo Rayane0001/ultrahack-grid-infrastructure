@@ -1,12 +1,17 @@
-"""Market events precomputed at collection (D10): extreme days, their four drivers in MW, rarity and precedents.
+"""Market events precomputed at collection (D10): extreme days, their four drivers in MW, rarity and precedents;
+every other extreme episode of the day, and each price against the record before it.
 
 Definitions from spec §5.4; logic from proof/elia_proof.py (spike, causes, dominant).
 """
 import json
+from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime, timedelta
+from functools import cache
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
+
+import numpy as np
 
 from onrecord import db as dbm
 from onrecord.collect.elia import API, PAGE
@@ -17,6 +22,9 @@ FMT = "%Y-%m-%dT%H:%M:%SZ"
 SOLAR_SWITCH = "2026-10-26T00:00:00Z"  # Elia replaced ods032 by ods209 on 26 Oct 2026
 MIN_OUTAGE, MAIN_MIN, COVERED_MIN, TOP_DEEP, MAX_PRECEDENTS = 100, 200, 300, 60, 5
 DRIVERS = ("outages", "wind", "solar", "load")
+START = "2024-05-22"
+GAP = timedelta(minutes=30)  # one quarter-hour back below the threshold does not end an episode
+NOT_FLAGGED = 'not qualitystatus="DataIssue"'
 
 
 def ts(s: str) -> datetime:
@@ -29,6 +37,16 @@ def iso(t: datetime) -> str:
 
 def bday(s: str) -> str:
     return ts(s).astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
+
+
+@cache
+def hour_day(hour: str) -> str:
+    """The Belgian day of a UTC hour ('2026-12-07T23'): its quarter-hours share it, Belgium is a whole hour off UTC."""
+    return bday(hour + ":00:00Z")
+
+
+def day_start(d: str) -> str:
+    return iso(datetime.fromisoformat(d).replace(tzinfo=ZoneInfo("Europe/Brussels")).astimezone(ZoneInfo("UTC")))
 
 
 def api(ds: str, where: str, select: str = "*") -> str:
@@ -118,13 +136,74 @@ def build(conn) -> int:
             wanted.add((d, 1))
     for s in (-1, 1):
         wanted |= {(d, s) for d in sorted(deep[s], key=lambda d: -s * deep[s][d]["si"])[:TOP_DEEP]}
-    notices, series = list(outages(conn).values()), Series(conn)
+    wanted |= {(d, -1 if x == "shortfall" else 1) for d, x in conn.execute("SELECT day, direction FROM event")
+               if d in by_day}  # a card stored under earlier thresholds is still shown: kept current
+    notices, series, past = list(outages(conn).values()), Series(conn), Past(rows)
     cards = {k: card(k[0], k[1], by_day[k[0]], deep, th, notices, series) for k in sorted(wanted)}
-    for c in cards.values():
+    for (d, s), c in cards.items():
         c["precedents"] = [precedent(by_day[p], deep[c["sgn"]][p], c, notices, series) for p in c.pop("precedent_days")]
-        store(conn, c)
+        c["episodes"] = []  # by fact id: a revised price moves an episode's key, the card names the current ones
+        for run in episodes(by_day[d], th, s):
+            peak = max(run, key=lambda r: -s * r["p"])
+            span = [run[0]["datetime"], run[-1]["datetime"]]
+            if span[0] <= c["price_at"] <= span[1]:
+                c["span"] = span
+                continue
+            e = card(d, s, by_day[d], deep, th, notices, series, peak) | {"span": span, "precedents": []}
+            e.pop("precedent_days")
+            store(conn, e, past, "episode")
+            c["episodes"].append(e["fact_id"])
+        c.setdefault("span", [c["price_at"]] * 2)
+        store(conn, c, past)
     conn.commit()
     return len(cards)
+
+
+def episodes(rs: list[dict], th: dict, sgn: int) -> list[list[dict]]:
+    """Runs of the day's quarter-hours in the top 1% (shortfall) or bottom 1% (surplus) of prices."""
+    out = []
+    for r in rs:
+        if (r["p"] >= th["p99"]) if sgn < 0 else (r["p"] <= th["p01"]):
+            if out and ts(r["datetime"]) - ts(out[-1][-1]["datetime"]) <= GAP:
+                out[-1].append(r)
+            else:
+                out.append([r])
+    return out
+
+
+class Past:
+    """Every price before a moment, without the values Elia flags DataIssue (possibly wrong)."""
+
+    def __init__(self, rows: list[dict]):
+        self.t = [r["datetime"] for r in rows]
+        self.p = np.array([r["p"] for r in rows])
+        self.bad = np.array([r["qualitystatus"] == "DataIssue" for r in rows])
+        self.best = {}  # per direction: index of the record price among the first i+1 values, -1 before any
+        for s in (-1, 1):
+            v = np.where(self.bad, np.inf, s * self.p)
+            new = v < np.concatenate(([np.inf], np.minimum.accumulate(v)[:-1]))
+            self.best[s] = np.maximum.accumulate(np.where(new, np.arange(len(v)), -1))
+
+    def history(self, c: dict) -> dict:
+        """Quarter-hours at or beyond this price before its Belgian day, the last three such days, and whether it
+        beats every earlier price (the record)."""
+        s, price = c["sgn"], c["price"]
+        n = bisect_left(self.t, day_start(c["day"]))
+        beyond = s * self.p[:n] <= s * price
+        hits = np.flatnonzero(beyond & ~self.bad[:n])
+        days = []
+        for i in hits[::-1]:
+            if (d := hour_day(self.t[i][:13])) not in days:
+                days.append(d)
+                if len(days) == 3:
+                    break
+        m = bisect_left(self.t, c["price_at"])
+        prev = int(self.best[s][m - 1]) if m and self.best[s][m - 1] >= 0 else None
+        record = bool(prev is not None and s * price < s * self.p[prev])
+        return {"count": len(hits), "days": days, "left_out": int((beyond & self.bad[:n]).sum()), "record": record,
+                "flagged": c["price_quality"] == "DataIssue",
+                "prev": None if prev is None else {"price": float(self.p[prev]), "at": self.t[prev]},
+                "ratio": float(price / self.p[prev]) if record and s < 0 and self.p[prev] > 0 else None}
 
 
 def precedent(rs: list[dict], r: dict, c: dict, notices, series) -> dict:
@@ -141,9 +220,10 @@ def precedent(rs: list[dict], r: dict, c: dict, notices, series) -> dict:
                          "datetime,systemimbalance,imbalanceprice")}
 
 
-def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series) -> dict:
+def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series, peak: dict | None = None) -> dict:
+    """The day's event, at its most extreme price; or at `peak`, another extreme episode of the day."""
     hi = sgn < 0
-    peak = max(rs, key=lambda r: r["p"]) if hi else min(rs, key=lambda r: r["p"])
+    peak = peak or (max(rs, key=lambda r: r["p"]) if hi else min(rs, key=lambda r: r["p"]))
     extreme = peak["p"] >= th["p95"] if hi else peak["p"] <= th["p01"]
     if not extreme:  # a deep-imbalance day without extreme price: anchor on its deepest quarter-hour
         peak = deep[sgn][d]
@@ -171,18 +251,35 @@ def card(d: str, sgn: int, rs: list[dict], deep: dict, th: dict, notices, series
     }
 
 
-def store(conn, c: dict) -> None:
+def store(conn, c: dict, past: Past, template: str = "event") -> None:
+    """template "event": the day's card; "episode": another extreme episode of that day, kept apart so a week still
+    counts one event per day."""
     eid = f"e_{c['day']}_{c['direction']}"
+    key = (template, c["day"], c["direction"]) + ((c["price_at"],) if template == "episode" else ())
     where = f"datetime=date'{c['at']}' or datetime=date'{c['price_at']}'"  # the API refuses datetime="..."
     text = (f"{c['direction']} of {abs(c['imbalance']):.0f} MW on {c['day']}, imbalance price {c['price']:.0f} EUR/MWh,"
             f" main driver {c['main_driver'] or 'none above 200 MW'}"
             + "".join(f", forced outage {u['unit']} {u['lost_mw']:.0f} MW" for u in c["units"]))
     c["fact_id"] = dbm.add_fact(
-        conn, kind="measure", key=("event", c["day"], c["direction"]), payload={"template": "event", **c},
+        conn, kind="measure", key=key, payload={"template": template, **c},
         source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["at"], visible_from=c["visible_from"],
         query=api("ods134", where, "datetime,systemimbalance,imbalanceprice,qualitystatus"),
         tags=tag(text, "ods134"), search=text)
-    if c["covered"]:  # "has this happened before?" is its own fact, so it can be chosen apart from the event
+    h = past.history(c)
+    op, order = (">=", "desc") if c["sgn"] < 0 else ("<=", "asc")
+    query = (api("ods134", f"datetime<date'{c['price_at']}' and {NOT_FLAGGED}", "datetime,imbalanceprice")
+             + f"&order_by=imbalanceprice%20{order}&limit=1") if h["record"] else (
+        api("ods134", f"imbalanceprice{op}{c['price']} and datetime<date'{day_start(c['day'])}' and {NOT_FLAGGED}",
+            "datetime,imbalanceprice") + "&order_by=datetime%20desc")  # total_count is the count, latest first
+    h = {"template": "price_history", "start": START, "event": c["fact_id"],
+         **{k: c[k] for k in ("day", "direction", "sgn", "price", "price_at")}, **h}
+    c["history_fact_id"] = dbm.add_fact(
+        conn, kind="measure", key=("price_history", c["day"], c["direction"], c["price_at"]), payload=h,
+        source_title="Elia Open Data ods134", url=f"{PAGE}/ods134/", published=c["price_at"],
+        visible_from=c["visible_from"], query=query, tags=tag(text, "ods134"),
+        search=f"imbalance price {c['price']:.0f} EUR/MWh on {c['day']} against every price since {START}")
+    conn.execute("UPDATE fact SET payload = ? WHERE id = ?", (json.dumps(h), c["history_fact_id"]))
+    if c["covered"] and template == "event":  # "has this happened before?" is its own fact, chosen apart
         prec = {k: c[k] for k in ("day", "direction", "sgn", "imbalance", "precedents")} | {"event": c["fact_id"]}
         c["precedents_fact_id"] = dbm.add_fact(
             conn, kind="measure", key=("precedents", c["day"], c["direction"]), payload={"template": "precedents"},
@@ -195,8 +292,9 @@ def store(conn, c: dict) -> None:
         conn.execute("UPDATE fact SET payload = ? WHERE id = ?",
                      (json.dumps({"template": "precedents", **prec}), c["precedents_fact_id"]))
     # payloads change when history grows (rank, precedents): keep facts current, first_seen untouched
-    conn.execute("UPDATE fact SET payload = ? WHERE id = ?", (json.dumps({"template": "event", **c}), c["fact_id"]))
-    conn.execute("INSERT OR REPLACE INTO event (id, day, direction, at, imbalance, price, price_at, rank, drivers,"
-                 " main_driver, unexplained, visible_from) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (eid, c["day"], c["direction"], c["at"], c["imbalance"], c["price"], c["price_at"], c["rank"],
-                  json.dumps(c["drivers"]), c["main_driver"], c["unexplained"], c["visible_from"]))
+    conn.execute("UPDATE fact SET payload = ? WHERE id = ?", (json.dumps({"template": template, **c}), c["fact_id"]))
+    if template == "event":
+        conn.execute("INSERT OR REPLACE INTO event (id, day, direction, at, imbalance, price, price_at, rank, drivers,"
+                     " main_driver, unexplained, visible_from) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (eid, c["day"], c["direction"], c["at"], c["imbalance"], c["price"], c["price_at"], c["rank"],
+                      json.dumps(c["drivers"]), c["main_driver"], c["unexplained"], c["visible_from"]))

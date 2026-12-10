@@ -1,5 +1,6 @@
 """Q4: "I meet Company X on Thursday. What should I know?" What it did (registers first, press second), what it said
 (its opening position per file, quoted), what was not found; the full brief adds assets and every file."""
+import json
 import re
 from datetime import datetime, timedelta
 
@@ -36,19 +37,24 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         notice = t(lang, key, party=name, units=num(got["units"], lang), press=num(got["press"], lang))[0]
     if not party:  # absent from the record: ask writes where it looked
         return Candidates([], searched, notice=notice)
-    pid, items = party["id"], []
-    changes = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND kind = 'change'", (pid, year_ago))
-    outages = dbm.visible(conn, as_of, "party_id = ? AND visible_from >= ? AND json_extract(payload, '$.template') = "
+    # a group is its entities too: 'TotalEnergies' holds nothing, its three BRPs hold the register lines
+    family = [party] + [dict(r) for r in conn.execute("SELECT * FROM party WHERE name LIKE ? AND id != ?",
+                                                      (party["name"] + " %", party["id"]))]
+    pid, items = json.dumps([m["id"] for m in family]), []
+    mine = "party_id IN (SELECT value FROM json_each(?))"
+    changes = dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND kind = 'change'", (pid, year_ago))
+    outages = dbm.visible(conn, as_of, f"{mine} AND visible_from >= ? AND json_extract(payload, '$.template') = "
                           "'outage' AND json_extract(payload, '$.lost_mw') >= ?", (pid, year_ago, OUTAGE_MW))
     latest = sorted(changes + outages[:MAX_OUTAGES], key=lambda f: f["visible_from"], reverse=True)  # the model
     items += [line(conn, f, lang) for f in latest]  # read Engie's three plant removals of March, not its 1,030 MW
     # Tihange 3 trip of November listed after them
-    if brp := brp_item(conn, party, as_of, lang):
-        items.append(brp)
+    items += [brp_item(conn, m, as_of, lang) for m in family]
     press = dbm.visible(conn, as_of, "kind = 'news' AND visible_from >= ? AND id IN (SELECT lead_fact_id FROM story) "
-                        "AND EXISTS (SELECT 1 FROM json_each(payload, '$.parties') WHERE value = ?)", (year_ago, pid))
+                        "AND EXISTS (SELECT 1 FROM json_each(payload, '$.parties') WHERE value IN "
+                        "(SELECT value FROM json_each(?)))",
+                        (year_ago, pid))
     items += [line(conn, f, lang) for f in press]
-    quotes = dbm.visible(conn, as_of, "kind = 'quote' AND party_id = ?", (pid,))
+    quotes = dbm.visible(conn, as_of, f"kind = 'quote' AND {mine}", (pid,))
     by_file: dict[str, list[dict]] = {}
     for f in quotes:
         by_file.setdefault(f["dossier_id"], []).append(f)

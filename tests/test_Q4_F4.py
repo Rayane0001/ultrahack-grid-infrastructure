@@ -84,3 +84,13 @@ def test_a_brief_lists_the_company_s_latest_first(elia_db):  # "brief me on Engi
     def at(unit):
         return next(n for n, x in enumerate(texts) if unit in x)
     assert at("TIHANGE 3") < at("DOEL 2")
+
+
+def test_a_group_brief_holds_its_entities(elia_db, monkeypatch):  # jury pass, 10 Dec: 'I meet TotalEnergies' found
+    eic, = elia_db.execute("SELECT eiccode FROM elia_ods196 ORDER BY eiccode LIMIT 1").fetchone()  # nothing: its
+    for pid, name, code in (("p_grp", "Grpco", None), ("p_grp_be", "Grpco Power & Gas Belgium", eic)):  # 3 BRPs are
+        elia_db.execute("INSERT INTO party (id, name, type, eic) VALUES (?, ?, 'BRP', ?)", (pid, name, code))  # apart
+        elia_db.execute("INSERT INTO party_alias (alias, party_id) VALUES (?, ?)", (name.lower(), pid))
+    elia_db.commit()
+    a = brief(elia_db, monkeypatch, "Grpco", as_of=dbm.now())
+    assert a.lines[0].text.startswith("Grpco Power & Gas Belgium") and a.lines[0].source

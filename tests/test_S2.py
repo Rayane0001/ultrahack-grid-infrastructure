@@ -194,3 +194,18 @@ def test_explain_this_error_says_what_failed(db, monkeypatch):  # it answered "n
     assert a.lines[0].source.url.endswith("/journal")
     fake_llm(monkeypatch, understood("other", topic="error"))  # another conversation's failure is not theirs
     assert teams.reply("explain this error", "19:other", None).type != "proof"
+
+
+def test_a_profile_set_in_one_channel_thread_holds_in_the_next(db, monkeypatch):  # testers, 10 Dec: 'profile
+    from onrecord import ask as askm  # storage' was forgotten in the next thread of the same channel
+
+    chan = "teams:19:x@thread.tacv2"
+    askm.ask("profile storage", conn=db, user=f"{chan};messageid=1", channel="teams")
+    rows = fake_handler(monkeypatch, db)
+    db.commit()
+    seen = []
+    monkeypatch.setattr(askm, "_channel_profile", lambda conn, uid, f=askm._channel_profile: seen.append(
+        f(conn, uid)) or seen[-1])
+    fake_llm(monkeypatch, understood(), choose=[rows[0]["id"]])
+    askm.ask("What tripped last night?", conn=db, user=f"{chan};messageid=2", channel="teams")
+    assert seen == ["storage"]

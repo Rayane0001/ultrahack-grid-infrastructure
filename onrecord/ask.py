@@ -75,7 +75,7 @@ def ask(question: str, *, conn=None, user: str | None = None, channel: str = "cl
     if urow and (chosen := _profile_command(conn, question, urow, language)
                  or _digest_command(conn, question, urow, language, as_of)):  # U7, P3
         return chosen
-    profile = profile or (urow and urow["profile"])
+    profile = profile or (urow and (urow["profile"] or _channel_profile(conn, urow["id"])))
     prev = json.loads(urow["last_question"]) if urow and urow["last_question"] else None
     lang = language or (urow and urow["language"]) or "en"
     if not qtype and user and proof.ERROR.search(question) and (gone := proof.failure(conn, user, prev, as_of, lang)):
@@ -259,6 +259,17 @@ def mark_seen(conn, user: str, as_of: str | None, fact_ids) -> None:
     conn.commit()
 
 
+def _channel_id(uid: str) -> str:
+    """A Teams channel thread ('teams:19:…@thread.tacv2;messageid=…'): its channel, where a profile is kept for every
+    thread (testers, 10 Dec: 'profile storage' was forgotten in the next thread)."""
+    return uid.split(";messageid=")[0]
+
+
+def _channel_profile(conn, uid: str) -> str | None:
+    row = conn.execute("SELECT profile FROM user WHERE id = ?", (_channel_id(uid),)).fetchone()
+    return row and row["profile"]
+
+
 def _profile_command(conn, question, urow, language) -> Answer | None:
     """'profile mFRR' (or a bare product name while none is set) sets the user's profile."""
     lang = language or urow["language"] or "en"
@@ -269,7 +280,9 @@ def _profile_command(conn, question, urow, language) -> Answer | None:
     else:
         if not key:
             return None
-        conn.execute("UPDATE user SET profile = ? WHERE id = ?", (key, urow["id"]))
+        conn.execute("UPDATE user SET profile = ? WHERE id IN (?, ?)", (key, urow["id"], _channel_id(urow["id"])))
+        conn.execute("INSERT OR IGNORE INTO user (id, channel, profile) VALUES (?, ?, ?)",
+                     (_channel_id(urow["id"]), urow["channel"], key))
         conn.commit()
         notice = t(lang, "profile_set", label=tag_label(tag_profiles()[key], lang))[0]
     dbm.log(conn, "said", f"profile command on {urow['channel']}: {key or 'unknown profile'}")

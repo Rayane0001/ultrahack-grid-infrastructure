@@ -58,6 +58,9 @@ Every figure the pitch or a jury answer may use, with where a juror can open it.
 |---|---|---|
 | since 7 Dec 21:25 UTC | Deployed on one Azure VM; 823 worker cycles to 9 Dec 23:55, none more than 30 minutes after the previous one; 44 cycles had a source fail (logged, retried) | production journal |
 | 46.41 USD a month | List price of the VM, disk and IP (Azure Retail Prices API, 7 Dec) | `/scoreboard` |
+| 31.54 + 11.23 + 3.65 USD | The 46.41 split: VM (0.0432 USD/h × 730), Premium SSD P6 64 GB, public IP (0.005 USD/h × 730) | `onrecord/evals/scoreboard.py` HOSTING |
+| 7.53 USD per 1,000 answers | Gemini 4 Hydrogen at list price (1.50 / 7.50 USD per 1M tokens in / out, thinking billed as output; Google pricing page, 10 Dec) × tokens of 195 logged Gemini answers (1,440 in, 716 out each); 54 USD a month = hosting + 1,000 answers. Teams bot (Teams-managed), mailbox and sources: 0 | `data/prod.db` answer_log, provider gemini |
+| 15 → 41 | Sources with terms and terms_checked, last commit of 2, 7, 9, 10 Dec | `git log -- onrecord/sources.yaml` |
 | 1.69 USD | What the subscription had actually used by 9 Dec, about 1 USD a day | README, Deployment |
 | 1.1 calls, 811 tokens | Model use per real answer (152 answers, 21.7 a day) | `/scoreboard` |
 | 6.3 s | Median collection cycle (last 500) | `/scoreboard` |

@@ -20,7 +20,8 @@ PORT = 3978
 FAILED = "The answer failed; the error is in the journal."
 STATUS_EVERY = 1  # seconds: Teams accepts one request a second on a stream
 CLOSE_WAIT = 10  # seconds for Teams to take the answer as the stream's last message, before it goes out plain
-NEXT = {"understand": "search", "search": "choose", "choose": "verify", "verify": "verify"}  # step ended: now running
+NEXT = {"understand": "search", "search": "choose", "choose": "verify", "verify": "verify",  # step ended: now running
+        "analysis": "verify"}  # F13, after the lines: no status of its own, the last one stays
 tasks: set[asyncio.Task] = set()  # answers run after the HTTP reply (Teams gives a request 15 s); kept from the GC
 
 

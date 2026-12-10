@@ -114,7 +114,7 @@ def asked(db, monkeypatch, stream):
     a = answered(db, monkeypatch)
 
     def reply(text, conversation, service_url, progress):
-        for step in ("understand", "search", "choose", "verify"):
+        for step in ("understand", "search", "choose", "verify", "analysis"):  # every step ask() reports
             progress(step)
             time.sleep(0.05)
         return a

@@ -215,6 +215,7 @@ def test_a_forced_outage_asked_for_hours_of_a_day_is_the_outages_running_then(el
     """Tester 2, 10 Dec 2026: "not covered" while ods202 holds Tihange 3. The model's reading (other) is rerouted by
     the question's words; the hours are read by code; an outage begun before the window is in it."""
     q = "Was there a forced outage on 9 November 2026 between 19:00 and 20:30?"
+    assert asked(elia_db, monkeypatch, q, qtype="Q6").type == "figure"  # as read in Teams on the VM, 10 Dec 2026
     [line] = asked(elia_db, monkeypatch, q, qtype="other").lines
     assert line.text.startswith("Forced outages running from 9 November 2026, 19:00 to 20:30 (Belgian time)")
     assert "Largest: TIHANGE 3 (1,030 MW lost, since 9 November 2026, 18:54)" in line.text
@@ -252,7 +253,7 @@ def test_alpha_marginal_prices_and_activated_volumes_are_answered_from_the_recor
     assert "(96 quarter-hours): not zero in 2 of them; highest 12.50 EUR/MWh on 9 November 2026, 19:15" in line.text
     assert "alpha != 0 and datetime >= date'2026-11-08T23:00:00Z'" in unquote_plus(line.query)
     [line] = asked(elia_db, monkeypatch, "What was the MIP on 9 November 2026 between 19:00 and 20:30?",
-                   qtype="other", **nov9).lines
+                   qtype="Q6", **nov9).lines  # Q6: as read in Teams on the VM, 10 Dec 2026
     assert "(6 quarter-hours): upward (MIP) average 466.67 EUR/MWh, highest 1,200.00 EUR/MWh" in line.text
     want = elia_db.execute("SELECT avg(afrrbeup), max(mfrrbesaup + mfrrbedaup) FROM elia_ods132 WHERE datetime >= ? "
                            "AND datetime < ?", day).fetchone()

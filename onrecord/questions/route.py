@@ -54,7 +54,9 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
     of a period already over is what happened then (the model read "ya eu koi le 20/11/2025" as a grid outlook); "right
     now" (Q8) is not over, even when the model gives the instant asked as the period's end. A forecast of the weather
     itself is none of ours (the model read "Quel temps fera-t-il à Bruxelles demain ?" as tomorrow's grid outlook)."""
-    if (u["type"], u.get("metric")) == ("figure", "balancing") or u["type"] in ("other", "figure", "Q1", "Q2") \
+    # Q6 with no company: in a Teams conversation the VM's model read both questions below as a likely reaction and
+    # the answer searched the consultation responses (10 Dec 2026); no company, so nothing to forecast
+    if (u["type"], u.get("metric")) == ("figure", "balancing") or u["type"] in ("other", "figure", "Q1", "Q2", "Q6") \
             and not u.get("party") and (u.get("period_from") or "") <= as_of and balancing.asked(question):
         return {**u, "type": "figure", "metric": "balancing"}  # alpha, MIP, activated volumes: "the record lacks them"
     if (u["type"], u.get("metric")) == ("figure", "capacity_prices") or not u.get("party") and reserves.asked(question):
@@ -64,7 +66,7 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "figure", "metric": "installed_mw", "fuel": "Energy Storage"}  # NVIDIA said other
     if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
         return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
-    if u["type"] in ("other", "Q1") and not u.get("party") and counts.OUTAGE.search(question) \
+    if u["type"] in ("other", "Q1", "Q6") and not u.get("party") and counts.OUTAGE.search(question) \
             and (u.get("period_from") or "9") <= as_of:  # a past period: counted from ods202, not "not covered"
         return {**u, "type": "figure", "metric": "outage_ranking"}
     if u["type"] == "other" and not u.get("party") and not u.get("topic") and RELIABLE.search(question):

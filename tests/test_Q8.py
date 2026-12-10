@@ -128,8 +128,9 @@ def test_an_alert_level_spike_risk_comes_first_as_a_prediction(db, monkeypatch):
     low = critical(db)
     assert [x.kind for x in low.lines] == ["fact", "absence", "absence"]
     assert low.lines[-1].text == ("No spike alert: the latest risk score, for the quarter-hour of 9 December 2026, "
-                                  "17:45 (Belgian time), is riskier than 20% of the test's quarter-hours; our model "
-                                  "alerts from 95%.")
+                                  "17:45 (Belgian time), is at level 20 on a scale from zero (the calmest "
+                                  "quarter-hours of the test) to one hundred (the riskiest); our model alerts from "
+                                  "level 95.")
     assert low.lines[-1].source.url.endswith("/scoreboard")
     scores(db, ("2026-12-09T17:00:00Z", 0.97, "2026-12-09T16:59:00Z"))
     high = critical(db)

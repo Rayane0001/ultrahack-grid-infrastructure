@@ -25,6 +25,7 @@ class Line:
     summary: str | None = None  # F6: our English claim under a quote in another language
     age_months: int | None = None  # V11: months since the source was published, from 1 (market data: none)
     old: bool = False  # V11: past the limit of its kind of source
+    links: list[list[str]] = field(default_factory=list)  # a second source behind the line's figures: [title, url]
 
     def __post_init__(self):
         if self.kind not in KINDS:
@@ -77,6 +78,9 @@ class Answer:
             del d["analysis"]
         if d["left_out"] is None:
             del d["left_out"]
+        for x in d["lines"]:  # a second source: only on the lines that have one
+            if not x["links"]:
+                del x["links"]
         return d
 
     @classmethod

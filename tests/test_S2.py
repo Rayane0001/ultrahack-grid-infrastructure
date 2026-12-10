@@ -163,8 +163,9 @@ def test_follow_up_buttons_per_answer_type():  # F12 under every answer, Q7 unde
         a = Answer(kind, lang, "2026-12-08T16:35:00Z", lines, Searched([], "2026-12-01", "2026-12-08", 0), Receipt(),
                    brief_available=brief)
         c = card.cards(a)[-1]
-        assert all(b["data"]["msteams"]["value"] == b["title"] or b["data"]["msteams"]["value"] == "yes"
-                   for b in c.get("actions", []))  # the tap sends the question shown, as if typed
+        sent = [b["data"]["msteams"] for b in c.get("actions", [])]
+        assert all(m["type"] == "messageBack" and m["text"] in (b["title"], "yes") and m["displayText"] == b["title"]
+                   for m, b in zip(sent, c.get("actions", []), strict=True))  # the chat shows the button's words
         return [b["title"] for b in c.get("actions", [])]
 
     fact, quote = Line(kind="fact", text="A fact."), Line(kind="quote", text="A quote.")

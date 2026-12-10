@@ -28,6 +28,7 @@ def row(line: Line, lang: str) -> dict:
         links.append(f"[{word(lang, 'query')}]({line.query})")
     if rows := rows_csv(line.query):  # F17
         links.append(f"[{word(lang, 'rows_csv')}]({rows})")
+    links += [f"[{title}]({url})" for title, url in line.links]
     what = [text(word(lang, line.kind), weight="Bolder", size="Small", color=COLOR[line.kind]), text(line.text,
                                                                                                     spacing="Small")]
     if line.summary:
@@ -88,5 +89,8 @@ def cards(a: Answer, chart_url: str | None = None) -> list[dict]:
             taps.append((word(lang, "analysis_button"),) * 2)
     if taps:
         out[-1]["actions"] = [{"type": "Action.Submit", "title": title,
-                               "data": {"msteams": {"type": "imBack", "value": value}}} for title, value in taps[:3]]
+                               # messageBack: the chat shows the button's words, the bot gets the value (imBack
+                               # posted "@On Record yes" in the reader's name for "Full brief", 10 Dec)
+                               "data": {"msteams": {"type": "messageBack", "displayText": title, "text": value}}}
+                              for title, value in taps[:3]]
     return out

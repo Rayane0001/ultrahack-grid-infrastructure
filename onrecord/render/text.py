@@ -120,6 +120,7 @@ def plain(a: Answer) -> str:
             out.append(f"   {source_text(line, lang)}")
         if line.query and line.query != (line.source and line.source.url):
             out.append(f"   {word(lang, 'query')}: {line.query}")
+        out += [f"   {title}: {url}" for title, url in line.links]
         out += [f"   {n}" for n in notes(line, lang)]
     if a.reading:
         out.append(f"{word(lang, 'reading')}  {a.reading}")
@@ -139,6 +140,7 @@ def markdown(a: Answer) -> str:
         s = line.source
         src = f" [{s.title}, {day(s.published, lang)}]({s.url})" if s else ""
         q = f" · [{word(lang, 'query')}]({line.query})" if line.query else ""
+        q += "".join(f" · [{title}]({url})" for title, url in line.links)
         out.append(f"{i}. **{word(lang, line.kind)}** {line.text}{src}{q}")
         if line.summary:
             out.append(f"   _{word(lang, 'summary_ours')}: {line.summary}_")
@@ -227,6 +229,8 @@ def html_lines(a: Answer, bare: bool = False, web: bool = True) -> str:
         s = line.source
         csv = (f' · <a href="{html.escape(rows, quote=True)}">{word(lang, "rows_csv")}</a>'
                if (rows := rows_csv(line.query)) else "")
+        csv += "".join(f' · <a href="{html.escape(url, quote=True)}">{html.escape(title)}</a>'
+                       for title, url in line.links)
         src = (f'<div class="src"><a href="{html.escape(s.url, quote=True)}">{html.escape(s.title)}</a> · '
                f'{word(lang, "published")} {day(s.published, lang)}{fresh_age(line, lang)}{csv}</div>') if s else ""
         summary = f'<div class="summary">{word(lang, "summary_ours")}: {html.escape(line.summary)}</div>' \

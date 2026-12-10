@@ -88,7 +88,10 @@ def market_events(conn, pid: str, year_ago: str, as_of: str, lang: str) -> list[
             text, more = t(lang, "q4_event", outage=outage, direction=word(lang, c["direction"]),
                            si=mw(abs(c["imbalance"]), lang), t=hm(c["at"]), price=eur(c["price"], lang),
                            pt=hm(c["price_at"]))
-            out.append(item(o, text, allowed + more, facts=[o, e], source_name="ods202"))
+            if c.get("price_quality") not in ("Validated", None):  # 14,400 EUR/MWh, 7 Dec: Elia's flag, as Q2 says it
+                text += f" ({word(lang, 'flag_' + c['price_quality'])})"
+            out.append(item(o, text, allowed + more, facts=[o, e], source_name="ods202",  # the price is ods134's
+                            links=[[e["source_title"], e["query"]]] if e["query"] else []))
     return out[:MAX_EVENTS]
 
 

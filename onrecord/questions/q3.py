@@ -24,6 +24,7 @@ BOILERPLATE = re.compile(r"^Décision (?:relative|portant sur)(?: à)?(?: la)?(?
 ELIA_PAGE = "https://www.elia.be/en/public-consultation"  # for the reader to open: elia.be is never fetched by script
 MAX_LATEST = 5  # days
 ACER_NO = re.compile(r"^ACER Decision No [\d-]+ (?:on )?(?:the )?")  # its number follows in brackets
+GO_LIVE = re.compile(r"go[- ]live|implement|into force", re.I)  # a sentence of Elia's page about when it applies
 NAMED = re.compile(r"(?<!\w)\(?B\)?\s?(\d{4})\b|ACER\D{0,15}(\d{1,2})[-/](20\d\d)", re.I)
 
 
@@ -102,6 +103,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     fx, pct = effect(conn, as_of, lang) if formula else (None, None)
     if fx:
         items.insert(0, fx)
+    if formula and (live := go_live(conn, as_of, lang)):  # what comes next, in Elia's own words
+        items.insert(bool(fx), live)
     src = fx.facts[0] if fx else steps[-1] if did and steps else None  # the line it reads, as its source
     reading = meaning(conn, did, text if formula else "", pct, profile, lang, src) if src else None
     return Candidates(items, searched, extra=extra, ordered=True, chart=chart, reading=reading)
@@ -176,6 +179,22 @@ def timeline_item(d, steps: list[dict], lang: str) -> Item:
     decision = next((f for f in steps if f["payload"]["step"] == "decision"), steps[0])
     return item(decision, text, allowed, facts=[decision, *(f for f in steps if f is not decision)],
                 source_name=d["authority"].lower())
+
+
+def go_live(conn, as_of: str, lang: str) -> Item | None:
+    """When the simulated formula could apply: the sentences of Elia's dataset page that say it, word for word, dated
+    by when we first read them (the page does not date its text)."""
+    row = conn.execute("SELECT text, first_seen FROM elia_note WHERE dataset = 'ods212' AND first_seen <= ? ORDER BY "
+                       "first_seen DESC LIMIT 1", (as_of,)).fetchone() if conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'elia_note'").fetchone() else None
+    said = " ".join(s for s in re.split(r"(?<=[.!?])\s+", row["text"]) if GO_LIVE.search(s)) if row else ""
+    if not said:
+        return None
+    text, allowed = t(lang, "q3_go_live", seen=day(row["first_seen"], lang), note=said)
+    f = {"id": "ods212:note", "kind": "measure", "source_title": "Elia Open Data ods212 (dataset page)",
+         "url": "https://opendata.elia.be/explore/dataset/ods212/", "published": row["first_seen"],
+         "first_seen": row["first_seen"], "query": "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods212"}
+    return item(f, text, allowed, source_name="ods212")
 
 
 def effect(conn, as_of: str, lang: str) -> tuple[Item | None, str | None]:

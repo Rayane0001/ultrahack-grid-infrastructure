@@ -133,6 +133,16 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   the first digest at once; "digest now" answers "nothing new since". Not seen: the running-step lines (the answer
   came in 1.5 s), the follow-up buttons and the Q7 chart (not deployed yet). If Teams refuses the stream, the answer
   still arrives and the journal says "teams status lines failed" (none since 8 Dec).
+- **Tester pass, 10 Dec (three outside testers on the deployed service):** fixed and tested offline, not yet seen on
+  the deployed service: the formula answer quotes Elia's own go-live sentences from the ods212 dataset page (no go-live
+  in 2026, aim end Q3 / begin Q4 2027), shown once `onrecord collect ods212` has run after the deploy; the company
+  brief's market-event line links ods134 beside the notice and says when Elia flags the price; an outage link opens
+  the notice as Elia serves it now, its latest version (the API returned no row for version 1 of an updated notice,
+  checked on 3 notices; the line itself still states the first notice); CRM auction results
+  are said as not collected; the spike risk is a level from zero to one hundred, its live record said to be short and
+  graded by our own code. Not done: "what changed in (B)3035" (the changes CREG's page lists are not extracted into
+  the step). Teams buttons now send `messageBack` (the chat shows the button's words, not "@On Record yes"): not seen
+  in the Teams client; picking the team in the @ list goes away with app 1.2.0.
 - **CREG from the VM:** creg.be's firewall answers 403 to the VM for a paged decision listing (`&page=N`), since 7 Dec.
   The VM reads the first page without a page number (200) and a daily run needs no other; a full backfill runs on the
   laptop. If the first page is refused too, `/sources` shows `creg` late and the journal says why.

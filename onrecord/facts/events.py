@@ -72,7 +72,9 @@ def outages(conn) -> dict[str, dict]:
         p["fact_id"] = dbm.add_fact(
             conn, kind="measure", key=("outage", r["mrid"]), payload={"template": "outage", **p},
             source_title="Elia Open Data ods202", url=f"{PAGE}/ods202/", published=r["lastupdated"],
-            visible_from=r["visible_from"], query=api("ods202", f'mrid="{r["mrid"]}" and version={r["version"]:g}'),
+            # no version in the link: Elia's API serves only a notice's latest version (10 Dec 2026: version=1 of a
+            # notice updated since returned no row, so the link opened nothing)
+            visible_from=r["visible_from"], query=api("ods202", f'mrid="{r["mrid"]}"') + "&order_by=version+desc",
             party_id=owner_of_unit(r["productionunitname"]), tags=tag("", "ods202"),
             search=f"forced outage {p['unit']} {lost:.0f} MW lost, started {p['start']}")
         out[r["mrid"]] = p

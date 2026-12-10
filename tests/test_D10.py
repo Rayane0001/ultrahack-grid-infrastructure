@@ -24,6 +24,9 @@ def card(conn, day, direction, as_of="2026-12-01T00:00:00Z"):
 def test_tihange_3(built):
     c = card(built, "2026-11-09", "shortfall")
     assert [(u["unit"], u["lost_mw"]) for u in c["units"]] == [("TIHANGE 3", 1030)]
+    notice = built.execute("SELECT query FROM fact WHERE id = ?", (c["units"][0]["fact_id"],)).fetchone()[0]
+    # tester, 10 Dec: the link asked for version 1, which Elia's API no longer serves once a notice is updated
+    assert notice.endswith("&order_by=version+desc") and "version%3D" not in notice and "mrid" in notice
     assert (c["at"], round(c["imbalance"]), c["price"], c["price_at"]) == (
         "2026-11-09T19:15:00Z", -1440, 1234.34, "2026-11-09T18:30:00Z")
     assert {k: round(v) for k, v in c["drivers"].items()} == {"outages": -1030, "wind": 93, "solar": 0, "load": -52}

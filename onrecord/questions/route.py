@@ -178,6 +178,10 @@ def named(did: str, title: str) -> str:
         f"{'ACER ' * (authority == 'acer')}{number} {title}"
 
 
+CRM = r"\bCRM\b|capacity remuneration|capacity mechanism|rémunération de (?:la )?capacité|capaciteitsvergoeding|" \
+      r"capaciteitsmechanisme|kapazitätsmechanismus|\bY-[14]\b"
+AWARDED = r"results?\b|résultats?\b|resultaten|resultaat|ergebnis|\bMW\b|batter|award|contracted|cleared|clearing|" \
+          r"\bwon\b|winners?\b|retenu|sélectionn|gegund|geselecteerd|zuschlag|\bpri[cjx]|\bprijs|\bpreis"
 # Data the record does not hold, asked live (jury pass, 10 Dec 2026: answered with other data, or with the next 36
 # hours for "winter"): (words, label, the sources.yaml entries that would hold it; once one exists, it is answered)
 GAPS = [(re.compile(r"capacit\w* (?:price|bid|cost|award)|prix de (?:la )?capacit|"
@@ -190,6 +194,9 @@ GAPS = [(re.compile(r"capacit\w* (?:price|bid|cost|award)|prix de (?:la )?capaci
                     r"seizoen\w*|saison\w*)|\b(?:this|next|coming) winter\b|\bcet hiver\b|\bdeze winter\b|"
                     r"\bdiesen winter\b", re.I), "gap_season", ()),
         (re.compile(r"\bintra-?day|intrajournalier|infra-?journalier", re.I), "gap_intraday", ()),
+        # the record holds CREG's decisions on the CRM auctions (B3312), not what the auctions awarded
+        (re.compile(rf"(?=.*(?:{CRM}))(?=.*(?:auction|ench[èe]re|veiling|auktion))(?=.*(?:{AWARDED}))", re.I | re.S),
+         "gap_crm_results", ()),
         (re.compile(r"\bgas ?pri[cj]|prix du gaz|\bgaspreis|\bTTF\b", re.I), "gap_gas", ()),
         (re.compile(r"\b(?:CO2|carbon|carbone|koolstof)[- ]?(?:price|prix|prijs|preis)|\bEU ETS\b|prix du carbone",
                     re.I), "gap_carbon", ())]

@@ -4,7 +4,9 @@ First run backfills from history start through the CSV export; later runs fetch 
 """
 import csv
 import gzip
+import html
 import io
+import re
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -70,7 +72,8 @@ DATASETS = {
     # Belgium's day-ahead net position (MW, exports positive), public the day before: visible by its day's start
     "ods023": dict(key=["datetime"], time="datetime", select="datetime,implicitnetposition", by_day=True),
     "ods212": dict(key=["datetime"], time="datetime", select="datetime,qualitystatus,systemimbalance,imbalanceprice",
-                   published="2026-05-18T00:00:00Z"),  # Elia's simulation, published for its 18 May 2026 consultation
+                   published="2026-05-18T00:00:00Z",  # Elia's simulation, published for its 18 May 2026 consultation
+                   note=True),  # its page says when the formula could go live: kept, see note()
 }
 
 
@@ -147,8 +150,22 @@ def _value(col: str, v):
         return v
 
 
+def note(conn, ds: str, client: httpx.Client | None = None) -> None:
+    """The dataset page's own description, as Elia wrote it: each wording kept once, with when we first read it (the
+    page does not date its text). ods212, 10 Dec 2026: no go-live in 2026, aim end Q3 / begin Q4 2027."""
+    r = (client or httpx.Client(headers=UA, timeout=60)).get(f"{API}/{ds}")
+    r.raise_for_status()
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", r.json()["metas"]["default"]["description"])).split())
+    conn.execute("CREATE TABLE IF NOT EXISTS elia_note (dataset TEXT NOT NULL, text TEXT NOT NULL, first_seen TEXT "
+                 "NOT NULL, PRIMARY KEY (dataset, text))")
+    conn.execute("INSERT OR IGNORE INTO elia_note VALUES (?,?,?)", (ds, text, dbm.now()))
+    conn.commit()
+
+
 def collect(conn, name: str, cfg: dict) -> int:
     ds = cfg.get("dataset", name)
+    if DATASETS[ds].get("note"):
+        note(conn, ds)
     tbl, tcol = table(conn, ds), DATASETS[ds]["time"]
     field = DATASETS[ds].get("field", tcol)  # the API's name of the time column, when the table renames it
     if not conn.execute(f"SELECT 1 FROM {tbl} LIMIT 1").fetchone():

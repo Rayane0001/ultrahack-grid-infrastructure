@@ -197,6 +197,11 @@ def test_data_we_do_not_collect_is_said_with_where_we_looked(db, monkeypatch):
         assert line.kind == "absence" and f" {len(sources())} " in line.text and not seen
         assert line.text.startswith("Not collected")
     assert route.gap("Who opposed the aFRR capacity auction design?") is None  # a consultation, not the prices
+    # tester, 10 Dec: "hors périmètre" while the record holds CREG's decisions on the auctions, not their results
+    assert route.gap("Résultats de la dernière enchère CRM : combien de MW de batteries ?") == "gap_crm_results"
+    assert route.gap("What were the results of the CRM Y-1 auction?") == "gap_crm_results"
+    assert route.gap("Which CRM auctions did CREG validate in October?") is None  # the decisions: Q3 answers
+    assert route.gap("What was the highest aFRR capacity bid price in last week's auction?") is None  # D18
     assert route.gap("Wat waren de aFRR-capaciteitsprijzen vorige maand?") is None  # D18 collects them (ods206/207)
     monkeypatch.setattr(route, "GAPS", [(route.GAPS[0][0], "gap_capacity", ("ods134",))])  # a source now holds it
     fake_llm(monkeypatch, understood("figure", metric="price_stats"))

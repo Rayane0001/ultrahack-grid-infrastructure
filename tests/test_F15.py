@@ -21,7 +21,7 @@ def test_disagreement_asks_one_question_with_both_readings_then_answers_the_one_
     assert plain(a).splitlines()[:3] == ["I can read your question two ways. Reply 1 or 2:",
                                          "1. company brief · Luminus · mFRR design",
                                          "2. likely reaction of a company · Luminus · mFRR design"]
-    taps = [x["data"]["msteams"]["value"] for x in cards(a)[-1]["actions"]]
+    taps = [x["data"]["msteams"]["text"] for x in cards(a)[-1]["actions"]]
     assert taps == ["1", "2"]  # a tap sends the reply
     b = askm.ask("2", conn=db, user="teams:u1", channel="teams", as_of=AS_OF)
     assert b.type == "Q6" and seen[-1]["type"] == "Q6" and seen[-1]["party"] == "Luminus"

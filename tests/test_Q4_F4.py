@@ -102,14 +102,16 @@ def test_a_brief_leads_with_the_company_s_unit_in_a_market_event(elia_db, monkey
     parties.build(db)
     pid = parties.find(db, "Engie")["id"]
 
-    def add(key, payload, seen, kind="measure", party=pid):
+    def add(key, payload, seen, kind="measure", party=pid, query=None):
         return dbm.add_fact(db, kind=kind, key=key, payload=payload, source_title="t", url=f"https://x/{key}",
-                            published=seen, visible_from=seen, party_id=party, tags=[], search=key)
+                            published=seen, visible_from=seen, party_id=party, tags=[], search=key, query=query)
     trip = add("t3", {"template": "outage", "unit": "TIHANGE 3", "lost_mw": 1030, "start": "2026-11-09T17:54:00Z",
                       "notice": "2026-11-09T17:56:00Z"}, "2026-11-09T17:56:00Z")
     add("ev", {"template": "event", "direction": "shortfall", "imbalance": -1439.9, "at": "2026-11-09T19:15:00Z",
                "price": 1234.34, "price_at": "2026-11-09T18:30:00Z", "main_driver": "outages",
-               "units": [{"unit": "TIHANGE 3", "fact_id": trip}]}, "2026-11-09T19:45:00Z", party=None)
+               "price_quality": "DataIssue",
+               "units": [{"unit": "TIHANGE 3", "fact_id": trip}]}, "2026-11-09T19:45:00Z", party=None,
+        query="https://q/ods134")
     for n in range(6):  # later, smaller trips of the same company
         add(f"o{n}", {"template": "outage", "unit": "Flémalle CCGT", "lost_mw": 559, "start": f"2026-11-2{n}T15:00:00Z",
                       "notice": f"2026-11-2{n}T15:00:00Z"}, f"2026-11-2{n}T15:00:00Z")
@@ -121,3 +123,9 @@ def test_a_brief_leads_with_the_company_s_unit_in_a_market_event(elia_db, monkey
     text = " ".join(x.text for x in a.lines)
     assert "TIHANGE 3 stopped" in text and "imbalance price 1,234.34 EUR/MWh at 19:30" in text
     assert "Tiny Wind" not in text and a.receipt.lines_rejected == 0
+    # tester, 10 Dec: the line with 14,400 EUR/MWh cited only the outage notice and did not say Elia flags the price
+    lead = next(x for x in a.lines if "TIHANGE 3 stopped" in x.text)
+    assert lead.text.endswith("(Elia marks this value as possibly wrong)") and lead.links == [["t", "https://q/ods134"]]
+    from onrecord.render import text as render
+
+    assert "[t](https://q/ods134)" in render.markdown(a) and "t: https://q/ods134" in render.plain(a)

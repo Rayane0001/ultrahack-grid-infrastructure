@@ -88,6 +88,36 @@ def test_formula_effect_from_the_simulation(files, elia_db_path, monkeypatch):
     assert elia  # the simulation is a collected Elia dataset like any other
 
 
+def test_formula_go_live_in_elia_s_own_words(files, elia_db_path, monkeypatch):
+    # tester, 10 Dec: the answer gave no date while the page of ods212 says "no go live in 2026 ... end Q3 /
+    # begin Q4 2027"
+    import shutil
+
+    from onrecord import db as dbm
+
+    conn = dbm.connect(shutil.copy(elia_db_path, Path(elia_db_path).parent / "q3live.db"))
+    said = ("There will be no imbalance price evolutions go live in 2026. Elia currently aims to implement an approved "
+            "imbalance price formula by end Q3 / begin Q4 2027.")
+    page = {"metas": {"default": {"description": f"<p>Simulated&nbsp;data, best effort.</p><p>{said}</p>"}}}
+
+    class Client:
+        def get(self, url):
+            assert url.endswith("/datasets/ods212")
+            return type("Reply", (), {"raise_for_status": lambda self: None, "json": lambda self: page})()
+
+    elia.note(conn, "ods212", Client())
+    elia.note(conn, "ods212", Client())  # the same wording is kept once
+    assert conn.execute("SELECT count(*) FROM elia_note").fetchone()[0] == 1
+    question = "Where does the new imbalance price formula stand, and what would it mean for us?"
+    assert "When it could apply" not in " ".join(x.text for x in q3(conn, monkeypatch, question).lines)  # read later
+    conn.execute("UPDATE elia_note SET first_seen = '2026-12-01T10:00:00Z'")
+    conn.commit()
+    a = q3(conn, monkeypatch, question)
+    assert a.lines[1].text == ("When it could apply, in Elia's own words on the dataset page of its simulation, as "
+                               f'read on 1 December 2026: "{said}"')
+    assert a.lines[1].query.endswith("/catalog/datasets/ods212") and a.receipt.lines_rejected == 0
+
+
 def test_file_read_across_languages_by_the_model_among_files_public_then(files, monkeypatch):  # 11 of 196 (dev)
     from onrecord import llm
 

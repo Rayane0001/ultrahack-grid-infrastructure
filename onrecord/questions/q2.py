@@ -221,7 +221,8 @@ def others(fs: list[dict], lang: str) -> Item | None:
         return None
     fs = sorted(fs, key=lambda f: f["payload"]["price_at"])
     text, allowed = t(lang, "q2_others", items=", ".join(
-        t(lang, "q2_at", price=eur(f["payload"]["price"], lang), t=hm(f["payload"]["price_at"]))[0] for f in fs))
+        t(lang, "q2_at", price=eur(f["payload"]["price"], lang), t=hm(f["payload"]["price_at"]))[0]
+        + (f" ({word(lang, 'flag_DataIssue')})" if f["payload"]["price_quality"] == "DataIssue" else "") for f in fs))
     allowed += [x for f in fs for x in (eur(f["payload"]["price"], lang), hm(f["payload"]["price_at"]))]
     it = item(fs[0], text, allowed, source_name="ods134", facts=fs)
     it.line.query = api("ods134", " or ".join(f"datetime=date'{f['payload']['price_at']}'" for f in fs),

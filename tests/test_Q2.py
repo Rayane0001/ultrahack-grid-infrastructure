@@ -225,6 +225,7 @@ def test_the_part_of_the_day_named_picks_the_episode(q2db, monkeypatch, q, lead)
     assert lead in events[0] and len(events) == 1  # the other episode is named, not told twice
     others = next(x.text for x in a.lines if x.text.startswith(("Other extreme prices", "Weitere extreme")))
     assert ("581" in others) != ("581" in lead) and ("234" in others) != ("234" in lead)
+    assert ("234" in others) == ("possibly wrong" in others or "möglicherweise falsch" in others)  # its DataIssue
     assert len({x.text for x in a.lines}) == len(a.lines)  # the full brief never repeats a line
 
 

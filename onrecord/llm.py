@@ -134,6 +134,7 @@ COMPATIBLE = {"nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions",
 
 
 paid = 0  # calls that reached a provider in this process: the evaluation pauses after those only
+hits = 0  # calls answered from ONRECORD_LLM_CACHE: no model time in them, so no speed is read from them
 
 
 class LLMError(RuntimeError):
@@ -252,15 +253,16 @@ def _replay(step, prompt, schema):
 
 
 def call(step, prompt, schema):
+    global paid, hits
     name = provider()
     t = time.monotonic()
     # dev loop (`onrecord eval --dev`): the same prompt on the same model is answered from disk, never paid twice
     cache = os.environ.get("ONRECORD_LLM_CACHE")
     cached = cache and Path(cache) / f"{key([name, model(step), step], prompt, schema)}.json"
     if cached and cached.exists():
+        hits += 1
         return json.loads(cached.read_text(encoding="utf-8")), {"provider": "cache", "model": model(step), "seconds": 0,
                                                  "input_tokens": 0, "output_tokens": 0}
-    global paid
     paid += 1
     used, why = model(step), None
     try:

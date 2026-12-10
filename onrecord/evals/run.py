@@ -105,6 +105,17 @@ def repeats(first, again) -> int:
 
 
 def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = False) -> dict:
+    """The scored run (nightly, scoreboard) judges and times the model itself: nothing replayed from the cache (10 Dec
+    2026: a run answered from it read 0.0 s). A dev run keeps it."""
+    cache = None if dev else os.environ.pop("ONRECORD_LLM_CACHE", None)
+    try:
+        return _run(conn, only, dev, held)
+    finally:
+        if cache:
+            os.environ["ONRECORD_LLM_CACHE"] = cache
+
+
+def _run(conn, only: list[str] | None, dev: bool, held: bool) -> dict:
     stamp, failures, seconds, lines, traced, novelty, misses = dbm.now(), [], [], 0, 0, [], []
     results = []  # per question: its outcome, time and length (the benchmark's scorecard reads them)
     dead = {r[0] for r in conn.execute("SELECT url FROM link_check WHERE ok = 0")}
@@ -116,9 +127,12 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
         try:
             if q.get("previous"):  # a follow-up: the same reader asked this just before
                 ask(q["previous"], conn=conn, user=user, channel="eval", language=q["lang"], as_of=q["as_of"])
+            hits = llm.hits
             a = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
                     as_of=q["as_of"])
-            seconds.append(a.receipt.seconds)  # the answer's own time, without any wait for quota
+            timed = a.receipt.seconds if llm.hits == hits else None  # a model call read from the cache took no time
+            if timed is not None:
+                seconds.append(timed)  # the answer's own time, without any wait for quota
             _eval(conn, a)
             if q.get("type") == "Q1":  # novelty: the same question again at the same instant shows nothing new
                 again = ask(q["q"], conn=conn, user=user, channel="eval", profile=q.get("profile"), language=q["lang"],
@@ -146,7 +160,7 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
         if wrong and q["id"] not in misses:
             failures.append({"id": q["id"], "q": q["q"], "wrong": wrong} | ({"answer": plain(a)} if dev else {}))
         results.append({"id": q["id"], "outcome": "honest" if q["id"] in misses else "wrong" if wrong else "right",
-                        "seconds": a.receipt.seconds, "chars": len(plain(a)),
+                        "seconds": timed, "chars": len(plain(a)),
                         "lines": sum(x.kind in ("fact", "quote", "prediction") for x in a.lines)})
     rated = conn.execute("SELECT sum(rating = 'useful'), count(rating) FROM answer_log WHERE origin = 'live'"
                          ).fetchone()
@@ -154,7 +168,7 @@ def run(conn, only: list[str] | None = None, dev: bool = False, held: bool = Fal
         "questions": len(only or questions(dev, held)), "wrong": len(failures), "honest_not_found": len(misses),
         "traceability": {"lines": lines, "traced": traced},
         "novelty": {"q1_asked_twice": len(novelty), "repeated_items": sum(novelty)},
-        "speed": {"median": round(statistics.median(seconds), 1) if seconds else None,
+        "speed": {"median": round(statistics.median(seconds), 1) if seconds else None, "timed": len(seconds),
                   "p95": round(sorted(seconds)[int(0.95 * (len(seconds) - 1))], 1) if seconds else None},
         "relevance": {"useful": rated[0] or 0, "rated": rated[1]},
     }

@@ -1,5 +1,6 @@
 """Evaluation: the fixed question set (M1), the daily run and its measures (M2), real questions re-run (M9)."""
 import json
+import os
 from collections import Counter
 
 import pytest
@@ -69,6 +70,13 @@ def test_dev_run_caches_the_model_and_stays_off_the_scoreboard(db, monkeypatch, 
     out = capsys.readouterr().out
     assert "BROKEN: t1" in out and "Unit loss 100 MW" in out  # a focused run shows the failing answer
     assert db.execute("SELECT count(*) FROM eval_run").fetchone()[0] == 0
+    monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-08T13:00:00Z")
+    speed = run.run(db, dev=True)["measures"]["speed"]
+    assert speed == {"median": None, "p95": None, "timed": 0}  # every call from disk: no time to read (10 Dec: 0.0 s)
+    monkeypatch.setattr(run.dbm, "now", lambda: "2026-12-08T14:00:00Z")
+    speed = run.run(db)["measures"]["speed"]  # the scored run asks the model itself, cache or not
+    assert paid[2:] == ["understand", "choose"] and speed["timed"] == 1
+    assert os.environ["ONRECORD_LLM_CACHE"] == str(tmp_path / "cache")  # given back to live answers
 
 
 def test_check_flags_wrong_type_kind_and_forbidden(db, monkeypatch):  # M2 accuracy

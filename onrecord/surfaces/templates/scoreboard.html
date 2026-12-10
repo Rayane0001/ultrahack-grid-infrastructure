@@ -12,13 +12,13 @@
 <tr><th scope="row">Accuracy</th><td>{{ r.wrong - r.unanswered }} wrong{% if r.unanswered %}, {{ r.unanswered }} not answered (error, listed below){% endif %} of {{ r.questions }} questions (expected answers frozen by hand)</td></tr>
 <tr><th scope="row">Traceability</th><td>{{ pct(r.traceability.traced, r.traceability.lines or 1) }} of sourced lines have a live link and a date</td></tr>
 <tr><th scope="row">Novelty</th><td>{{ r.novelty.repeated_items }} items shown again when a "what's new" question is asked twice ({{ r.novelty.q1_asked_twice }} questions)</td></tr>
-<tr><th scope="row">Speed</th><td>median {{ r.speed.median }} s, p95 {{ r.speed.p95 }} s</td></tr>
+<tr><th scope="row">Speed</th><td>{% if r.speed.median is none %}not measured: every answer came from the cache, not the model{% else %}median {{ r.speed.median }} s, p95 {{ r.speed.p95 }} s{% if r.speed.timed is defined %} ({{ r.speed.timed }} answers that called the model){% endif %}{% endif %}</td></tr>
 <tr><th scope="row">Relevance</th><td>{% if r.relevance.rated %}{{ pct(r.relevance.useful, r.relevance.rated) }} of rated answers "useful"{% else %}no answer rated yet{% endif %}</td></tr>
 </tbody></table>
 {% if r.failures %}<h3>Failed on the set</h3><ul class="fails">{% for f in r.failures %}<li><b>{{ f.id }}</b> {{ f.q }}<small>{{ f.wrong | join('; ') }}</small></li>{% endfor %}</ul>{% endif %}
 <h3>One line per run</h3>
 <table class="table"><thead><tr><th scope="col">Day</th><th scope="col">Failed</th><th scope="col">Traced</th><th scope="col">Median</th></tr></thead><tbody>
-{% for x in d.runs %}<tr><td>{{ x.at[:16] | replace('T', ' ') }}</td><td data-label="Failed">{{ x.wrong }} / {{ x.questions }}</td><td data-label="Traced">{{ x.traceability.traced }} / {{ x.traceability.lines }}</td><td data-label="Median">{{ x.speed.median }} s</td></tr>{% endfor %}
+{% for x in d.runs %}<tr><td>{{ x.at[:16] | replace('T', ' ') }}</td><td data-label="Failed">{{ x.wrong }} / {{ x.questions }}</td><td data-label="Traced">{{ x.traceability.traced }} / {{ x.traceability.lines }}</td><td data-label="Median">{% if x.speed.median is none %}not measured{% else %}{{ x.speed.median }} s{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 {% else %}<p class="failed">The question set has not run yet on this server.</p>{% endif %}
 

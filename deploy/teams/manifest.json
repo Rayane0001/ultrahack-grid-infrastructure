@@ -1,7 +1,7 @@
 {
  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
  "manifestVersion": "1.30",
- "version": "1.1.0",
+ "version": "1.2.0",
  "id": "edfc15ac-291c-4ade-b51c-098970dbf3b3",
  "supportsChannelFeatures": "tier1",
  "name": {
@@ -79,5 +79,23 @@
  "validDomains": [
   "*.botframework.com",
   "onrecord-c1.polandcentral.cloudapp.azure.com"
- ]
+ ],
+ "webApplicationInfo": {
+  "id": "edfc15ac-291c-4ade-b51c-098970dbf3b3",
+  "resource": "https://RscBasedStoreApp"
+ },
+ "authorization": {
+  "permissions": {
+   "resourceSpecific": [
+    {
+     "name": "ChannelMessage.Read.Group",
+     "type": "Application"
+    },
+    {
+     "name": "ChatMessage.Read.Chat",
+     "type": "Application"
+    }
+   ]
+  }
+ }
 }

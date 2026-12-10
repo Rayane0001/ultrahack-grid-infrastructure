@@ -37,8 +37,9 @@ def quantities(line: Line, lang: str) -> list[str]:
 
 
 def with_unit(figure: str, text: str) -> str:
-    """1,234.34 → '1,234.34 EUR/MWh' as written in the line: the reader sees which value was found."""
-    m = re.search(re.escape(figure) + r"(?:\s?(?:EUR/MWh|MW|%))?", text)
+    """1,234.34 → '1,234.34 EUR/MWh' as written in the line, its minus sign too (-1,000 was shown as 1,000, live,
+    10 Dec 2026): the reader sees which value was found."""
+    m = re.search(r"(?:(?<![\w.,])-)?" + re.escape(figure) + r"(?:\s?(?:EUR/MWh|MW|%))?", text)
     return m.group() if m else figure
 
 

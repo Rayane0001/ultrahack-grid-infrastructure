@@ -68,7 +68,7 @@ def test_count_above_a_price_per_year_named(elia_db, monkeypatch):
     assert line.text.startswith(f"Imbalance price above 1,000.00 EUR/MWh: 1 January 2025 to 31 December 2025: {n[0]} "
                                 "of the 35,040 quarter-hours; 1 January 2026 to ")
     assert f": {n[1]} of the " in line.text and "imbalanceprice > 1000 and" in unquote_plus(line.query)
-    assert "group_by=year(datetime), month(datetime)" in unquote_plus(line.query)
+    assert "group_by=year(datetime)&" in unquote_plus(line.query)  # the reply holds each year's count
 
 
 def test_dayahead_two_zones_compared(elia_db, monkeypatch):

@@ -233,8 +233,11 @@ def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, s
     text, a = t(lang, "count_threshold", op=word(lang, "count_above" if op == ">" else "count_below"),
                 value=eur(value, lang), segments="; ".join(parts))
     where = (f"imbalanceprice {op} {value:g} and datetime >= date'{spans[0][0]}' and datetime < date'{spans[-1][1]}'")
-    query = api("ods134", where, "year(datetime) as year, month(datetime) as month, count(*) as quarter_hours") + \
-        "&" + urlencode({"group_by": "year(datetime), month(datetime)", "timezone": "Europe/Brussels", "limit": 100})
+    local = [ts(a).astimezone(BRUSSELS) for a, _ in spans]  # the reply holds each count of the line ("are you sure?")
+    group = ["year(datetime)"] if all((d.month, d.day) == (1, 1) for d in local) else \
+        ["year(datetime)", "month(datetime)"] if all(d.day == 1 for d in local) else []
+    query = api("ods134", where, ", ".join([*group, "count(*) as quarter_hours"])) + "&" + urlencode(
+        {"group_by": ", ".join(group), "timezone": "Europe/Brussels", "limit": 100} if group else {"limit": 1})
     return fact(text, allowed + a, "ods134", query, max(seen))
 
 

@@ -516,6 +516,9 @@ count_none:
   fr: "{source} n'a aucune ligne pour cela du {start} au {end}."
   nl: "{source} heeft hiervoor geen rij van {start} tot {end}."
   de: "{source} hat dafür keine Zeile vom {start} bis {end}."
+count_flag_NotValidated: {en: not yet validated by Elia, fr: pas encore validé par Elia, nl: nog niet gevalideerd door Elia, de: von Elia noch nicht validiert}
+count_flag_DataIssue: {en: marked by Elia as possibly wrong, fr: signalé par Elia comme peut-être erroné, nl: door Elia gemarkeerd als mogelijk fout, de: von Elia als möglicherweise falsch markiert}
+count_flagged: {en: "({n} of them not validated by Elia or marked as possibly wrong)", fr: "(dont {n} non validés par Elia ou signalés comme peut-être erronés)", nl: "(waarvan {n} niet gevalideerd door Elia of gemarkeerd als mogelijk fout)", de: "(davon {n} von Elia nicht validiert oder als möglicherweise falsch markiert)"}
 count_above: {en: above, fr: au-dessus de, nl: boven, de: über}
 count_below: {en: below, fr: en dessous de, nl: onder, de: unter}
 count_seg: {en: "{period}: {n} of the {total} quarter-hours", fr: "{period} : {n} des {total} quarts d'heure", nl: "{period}: {n} van de {total} kwartieren", de: "{period}: {n} der {total} Viertelstunden"}

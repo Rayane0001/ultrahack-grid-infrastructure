@@ -221,24 +221,34 @@ def span(lang: str, start: str, last: str) -> str:
 FEW = 3  # quarter-hours: up to this many, each one is named
 
 
+def flag(quality: str, lang: str) -> str:
+    """Elia's quality flag of one value, in words; nothing for a validated one."""
+    return f", {word(lang, f'count_flag_{quality}')}" if quality in ("NotValidated", "DataIssue") else ""
+
+
 def price_count(conn, lang: str, op: str, value: float, spans: list[tuple[str, str]], as_of: str) -> Item:
     """Quarter-hours of imbalance price above (or below) a value, per period, from Elia's ods134 as stored."""
     parts, allowed, seen = [], [], []
     for start, end in spans:
-        r = conn.execute(f"SELECT sum(imbalanceprice {op} ?) n, count(*) all_, min(datetime) first, "
+        r = conn.execute(f"SELECT sum(imbalanceprice {op} ?) n, sum(imbalanceprice {op} ? AND qualitystatus != "
+                         "'Validated') flagged, count(*) all_, min(datetime) first, "
                          "max(datetime) last, max(visible_from) seen FROM elia_ods134 WHERE datetime >= ? AND "
-                         "datetime < ? AND visible_from <= ?", (value, start, end, as_of)).fetchone()
+                         "datetime < ? AND visible_from <= ?", (value, value, start, end, as_of)).fetchone()
         if not r["all_"]:
             part, a = t(lang, "count_seg_none", period=span(lang, start, iso(ts(end) - timedelta(seconds=1))))
         else:
             part, a = t(lang, "count_seg", period=span(lang, r["first"], r["last"]), n=num(r["n"], lang),
                         total=num(r["all_"], lang))
             if 0 < r["n"] <= FEW:  # a rare count: when, and at what price
-                rows = conn.execute(f"SELECT datetime, imbalanceprice p FROM elia_ods134 WHERE imbalanceprice {op} ? "
-                                    "AND datetime >= ? AND datetime < ? AND visible_from <= ? ORDER BY datetime",
-                                    (value, start, end, as_of)).fetchall()
+                rows = conn.execute(f"SELECT datetime, imbalanceprice p, qualitystatus q FROM elia_ods134 WHERE "
+                                    f"imbalanceprice {op} ? AND datetime >= ? AND datetime < ? AND visible_from <= ? "
+                                    "ORDER BY datetime", (value, start, end, as_of)).fetchall()
                 at = [f"{when(x['datetime'], lang)}: {eur(x['p'], lang)}" for x in rows]
-                part, a = f"{part} ({'; '.join(at)})", a + at
+                said = "; ".join(w + flag(x["q"], lang) for w, x in zip(at, rows, strict=True))
+                part, a = f"{part} ({said})", a + at
+            elif r["flagged"]:  # Elia's own quality flag, said (a flagged value may be wrong)
+                more, b = t(lang, "count_flagged", n=num(r["flagged"], lang))
+                part, a = f"{part} {more}", a + b
             seen.append(r["seen"])
         parts.append(part)
         allowed += a

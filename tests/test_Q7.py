@@ -191,3 +191,11 @@ def test_a_rare_count_names_each_quarter_hour(elia_db, monkeypatch):
                    metric="price_stats").lines
     assert line.text.startswith("Imbalance price above ") and "22 May 2024 to 31 December 2024: " in line.text
     assert line.text.count(" of the ") == 3 and f": {top[1]:,.2f} EUR/MWh)" in line.text
+
+
+def test_a_count_says_how_many_values_elia_has_not_validated(elia_db, monkeypatch):
+    n = elia_db.execute("SELECT count(*) FROM elia_ods134 WHERE imbalanceprice > 0 AND qualitystatus != 'Validated' "
+                        "AND datetime >= '2026-11-30T23:00:00Z'").fetchone()[0]
+    [line] = asked(elia_db, monkeypatch, "How often was the imbalance price above 0 EUR on 1 December 2026?",
+                   metric="price_stats", period_from="2026-11-30T23:00:00Z", period_to="2026-12-01T23:00:00Z").lines
+    assert n > 3 and line.text.endswith(f"({n} of them not validated by Elia or marked as possibly wrong).")

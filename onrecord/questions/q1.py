@@ -90,7 +90,8 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
             count[_kind(i.facts[0])] += 1
             turn.append(count[_kind(i.facts[0])])
         items = [i for _, i in sorted(zip(turn, items, strict=True), key=lambda x: x[0])]  # stable: R6 within a turn
-    general = [i for i in items if profile and _kind(i.facts[0]) == "news" and not i.facts[0]["tags"]]  # the
+    general = [i for i in items if profile and order is not EU and _kind(i.facts[0]) == "news"
+               and not i.facts[0]["tags"]]  # the
     # market's news: after the reader's own lines, before the bid-set prices (reserves and storage got the same
     # three price lines on 10 Dec)
     spikes = [i for i in items if _kind(i.facts[0]) == "event" and not i.facts[0]["payload"]["covered"]]

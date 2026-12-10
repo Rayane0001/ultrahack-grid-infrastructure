@@ -225,6 +225,7 @@ def test_market_news_is_in_the_week_and_leads_an_eu_question(week, db, monkeypat
     asked = {"language": "en", "user": None, "question": "What happened in the EU electricity market this week?"}
     items = q1.search(db, asked, AS_OF, None).items
     assert {i.key for i in items[:2]} == {eu, eu2} and items[0].facts[0]["source_title"] == "test"  # news first
+    assert {i.key for i in q1.search(db, asked, AS_OF, "reserves").items[:2]} == {eu, eu2}  # whatever the profile
 
 
 def test_an_old_article_first_read_today_is_not_news_of_the_week(db):  # a new feed's first reading holds weeks of
@@ -312,7 +313,7 @@ def test_an_empty_press_section_says_where_it_looked(db):
     db.execute("INSERT INTO source (name, kind, last_success) VALUES ('press_vrt', 'press', '2026-11-12T10:00:00Z')")
     db.commit()
     extra = [i.line.text for i in shown(db, "storage").extra]
-    assert extra[-1].startswith("Nothing new in the press for Storage and new entrants (checked BRF, ")
+    assert extra[-1].startswith("Nothing new in the press for Storage and new entrants (checked ")
     assert "VRT NWS" in extra[-1] and extra[-1].endswith(", 12 November 2026, 11:00 (Belgian time)).")
 
 

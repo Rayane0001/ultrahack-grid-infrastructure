@@ -123,3 +123,14 @@ def test_an_article_moved_to_another_section_is_one_line(db, monkeypatch):  # La
     assert news.store(db, [{**moved, "url": "https://x/c"}, {**moved, "url": "https://x/d"}], "press_lalibre",
                       True) == 0
     assert db.execute("SELECT count(*) FROM fact WHERE kind = 'news'").fetchone()[0] == 1
+
+
+def test_acer_news_feed_keeps_its_links_and_dates():  # ACER's feed: the link is an <a> in the title, the date a
+    xml = gzip.open(Path(__file__).parent / "fixtures/press/acer.xml.gz").read()  # <time> (recorded 10 Dec 2026)
+    items = parse(xml, "ACER", "en", base="https://www.acer.europa.eu/rss.xml")
+    assert len(items) == 10 and items[0] == {
+        "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for "
+                 "Central Europe", "outlet": "ACER", "language": "en", "published": "2026-12-08T13:29:12Z",
+        "url": "https://www.acer.europa.eu/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-"
+               "methodology-central-europe"}
+    assert all(i["url"].startswith("https://www.acer.europa.eu/news/") for i in items)

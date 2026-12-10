@@ -204,3 +204,16 @@ def test_a_draft_is_said_to_be_one_its_next_step_the_final_decision_and_recent_o
         "28 October 2026: CRM auction results, delivery 2027-2028 (B3310); CRM auction results, delivery 2028-2029 "
         "(B3311).", "8 October 2026: regulator's draft decision: flexibility needs assessment (FNA) report (B3313).",
         "1 September 2026: Décision sur un sujet sans terme connu (B3999)."]  # no known term: the title as is
+
+
+def test_the_newest_file_is_the_newest_decision_not_the_latest_step(db):  # h-c-fr-crm: B3280 (decided 27 Aug, in
+    from onrecord import db as dbm  # force 1 Nov) beat the CRM auction results decided 28 Oct
+    from onrecord.questions import titled
+    for d, steps in {"B3280": {"decision": "2026-08-27", "entry_into_force": "2026-11-01"},
+                     "B3310": {"proposal_to_creg": "2026-10-15", "decision": "2026-10-28"}}.items():
+        db.execute("INSERT INTO dossier (id, title, authority) VALUES (?, 'Mise aux enchères capacité', 'CREG')", (d,))
+        for step, date in steps.items():
+            dbm.add_fact(db, kind="step", key=f"{d}{step}", payload={"template": "step", "step": step, "date": date},
+                         source_title="t", url=f"https://x/{d}", published=date, visible_from=date, dossier_id=d)
+    db.commit()
+    assert titled(db, "enchères capacité", "2026-12-01T00:00:00Z") == "B3310"

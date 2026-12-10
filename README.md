@@ -159,6 +159,11 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
 - **Tomorrow's risky hours (P9):** live since 9 Dec 22:37 (first forecast: no hour of 10 Dec at alert level); no
   flagged hour graded yet, so its live rate is not measured. The backtest first written (54% of 409) did not reproduce
   on the laptop's cache; the rerun, 51% of 407 against 35%, is the one shown.
+- **Jury pass, 10 Dec, left open:** "what it means for you" names the profiles a file touches, never units (nothing
+  links a file to units); a company brief has no BSP status (no BSP register is collected); the elia.be consultation
+  link given for an overdue step was never opened by script (rule), so a person must open it once; ENTSO-E news is not
+  collected (its terms allow personal, non-commercial use only); a question naming a month for CREG decisions ("in
+  October") is read over the whole record, the newest decision leads.
 - **Not done by a person yet** (`docs/people-checklist.md`): expert ratings (M12), 5-second test (M13), 50 stances
   (M6, also V7), clean-machine install (O3); fallback from a real phone on the hotspot (O5), mentors' questions (M4),
   list of November events (M8), Teams asked from a phone (S2).
@@ -212,13 +217,13 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
 - [x] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
 
 ### Jury pass, 10 Dec (four role-play reviews merged; each fix starts as a failing case in `stretch.yaml` or bulk)
-- [ ] **W1 Q2 price events** (`facts/events.py`, `questions/q2.py`) — Claude. Every extreme episode of a day is kept (not
+- [x] **W1 Q2 price events** (`facts/events.py`, `questions/q2.py`) — Claude. Every extreme episode of a day is kept (not
   one per day); "morning / evening / night / at 19:30" picks the matching one in Belgian time ("Tuesday evening" got
   11:00, not 1,000 EUR/MWh at 19:30). "Happened before?" always answered on price too: quarter-hours at or above this
   price since 2024, last 3 dates. Says when a price is the highest in the record (14,400 EUR/MWh, 7 Dec). Elia's
   quality flags in plain words ("Elia marks this value as possibly wrong"); a flagged value is left out of averages,
   and the answer says so. "Belgian time" on every time.
-- [ ] **W2 Q5, Q6, analysis** (`q5.py`, `q6.py`, `analysis.py`) — Claude. A file is found by name or code whatever its
+- [x] **W2 Q5, Q6, analysis** (`q5.py`, `q6.py`, `analysis.py`) — Claude. A file is found by name or code whatever its
   date ("T&C BSP mFRR": B2755, B3035; "new imbalance price formula"; ACER `PC_2024_E_07`, `PC_2026_E_10`); a weak
   match says "closest file found". "No response" lists only parties that answer that authority's consultations
   (not 36 ACER respondents for a CREG file); one line per party, duplicates merged, a mixed party shown with its
@@ -226,19 +231,19 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
   claimed FEBEG, BOP, Centrica objected to the imbalance formula with quotes from other files). Q6 and the analysis
   share one quote selection; both baselines shown (62% with history, 55% without, 38% same as usual). A trend in the
   analysis only from a line written by code. No position: the files the party could have answered, with their count.
-- [ ] **W3 Q1 and news** (`q1.py`, `facts/news.py`) — Claude. Deadlines, file steps and news rank before bid-driven
+- [x] **W3 Q1 and news** (`q1.py`, `facts/news.py`) — Claude. Deadlines, file steps and news rank before bid-driven
   spikes, merged into one line; the week's biggest event always shows (marked "already shown" if seen); profiles get
   different answers (reserves and storage got the same three price lines); an empty section says "nothing new in X
   (checked …)"; the full brief never starts with "Nothing new"; one story is one line (La Libre twice); "what did the
   press say about Elia" goes to the press items. More news: RSS feeds of ENTSO-E, ACER, CREG where their terms allow.
-- [ ] **W4 Q3, Q4** (`q3.py`, `q4.py`, `facts/dossiers.py`) — Claude. A "Projet de décision" is a draft, its next step
+- [x] **W4 Q3, Q4** (`q3.py`, `q4.py`, `facts/dossiers.py`) — Claude. A "Projet de décision" is a draft, its next step
   the final decision (B3313 was called a decision). "What it means for you", written by code and marked as our
   reading: units affected, profiles touched, Elia's simulation, or "no impact assessment published". A past next-step
   date says "overdue since …" and links the elia.be page for the reader (never fetched). "Recent decisions": the last
   3 to 5, dated, with an English label. Company brief in the brief's order: the asset that matters for the reader's
   product (no 3 MW wind unit), the company's units in recent market events (Engie brief missed Tihange 3, 9 Nov),
   BSP/BRP status, press, dated positions, what was not found.
-- [ ] **W5 Understanding and polish** (`ask.py`, `questions/route.py`, `counts.py`, `llm.py`, `render/`) — Claude. A
+- [x] **W5 Understanding and polish** (`ask.py`, `questions/route.py`, `counts.py`, `llm.py`, `render/`) — Claude. A
   false premise is said first with the real figure ("negative prices last weekend": the low was 173.7 EUR/MWh); a
   negative-price question lists negative prices only, with how often per year. Counts and period comparisons by code
   ("above 1,000 EUR/MWh in 2026 vs 2025"); BE vs FR day-ahead and averages from stored prices. Both parts of a
@@ -246,7 +251,7 @@ Pick an unchecked task: put your name after it, commit, push. Check it when its 
   with no file asks back with the 3 latest files for the reader's product. Data we do not collect says so and where
   we looked, never other data. "Are you sure?" keeps the minus sign; "not up to date since" shows date and time;
   no English labels in FR, NL, DE answers; code writes outage counts.
-- [ ] **W6 Elia Open Data for reserves** (`collect/elia.py`, `sources.yaml`) — Claude. aFRR/mFRR capacity bids and
+- [x] **W6 Elia Open Data for reserves** (`collect/elia.py`, `sources.yaml`) — Claude. aFRR/mFRR capacity bids and
   awarded prices (`ods206`, `ods207`, after checking they hold no personal field), balancing energy prices, Belgium's
   net position; each its `sources.yaml` entry (CC BY 4.0, same terms) and answered by "aFRR capacity prices" instead
   of "not covered".

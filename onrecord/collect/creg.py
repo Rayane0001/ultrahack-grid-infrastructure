@@ -27,6 +27,10 @@ SINCE = "2023-01-01"
 PAUSE = 3  # seconds between requests
 MARKET = re.compile(r"modalités|conditions|T&C|règles|équilibrage|LFC|réserve|mFRR|aFRR|FRR|BSP|BRP|déséquilibre|"
                     r"programmation|indisponibilit|capacité|balancing|méthodolog|ajustement|flexibilit|stockage", re.I)
+# words of the electricity balancing market, which only Elia proposes rules for: the title of B3034 (T&C BSP aFRR,
+# 16 Oct 2025) does not write "Elia", so the collector skipped it (tester, 10 Dec 2026); gas balancing is Fluxys's
+BALANCING = re.compile(r"\bBSP\b|\bBRP\b|\b[am]?FRR\b|\bFCR\b|équilibrage|déséquilibre", re.I)
+GAS = re.compile(r"\bgaz\b|Fluxys", re.I)
 STEPS = ["consultation_opened", "consultation_closed", "elia_report", "proposal_to_creg", "entry_into_force",
          "next_step"]
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["steps"], "properties": {"steps": {
@@ -53,6 +57,11 @@ def get(client, url: str, tries: int = 5):
             return r
         time.sleep(float(r.headers.get("Retry-After") or 10 * 2 ** i))
     r.raise_for_status()
+
+
+def wanted(title: str) -> bool:
+    """A decision on a market proposal of Elia, by its title."""
+    return bool(MARKET.search(title) and ("Elia" in title or BALANCING.search(title) and not GAS.search(title)))
 
 
 def listing(page: int, client) -> list[dict]:
@@ -129,7 +138,7 @@ def collect(conn, name: str, cfg: dict) -> int:
     client, todo, page = httpx.Client(headers=UA, timeout=120, follow_redirects=True), [], 0
     while items := listing(page, client):
         new = [i for i in items if f"doc_{i['decision']}_decision" not in done]  # newest first
-        todo += [i for i in new if i["date"][:10] >= SINCE and "Elia" in i["title"] and MARKET.search(i["title"])]
+        todo += [i for i in new if i["date"][:10] >= SINCE and wanted(i["title"])]
         oldest = min(i["date"][:10] for i in items)
         if oldest < SINCE or (last and (len(new) < len(items) or oldest <= last[:10])):  # reached what was seen
             break

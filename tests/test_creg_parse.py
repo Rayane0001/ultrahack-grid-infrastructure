@@ -20,6 +20,15 @@ def test_listing_parsed_from_recorded_page(monkeypatch):
     assert any("Elia" in i["title"] for i in items)
 
 
+def test_a_balancing_decision_is_kept_when_its_title_does_not_name_elia():  # B3034 was skipped (tester, 10 Dec 2026)
+    b3034 = ("Décision relative à la demande d’approbation d’une proposition de modification des conditions "
+             "applicables au fournisseur de services d'équilibrage ou « BSP » (Balancing Service Provider) pour les "
+             "réserves de restauration de la fréquence avec activation automatique (aFRR)")
+    assert creg.wanted(b3034) and creg.wanted("Décision sur les règles d'équilibrage d'Elia")
+    assert not creg.wanted("Décision relative aux règles d'équilibrage du réseau de transport de gaz naturel")
+    assert not creg.wanted("Décision sur les tarifs de distribution") and not creg.wanted("Autre")
+
+
 def test_steps_kept_only_when_quote_is_verbatim(db):
     item = {"decision": "B9999", "url": "https://www.creg.be/fr/publications/decision-b9999",
             "date": "2026-09-01T12:00:00Z", "title": "Décision sur les règles d'équilibrage d'Elia", "text": TEXT,

@@ -111,3 +111,15 @@ def test_gdelt_articles(monkeypatch):
     refused = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="Please limit requests")))
     with pytest.raises(RuntimeError, match="refused"):
         gdelt.search("Tihange", client=refused)
+
+
+def test_an_article_moved_to_another_section_is_one_line(db, monkeypatch):  # La Libre, 9 Dec: the same headline
+    parties.build(db)  # under 'belgique/' and 'economie/' gave two lines
+    title = "La Belgique n'a jamais importé autant d'électricité qu'en 2026"
+    fake_extract(monkeypatch, {title: ([], "market event", None)})
+    one, moved = item(title, 19, "La Libre", "fr"), {**item(title, 19, "La Libre", "fr"), "url": "https://press.example/b"}
+    assert news.store(db, [one], "press_lalibre", True) == 1
+    assert news.store(db, [moved], "press_lalibre", True) == 0  # the next reading: the moved link
+    assert news.store(db, [{**moved, "url": "https://x/c"}, {**moved, "url": "https://x/d"}], "press_lalibre",
+                      True) == 0
+    assert db.execute("SELECT count(*) FROM fact WHERE kind = 'news'").fetchone()[0] == 1

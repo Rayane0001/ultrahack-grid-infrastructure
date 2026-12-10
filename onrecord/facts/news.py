@@ -79,6 +79,16 @@ def store(conn, items: list[dict], source: str, live: bool) -> int:
     conn.execute("CREATE TABLE IF NOT EXISTS press_seen (url TEXT PRIMARY KEY, relevant INTEGER NOT NULL)")
     items = sorted({i["url"]: i for i in items}.values(), key=lambda i: i["published"])
     new = [i for i in items if not conn.execute("SELECT 1 FROM press_seen WHERE url=?", (i["url"],)).fetchone()]
+    told = {(r[0], parties.norm(r[1])) for r in conn.execute(
+        "SELECT source_title, json_extract(payload, '$.title') FROM fact WHERE kind = 'news' AND published >= ?",
+        ((datetime.fromisoformat(new[0]["published"]) - WINDOW).strftime("%Y-%m-%dT%H:%M:%SZ"),))} if new else set()
+    again = []  # one story is one line: an outlet moving an article to another section gives it a new link
+    for i in new:  # (La Libre, 9 Dec: 'belgique/' then 'economie/', the same headline twice)
+        key = (i["outlet"], parties.norm(i["title"]))
+        (again if key in told else []).append(i)
+        told.add(key)
+    conn.executemany("INSERT INTO press_seen VALUES (?, 0)", [(i["url"],) for i in again])
+    new = [i for i in new if i not in again]
     for i in new:
         i["matched"] = matched(conn, i["title"])
     keep = [i for i in new if i["matched"] or ENERGY.search(i["title"]) or tag(i["title"])]

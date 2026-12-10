@@ -83,7 +83,8 @@ def test_D18_batteries_beside_the_price_is_a_reading_never_a_cause(elia_db, monk
 
 @pytest.mark.parametrize("q,expected", [
     ("What were aFRR capacity prices this week?", True), ("Prix des enchères mFRR ?", True),
-    ("Was kostet die Regelleistung?", True), ("aFRR activation energy prices yesterday", False),
+    ("Was kostet die Regelleistung?", True), ("How much does Elia pay for balancing capacity?", True),
+    ("aFRR activation energy prices yesterday", False),
     ("What matters for mFRR?", False), ("Why was the imbalance price high?", False)])
 def test_D18_only_capacity_price_questions_are_taken(q, expected):
     assert reserves.asked(q) is expected

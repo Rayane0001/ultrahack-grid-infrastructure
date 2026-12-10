@@ -148,7 +148,8 @@ def test_no_question_of_the_fixed_set_asks_for_it():
 
 
 def test_a_trend_rests_on_a_line_counted_by_code(db, monkeypatch):  # live, 10 Dec: "surplus days fell each year"
-    points = [{"kind": "watch", "based_on": ["Q"], "text": "Surplus days have fallen each year. They will ask."},
+    points = [{"kind": "watch", "based_on": ["Q"],
+               "text": "Surplus days have fallen each year. The gap is widening. They will ask."},
               {"kind": "watch", "based_on": ["T"], "text": "Shortfall days are rising."}]
     setup(db, monkeypatch, points, position="Expect support. Opposition is growing.")
     db.execute("INSERT INTO event (id, day, direction, at, imbalance, drivers, visible_from) VALUES "
@@ -160,4 +161,4 @@ def test_a_trend_rests_on_a_line_counted_by_code(db, monkeypatch):  # live, 10 D
         "They will ask.", "Shortfall days are rising."]
     reasons = [r[0] for r in db.execute("SELECT data FROM journal WHERE kind = 'rejected' ORDER BY id")]
     assert "trend not on a line counted by code: growing" in reasons[0]
-    assert "trend not on a line counted by code: have fallen" in reasons[1]
+    assert "trend not on a line counted by code: have fallen" in reasons[1] and "widening" in reasons[2]

@@ -27,7 +27,8 @@ ARTICLE = re.compile(r"\b[IVX]+(?:\.\d+)+")  # "Section II.13.4" names a place i
 # a trend is a fact: stated only on a point resting on a line code counted (backdrop), else deleted (live, 10 Dec)
 TREND = re.compile(r"\b(?:trend\w*|tendan\w*|tendenz\w*|increasingly|decreasingly|more and more|fewer and fewer|"
                    r"(?:each|every) year|year after year|year[- ]on[- ]year|steadily|on the rise|rising|falling|"
-                   r"growing|declining|(?:has|have) (?:fallen|risen|grown|dropped|declined|increased|decreased)|"
+                   r"growing|declining|widening|narrowing|worsening|"
+                   r"(?:has|have) (?:fallen|risen|grown|dropped|declined|increased|decreased)|"
                    r"de plus en plus|de moins en moins|chaque année|d'année en année|en hausse|en baisse|"
                    r"steeds (?:meer|minder)|elk jaar|jaar na jaar|toenemend\w*|afnemend\w*|stijgend\w*|dalend\w*|"
                    r"immer (?:mehr|weniger)|jedes Jahr|von Jahr zu Jahr|zunehmend\w*|abnehmend\w*|steigend\w*|"

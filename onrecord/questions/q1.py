@@ -8,6 +8,7 @@ from onrecord import db as dbm
 from onrecord.answer import Line, Searched
 from onrecord.collect import sources
 from onrecord.collect.meteoalarm import DISCLAIMER
+from onrecord.facts import parties
 from onrecord.llm import MAX_ITEMS
 from onrecord.profiles import why_any
 from onrecord.questions import Candidates, Item, item
@@ -21,6 +22,7 @@ MARKET = {"event": 0, "news": 1, "outage": 2, "step": 3, "change": 4}  # what mo
 # a week of a 14,400 EUR/MWh shortfall); a product named ("anything new on batteries?") or a units-first profile:
 # its units first
 EU = {"news": 0, "step": 1, "event": 2, "outage": 3, "change": 4}  # a question on the EU: its news and files first
+PRESS = re.compile(r"\b(?:press|presse|pers|media|médias|journaux|kranten|Zeitungen|newspapers?|headlines?)\b", re.I)
 EUROPE = re.compile(r"\b(?:EU|E\.U\.|UE|Europ\w*|europ\w*)\b")
 KINDS = "kind IN ('change', 'step', 'news') OR json_extract(payload, '$.template') IN ('event', 'outage')"
 SOURCES = {"change": None, "step": "creg", "event": "ods134", "outage": "ods202", "news": None}
@@ -57,6 +59,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                         "coalesce(json_extract(payload, '$.history'), 0) OR published <= ?))",  # press loaded as
                         (start, user or "", start))  # history, or published before the period (a new feed), is not
     # new; one story counts once: only its lead (earliest) item is shown
+    if press := PRESS.search(u.get("question") or ""):  # 'what did the press say about Elia?' is its press items,
+        facts, profile = [f for f in facts if f["kind"] == "news" and about(conn, f, u.get("party"))], None  # not a
+        # BRP registration (10 Dec)
     searched = Searched(sorted({f["source_title"] for f in facts}) or ["registers, CREG, Elia Open Data, press"],
                         start[:10], end[:10], len(facts))
     items, silent, other = [], Counter(), 0
@@ -91,7 +96,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     spikes = [i for i in items if _kind(i.facts[0]) == "event" and not i.facts[0]["payload"]["covered"]]
     hour = recent(u, as_of)  # Q10: warnings issued since then come first; they are not facts of the record
     new = warnings(conn, lang, as_of, profile, since=start)[0] if hour else []
-    ahead = [] if hour or looking_back(u, as_of) else next_step(conn, lang, as_of, profile, user)  # what comes next
+    ahead = [] if hour or press or looking_back(u, as_of) else next_step(conn, lang, as_of, profile, user)  # next
     items = [i for i in items if not ahead or i.key not in ahead[0].line.fact_ids]  # said once, with its quote
     left = None
     if u.get("digest") and silent:  # U8: what the digest left out, and why
@@ -102,6 +107,9 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
         dbm.log(conn, "silent", f"nothing notable since {start} for profile {profile or 'none'}")
         text, allowed = t(lang, "q10_nothing", since=when(start, lang), sources=word(lang, "q10_sources")) if hour \
             else t(lang, "nothing_new", since=when(start, lang))
+        if press and not user:
+            said = no_press(conn, lang, u.get("party") or word(lang, "every_profile"))
+            text, allowed = said.line.text, said.allowed
         if user and not hour and not u.get("digest") and not looking_back(u, as_of):  # asked again: the week, each
             week = search(conn, {**u, "user": None}, as_of, profile)  # line marked as shown before, never as new
             for i in week.items:
@@ -112,7 +120,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
                           left_out=left)
     nxt = [a for a in ahead if a.facts]  # a deadline ranks before the bid-set prices (B3035's 31 Dec deadline was
     # line 8 of the reserves brief)
-    top = None if hour else biggest(conn, items, start, end, lang, user)
+    top = None if hour or press else biggest(conn, items, start, end, lang, user)
     spikes = [i for i in spikes if i is not top]
     rest = [i for i in items if i is not top and i not in general and i not in spikes]
     lead = rest[:0 if order is MARKET else 1]  # a units-first reader's first unit, an EU question's first story
@@ -120,7 +128,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     items = new + lead + [top] * bool(top) + rest[len(lead):] + nxt + general + merged
     none = [a for a in ahead if not a.facts]
     if profile and not hour and not looking_back(u, as_of) and not any(_kind(i.facts[0]) == "news" for i in items):
-        none.append(no_press(conn, lang, profile))
+        none.append(no_press(conn, lang, profiles()[profile]["label"]))
     return Candidates(items, searched, extra=none[:max(0, MAX_ITEMS - len(items))], ordered=True,
                       notice=DISCLAIMER if new else None, left_out=left)
 
@@ -159,12 +167,21 @@ def spiked(spikes: list[Item], lang: str) -> Item:
     return it
 
 
-def no_press(conn, lang: str, profile: str) -> Item:
+def about(conn, f: dict, party: str | None) -> bool:
+    """A story about the party asked: the press classifier named it, or its name is in the headline."""
+    if not party:
+        return True
+    p = parties.find(conn, party)
+    return bool(p and p["id"] in (f["payload"].get("parties") or [f["party_id"]])) or bool(re.search(
+        rf"\b{re.escape(party)}\b", f"{f['payload']['title']} {f['payload'].get('english', '')}", re.I))
+
+
+def no_press(conn, lang: str, subject: str) -> Item:
     """An empty press section says so, with the feeds read and when (none read is said as never)."""
     feeds = {n: c for n, c in sources().items() if c.get("kind") == "press" and c.get("collector") == "rss"}
     last = conn.execute(f"SELECT max(last_success) FROM source WHERE name IN ({','.join('?' * len(feeds))})",
                         list(feeds)).fetchone()[0]
-    text, allowed = t(lang, "q1_no_press", profile=profiles()[profile]["label"],
+    text, allowed = t(lang, "q1_no_press", profile=subject,
                       sources=", ".join(sorted({c["outlet"] for c in feeds.values()})),
                       time=when(last, lang) if last else word(lang, "press_never"))
     return Item(Line(kind="absence", text=text), allowed, [])

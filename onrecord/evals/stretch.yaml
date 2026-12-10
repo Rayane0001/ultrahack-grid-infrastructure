@@ -60,3 +60,7 @@
 - {id: x-btn-sides-fr, type: Q5, lang: fr, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Où en est la nouvelle stratégie d'activation des FRR ?", q: "Qui le soutient et qui s'y oppose ?", expect: ["FEBEG"]}
 - {id: x-btn-sides-nl, type: Q5, lang: nl, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Hoe staat het met de nieuwe FRR-activeringsstrategie?", q: "Wie steunt het en wie is ertegen?", expect: ["FEBEG"]}
 - {id: x-btn-sides-de, type: Q5, lang: de, as_of: "2026-11-12T12:00:00Z", added: 2026-12-09, previous: "Wie ist der Stand der neuen FRR-Aktivierungsstrategie?", q: "Wer unterstützt es und wer ist dagegen?", expect: ["FEBEG"]}
+- {id: x-q1-week-reserves, type: Q1, lang: en, profile: reserves, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What happened this week?", expect: ["14,400.00 EUR/MWh", "31 December 2026"]}
+- {id: x-q1-week-storage, type: Q1, lang: en, profile: storage, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What happened this week?", expect: ["Zutendaal", "14,400.00 EUR/MWh"]}
+- {id: x-q1-press-elia, type: Q1, lang: en, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "What did the press say about Elia this week?", expect: ["Op 12 plekken", "jamais importé"], forbid: ["Ykasth"]}
+- {id: x-q1-press-elia-fr, lang: fr, as_of: "2026-12-10T09:00:00Z", added: 2026-12-10, q: "Qu'a dit la presse sur Elia cette semaine ?", expect: ["jamais importé"], forbid: ["Ykasth"]}

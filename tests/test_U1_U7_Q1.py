@@ -324,3 +324,17 @@ def test_the_full_brief_never_opens_on_nothing_new(spiky, db, monkeypatch):  # 1
     brief = askm.ask("yes", conn=db, user=user, channel="web", as_of=AS_OF)
     assert not (brief.notice or "").startswith("Nothing new") and len(brief.lines) > len(first.lines) == 3
     assert brief.lines[0].text == first.lines[0].text and spiky["deadline"] in brief.lines[3].fact_ids
+
+
+def test_what_the_press_said_about_a_party_is_its_press_items(week, db):  # 10 Dec: 'What did the press say about
+    db.execute("INSERT INTO party (id, name, type) VALUES ('p_elia', 'Elia', 'TSO')")  # Elia this week?' got a BRP
+    db.execute("INSERT INTO party_alias (alias, party_id) VALUES ('elia', 'p_elia')")  # registration
+    grid = _eu_news(db, "grid", "2026-11-11T10:00:00Z", "At 12 places the Flemish grid runs up against its limits")
+    db.execute("UPDATE fact SET payload = json_set(payload, '$.parties', json('[\"p_elia\"]')) WHERE id = ?", (grid,))
+    named = _eu_news(db, "named", "2026-11-11T11:00:00Z", "Elia publishes its adequacy study")  # classifier missed it
+    db.commit()
+    asked = {"language": "en", "user": None, "question": "What did the press say about Elia this week?",
+             "party": "Elia"}
+    assert sorted(i.key for i in q1.search(db, asked, AS_OF, "imbalance").items) == sorted([grid, named])
+    none = q1.search(db, {**asked, "party": "Voltra Energy", "question": "Press on Voltra Energy?"}, AS_OF, None)
+    assert not none.items and none.extra[0].line.text.startswith("Nothing new in the press for Voltra Energy (checked")

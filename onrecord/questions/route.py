@@ -8,7 +8,7 @@ from onrecord.facts import parties
 from onrecord.facts.dossiers import english
 from onrecord.facts.events import ts
 from onrecord.questions import STOP, counts, netpos, reserves
-from onrecord.questions.q3 import BOILERPLATE, NAMED
+from onrecord.questions.q3 import BOILERPLATE, FORMULA, NAMED
 from onrecord.tags import profiles, tag
 
 HOME = ("BE", "EU")
@@ -31,6 +31,14 @@ DECIDED = set("decision decisions decide decided decides ruling rulings approved
 SAID = set("consultation consultations response responses said say says position positions statement statements "
            "letter letters view views opinion opinions stance stances".split())  # what a party said, no file named
 
+# doubts about the assistant itself, no subject named: how answers are made and its measured errors (proof)
+RELIABLE = re.compile(r"\bhow often\b.{0,25}\b(?:wrong|mistakes?|errors?)\b|\berror rate\b|\breliable\b|"
+                      r"\bcan (?:i|we) trust\b|\bmak\w* (?:things|it|stuff) up\b|\bchat ?gpt\b|\bwrapper\b|"
+                      r"\bvous (?:vous )?trompez\b|\btaux d'erreurs?\b|\bfiables?\b|\binventez\b|\bhallucin|"
+                      r"\bvergis\w*|\bfoutmarge\b|\bbetrouwba\w*|\bverzin\w*|\bhoe vaak\b.{0,25}\bfout|"
+                      r"\birrst\b|\bfehlerquote\b|\bzuverlässig\w*|\berfinde\w*|\bwie oft\b.{0,25}\bfalsch", re.I)
+RULE = re.compile(r"formula|formule|formel|m[ée]thodolog|methodiek|methodik", re.I)  # with FORMULA: the new formula
+
 # the weather asked for itself, not a warning or its effect on the grid: only the warnings are in the record
 WEATHER = re.compile(r"\b(?:weather|m[ée]t[ée]o|quel temps|het weer|wetter)\b", re.I)
 OUTLOOK = re.compile(r"warn|alert|avertissement|vigilance|waarschuw|grid|r[ée]seau|\bnet\b|netz|pri[cxj]|preis", re.I)
@@ -46,6 +54,10 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
         return {**u, "type": "figure", "metric": "capacity_prices"}  # D18: the model read them as other or Q1
     if (u["type"], u.get("metric")) == ("figure", "net_position") or not u.get("party") and netpos.asked(question):
         return {**u, "type": "figure", "metric": "net_position"}  # D18: "is Belgium importing?"
+    if u["type"] == "other" and not u.get("party") and not u.get("topic") and RELIABLE.search(question):
+        return {**u, "type": "proof"}  # "how often are you wrong?", "a ChatGPT wrapper?": Gemini read them as other
+    if u["type"] == "other" and FORMULA.search(question) and RULE.search(question):
+        return {**u, "type": "Q3"}  # "what does the new imbalance price formula mean for us?": Gemini said other
     if u["type"] == "other" and (u.get("period_from") or "") > as_of and not WHY.search(question) and \
             re.search(r"pri[cxj]|preis", question, re.I) and not words(u.get("topic")) & DECIDED:
         return {**u, "type": "figure", "metric": "grid_outlook"}  # "the day-ahead price on 20 December": a forecast,
@@ -79,7 +91,7 @@ def route(conn, u: dict, as_of: str, question: str = "") -> dict:
                                                                named).fetchone():
         return {**u, "type": "Q3"}  # "status of B3047?": the model said other
     if u["type"] in ("Q1", "Q3", "other") and not named and (p := u.get("party") and parties.find(conn, u["party"])) \
-            and p["type"] == "regulator" and words(u.get("topic")) & DECIDED \
+            and p["type"] == "regulator" and (words(u.get("topic")) | words(question)) & DECIDED \
             and not words(u.get("topic")) - GENERIC - DECIDED - words(u["party"]):
         return {**u, "type": "Q3", "latest": p["name"]}  # its newest decisions, not one file the model picks
     if u["type"] == "other" and u.get("topic") and u.get("party") \

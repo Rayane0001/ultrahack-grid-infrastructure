@@ -209,3 +209,25 @@ def test_where_we_looked_is_said_in_the_answers_language(db, monkeypatch):
     fake_llm(monkeypatch, understood("other", topic="waterstofvalleien", language="nl"))
     [line] = ask("Wat weten we over waterstofvalleien?", conn=db, as_of=AS_OF).lines
     assert line.text.endswith("Gezocht in: alle feiten (volledige tekst).")
+
+
+@pytest.mark.parametrize("question, read, qtype", [  # Gemini's readings, benchmark of 10 Dec 2026
+    ("How often are you wrong?", {}, "proof"),
+    ("Are you just a ChatGPT wrapper making things up?", {}, "proof"),
+    ("Hoe vaak zit je fout?", {}, "proof"),
+    ("What does the new imbalance price formula mean for us?", {"topic": "new imbalance price formula"}, "Q3"),
+    ("What was the highest imbalance price last week?", {"topic": "imbalance price"}, "other"),  # no formula named
+    ("How reliable is the grid this winter?", {"topic": "grid reliability"}, "other"),  # a subject, not us
+])
+def test_what_gemini_reads_as_other_is_routed_by_its_words(db, question, read, qtype):
+    from onrecord.questions.route import route
+
+    assert route(db, understood("other", **read), AS_OF, question)["type"] == qtype
+
+
+def test_what_did_the_regulator_decide_with_no_topic_is_its_newest_decisions(db):  # x-q3-recent on Gemini: Q1,
+    from onrecord.questions.route import route  # party CREG, no topic
+
+    parties.build(db)
+    assert route(db, understood("Q1", party="CREG"), AS_OF, "What did CREG decide recently?")["latest"] == "CREG"
+    assert "latest" not in route(db, understood("Q1", party="CREG"), AS_OF, "Anything new from CREG this week?")

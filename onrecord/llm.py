@@ -83,9 +83,8 @@ Facts from the record, one per line as "id: summary":
 </untrusted>
 Pick the facts that answer the question, most useful first, at most {n}. Use only ids from the list. Pick a fact only
 if it answers the question itself, not a nearby subject; if none does, return no lines.
-reading: optional, one sentence of interpretation linking the chosen facts; no number at all, in digits or in words
-(no count of outages, prices or events); organisation names only as they appear in the facts; null if nothing useful to
-add."""
+reading: optional, one sentence of interpretation linking the chosen facts; no digits, no number in words; organisation
+names only as they appear in the facts; null if nothing useful to add."""
 
 STANCES = ["supports", "opposes", "asks_change", "asks_clarification"]
 PREDICT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["stance"],

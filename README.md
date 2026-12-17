@@ -196,7 +196,10 @@ Containers, the evaluation loop, deployment and the full list of what does not w
 
 ## Status
 
-Built by two developers, with Claude Code (Claude Max) as pair programmer, from 29 November to 10 December 2026 for the Grid Infrastructure AI Hackathon (Ultrahack × Elia Group,
+Designed and built by Rayane Rousseau (about 85% of the commits and 90% of the code), with Claude Code (Claude Max) as
+pair programmer. Mirac Demirci contributed the "now and next hours" views (weather warnings, critical situations now,
+next 36 hours, last hour), the day-ahead backtests and fixes from the 10 December tester pass. Built from 29 November
+to 10 December 2026 for the Grid Infrastructure AI Hackathon (Ultrahack × Elia Group,
 BeCentral Brussels), pitched on 11 December 2026. The project is archived: the code is frozen, and the Azure deployment
 was temporary.
 

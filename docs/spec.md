@@ -4,7 +4,7 @@ v2.0. Private. Editable by any agent. Never reuse an ID. Write the date in "Done
 
 ## 0. Reading guide
 
-- Product: an assistant for Elia's market teams (Challenge 1). Brief: `docs/c1-brief.md`. Submitted form: `brainstorm/submission-draft.md`. Event dates: `context.md`. Rules: `AGENTS.md`.
+- Product: an assistant for Elia's market teams (Challenge 1). Brief: Elia's challenge brief (Restricted Distribution, not in this repository). Submitted form: `brainstorm/submission-draft.md`. Rules: `AGENTS.md`.
 - Everything here is in scope. Build in the order of §12. At code freeze, a requirement whose test fails is removed from the demo and listed under "what does not work". Nothing half-done on screen.
 - `proof/` holds working scripts and the results measured on 29 Nov. Reuse the logic, never edit the files. "Reuse:" names the script.
 - One test per requirement in `tests/`, named after its ID.
@@ -447,7 +447,7 @@ Setup:
 
 ## 13. Demo and deliverables
 
-Demo (a recorded video embedded in the `.pptx`: no team computer is projected, organisers on 10 Dec, `context.md` "Pitch"):
+Demo (a recorded video embedded in the `.pptx`: no team computer is projected, organisers on 10 Dec):
 1. The real journal since deployment: what it collected, said, kept silent (M7).
 2. 9 Nov replayed with only what was public at each instant: Tihange 3 notice at 17:56 UTC, alert, peak at 1,234 EUR/MWh; the press two days later.
 3. A question we did not write, asked by someone outside the team (a mentor or an Elia expert, 10 Dec) and typed on the deployed service. In the Q&A a juror asks out loud, on the date and company of their choice; a teammate types it on a phone in hand and reads the three lines out. QR code on the last slide.

@@ -16,6 +16,7 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-server--rendered-009688?logo=fastapi&logoColor=white">
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-one_file-003B57?logo=sqlite&logoColor=white">
   <img alt="Microsoft Teams" src="https://img.shields.io/badge/Microsoft_Teams-bot-6264A7?logo=microsoftteams&logoColor=white">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue">
   <img alt="Tests" src="https://img.shields.io/badge/tests-504_passing_offline-2ea44f">
 </p>
 
@@ -213,6 +214,8 @@ was temporary.
 Data: Elia Open Data (CC BY 4.0), energy-charts.info / SMARD.de (CC BY 4.0), CREG and ACER public decisions; each
 source's terms are recorded in [`onrecord/sources.yaml`](onrecord/sources.yaml). Third-party assets and licences:
 [`CREDITS.md`](CREDITS.md). The organisers' brief and event files were Restricted Distribution and are not included.
+
+Code: [MIT](LICENSE), keep the copyright notice when you reuse it. Data and third-party assets keep their own licences.
 
 ---
 

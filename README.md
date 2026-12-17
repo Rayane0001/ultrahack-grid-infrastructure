@@ -206,3 +206,10 @@ was temporary.
 Data: Elia Open Data (CC BY 4.0), energy-charts.info / SMARD.de (CC BY 4.0), CREG and ACER public decisions; each
 source's terms are recorded in [`onrecord/sources.yaml`](onrecord/sources.yaml). Third-party assets and licences:
 [`CREDITS.md`](CREDITS.md). The organisers' brief and event files were Restricted Distribution and are not included.
+
+---
+
+<p align="center">
+  <b>Found this useful or interesting?</b> A ⭐ on the repo helps other people find it.<br>
+  <a href="https://github.com/Rayane0001/ultrahack-grid-infrastructure/stargazers"><img alt="Star On Record on GitHub" src="https://img.shields.io/github/stars/Rayane0001/ultrahack-grid-infrastructure?style=social"></a>
+</p>

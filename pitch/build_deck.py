@@ -245,7 +245,7 @@ d.pic("qr.png", 10.93, 5.2, 1.6, name="qr")
 d.txt(7.4, 5.55, 3.2, .8, ["Now ask it", "your own question."], size=20, font_="head", align="r", spacing=.95)
 d.txt(6.6, 6.5, 4.0, .25, "onrecord-c1.polandcentral.cloudapp.azure.com", size=11, color=CYAN, align="r")
 
-# 8 HIDDEN: technology and how it is used, asked for by Elia for the incubation review (context.md, "Pitch")
+# 8 HIDDEN: technology and how it is used, asked for by Elia for the incubation review
 start(8, net=(-1, -.6, 15.3, .12), hidden=True)
 corner("Technical appendix · hidden slide")
 title("How it is built, and what the model is allowed to do.", size=30)

@@ -6,7 +6,7 @@ Built on 10 Dec 2026 for Challenge 1, Market Intelligence. The prompt this deck 
 security challenge (three threat lanes, "actionability"); the structure was kept, the content is ours: the two
 problem areas of our brief and its criteria (Relevance, Reliability, Usefulness, then the four others).
 
-## Format (organisers, 10 Dec; details in `context.md`, "Pitch")
+## Format (organisers, 10 Dec)
 
 - **No team computer is connected.** The slides run from the organisers' machine: one `.pptx` (not a PDF), sent
   through the submission form by **Friday 09:00, no exceptions**. Start the upload well before.

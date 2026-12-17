@@ -60,7 +60,7 @@ def search(conn, u: dict, as_of: str, profile: str | None) -> Candidates:
     for f in quotes:
         by_file.setdefault(f["dossier_id"], []).append(f)
     said = sorted((opening(conn, fs) for fs in by_file.values()), key=lambda f: f["published"], reverse=True)
-    # the brief's example order (docs/c1-brief.md): the asset that matters for the reader's product, the company's
+    # the brief's example order (Elia's challenge brief): the asset that matters for the reader's product, the company's
     # units in market events, its register status, press, dated positions; one of each first, then the rest
     groups = [[line(conn, f, lang) for f in changes] + [assets_item(conn, party, as_of, lang)],
               hit + [line(conn, f, lang) for f in outages], [brp_item(conn, m, as_of, lang) for m in family],

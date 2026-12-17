@@ -200,6 +200,7 @@ Containers, the evaluation loop, deployment and the full list of what does not w
 |---|---|
 | **Rayane Rousseau** | Lead: product, architecture, ~90% of the code (273 of 327 commits), pitch deck, gave the pitch |
 | Mirac Demirci | "Now and next hours" views, day-ahead backtests, tester fixes, pitch deck (with Rayane) |
+| Vikhyath, Nishith | Product decisions, jury Q&A |
 | Claude Code (Claude Max) | Pair programmer |
 
 ## Status

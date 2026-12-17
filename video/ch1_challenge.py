@@ -1,4 +1,4 @@
-"""Intro and part 1: the challenge (HANDOFF.md, docs/pitch-notes.md, docs/competitors-c1.md)."""
+"""Intro and part 1: the challenge."""
 from kit import *
 
 

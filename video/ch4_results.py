@@ -1,4 +1,4 @@
-"""Part 4: what we measured on 29 Nov 2026 (HANDOFF.md, proof/, brainstorm/submission-draft.md), and the outro."""
+"""Part 4: what we measured on 29 Nov 2026 (proof/, brainstorm/submission-draft.md), and the outro."""
 from ch2_market import evening
 from kit import *
 

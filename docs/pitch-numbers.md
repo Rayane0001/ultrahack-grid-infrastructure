@@ -25,7 +25,7 @@ Every figure the pitch or a jury answer may use, with where a juror can open it.
 |---|---|---|---|
 | 334 of 340 (98%) | Quotes extracted from 21 letters of 7 Elia consultations found word for word; the 6 others are never shown | `/scoreboard`, Quotes; `proof/positions/` | code |
 | 88 decisions, 14 letters, 153 of 166 (92%) | Extension to the annexes of other CREG decisions: quotes kept word for word under the organisation's own name | `/scoreboard`, Quotes | code; their stances: model |
-| 150 of 157 (96%) | Points of Elia's own consultation reports found by the reading step | `HANDOFF.md`, `proof/positions/` | model |
+| 150 of 157 (96%) | Points of Elia's own consultation reports found by the reading step | `proof/positions/` | model |
 | 77 of 125 (62%) | Stance per topic predicted from a party's history, replayed on 4 consultations; 55% without history; 47 of 125 (38%) for "same as usual" | `/scoreboard`, Predicted reactions | model |
 | 12 of 64 (19%) | Guessing the specific points a party will raise: failed (11 of 64 without history). Shown under "What failed", not offered | `/scoreboard`, What failed | model |
 | 98 predictions, 37 parties | Stance predictions on ACER's open consultation PC_2026_E_10, made 9 Dec before any response is public; graded after it closes on 17 Dec. The 62% was measured on Elia consultations, never on ACER's | `/scoreboard`, Predicted reactions | not graded yet |
@@ -38,7 +38,7 @@ Every figure the pitch or a jury answer may use, with where a juror can open it.
 | 37% against 32% | The same when prices were still calm (7% at random): the honest, smaller edge | same | code |
 | 11 of 11 | Live spike alerts graded right since 8 Dec. Two days, mostly a high-price day: say the n, never "100%" alone | `/scoreboard`, Last alerts | code, on Elia's published price |
 | 11% against 4% | A top-1% price within 90 minutes of a forced-outage notice of 300 MW or more, against any 90 minutes (87 notices since 22 May 2024) | `/scoreboard`; `proof/elia_proof.py alert` | code |
-| 51% of 407 against 35% | Tomorrow's risky hours (decided at 18:30 for the next day), 2026 test: alerts right, against "same hour yesterday"; +16 points, 95% interval +6 to +26 | `/scoreboard`; `HANDOFF.md`; `proof/outlook_backtest.py` | code |
+| 51% of 407 against 35% | Tomorrow's risky hours (decided at 18:30 for the next day), 2026 test: alerts right, against "same hour yesterday"; +16 points, 95% interval +6 to +26 | `/scoreboard`; `proof/outlook_backtest.py` | code |
 | 42.3 against 32.6 EUR/MWh | Day-ahead price forecast before the auction loses to "same hour today": not shown | `/scoreboard`, What failed | code |
 | 32% against 35% | Tomorrow's risky hours without day-ahead prices lose: not shown | `/scoreboard`, What failed | code |
 
@@ -47,9 +47,9 @@ Every figure the pitch or a jury answer may use, with where a juror can open it.
 | Number | What it says | Where |
 |---|---|---|
 | 9 Nov 2026, 17:54 UTC, −1,030 MW, 1,234 EUR/MWh | Tihange 3 trip: notice at 17:56, the imbalance price peak after it | `python3 proof/elia_proof.py check` |
-| 26 of 30 | Deepest shortfalls with a public driver found (a coincidence, not a proven cause) | `HANDOFF.md` |
-| −39% | Gap between short and long imbalance prices under the new formula, in Elia's own simulation (`ods212`) | `HANDOFF.md` |
-| 914 MW, 20 units | Storage in Elia's register | `HANDOFF.md` |
+| 26 of 30 | Deepest shortfalls with a public driver found (a coincidence, not a proven cause) | `proof/elia_proof.py` |
+| −39% | Gap between short and long imbalance prices under the new formula, in Elia's own simulation (`ods212`) | `proof/elia_proof.py` |
+| 914 MW, 20 units | Storage in Elia's register | `proof/elia_proof.py` |
 | 2,776 | Facts in the deployed record, 0 without a publication or first-seen date | production record, 9 Dec 23:55 |
 
 ## Running on its own (`/journal`, `/scoreboard` "A day of operations")

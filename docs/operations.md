@@ -2,15 +2,12 @@
 
 The organisers' files (brief, onboarding, pitching training) were Restricted Distribution and are not in this repository.
 
-- `AGENTS.md`: rules for everyone changing this repo.
-- `HANDOFF.md`: state, measured results, code map.
-- `docs/spec.md`: the specifications to build from.
-- `docs/elia-context.md`: domain glossary. `docs/open-data-sources.md`: public data sources. `docs/competitors-c1.md`: competing entries.
+- `docs/spec.md`, `docs/spec-freeze.md`: the requirements, one test file per ID in `tests/`.
+- `docs/elia-context.md`: domain glossary. `docs/open-data-sources.md`: public data sources.
+- `docs/pitch-numbers.md`: every figure of the pitch, with where to open it.
 - `brainstorm/submission-draft.md`, `brainstorm/on-record.pdf`: what was submitted.
 - `proof/`: scripts that reproduce the measured results.
-- `docs/pitch-notes.md`: pitch preparation, for the team.
 - `CREDITS.md`: external assets and libraries, with their licences.
-- `.agents/skills/`: shared agent skills (research, adversarial review, idea work).
 
 ## Run
 
@@ -104,6 +101,9 @@ Each is one edit of one file, pinned by a test in `tests/test_O8.py`.
 
 ## Deployment
 
+The Azure deployment was deleted on 17 December 2026, after the event; the notes below are how it ran.
+
+
 - Live: https://onrecord-c1.polandcentral.cloudapp.azure.com, health at `/health`.
 - One Azure VM (Azure for Students, spending limit on: credit only, never a card charge; 100 USD credit, 1.69 USD used by 9 Dec, about 1 USD a day), resource group `onrecord-rg`, Poland Central, Standard_B2als_v2.
 - `scripts/deploy.sh` pushes the code and restarts the web page and the worker; `scripts/deploy.sh --data` also copies this laptop's database (first time only).
@@ -173,122 +173,6 @@ Shown as such in the product (scoreboard "What failed") or listed here; never de
   link given for an overdue step was never opened by script (rule), so a person must open it once; ENTSO-E news is not
   collected (its terms allow personal, non-commercial use only); a question naming a month for CREG decisions ("in
   October") is read over the whole record, the newest decision leads.
-- **Not done by a person yet** (`docs/people-checklist.md`): expert ratings (M12), 5-second test (M13), 50 stances
+- **Not done by a person yet**: expert ratings (M12), 5-second test (M13), 50 stances
   (M6, also V7), clean-machine install (O3); fallback from a real phone on the hotspot (O5), mentors' questions (M4),
   list of November events (M8), Teams asked from a phone (S2).
-
-## Tasks
-
-Pick an unchecked task: put your name after it, commit, push. Check it when its tests pass on `main`. IDs refer to `docs/spec.md`.
-
-### Done
-- [x] Core: schema, answer object, config, CI (lint + tests on every push)
-- [x] Verifier: quotes, figures, names, people, dates (V1–V3, V5, V10); injection-safe model calls (V9)
-- [x] Answer chain: understand, search, choose, verify; brief on "yes"; follow-ups; not covered (F1, F2, F7, F9, F11, V8)
-- [x] Rendering: text, Markdown, HTML, note with sources, chart, 4 languages (F3, F5, F6, F8, F10, R5)
-- [x] Collectors: Elia Open Data with history visibility (D1, R11), CREG decisions, energy-charts day-ahead, press RSS + GDELT (D6, V6); source registry with compliance notes and staleness (D2, D7, D9)
-- [x] Data: party table (D4), 334 verified quotes from the ledger, register changes (D5), precomputed market events (D10)
-- [x] Q1 with profiles: new since last update, rarity, why for you, profile command (Q1, U1–U7)
-- [x] Q2 market events: drivers, precedents, neighbour prices, chart (Q2)
-- [x] Command line (S1) and mobile web page: ask with live progress, ratings, note, sources, journal, /health (S4, S5, O6)
-
-### To build
-- [x] Q3 regulatory file status, timeline, next step, units touched (Q3) — needs ACER for EU files — Claude
-- [x] Q4 company brief: registers, press, quotes, assets, absence lines; sources that disagree (Q4, F4) — design in `advancement_specs.md` — Claude
-- [x] Q5 who supports / opposes, with the code-made tally (Q5) — Claude
-- [x] Q6 likely reaction with the past quotes behind it and the measured rate; prediction ledger (Q6, M5) — Claude
-- [x] ACER decisions and consultations collector (D11) — Claude
-- [ ] Ledger extension to all CREG decisions on Elia proposals since 2023 (D3) — Claude (collector done; run finished 7 Dec: 88 decisions read, 153 quotes kept; reading check `strict.py` on the new letters not run)
-- [x] On-demand collection for a missing company (D8; a missing topic is not collected) — Claude
-- [x] Worker: scheduled collection, then parties/events/registers precompute; daily link check (O6, V4) — Claude
-- [x] Alerts: spike model on near-real-time data, outage notice of 300 MW or more (P1, P2) — Claude
-- [x] Digest per profile, and rule-change flags (P3, P4) — after the worker and a surface — Claude
-- [ ] Predictions on current consultations (P5) — blocked: needs the consultation texts in `data/manual/` (spec §14) — Claude
-- [x] Email surface: mailbox in, replies and digests out (S3) — needs the mailbox — Claude
-- [x] Teams bot (S2) — Claude
-- [x] Teams: `digest now` (P3); chart on the Q7 outlook and spike alerts pushed as that answer (Q7, P1); follow-up buttons (F11, F12, Q7) — Claude. The "today" line of the 07:00 digest is P7 (Mirac), not built twice
-- [x] MCP server (S6) — Claude
-- [x] Replay page with honest visibility (S7, E1) — Claude
-- [x] Evaluation: question set of 42, nightly run, scoreboard page, real questions re-run (M1–M3, M9) — Claude. Mentors' questions (M4) are added to `onrecord/evals/questions.yaml` when we have them
-- [x] Operations: deploy on the Azure VM over HTTPS (O1), cost view (O2), README install path (O3), secret scan (O4), laptop fallback written (O5) — Claude. Still to do by a person: install on a clean machine (O3), rehearse the switch-over (O5)
-- [x] Write the date in the spec's "Done" column for every requirement whose test passes — Claude
-- [x] README section "what does not work" — Claude
-- [x] Press history and press beside market events (D16, Q12); positions from the EU portal and ACER (D14, D15); dated predictions on an open consultation (P8) — b-content. D14 not collected (terms); after deploy, copy `data/extract/` to the VM before `onrecord collect acer_responses`, so the 59 cached extractions are reused and the NVIDIA quota is not spent
-- [ ] Outlook, what is happening now and in the next hours, each view an answer of the ask box first: weather warnings collector (D13), critical situations now (Q8), day-ahead-horizon backtests (P6), next 24–36 h (Q9), last hour (Q10), daily outlook in the digest (P7), its evals (M10), `/ahead` page (S8), news with precedents (Q11) — Claude (Mirac). Done: D13 (9 Dec; the five feeds are collected every 5 minutes); Q8 (9 Dec; "is anything critical right now?" answers in three lines at most, the rest in the brief: warnings at the profile's level with the service's own title, forced outages of 300 MW or more still running with P2's rate, the spike risk as a PREDICTION line with the age of its inputs; a feed read more than 10 minutes ago or a score older than its 90 minutes shows nothing as current. `eval --dev` with the real model, 9 Dec: the 6 outlook and 3 forecast questions pass, after two readings were moved to code: "the last hour" (the model placed it an hour early, as a forecast) and the weather asked for itself (the frozen trap came back as tomorrow's prices). The whole dev set on this laptop: 42 wrong of 214 before these fixes; 0 wrong of 214 (4 honest 'not found') on 9 Dec at 22:00 with the free NVIDIA model, after the Q1, Q3, Q5, Q7 and routing fixes of that evening; in the 20 readings looked at outside the consultation files, none is a forecast or a recent period; the others were not looked at one by one. Not deployed: the VM refuses this laptop's ssh key); Q9 (9 Dec; a forecast asked over 12 hours or more, up to 36, is the day view: the Belgian day-ahead prices already published, Elia's forecasts of load, wind and solar, then the neighbours' prices in the brief; a period beyond 36 hours gets the line that says nothing is predicted beyond what is published. The spike risk per hour of tomorrow is not shown: its backtest is P6); Q10 (9 Dec; the worker writes an hourly report per profile and language, Q1 over the time since the previous report plus the warnings first read since, each item new once; an empty hour says "nothing new since" with what was checked; never pushed); P7 (9 Dec; a digest that is sent carries the three lines of the day's outlook under what is new; a morning with nothing new still sends nothing); S8 (9 Dec; `/outlook`, linked from the home page: critical now, next 36 hours, last hour, three lines each then "More"; the hourly report is now written in English only, so that 5 answers an hour reach the journal and not 20. Not done: its timing on the VM, which waits for a deploy); M10 (9 Dec; 6 outlook questions in the stretch set, two bulk families read from the raw rows, `out-prices` 60 of 60 and `trap-beyond-horizon` 8 of 8, bulk 0 wrong of 2,057; the same view in the 4 languages gives the same kinds, links and figures. Not done: the stretch questions with a model, and their own kind on the scoreboard); P6 (9 Dec; `proof/outlook_backtest.py`, table in `HANDOFF.md`: the day-ahead price before the auction loses to "same hour today" (42.5 against 32.7 EUR/MWh) and the spike risk per hour of tomorrow loses without day-ahead prices (34% against 35%), both under the scoreboard's "What failed"; with day-ahead prices it wins (54% of 409 alerts right against 35% for "same hour yesterday"). Not done: that winner is not computed by the product, so no line shows it; weather not tested, no source with usable terms); Q11 not built (9 Dec): its own rule needs 10 past press stories of a kind and the laptop record holds 3 press stories in all, so every answer would be "too few precedents"; it is first in the cut order
-
-- [x] Answers: how the question was read, asking back, source age; plain first sentence; meeting card and CSV (F14, F15, V11, R12, F16, F17) — a-answers. Dev set, the 47 questions with cue words (claude-cli, 9 Dec): 0 wrong before and after, ask-back fired 0 times. Bulk with the plain-first-sentence rule: 0 wrong of 2,160
-- [x] Proof on screen: left out, next step, recall, expert ratings, 5-second test, privacy, journal, one-edit additions (U8, Q1, M11, M12, M13, D17, V12, O7, O8) — c-proof. Measured 9 Dec: M11 24 of 24 over 30 days on the laptop record (98 of 98 over 120 days; 6 decisions touch no profile, among them CREG B3313 on flexibility needs); V12 on the production copy 141 answers, 0 name a person, 0 quotes off, 0 dead links. Waiting on people (docs/people-checklist.md): expert ratings (M12), 5-second test (M13), 50 stances (M6, sheet in data/manual/m6.csv); all need a deploy first
-- [x] Tomorrow's risky hours: the P6 winner computed live, shown in the day view, graded (P9) — Claude
-
-### Data runs (real database)
-- [x] `ONRECORD_LLM=claude-cli onrecord collect creg` again (stopped at the usage limit; 38 extractions cached) — Claude
-- [x] `onrecord collect energycharts` again (server disconnected) — Claude
-- [x] `ONRECORD_LLM=claude-cli onrecord collect gdelt` again (rate-limited) — Claude
-
-### Jury pass, 10 Dec (four role-play reviews merged; each fix starts as a failing case in `stretch.yaml` or bulk)
-- [x] **W1 Q2 price events** (`facts/events.py`, `questions/q2.py`) — Claude. Every extreme episode of a day is kept (not
-  one per day); "morning / evening / night / at 19:30" picks the matching one in Belgian time ("Tuesday evening" got
-  11:00, not 1,000 EUR/MWh at 19:30). "Happened before?" always answered on price too: quarter-hours at or above this
-  price since 2024, last 3 dates. Says when a price is the highest in the record (14,400 EUR/MWh, 7 Dec). Elia's
-  quality flags in plain words ("Elia marks this value as possibly wrong"); a flagged value is left out of averages,
-  and the answer says so. "Belgian time" on every time.
-- [x] **W2 Q5, Q6, analysis** (`q5.py`, `q6.py`, `analysis.py`) — Claude. A file is found by name or code whatever its
-  date ("T&C BSP mFRR": B2755, B3035; "new imbalance price formula"; ACER `PC_2024_E_07`, `PC_2026_E_10`); a weak
-  match says "closest file found". "No response" lists only parties that answer that authority's consultations
-  (not 36 ACER respondents for a CREG file); one line per party, duplicates merged, a mixed party shown with its
-  counts. Quotes on the topic asked only: an off-topic quote is dropped and counted under lines rejected (analysis
-  claimed FEBEG, BOP, Centrica objected to the imbalance formula with quotes from other files). Q6 and the analysis
-  share one quote selection; both baselines shown (62% with history, 55% without, 38% same as usual). A trend in the
-  analysis only from a line written by code. No position: the files the party could have answered, with their count.
-- [x] **W3 Q1 and news** (`q1.py`, `facts/news.py`) — Claude. Deadlines, file steps and news rank before bid-driven
-  spikes, merged into one line; the week's biggest event always shows (marked "already shown" if seen); profiles get
-  different answers (reserves and storage got the same three price lines); an empty section says "nothing new in X
-  (checked …)"; the full brief never starts with "Nothing new"; one story is one line (La Libre twice); "what did the
-  press say about Elia" goes to the press items. More news: RSS feeds of ENTSO-E, ACER, CREG where their terms allow.
-- [x] **W4 Q3, Q4** (`q3.py`, `q4.py`, `facts/dossiers.py`) — Claude. A "Projet de décision" is a draft, its next step
-  the final decision (B3313 was called a decision). "What it means for you", written by code and marked as our
-  reading: units affected, profiles touched, Elia's simulation, or "no impact assessment published". A past next-step
-  date says "overdue since …" and links the elia.be page for the reader (never fetched). "Recent decisions": the last
-  3 to 5, dated, with an English label. Company brief in the brief's order: the asset that matters for the reader's
-  product (no 3 MW wind unit), the company's units in recent market events (Engie brief missed Tihange 3, 9 Nov),
-  BSP/BRP status, press, dated positions, what was not found.
-- [x] **W5 Understanding and polish** (`ask.py`, `questions/route.py`, `counts.py`, `llm.py`, `render/`) — Claude. A
-  false premise is said first with the real figure ("negative prices last weekend": the low was 173.7 EUR/MWh); a
-  negative-price question lists negative prices only, with how often per year. Counts and period comparisons by code
-  ("above 1,000 EUR/MWh in 2026 vs 2025"); BE vs FR day-ahead and averages from stored prices. Both parts of a
-  question answered, or the part left out named. A company carries over only to a short follow-up. "This proposal"
-  with no file asks back with the 3 latest files for the reader's product. Data we do not collect says so and where
-  we looked, never other data. "Are you sure?" keeps the minus sign; "not up to date since" shows date and time;
-  no English labels in FR, NL, DE answers; code writes outage counts.
-- [x] **W6 Elia Open Data for reserves** (`collect/elia.py`, `sources.yaml`) — Claude. aFRR/mFRR capacity bids and
-  awarded prices (`ods206`, `ods207`, after checking they hold no personal field), balancing energy prices, Belgium's
-  net position; each its `sources.yaml` entry (CC BY 4.0, same terms) and answered by "aFRR capacity prices" instead
-  of "not covered".
-- [x] **Testers, 10 Dec, points 5, 7, 8, 9** — Claude (Mirac). 5: a forced outage asked for hours of a day ("on
-  9 November between 19:00 and 20:30") is routed by its words and lists the forced outages running then (`counts.py`).
-  7: a follow-up never gets the previous card again: the model picks among every line found, or the answer says
-  nothing in the record answers it; a detail asked of a file keeps the file (`ask.py`). Left: a follow-up the model
-  reads as a new question ("what concretely changed?" went to the week's news on NVIDIA). 8: alpha, MIP and MDP are
-  collected (`ods134`; the next collection reads the history once to fill the stored rows) and answered with the
-  activated aFRR and mFRR volumes of `ods132` (`questions/balancing.py`). 9: a precedent shows the price of its own
-  quarter-hour.
-- [ ] **Testers, 10 Dec, point 6: CREG B3034** — the collector skipped it because its title does not write "Elia";
-  fixed (`collect/creg.py`). Still to do where the full record is (not Mirac's laptop: 20 CREG files, `creg` never
-  finished there): `onrecord collect creg`, then copy `data/extract/` to the VM.
-- Not before the freeze (each needs a terms read and a collector): EUR-Lex/Cellar, regelleistung.net, neighbouring
-  TSOs' feeds, companies' press pages, annual reports, ACER DOCX and spreadsheet responses, federation membership
-  ("via FEBEG"), the marginal price breakdown inside a spike's own card (alpha, MIP and MDP are answered when asked
-  for: `questions/balancing.py`). Already built, not redone: press beside an event
-  (Q12), sources that disagree (F4).
-- Refused: elia.be or febeliec.be by script, EU "Have your say", LinkedIn or X, paywalled press, open web search
-  without a terms check, anything about a person, guessing the points a party will raise (12 of 64).
-- The jury's Q&A runs on the paid Gemini key; NVIDIA NIM is for tests only. People: the list under "People, not code".
-
-### People, not code
-- [x] Teams: tenant (M365 Business Standard trial), admin toggle, `teams login`
-- [ ] Model API key with a 50 EUR cap, in `.env`
-- [x] Free mailbox for S3, credentials in `.env`
-- [ ] ENTSO-E: token in `.env` and working (8 Dec: same day-ahead values as energy-charts, and a public page per day to link). Not collected yet: its terms page (transparencyplatform.zendesk.com/hc/en-us/articles/40921911218961) refuses scripts, so a person must read the re-use terms first
-- [ ] Human review of 50 model-graded rows (M6)
-- [ ] List of 20+ November 2026 events that mattered (M8), built from public sources, not from our record: `onrecord/evals/november.yaml`, one line each, `- {date: 2026-11-09, what: "...", source: "<url>", match: ["<a unit, decision or party name that a line about it would hold>"]}`; then `uv run onrecord eval --recall` writes "X of N found" and the misses to the scoreboard
-- [ ] elia.be consultation texts from the mentors, or downloaded by hand into `data/manual/`

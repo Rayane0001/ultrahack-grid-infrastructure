@@ -14,6 +14,10 @@ jobs:
       - run: uv run pytest -q
       - name: 500-line limit
         run: |
-          for f in $(git ls-files '*.py' '*.md' '*.html' '*.css' '*.js' ':!.agents'); do
-            echo "{\"tool_input\": {\"file_path\": \"$f\"}}" | python3 .claude/hooks/max_lines.py || exit 1
-          done
+          python3 - <<'EOF'
+          import subprocess, sys
+          files = subprocess.run(["git", "ls-files", "*.py", "*.md", "*.html", "*.css", "*.js"], capture_output=True, text=True).stdout.split()
+          bad = [f for f in files if len(lines := open(f, errors="replace").read().splitlines()) > 500
+                 and not any("size-exempt:" in line for line in lines[:5])]
+          sys.exit(f"over 500 lines, split them: {bad}" if bad else 0)
+          EOF

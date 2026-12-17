@@ -68,7 +68,7 @@ answers the six questions in Elia's brief, in English, French, Dutch and German:
     </td>
     <td width="42%" valign="top">
       <img src="docs/readme/teams-answer.png" alt="The full answer card in Microsoft Teams: four sourced lines, a chart and the receipt">
-      <br><sub>The answer card in Teams: each line is a <b>FACT</b> or <b>READING (ours)</b>, with its date and a link to the query behind it. The receipt counts sources, live links, quotes verified, figures recomputed and lines rejected.</sub>
+      <p>The answer card in Teams: each line is a <b>FACT</b> or <b>READING (ours)</b>, with its date and a link to the query behind it. The receipt counts sources, live links, quotes verified, figures recomputed and lines rejected.</p>
     </td>
   </tr>
 </table>
